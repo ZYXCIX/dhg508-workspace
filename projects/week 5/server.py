@@ -28,8 +28,10 @@ index.html（记载检索列表）在本服务启动时由 greatwall.db 生成�
 import html
 import json
 import os
+import socket
 import sqlite3
 import sys
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -135,12 +137,12 @@ __CHIPS__
   <div class="count" id="count"></div>
   <div id="list"><div class="empty">载入中…</div></div>
   <div class="pager" id="pager"></div>
-  <footer>数据源：《明史》· 共 __COUNT__ 条（简体）· 后端 server.py + greatwall.db</footer>
+  <footer>数据源：二十四史 · 共 __COUNT__ 条（简体）· 后端 server.py + greatwall.db</footer>
 </main>
 
 <script>
 /* 记载列表由后端 server.py 提供：GET /api/records?q=&category=&term=&section=&page=&page_size= */
-const state = {q:"", category:"", section:"", term:"", page:1, page_size:10};
+const state = {q:"", dynasty:"", category:"", section:"", term:"", page:1, page_size:10};
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g,
@@ -155,6 +157,7 @@ async function api(path){
 function queryString(){
   const p = new URLSearchParams();
   if(state.q) p.set("q", state.q);
+  if(state.dynasty) p.set("dynasty", state.dynasty);
   if(state.category) p.set("category", state.category);
   if(state.section) p.set("section", state.section);
   if(state.term) p.set("term", state.term);
@@ -172,9 +175,12 @@ async function loadRecords(){
       <div class="card">
         <div class="top">
           <span class="id">${esc(r.id)}</span>
+          <span class="badge">${esc(r.dynasty)}</span>
+          <span class="badge vol">${esc(r.work)}</span>
           <span class="badge vol">${esc(r.volume)}</span>
           <span class="badge">${esc(r.section)}</span>
           <span class="badge">${esc(r.category)}</span>
+          ${r.status==="auto"?`<span class="badge" style="background:#f0ece0;color:#8a7a55">自动抽取</span>`:""}
           ${(r.terms||[]).map(t=>`<span class="badge term">${esc(t)}</span>`).join("")}
           <span class="id">行 ${r.line}</span>
         </div>
@@ -213,7 +219,7 @@ $("stats").querySelectorAll(".chip").forEach(el => {
 $("searchBtn").onclick = () => { state.q = $("q").value.trim(); state.page = 1; render(); };
 $("q").addEventListener("keydown", (e)=>{ if(e.key==="Enter") $("searchBtn").click(); });
 $("resetBtn").onclick = () => {
-  Object.assign(state, {q:"", category:"", section:"", term:"", page:1});
+  Object.assign(state, {q:"", dynasty:"", category:"", section:"", term:"", page:1});
   $("q").value = "";
   $("stats").querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.v === ""));
   render();
@@ -253,14 +259,24 @@ def render_index(conn):
     by_section = conn.execute(
         "SELECT section, COUNT(*) n FROM records GROUP BY section ORDER BY n DESC, section"
     ).fetchall()
+    by_dynasty = conn.execute(
+        "SELECT dynasty, COUNT(*) n FROM records GROUP BY dynasty "
+        "ORDER BY CASE dynasty WHEN '战国' THEN 0 WHEN '秦汉' THEN 1 "
+        "WHEN '秦' THEN 1 WHEN '汉' THEN 2 WHEN '北朝' THEN 3 WHEN '隋' THEN 4 "
+        "WHEN '唐' THEN 5 WHEN '金' THEN 6 WHEN '明' THEN 7 WHEN '清' THEN 8 "
+        "ELSE 9 END, dynasty"
+    ).fetchall()
 
     meta_html = "\n".join([
         f'    <div><b>收录标准：</b>{_esc(meta.get("criteria"))}</div>',
         f'    <div style="margin-top:4px"><b>备注：</b>{_esc(meta.get("topic"))}</div>',
+        f'    <div style="margin-top:4px"><b>文献：</b>{_esc(meta.get("works"))} 部正史'
+        f' · 人工校订 {_esc(meta.get("reviewed"))} 条 · 自动抽取 {_esc(meta.get("auto"))} 条</div>',
         f'    <div style="margin-top:4px"><b>数据源：</b>{_esc(meta.get("source"))}'
         f' · 生成日期 {_esc(meta.get("generated"))}</div>',
     ])
     chips_html = "\n".join([
+        "    " + _statrow("朝代", "dynasty", by_dynasty, "dynasty"),
         "    " + _statrow("类别", "category", by_category, "category"),
         "    " + _statrow("用词", "term", by_term, "term"),
         "    " + _statrow("部分", "section", by_section, "section"),
@@ -313,6 +329,16 @@ def get_meta():
 def get_stats():
     return {
         "total": query_db("SELECT COUNT(*) AS n FROM records")[0]["n"],
+        "by_dynasty": query_db(
+            "SELECT dynasty, COUNT(*) AS n FROM records GROUP BY dynasty "
+            "ORDER BY CASE dynasty WHEN '战国' THEN 0 WHEN '秦汉' THEN 1 "
+            "WHEN '秦' THEN 1 WHEN '汉' THEN 2 WHEN '北朝' THEN 3 WHEN '隋' THEN 4 "
+            "WHEN '唐' THEN 5 WHEN '金' THEN 6 WHEN '明' THEN 7 WHEN '清' THEN 8 "
+            "ELSE 9 END, dynasty"
+        ),
+        "by_work": query_db(
+            "SELECT w.title AS work, w.era, w.n FROM works w ORDER BY w.n DESC, w.title"
+        ),
         "by_category": query_db(
             "SELECT category, COUNT(*) AS n FROM records "
             "GROUP BY category ORDER BY n DESC, category"
@@ -326,6 +352,13 @@ def get_stats():
             "GROUP BY term ORDER BY n DESC, term"
         ),
     }
+
+
+def get_works():
+    return query_db(
+        "SELECT id, title, author, dynasty, era, period, url, license, n "
+        "FROM works ORDER BY n DESC, title"
+    )
 
 
 def get_rasters():
@@ -367,6 +400,7 @@ def get_geo_layer(layer):
 
 def get_records(params):
     q = params.get("q", [""])[0].strip()
+    dynasty = params.get("dynasty", [""])[0].strip()
     category = params.get("category", [""])[0].strip()
     section = params.get("section", [""])[0].strip()
     term = params.get("term", [""])[0].strip()
@@ -384,6 +418,9 @@ def get_records(params):
     if q:
         where.append("text LIKE ?")
         args.append("%" + q + "%")
+    if dynasty:
+        where.append("dynasty = ?")
+        args.append(dynasty)
     if category:
         where.append("category = ?")
         args.append(category)
@@ -401,7 +438,7 @@ def get_records(params):
     total = query_db("SELECT COUNT(*) AS n FROM records " + clause, args)[0]["n"]
 
     sql = (
-        "SELECT id, volume, section, line, category, text, "
+        "SELECT id, work_id, work, volume, section, line, dynasty, category, status, text, "
         "(SELECT GROUP_CONCAT(term, ',') FROM record_terms rt "
         " WHERE rt.record_id = records.id) AS terms "
         "FROM records " + clause + " ORDER BY line LIMIT ? OFFSET ?"
@@ -443,8 +480,11 @@ class Handler(BaseHTTPRequestHandler):
         path = parsed.path
         params = parse_qs(parsed.query)
         try:
-            if path in ("/", "/index.html"):
-                if index_is_stale():      # 数据库比页面新 -> 重新生成，保持同步
+            if path in ("/", "/app"):
+                # 单页应用：地图 + 记载两个视图（map.html）
+                self._send_file(MAP_PATH, "text/html; charset=utf-8")
+            elif path == "/index.html":
+                if index_is_stale():      # 旧版单页，保留兼容
                     build_index()
                 self._send_file(INDEX_PATH, "text/html; charset=utf-8")
             elif path == "/health":
@@ -461,6 +501,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(get_stats())
             elif path == "/api/records":
                 self._send_json(get_records(params))
+            elif path == "/api/works":
+                self._send_json(get_works())
             elif path == "/api/geo/layers":
                 self._send_json(get_geo_layers())
             elif path == "/api/geo/rasters":
@@ -496,6 +538,15 @@ class Server(ThreadingHTTPServer):
         super().handle_error(request, client_address)
 
 
+class Server6(Server):
+    """IPv6 监听器。
+
+    Windows 上 localhost 常先解析到 ::1，而默认服务器只监听 127.0.0.1，
+    浏览器就会“打不开”。同时监听 IPv6 回环即可根治。
+    """
+    address_family = socket.AF_INET6
+
+
 def main(argv):
     host = argv[1] if len(argv) > 1 else DEFAULT_HOST
     try:
@@ -516,7 +567,20 @@ def main(argv):
         sys.stderr.write("WARN: could not build index.html: %s\n" % exc)
 
     httpd = Server((host, port), Handler)
+
+    # 同时监听 IPv6 回环：浏览器把 localhost 解析成 ::1 时也能打开
+    extra = None
+    if host in ("127.0.0.1", "localhost", "0.0.0.0", ""):
+        v6host = "::" if host == "0.0.0.0" else "::1"
+        try:
+            extra = Server6((v6host, port), Handler)
+            threading.Thread(target=extra.serve_forever, daemon=True).start()
+        except OSError as exc:
+            print("  (IPv6 监听跳过：%s)" % exc)
+
     print("Serving on http://%s:%d/  (Ctrl+C to stop)" % (host, port))
+    if extra:
+        print("           http://localhost:%d/  (IPv6 ::1)" % port)
     print("  DB   : %s" % DB_PATH)
     print("  Page : %s" % INDEX_PATH)
     try:
@@ -525,6 +589,8 @@ def main(argv):
         print("\nStopped.")
     finally:
         httpd.server_close()
+        if extra:
+            extra.server_close()
     return 0
 
 

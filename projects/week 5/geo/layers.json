@@ -1,0 +1,32 @@
+{
+  "wall_zhanguo": {
+    "title": "战国长城",
+    "license": "© OpenStreetMap contributors, ODbL-1.0",
+    "simplify": 0.00015
+  },
+  "wall_qin": {
+    "title": "秦长城",
+    "license": "© OpenStreetMap contributors, ODbL-1.0",
+    "simplify": 0.00015
+  },
+  "wall_han": {
+    "title": "汉长城（阳关段）",
+    "license": "© OpenStreetMap contributors, ODbL-1.0",
+    "simplify": 0.00015
+  },
+  "wall_beichao": {
+    "title": "北朝长城",
+    "license": "© OpenStreetMap contributors, ODbL-1.0",
+    "simplify": 0.00015
+  },
+  "wall_sui": {
+    "title": "隋长城",
+    "license": "© OpenStreetMap contributors, ODbL-1.0",
+    "simplify": 0.00015
+  },
+  "wall_jin": {
+    "title": "金界壕",
+    "license": "© OpenStreetMap contributors, ODbL-1.0",
+    "simplify": 0.0001
+  }
+}

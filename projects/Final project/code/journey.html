@@ -1,0 +1,3039 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>适周 · 我的所见</title>
+<style>
+  :root{
+    --ink:#17130f;
+    --ink2:#241d16;
+    --paper:#e9dcc0;
+    --paper2:#cdbc9a;
+    --muted:#9b8a6b;
+    --red:#8f3b2e;
+    --red2:#b04a38;
+    --gold:#c9a227;
+    --line:#4a3a2a;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#0b0907;color:var(--paper);font-family:var(--sans)}
+  body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+  #app{width:min(1120px,100%)}
+
+  #frame{
+    position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;
+    border:2px solid #3a2f26;
+    box-shadow:0 0 0 4px #15110d, 0 24px 70px rgba(0,0,0,.65);
+  }
+  canvas{display:block;width:100%;height:100%}
+  #grain{
+    position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.16;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.55'/></svg>");
+  }
+  #placeTag{
+    position:absolute;top:12px;left:14px;z-index:5;pointer-events:none;
+    font-size:10px;letter-spacing:.2em;color:#c8b795;
+    background:rgba(13,10,7,.55);padding:4px 8px;border-left:2px solid var(--red);
+  }
+  #sceneCard{
+    position:absolute;left:clamp(18px,6vw,64px);top:19%;z-index:5;pointer-events:none;
+    display:flex;align-items:flex-start;gap:12px;opacity:0;transform:translateY(8px);
+  }
+  #sceneCard.show{animation:sceneIn 3.2s ease forwards}
+  #sceneCard .num{
+    font-family:var(--serif);font-size:12px;letter-spacing:.1em;color:#e2b9a0;
+    border:1px solid #6a4a38;padding:4px 6px;background:rgba(13,10,7,.5);
+  }
+  #sceneCard .name{
+    writing-mode:vertical-rl;font-family:var(--serif);font-size:clamp(22px,3.2vw,36px);
+    letter-spacing:.26em;color:#f1e4c6;text-shadow:0 2px 10px rgba(0,0,0,.8);
+    border-left:1px solid rgba(201,162,39,.45);padding-left:10px;
+  }
+  @keyframes sceneIn{
+    0%{opacity:0;transform:translateY(10px)}
+    12%{opacity:1;transform:none}
+    78%{opacity:1;transform:none}
+    100%{opacity:0;transform:translateY(-4px)}
+  }
+  #evidence{
+    font-family:var(--sans);font-size:9px;letter-spacing:.08em;padding:2px 5px 1px;
+    border:1px solid #5a4a36;color:#9b8a6b;
+  }
+  #evidence.A{color:#ffe9a8;border-color:#8a6a2a}
+  #evidence.B{color:#d8c8a8;border-color:#6a5a42}
+  #evidence.C{color:#b7c4b0;border-color:#4f5f4a}
+  #evidence.D{color:#c8a090;border-color:#6a4a3a}
+
+  /* ---------- title ---------- */
+  #titleCard{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at center,rgba(20,15,10,.55),rgba(5,4,3,.94) 70%);
+    z-index:6;transition:opacity 1.1s ease;text-align:center;padding:24px;
+  }
+  #titleCard.hide{opacity:0;pointer-events:none}
+  .seal{
+    width:54px;height:54px;background:var(--red);color:#f6e6c8;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:30px;line-height:1;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25);
+    margin-bottom:18px;letter-spacing:0;
+  }
+  #titleCard h1{
+    margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(30px,5.2vw,60px);
+    letter-spacing:.28em;text-indent:.28em;color:#f1e4c6;text-shadow:0 2px 0 #000;
+  }
+  #titleCard .sub{
+    margin-top:14px;font-size:clamp(12px,1.5vw,16px);letter-spacing:.22em;color:#b9a888;
+  }
+  #titleCard .tag{
+    margin-top:26px;font-size:11px;letter-spacing:.18em;color:#7d6c50;
+    border-top:1px solid #3a2f22;border-bottom:1px solid #3a2f22;padding:6px 12px;
+  }
+
+  /* ---------- controls ---------- */
+  #controls{
+    position:absolute;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;z-index:7;
+  }
+  button{
+    font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:#d8c8a8;
+    background:rgba(18,14,10,.82);border:1px solid #5a4a36;padding:6px 9px;cursor:pointer;
+    transition:border-color .15s,color .15s,background .15s;box-shadow:0 2px 0 rgba(0,0,0,.5);
+  }
+  button:hover{border-color:var(--gold);color:#fff8e6;background:rgba(40,30,20,.9)}
+  button:active{transform:translateY(1px);box-shadow:none}
+  button[aria-pressed="true"]{border-color:var(--gold);color:#ffe9a8}
+  #controls a{
+    font-family:var(--sans);font-size:12px;letter-spacing:.08em;color:#d8c8a8;
+    background:rgba(18,14,10,.82);border:1px solid #5a4a36;padding:6px 9px;text-decoration:none;
+    box-shadow:0 2px 0 rgba(0,0,0,.5);
+  }
+  #controls a:hover{border-color:var(--gold);color:#fff8e6;background:rgba(40,30,20,.9)}
+
+  /* ---------- dialogue ---------- */
+  #hud{
+    position:absolute;left:0;right:0;bottom:0;z-index:4;padding:22px clamp(14px,3vw,34px) clamp(12px,2vw,20px);
+    background:linear-gradient(to bottom,rgba(8,6,4,0) 0%,rgba(8,6,4,.32) 32%,rgba(8,6,4,.90) 100%);
+    opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease;pointer-events:none;
+  }
+  #hud.show{opacity:1;transform:none}
+  #speakerRow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  #speaker{
+    display:inline-block;background:var(--red);color:#f8e9c9;font-family:var(--serif);
+    font-size:clamp(13px,1.5vw,17px);letter-spacing:.18em;padding:3px 12px 2px;
+    box-shadow:2px 2px 0 rgba(0,0,0,.5);
+  }
+  #speaker.lao{background:#5a4a33}
+  #speaker.nan{background:#4f5a4a}
+  #speaker.shu{background:#4a4a42}
+  #speaker.narrator{background:#2c2a24;color:#c9bda4}
+  #evidence{flex:none}
+  #sourceTag{
+    font-size:10px;letter-spacing:.1em;color:#8a7a5a;
+    max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  #classical{
+    margin:0;font-family:var(--serif);font-size:clamp(15px,2.05vw,23px);line-height:1.72;
+    color:#f3e7ca;letter-spacing:.03em;text-shadow:0 1px 0 #000;min-height:1.7em;
+  }
+  #vernacular{
+    margin:6px 0 0;font-size:clamp(11px,1.25vw,14px);line-height:1.6;color:#b7a684;
+  }
+  #vernacular[hidden]{display:none}
+  #hint{
+    position:absolute;right:clamp(14px,3vw,34px);bottom:clamp(10px,1.6vw,16px);
+    font-size:10px;letter-spacing:.14em;color:#7d6c50;animation:blink 1.6s steps(2,end) infinite;
+  }
+  @keyframes blink{50%{opacity:.25}}
+
+  /* ---------- source panel ---------- */
+  #sourcePanel{
+    position:absolute;top:0;right:0;bottom:0;width:min(370px,86%);z-index:8;
+    background:rgba(13,10,7,.97);border-left:1px solid #4a3a2a;padding:20px 20px 30px;
+    transform:translateX(101%);transition:transform .32s ease;overflow:auto;
+  }
+  #sourcePanel.open{transform:none}
+  #sourcePanel h2{margin:0 0 4px;font-family:var(--serif);font-size:18px;letter-spacing:.12em;color:#e7d6b2}
+  #sourcePanel .small{font-size:11px;line-height:1.6;color:#8f7f62}
+  #sourcePanel hr{border:0;border-top:1px solid #3a2f22;margin:14px 0}
+  #sourcePanel h3{margin:16px 0 6px;font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:600}
+  #sourcePanel p{margin:0 0 8px;font-size:12px;line-height:1.72;color:#c8b795}
+  #sourcePanel .quote{font-family:var(--serif);font-size:13px;line-height:1.8;color:#e7d6b2}
+  #sourcePanel .ref{font-size:11px;color:#9b8a6b}
+  #sourcePanel code{font-size:11px;background:#241d16;padding:1px 4px;color:#d8c8a8}
+  #closePanel{position:absolute;top:12px;right:12px}
+  #sourcePanel ul{margin:4px 0 10px;padding-left:18px}
+  #sourcePanel li{font-size:12px;line-height:1.65;color:#c8b795;margin-bottom:4px}
+
+  /* ---------- free dialogue ---------- */
+  #freePanel{
+    position:absolute;top:10px;left:10px;z-index:8;width:min(340px,86%);
+    background:rgba(13,10,7,.96);border:1px solid #4a3a2a;padding:10px 12px;
+    display:none;box-shadow:4px 4px 0 rgba(0,0,0,.4);
+  }
+  #freePanel.open{display:block}
+  #freePanel .freeHead{
+    font-family:var(--serif);font-size:14px;letter-spacing:.12em;color:#e7d6b2;
+    display:flex;justify-content:space-between;gap:8px;align-items:baseline;
+  }
+  #freePanel .freeHead span{
+    font-family:var(--sans);font-size:10px;color:#9b8a6b;letter-spacing:.05em;
+  }
+  #freePanel .freeHint{font-size:11px;line-height:1.6;color:#8f7f62;margin:6px 0 8px}
+  #freePanel .freeRow{display:flex;gap:6px;margin-top:6px}
+  #freePanel input{
+    flex:1;min-width:0;background:#1b1510;border:1px solid #5a4a36;color:#e8dcc0;
+    padding:5px 7px;font-size:12px;font-family:var(--sans);
+  }
+  #freePanel input:focus{outline:none;border-color:var(--gold)}
+  #freePanel button{font-size:11px;padding:5px 8px}
+  #freePanel .freeRow:last-child button{flex:1}
+  #speaker.you{background:#3b4a5a}
+  @media (max-width:620px){
+    #freePanel{top:52px;width:90%}
+  }
+
+  /* ---------- end card ---------- */
+  #endCard{
+    position:absolute;inset:0;z-index:9;background:rgba(6,5,4,.985);
+    display:flex;align-items:center;justify-content:center;padding:26px;
+    opacity:0;pointer-events:none;transition:opacity 1.2s ease;
+  }
+  #endCard.show{opacity:1;pointer-events:auto}
+  #endInner{max-width:640px;width:100%;max-height:100%;overflow:auto}
+  #endInner .seal{width:44px;height:44px;font-size:24px;margin:0 auto 14px}
+  #endCard h2{margin:0 0 8px;text-align:center;font-family:var(--serif);font-weight:600;font-size:clamp(20px,3vw,30px);letter-spacing:.2em;color:#f1e4c6}
+  #endCard .lede{text-align:center;font-size:12px;line-height:1.8;color:#a8977a;margin-bottom:16px}
+  #endCard .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;margin:12px 0 16px}
+  #endCard .grid div{font-size:11px;line-height:1.6;color:#b7a684}
+  #endCard .note{font-size:11px;line-height:1.8;color:#8f7f62;border-top:1px solid #3a2f22;padding-top:12px}
+  #endCard .actions{display:flex;gap:8px;justify-content:center;margin-top:16px}
+  @media (max-width:620px){
+    #endCard .grid{grid-template-columns:1fr}
+    body{padding:10px}
+    #hud{padding-top:18px}
+    #hint{display:none}
+  }
+
+  /* ---------- footnote ---------- */
+  #footnote{
+    margin-top:14px;display:flex;gap:18px;justify-content:space-between;align-items:flex-start;
+    font-size:11px;line-height:1.7;color:#7d6c50;
+  }
+  #footnote .right{text-align:right;white-space:nowrap}
+  #footnote b{color:#a8977a;font-weight:600}
+
+  /* static preview mode: ?still=1 — for screenshots and slide embeds */
+  html.still #titleCard{display:none}
+  html.still #hud{opacity:1;transform:none;transition:none}
+  html.still #endCard{transition:none}
+
+  @media (max-width:760px){
+    #footnote{flex-direction:column;gap:6px}
+    #footnote .right{text-align:left;white-space:normal}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="frame">
+    <canvas id="stage" width="1920" height="1080" aria-label="孔子适周问礼的五场动画，视角为随行竖子"></canvas>
+    <div id="grain"></div>
+    <div id="placeTag">鲁 · 城门</div>
+    <div id="sceneCard"><span class="num">一</span><span class="name">鲁城门</span></div>
+
+    <div id="titleCard">
+      <div class="seal">周</div>
+      <h1>适周</h1>
+      <div class="sub">孔子问礼 · 我的所见</div>
+      <div class="tag">第一人称 · 南宫敬叔</div>
+    </div>
+
+    <div id="controls">
+      <button id="btnPlay" aria-label="暂停或继续">暂停</button>
+      <button id="btnNext" aria-label="下一句">下一句</button>
+      <button id="btnSkip" aria-label="跳过开场">跳过</button>
+      <button id="btnSub" aria-pressed="true" aria-label="切换字幕与注释">字幕：开</button>
+      <button id="btnPixel" aria-pressed="true" aria-label="切换像素化程度">像素：3×</button>
+      <button id="btnLoop" aria-pressed="false" aria-label="循环播放">循环：关</button>
+      <button id="btnFree" aria-pressed="false" aria-label="自由对话模式">自由对话</button>
+      <button id="btnSource" aria-pressed="false" aria-label="打开史料面板">史料</button>
+      <a href="blockbench/journey3d.html" aria-label="五场三维版">3D</a>
+      <button id="btnRestart" aria-label="重播">重播</button>
+    </div>
+
+    <div id="hud">
+      <div id="speakerRow">
+        <span id="speaker">孔子</span>
+        <span id="evidence">A · 原文</span>
+        <span id="sourceTag"></span>
+      </div>
+      <p id="classical"></p>
+      <p id="vernacular"></p>
+      <div id="hint">点击画面 / 空白键 继续</div>
+    </div>
+
+    <aside id="sourcePanel" aria-hidden="true">
+      <button id="closePanel">关闭</button>
+      <h2>史料与设定</h2>
+      <p class="small">每一句的文言引文都标明出处；没有出处的句子是教学拟构。证据等级：<b>A</b> 原文直引 · <b>B</b> 原文改写 · <b>C</b> 思想综合 · <b>D</b> 场景拟构。</p>
+
+      <h3>本句</h3>
+      <p class="quote" id="panelQuote">—</p>
+      <p class="ref" id="panelRef">—</p>
+      <p id="panelNote"></p>
+
+      <hr>
+
+      <h3>五场结构</h3>
+      <ul>
+        <li><b>一 · 鲁城门</b>：出发。《史记》「一乘车，两马，一竖子俱」。</li>
+        <li><b>二 · 宋郑之野</b>：过宋遇雨，车轴断。泰山不在鲁→周路上，已改。</li>
+        <li><b>三 · 守藏室</b>：问礼主戏。《史记》卷63、卷47；《庄子》天道／天运；《论语·颜渊》；《老子》八、七十七章。</li>
+        <li><b>四 · 庭院</b>：候见时我与竖子弈棋。《论语·阳货》「不有博弈者乎」；《左传·襄公二十五年》「弈者举棋不定」。</li>
+        <li><b>五 · 洛邑城外</b>：送言与「其犹龙邪」。《史记》卷47、卷63；《孔子家语·观周》。</li>
+      </ul>
+
+      <h3>视角</h3>
+      <p>我是南宫敬叔：鲁国贵族，孔子适周的同行者。《史记》记「鲁南宫敬叔言鲁君曰：请与孔子适周」；同行的还有一个没有名字的「一竖子」。第一人称：画面里不出现我的身体，只有我的所见；「一竖子」作为可见的年轻随从出现。</p>
+
+      <h3>年代与年龄</h3>
+      <p>《史记》未明记适周年份，本片不标具体公元。孔子年龄并存三说：十七岁（《老子铭》）、未满三十（《史记》系年推算）、五十一岁南之沛见老聃（《庄子·天运》，另一会面）。本片只写「壮年」，不合并异说。</p>
+
+      <h3>服饰与陈设</h3>
+      <p>孔子章甫冠、玄端深衣、蔽膝、佩玉（《礼记·儒行》）；老子玄冠深衣；你是青灰布衣、无佩玉。衣式为拟构，不是出土服饰复原。室内竹简、木架、低案、铜灯、席；铜灯形制为拟构。</p>
+
+      <h3>围棋</h3>
+      <p>《论语·阳货》孔子提到「博弈」；《左传·襄公二十五年》有「弈者举棋不定」。先秦棋盘道数无定论，本片暂用十七路并标「待核」，不当作定论；不用十九路、日本棋笥与高家具。棋盘上的局面是按早期习惯拟构的开局（四隅 4-4、边星、中心接触），不是出土古谱。</p>
+
+      <h3>对话来源</h3>
+      <p>文言引文取自《史记》卷63、卷47，《庄子》天道／天运／知北游，《论语》八佾／颜渊／里仁／宪问／阳货，《老子》第七十七、八章，《诗经·小雅·小旻》，《孔子家语·观周》，《左传·襄公二十五年》。大量反问、过渡、动作与心理独白是教学拟构。</p>
+
+      <h3>资料库</h3>
+      <p>完整史料、系年异说与研究书目：<code>projects/week-09</code>。重建：<code>python code/build_db.py</code>；查询：<code>python code/query.py show P01</code>。</p>
+    </aside>
+
+    <div id="freePanel" aria-hidden="true">
+      <div class="freeHead">自由对话 <span id="freeStatus">本地即兴</span></div>
+      <p class="freeHint">AI／本地即兴生成，不是史料。输入一个词，或让两人自己说。</p>
+      <div class="freeRow">
+        <input id="freeInput" maxlength="60" placeholder="礼、仁、道、水、龙……">
+        <button id="freeAsk">问</button>
+      </div>
+      <div class="freeRow">
+        <button id="freeNext">让两人继续</button>
+        <button id="freeExit">回到剧本</button>
+      </div>
+    </div>
+
+    <div id="endCard">
+      <div id="endInner">
+        <div class="seal">终</div>
+        <h2>其犹龙邪</h2>
+        <p class="lede">孔子见老子，归而叹曰：吾今日见老子，其犹龙邪。</p>
+        <div class="grid">
+          <div>《史记》卷63〈老子韩非列传〉</div>
+          <div>《史记》卷47〈孔子世家〉</div>
+          <div>《礼记·曾子问》</div>
+          <div>《庄子》天道／天运／知北游</div>
+          <div>《论语》颜渊／宪问／阳货</div>
+          <div>《老子》第七十七、八章</div>
+          <div>《左传·襄公二十五年》</div>
+          <div>《诗经·小雅·小旻》</div>
+          <div>《孔子家语》卷三〈观周〉</div>
+          <div>边韶《老子铭》；武氏祠画像石</div>
+        </div>
+        <p class="note">
+          本片为教学拟构：五场结构、场景、年龄与服饰据先秦两汉材料设计；文言引文有出处，大量的反问、过渡、动作与心理独白则是创作。
+          证据等级：A 原文直引 · B 原文改写 · C 思想综合 · D 场景拟构。完整史料库见 <code>projects/week-09</code>。
+        </p>
+        <div class="actions">
+          <button id="btnContinue">再谈一轮</button>
+          <button id="btnReplay">重播</button>
+          <button id="btnEndSource">看史料</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footnote">
+    <div>
+      <b>适周 · 我的所见</b>　五场动画。场景拟构自《史记》「孔子适周，将问礼于老子」「一乘车，两马，一竖子俱」；
+      室内外陈设、服色与动作皆为教学再现，不是考古复原。对话为教学拟构，文言引文见每句出处。
+    </div>
+    <div class="right">
+      史料库：<b>week-09</b> · SQLite<br>
+      文言引文见每句出处
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ------------------------------------------------------------
+  // 0. Canvas setup
+  //    Logical layout: 320x180. The world is rasterised at 3x
+  //    (960x540) so faces, folds and props can carry real detail.
+  // ------------------------------------------------------------
+  const canvas = document.getElementById('stage');
+  const ctx = canvas.getContext('2d');
+  const W = 320, H = 180;
+  const S = 3;
+  const world = document.createElement('canvas');
+  world.width = W * S; world.height = H * S;
+  let g = world.getContext('2d');
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  g.imageSmoothingEnabled = true;
+
+  function fitCanvas(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(640, Math.round((rect.width || 1120) * dpr));
+    const h = Math.round(w * 9 / 16);
+    if (canvas.width !== w || canvas.height !== h){
+      canvas.width = w;
+      canvas.height = h;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+    }
+  }
+  window.addEventListener('resize', fitCanvas);
+  if (window.ResizeObserver) new ResizeObserver(fitCanvas).observe(canvas);
+
+  // Static archive plate, drawn once and reused every frame.
+  const archiveBg = document.createElement('canvas');
+  archiveBg.width = world.width; archiveBg.height = world.height;
+  const archiveBgCtx = archiveBg.getContext('2d');
+  const archiveCache = {ready:false, detail:null};
+
+  // Low-resolution buffer for the optional pixelation pass.
+  const pixelBuf = document.createElement('canvas');
+  const pixelCtx = pixelBuf.getContext('2d');
+
+  // ------------------------------------------------------------
+  // 1. Palette
+  // ------------------------------------------------------------
+  const C = {
+    ink:'#17130f', ink2:'#241d16',
+    paper:'#e9dcc0',
+    wall0:'#6d5c46', wall1:'#776650', wall2:'#816f57', wall3:'#5d4d3a', mortar:'#4f4030',
+    wood0:'#6b4a2f', wood1:'#7d5738', wood2:'#8a6440', wood3:'#553a26', wood4:'#3d2a1c',
+    floor0:'#5a4632', floor1:'#634e38', floor2:'#4e3c2b', floor3:'#6b553d',
+    mat0:'#8a7448', mat1:'#7a653d', mat2:'#9a8454',
+    bamboo0:'#b39a66', bamboo1:'#9a8250', bamboo2:'#7a663c',
+    bronze0:'#7a6a3a', bronze1:'#9a8a4a', bronze2:'#5a4e2a', bronze3:'#b9a35e',
+    skin0:'#c99668', skin1:'#b07f52', skin2:'#94663f',
+    hair0:'#1c1a18', hair1:'#2a2622',
+    white0:'#e8e0cc', white1:'#cfc6b0', white2:'#b8ae98',
+    kong0:'#2f4256', kong1:'#263646', kong2:'#3a5068',
+    kongTrim:'#9e3d2f', kongTrim2:'#b04a38',
+    lao0:'#7a5a3c', lao1:'#654a32', lao2:'#8a6a48',
+    laoTrim:'#3a2f26', laoTrim2:'#4a3c30',
+    nan0:'#4f5a4a', nan1:'#414a3d', nan2:'#5f6a56',
+    nanTrim:'#7a3a2e', nanTrim2:'#8f4a38',
+    you0:'#5a5a50', you1:'#4a4a42', you2:'#6a6a5e',
+    youTrim:'#3a3a32', youTrim2:'#4a4a40',
+    shu0:'#5a5a50', shu1:'#4a4a42', shu2:'#6a6a5e',
+    shuTrim:'#3a3a32', shuTrim2:'#4a4a40',
+    jade:'#6f9a6a', gold:'#d8b45a', gold2:'#f0d488',
+    flame0:'#ffe6a8', flame1:'#ffc25a', flame2:'#ff8a2a',
+    beam:'rgba(255,220,150,0.055)',
+    sky0:'#8fa3a8', sky1:'#d9c9a6', sky2:'#6f5f6a',
+    sun:'#f7e2b0', sun2:'#e8b878',
+    mtn0:'#7f8f88', mtn1:'#6a7a74', mtn2:'#55645f',
+    grass0:'#6f7a4e', grass1:'#7f8a58', grass2:'#5a6540',
+    earth0:'#8a6a48', earth1:'#9a7a54', earth2:'#6f5238',
+    stone0:'#7a7366', stone1:'#8f887a', stone2:'#5f5a50',
+    water0:'#5f7f82', water1:'#7f9fa0', water2:'#3f5f64',
+    rain:'rgba(200,220,225,0.35)',
+    moon:'#efe6d2', moon2:'#c8d4d0',
+    night0:'#1f2f3a', night1:'#2a3f4a', night2:'#16232c'
+  };
+
+  // Per-character robe palette. The same drawing routines serve 孔子,
+  // 老子, 南宫敬叔 and (when visible) 你.
+  const FIG = {
+    kong:{robe0:C.kong0,robe1:C.kong1,robe2:C.kong2,trim:C.kongTrim,trim2:C.kongTrim2},
+    lao: {robe0:C.lao0, robe1:C.lao1, robe2:C.lao2, trim:C.laoTrim, trim2:C.laoTrim2},
+    nan: {robe0:C.nan0, robe1:C.nan1, robe2:C.nan2, trim:C.nanTrim, trim2:C.nanTrim2},
+    you: {robe0:C.you0, robe1:C.you1, robe2:C.you2, trim:C.youTrim, trim2:C.youTrim2},
+    shu: {robe0:C.shu0, robe1:C.shu1, robe2:C.shu2, trim:C.shuTrim, trim2:C.shuTrim2}
+  };
+
+  // ------------------------------------------------------------
+  // 2. Primitives
+  // ------------------------------------------------------------
+  function r(x,y,w,h,color){
+    g.fillStyle = color;
+    g.fillRect(x, y, w, h);
+  }
+  function hash(x,y){
+    const s = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+    return s - Math.floor(s);
+  }
+  function clamp(v,a,b){ return v < a ? a : v > b ? b : v; }
+  function lerp(a,b,t){ return a + (b-a)*t; }
+  function ln(x1,y1,x2,y2,color,w){
+    g.strokeStyle = color; g.lineWidth = w || 1;
+    g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
+  }
+  function poly(pts,color){
+    g.fillStyle = color; g.beginPath();
+    g.moveTo(pts[0][0], pts[0][1]);
+    for (let i=1;i<pts.length;i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.closePath(); g.fill();
+  }
+  const shadeCache = new Map();
+  function shade(hex, amt){
+    const key = hex + '|' + amt;
+    if (shadeCache.has(key)) return shadeCache.get(key);
+    const n = parseInt(hex.slice(1), 16);
+    let rr = (n>>16)&255, gg = (n>>8)&255, bb = n&255;
+    const f = 1 + amt;
+    rr = Math.max(0, Math.min(255, Math.round(rr*f)));
+    gg = Math.max(0, Math.min(255, Math.round(gg*f)));
+    bb = Math.max(0, Math.min(255, Math.round(bb*f)));
+    const out = '#' + ((1<<24) + (rr<<16) + (gg<<8) + bb).toString(16).slice(1);
+    shadeCache.set(key, out);
+    return out;
+  }
+  function voxelBox(cx, topY, w, h, d, front, side, top, dir){
+    const x0 = cx - w/2, x1 = cx + w/2;
+    const dx = dir * d * 0.55;
+    const dy = -d * 0.42;
+    // top face
+    poly([[x0,topY],[x1,topY],[x1+dx,topY+dy],[x0+dx,topY+dy]], top);
+    // side face
+    if (dir > 0){
+      poly([[x1,topY],[x1+dx,topY+dy],[x1+dx,topY+dy+h],[x1,topY+h]], side);
+    } else {
+      poly([[x0,topY],[x0+dx,topY+dy],[x0+dx,topY+dy+h],[x0,topY+h]], side);
+    }
+    // front face
+    r(x0, topY, w, h, front);
+  }
+  function ell(x,y,rx,ry,color){
+    g.fillStyle = color; g.beginPath();
+    g.ellipse(x,y,rx,ry,0,0,Math.PI*2); g.fill();
+  }
+  function vgrad(x0,y0,x1,y1,stops){
+    const gr = g.createLinearGradient(x0,y0,x1,y1);
+    for (const s of stops) gr.addColorStop(s[0], s[1]);
+    return gr;
+  }
+
+  // ------------------------------------------------------------
+  // 3. Background
+  // ------------------------------------------------------------
+  function drawWall(t, withFlame){
+    // plastered rammed-earth wall: base wash, mottling, hairline cracks
+    r(0,16,W,114,C.wall1);
+    for (let i=0;i<90;i++){
+      const x=hash(i,1)*W, y=16+hash(i,2)*112;
+      const rx=4+hash(i,3)*18, ry=3+hash(i,4)*10;
+      g.globalAlpha = 0.05 + hash(i,5)*0.08;
+      ell(x,y,rx,ry, i%3===0 ? C.wall0 : C.wall2);
+    }
+    g.globalAlpha = 1;
+    for (let i=0;i<7;i++){
+      const x=12+hash(i,7)*296, y=30+hash(i,8)*70;
+      g.strokeStyle='rgba(50,38,26,0.32)'; g.lineWidth=0.7;
+      g.beginPath(); g.moveTo(x,y); g.lineTo(x+2,y+9); g.lineTo(x-1,y+18); g.stroke();
+    }
+    g.fillStyle='rgba(40,30,20,0.12)'; g.fillRect(0,112,W,18);
+
+    // ceiling beams
+    r(0,0,W,16,C.wood4);
+    r(0,2,W,2,C.wood3);
+    r(0,10,W,6,C.wood1);
+    r(0,15,W,1,C.wood3);
+    for (let x=0; x<W; x+=32){
+      r(x,0,3,16,C.wood3);
+      r(x+1,0,1,16,C.wood2);
+    }
+
+    // pillars
+    drawPillar(4);
+    drawPillar(304);
+
+    // window
+    drawWindow(118,18);
+
+    // shelves
+    drawShelf(20,44);
+    drawShelf(242,44);
+
+    // floor: wooden planks, not a tile grid
+    r(0,130,W,H-130,C.floor0);
+    for (let y=130; y<H; y+=6){
+      r(0,y,W,1,'rgba(50,38,26,0.20)');
+      r(0,y+1,W,5, (y/6)%2===0 ? C.floor0 : C.floor1);
+    }
+    for (let i=0;i<10;i++){
+      const x=8+hash(i,40)*300;
+      ln(x,130,x+(hash(i,41)-0.5)*26,180,'rgba(40,30,20,0.10)',0.7);
+    }
+
+    // mats
+    drawMat(86,122);
+    drawMat(196,122);
+
+    // stacked bamboo slips on the left
+    drawSlipStack(26,130);
+
+    // table and props
+    drawTable(158,118,t,withFlame);
+  }
+
+  function drawPillar(x){
+    r(x,0,12,130,C.wood3);
+    r(x+1,0,3,130,C.wood1);
+    r(x+8,0,3,130,C.wood0);
+    r(x,0,12,2,C.wood2);
+    for (let y=6; y<130; y+=14){
+      r(x+3,y,1,8,C.wood4);
+      r(x+9,y+4,1,6,C.wood4);
+    }
+  }
+
+  function drawWindow(x,y){
+    // frame
+    r(x,y,48,32,C.wood3);
+    r(x+1,y+1,46,30,C.wood1);
+    r(x+4,y+4,40,24,'#c9a96a');
+    // lattice
+    for (let i=0; i<4; i++){
+      r(x+4+i*10,y+4,2,24,C.wood3);
+    }
+    for (let j=0; j<3; j++){
+      r(x+4,y+4+j*8,40,2,C.wood3);
+    }
+    // light edge
+    r(x+4,y+4,40,1,'#e8c98a');
+    r(x+4,y+4,1,24,'#e8c98a');
+  }
+
+  function drawShelf(x,y){
+    const w=58, h=76;
+    r(x,y,w,3,C.wood2);
+    r(x,y+h-3,w,3,C.wood2);
+    r(x,y,3,h,C.wood1);
+    r(x+w-3,y,3,h,C.wood1);
+    r(x+3,y+2,1,h-4,C.wood0);
+
+    const boards = [y+20, y+44, y+68];
+    for (const by of boards){
+      r(x+3,by,w-6,2,C.wood3);
+      for (let i=0;i<5;i++){
+        const bx=x+6+i*10;
+        // bamboo slip bundle
+        r(bx,by-17,8,17,C.bamboo1);
+        r(bx,by-17,2,17,C.bamboo0);
+        r(bx,by-17,8,1,C.bamboo2);
+        r(bx,by-11,8,1,C.wood3);
+        r(bx,by-5,8,1,C.wood3);
+        r(bx+6,by-13,1,3,C.wood4);
+      }
+    }
+  }
+
+  function drawMat(x,y){
+    r(x,y,38,10,C.mat1);
+    r(x,y,38,2,C.mat0);
+    r(x,y+8,38,2,C.mat1);
+    for (let i=0;i<38;i+=3) r(x+i,y+2,1,6,C.mat2);
+    // fringe
+    for (let i=0;i<38;i+=3) r(x+i,y+10,1,1,C.mat0);
+  }
+
+  function drawSlipStack(x,base){
+    // a pile of bamboo slip bundles, stacked on the floor
+    for (let i=0;i<4;i++){
+      const y = base - 4 - i*4;
+      const dx = (i % 2) * 2;
+      r(x+dx, y, 20, 3, C.bamboo1);
+      r(x+dx, y, 20, 1, C.bamboo0);
+      r(x+4+dx, y, 1, 3, C.wood3);
+      r(x+12+dx, y, 1, 3, C.wood3);
+      r(x+18+dx, y, 2, 3, C.bamboo2);
+    }
+    // one bundle leaning against the pile
+    r(x+23, base-16, 3, 16, C.bamboo2);
+    r(x+23, base-16, 1, 16, C.bamboo0);
+    r(x+23, base-12, 3, 1, C.wood3);
+    r(x+23, base-6, 3, 1, C.wood3);
+  }
+
+  function drawTable(x,y,t,withFlame){
+    // top
+    r(x,y,36,4,C.wood2);
+    r(x,y,36,1,C.wood1);
+    r(x,y+3,36,1,C.wood3);
+    // legs
+    r(x+4,y+4,4,10,C.wood3);
+    r(x+28,y+4,4,10,C.wood3);
+    r(x+4,y+4,1,10,C.wood1);
+    r(x+28,y+4,1,10,C.wood1);
+    ell(x+6,y+14.5,5,1.3,'rgba(0,0,0,0.16)');
+    ell(x+30,y+14.5,5,1.3,'rgba(0,0,0,0.16)');
+    // bamboo slips on the table
+    r(x+4,y-4,13,4,C.bamboo1);
+    r(x+4,y-4,13,1,C.bamboo0);
+    r(x+6,y-3,1,2,C.wood3);
+    r(x+10,y-3,1,2,C.wood3);
+    r(x+14,y-3,1,2,C.wood3);
+    // bronze lamp: base is static, flame is animated
+    drawLampBase(x+24,y);
+    if (withFlame !== false) drawLampFlame(x+24,y,t);
+  }
+
+  function drawLampBase(x,y){
+    r(x-4,y-3,10,3,C.bronze0);
+    r(x-4,y-3,10,1,C.bronze3);
+    r(x-1,y-8,3,5,C.bronze1);
+    r(x-5,y-11,11,3,C.bronze0);
+    r(x-5,y-11,11,1,C.bronze3);
+    // fine rim on the lamp bowl
+    r(x-5,y-9,11,0.4,'rgba(30,24,16,0.35)');
+    r(x-4,y-2,10,0.5,'rgba(20,16,12,0.35)');
+  }
+
+  function drawLampFlame(x,y,t){
+    const f = Math.sin(t*9.3) + Math.sin(t*13.7+1.2)*0.6;
+    const h = 4 + f;
+    r(x-1,y-12-h,3,h,C.flame2);
+    r(x,y-13-h,2,h,C.flame1);
+    r(x,y-14-h,1,Math.max(2,h-2),C.flame0);
+    // inner blue core
+    r(x+0.4,y-13-h*0.55,0.9,h*0.45,'rgba(180,220,230,0.35)');
+  }
+
+  // ------------------------------------------------------------
+  // 3a. Archive detail pass + static cache
+  // ------------------------------------------------------------
+  function drawShelfDetail(x,y){
+    const boards = [y+20, y+44, y+68];
+    for (let bi=0; bi<boards.length; bi++){
+      const by = boards[bi];
+      for (let i=0; i<5; i++){
+        const bx = x+6+i*10;
+        // individual slips inside the bundle
+        for (let k=0; k<3; k++){
+          r(bx+1+k*2.3, by-16, 0.4, 15, 'rgba(70,52,30,0.38)');
+        }
+        // binding cords
+        r(bx, by-13, 8, 0.5, 'rgba(60,40,24,0.55)');
+        r(bx, by-7, 8, 0.5, 'rgba(60,40,24,0.55)');
+        // a small label tag on one bundle per shelf
+        if (i === (bi*2)%5) r(bx+1.5, by-19, 3.2, 2.1, 'rgba(184,156,108,0.85)');
+        // occasional gap / thinner bundle
+        if (i === 3 && bi === 1) r(bx, by-10, 8, 9, 'rgba(52,42,30,0.18)');
+      }
+      // a rolled scroll on the bottom shelf
+      if (bi === 2){
+        r(x+38, by-7, 13, 4, C.bamboo2);
+        ell(x+38, by-5, 2.2, 2.2, C.bamboo1);
+        ell(x+51, by-5, 2.2, 2.2, C.bamboo1);
+        ln(x+40, by-6, x+50, by-6, 'rgba(70,52,30,0.35)', 1/S);
+      }
+    }
+  }
+
+  function drawArchiveDetail(t){
+    // wall: hairline cracks and damp patches
+    for (let i=0;i<10;i++){
+      const x=18+hash(i,70)*284, y=28+hash(i,71)*76;
+      g.strokeStyle = 'rgba(50,38,26,0.16)';
+      g.lineWidth = 1/S;
+      g.beginPath();
+      g.moveTo(x,y);
+      g.lineTo(x+1.4,y+7);
+      g.lineTo(x-0.8,y+14);
+      g.stroke();
+    }
+    for (let i=0;i<5;i++){
+      const x=20+hash(i,72)*280, y=78+hash(i,73)*30;
+      ell(x,y,7+hash(i,74)*10,4+hash(i,75)*5,'rgba(60,46,32,0.06)');
+    }
+
+    // window: inner shadow, paper fibres, a branch outside
+    const wx=118, wy=18;
+    r(wx+4,wy+4,40,1.1,'rgba(80,55,30,0.28)');
+    r(wx+4,wy+26,40,1.1,'rgba(80,55,30,0.22)');
+    for (let i=0;i<8;i++){
+      ln(wx+6+hash(i,76)*36, wy+6+hash(i,77)*20, wx+8+hash(i,78)*34, wy+7+hash(i,79)*20,
+         'rgba(120,90,50,0.10)', 1/S);
+    }
+    g.strokeStyle='rgba(64,58,40,0.30)'; g.lineWidth=1/S;
+    g.beginPath();
+    g.moveTo(wx+10,wy+26);
+    g.quadraticCurveTo(wx+18,wy+16,wx+16,wy+8);
+    g.moveTo(wx+16,wy+17); g.lineTo(wx+24,wy+12);
+    g.moveTo(wx+15,wy+20); g.lineTo(wx+9,wy+14);
+    g.stroke();
+
+    // shelves
+    drawShelfDetail(20,44);
+    drawShelfDetail(242,44);
+
+    // floor: plank grain, mat weave, a few loose slips
+    for (let i=0;i<14;i++){
+      const y=132+hash(i,80)*44;
+      ln(4+hash(i,81)*40,y,50+hash(i,82)*250,y+1.2,'rgba(40,30,20,0.10)',1/S);
+    }
+    for (const mx of [86,196]){
+      for (let i=0;i<37;i+=2.2) ln(mx+i,122,mx+i,132,'rgba(60,45,30,0.10)',1/S);
+      for (let j=0;j<10;j+=2.2) ln(mx,122+j,mx+38,122+j,'rgba(60,45,30,0.08)',1/S);
+    }
+    for (let i=0;i<5;i++){
+      const x=32+hash(i,83)*34, y=146+hash(i,84)*22;
+      r(x,y,8,1.2,C.bamboo1);
+      r(x,y,8,0.3,C.bamboo0);
+    }
+
+    // table: wood grain and a water bowl
+    for (let i=0;i<5;i++){
+      const y=118.5+hash(i,85)*2.5;
+      ln(158,y,194,y+0.3,'rgba(60,40,24,0.16)',1/S);
+    }
+    ell(172,113,3.6,1.6,C.bronze0);
+    ell(172,112.6,3,1.2,C.bronze1);
+    ell(172,112.6,2.2,0.7,'rgba(127,159,160,0.55)');
+    r(171,112.2,0.8,0.4,'rgba(240,255,255,0.55)');
+  }
+
+  function ensureArchiveCache(){
+    if (archiveCache.ready && archiveCache.detail === state.detail) return;
+    const prev = g;
+    g = archiveBgCtx;
+    g.setTransform(S,0,0,S,0,0);
+    g.clearRect(0,0,W,H);
+    drawWall(0,false);
+    drawBeam(0);
+    if (state.detail) drawArchiveDetail(0);
+    g = prev;
+    archiveCache.ready = true;
+    archiveCache.detail = state.detail;
+  }
+
+  function drawArchiveCached(t){
+    ensureArchiveCache();
+    g.drawImage(archiveBg, 0,0,W,H);
+    drawLampFlame(182,118,t);
+  }
+
+  // ------------------------------------------------------------
+  // 3b. Outdoor sets (all in the same 320x180 world)
+  // ------------------------------------------------------------
+  function drawSky(top, mid, bottom){
+    g.fillStyle = vgrad(0,0,0,H,[[0,top],[0.55,mid],[1,bottom]]);
+    g.fillRect(0,0,W,H);
+  }
+
+  function drawMountains(baseY, amp, color, seed){
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(0, baseY);
+    for (let x=0; x<=W; x+=6){
+      const y = baseY
+        - Math.sin((x+seed)*0.032) * amp
+        - Math.sin((x+seed)*0.011 + 1.7) * amp*0.55;
+      g.lineTo(x, y);
+    }
+    g.lineTo(W,H); g.lineTo(0,H); g.closePath(); g.fill();
+  }
+
+  function drawSun(x,y,rad,color){
+    const gr = g.createRadialGradient(x,y,1,x,y,rad*4.5);
+    gr.addColorStop(0, color);
+    gr.addColorStop(0.18, 'rgba(247,226,176,0.55)');
+    gr.addColorStop(1, 'rgba(247,226,176,0)');
+    g.fillStyle = gr; g.fillRect(x-rad*5,y-rad*5,rad*10,rad*10);
+    ell(x,y,rad,rad,color);
+  }
+
+  function drawMoon(x,y){
+    const gr = g.createRadialGradient(x,y,1,x,y,42);
+    gr.addColorStop(0,'rgba(239,230,210,0.32)');
+    gr.addColorStop(1,'rgba(239,230,210,0)');
+    g.fillStyle = gr; g.fillRect(x-42,y-42,84,84);
+    ell(x,y,9,9,C.moon);
+    ell(x-3,y-2,2,2,'rgba(180,190,185,0.5)');
+    ell(x+3,y+3,1.5,1.5,'rgba(180,190,185,0.45)');
+  }
+
+  function drawCloud(x,y,s,a){
+    g.globalAlpha = a;
+    ell(x,y,12*s,5*s,'#efe6d2');
+    ell(x+10*s,y-3*s,9*s,5*s,'#efe6d2');
+    ell(x-11*s,y+1*s,8*s,4*s,'#efe6d2');
+    g.globalAlpha = 1;
+  }
+
+  function drawBirds(t,x,y){
+    g.strokeStyle='rgba(40,40,36,0.55)'; g.lineWidth=0.8;
+    for (let i=0;i<3;i++){
+      const bx=x+i*7+Math.sin(t*0.4+i)*2, by=y+Math.sin(t*0.8+i*1.7)*3;
+      g.beginPath(); g.moveTo(bx-2,by); g.lineTo(bx,by-1.2); g.lineTo(bx+2,by); g.stroke();
+    }
+  }
+
+  function drawTree(x,base,s,c0,c1){
+    // trunk
+    poly([[x-3*s,base],[x+3*s,base],[x+2*s,base-22*s],[x-2*s,base-22*s]], '#5a4028');
+    ln(x-1*s,base-4*s,x-1*s,base-20*s,'rgba(30,22,16,0.35)',0.8);
+    // branches
+    ln(x,base-18*s,x-9*s,base-27*s,'#5a4028',1.4*s);
+    ln(x,base-19*s,x+9*s,base-28*s,'#5a4028',1.4*s);
+    // canopy
+    for (let i=0;i<9;i++){
+      const a=(i/9)*Math.PI*2;
+      const cx=x+Math.cos(a)*11*s, cy=base-32*s+Math.sin(a)*6*s;
+      const rr=(5+hash(i,3)*4)*s;
+      ell(cx,cy,rr,rr*0.8, i%2?c0:c1);
+    }
+    ell(x,base-33*s,12*s,7*s,c1);
+  }
+
+  function drawGrass(x,y,color){
+    g.strokeStyle=color; g.lineWidth=0.8;
+    for (let i=-2;i<=2;i++){
+      g.beginPath(); g.moveTo(x+i*1.6,y); g.quadraticCurveTo(x+i*2.2,y-3,x+i*2.8,y-5); g.stroke();
+    }
+  }
+
+  function drawCart(x,base,s,broken){
+    const bw=22*s, bh=10*s;
+    // shadow
+    ell(x,base+1,bw+8*s,3*s,'rgba(0,0,0,0.18)');
+    // wheels
+    for (const wx of [x-bw*0.72, x+bw*0.72]){
+      g.strokeStyle='#4a3424'; g.lineWidth=2.2*s;
+      g.beginPath(); g.arc(wx, base-8*s, 8*s, 0, Math.PI*2); g.stroke();
+      g.lineWidth=0.7*s; g.strokeStyle='rgba(40,28,18,0.7)';
+      for (let k=0;k<6;k++){
+        const a=k*Math.PI/3;
+        g.beginPath(); g.moveTo(wx,base-8*s); g.lineTo(wx+Math.cos(a)*7*s, base-8*s+Math.sin(a)*7*s); g.stroke();
+      }
+    }
+    // broken wheel lying in the mud
+    if (broken){
+      g.strokeStyle='#4a3424'; g.lineWidth=2*s;
+      g.beginPath(); g.arc(x-34*s, base-2*s, 7*s, 0, Math.PI*2); g.stroke();
+      ln(x-38*s,base-8*s,x-30*s,base+3*s,'rgba(74,52,36,0.8)',1.4*s);
+    }
+    // body
+    r(x-bw,base-22*s,bw*2,bh,'#7a5838');
+    r(x-bw,base-22*s,bw*2,1.4*s,'#9a7048');
+    r(x-bw,base-14*s,bw*2,2*s,'#4a3424');
+    // canopy
+    g.fillStyle='#c8b795'; g.beginPath();
+    g.moveTo(x-bw,base-22*s);
+    g.quadraticCurveTo(x,base-34*s,x+bw,base-22*s);
+    g.closePath(); g.fill();
+    g.strokeStyle='rgba(90,64,40,0.65)'; g.lineWidth=0.8;
+    for (let i=-2;i<=2;i++) ln(x+i*bw*0.36,base-22*s,x+i*bw*0.28,base-31*s,'rgba(90,64,40,0.55)',0.7);
+    // shafts and horses
+    ln(x+bw,base-16*s,x+bw+18*s,base-12*s,'#4a3424',1.4*s);
+    for (let h=0; h<2; h++){
+      const hx=x+bw+22*s+h*13*s, hy=base-15*s;
+      r(hx,hy,9*s,4*s,'#6a4a32');
+      r(hx+6*s,hy-5*s,3.5*s,6*s,'#6a4a32');
+      r(hx+8*s,hy-6*s,3*s,2.5*s,'#5a3c28');
+      ln(hx+1*s,hy+4*s,hx+1*s,hy+8*s,'#4a3424',1.1*s);
+      ln(hx+7*s,hy+4*s,hx+7*s,hy+8*s,'#4a3424',1.1*s);
+    }
+  }
+
+  function drawGateScene(t){
+    drawSky('#8fa3a8','#c9c0a6','#e8d2a8');
+    drawSun(252,58,9,C.sun);
+    drawCloud(60,40,1.1,0.35);
+    drawCloud(205,32,0.8,0.28);
+    drawMountains(116, 9, 'rgba(127,143,136,0.55)', 20);
+    drawMountains(124, 6, 'rgba(106,122,116,0.65)', 90);
+    drawBirds(t,80,54);
+
+    // city wall
+    r(0,100,W,46,'#8a7458');
+    for (let y=104;y<146;y+=6) r(0,y,W,1,'rgba(80,62,44,0.18)');
+    for (let x=0;x<W;x+=16) r(x,100,1,46,'rgba(100,80,58,0.16)');
+    r(0,96,W,5,'#6a5642');
+    // gate opening
+    r(140,112,40,38,'#211a13');
+    r(140,112,40,3,'#3a2a1c');
+    r(136,108,48,4,'#5a4028');
+    r(136,108,4,44,'#5a4028'); r(180,108,4,44,'#5a4028');
+    r(136,108,4,40,'#4a3424'); r(180,108,4,40,'#4a3424');
+    // gate roof
+    poly([[126,108],[194,108],[200,98],[120,98]],'#4a3a2c');
+    poly([[120,98],[200,98],[192,92],[128,92]],'#5a4634');
+    for (let x=128;x<194;x+=6) ln(x,98,x+2,108,'rgba(30,22,16,0.35)',0.6);
+    ln(120,98,200,98,'rgba(30,22,16,0.4)',0.8);
+    // red banners
+    r(150,100,3,10,'#8f3b2e'); r(167,100,3,10,'#8f3b2e');
+
+    // ground / road
+    r(0,146,W,H-146,C.earth0);
+    poly([[152,146],[188,146],[238,180],[82,180]],'#a88860');
+    ln(152,146,82,180,'rgba(80,60,40,0.28)',0.8);
+    ln(188,146,238,180,'rgba(80,60,40,0.28)',0.8);
+    // long morning shadows, cast to the left by the low sun
+    g.globalAlpha=0.16;
+    poly([[130,150],[174,150],[112,180],[68,180]], '#2a2016');
+    poly([[178,150],[210,150],[148,180],[116,180]], '#2a2016');
+    poly([[214,158],[276,158],[214,180],[152,180]], '#2a2016');
+    g.globalAlpha=1;
+    for (let i=0;i<26;i++){
+      const x=hash(i,9)*W, y=150+hash(i,10)*28;
+      if (x>90 && x<230) continue;
+      drawGrass(x,y,C.grass2);
+    }
+    // cart and tree
+    drawCart(240,158,1,false);
+    drawTree(38,152,1.15,C.grass2,C.grass1);
+
+    // long morning shadows
+    g.globalAlpha=0.26;
+    ell(150,151,28,3.2,'#2a2016');
+    ell(192,151,22,2.8,'#2a2016');
+    ell(240,159,30,3.2,'#2a2016');
+    g.globalAlpha=1;
+  }
+
+  function drawRoadScene(t){
+    drawSky('#6f7f84','#8f9a98','#b8b09a');
+    drawCloud(70,42,1.3,0.55);
+    drawCloud(190,34,1.0,0.45);
+    drawCloud(250,55,0.8,0.35);
+    drawMountains(112, 8, 'rgba(106,122,116,0.55)', 60);
+    drawMountains(122, 5, 'rgba(90,104,98,0.7)', 140);
+
+    // wet fields
+    r(0,128,W,52,'#6f7a4e');
+    for (let i=0;i<40;i++){
+      const x=hash(i,11)*W, y=132+hash(i,12)*30;
+      drawGrass(x,y, i%2?C.grass2:C.grass0);
+    }
+    // road
+    poly([[0,146],[120,138],[210,146],[320,180],[0,180]],'#8a6a48');
+    poly([[0,158],[110,148],[200,158],[280,180],[0,180]],'#9a7a54');
+    // puddles
+    for (let i=0;i<7;i++){
+      const x=30+hash(i,13)*240, y=152+hash(i,14)*20;
+      ell(x,y,7+hash(i,15)*7,1.6,'rgba(127,159,160,0.55)');
+    }
+    // big tree and cart
+    drawTree(255,150,1.35,C.grass2,C.grass1);
+    drawCart(92,158,1,true);
+    // a fallen axle
+    ln(120,166,138,162,'#4a3424',2);
+
+    g.globalAlpha=0.2;
+    ell(170,153,28,3,'#2a2016');
+    ell(210,153,20,2.5,'#2a2016');
+    g.globalAlpha=1;
+  }
+
+  function drawCourtScene(t){
+    // dusk sky above the courtyard wall
+    drawSky('#5f5264','#a86a5a','#d99a6a');
+    drawCloud(70,30,1.0,0.25);
+    drawCloud(235,42,0.9,0.3);
+    drawMountains(96, 5, 'rgba(80,70,78,0.55)', 40);
+
+    // back wall
+    r(0,92,W,48,'#7a6650');
+    for (let y=96;y<140;y+=7) r(0,y,W,1,'rgba(70,54,40,0.16)');
+    r(0,88,W,5,'#5f4d3a');
+    // roof eave across the top
+    r(0,0,W,26,'#3d2a1c');
+    r(0,22,W,6,'#5a4028');
+    for (let x=-4;x<W;x+=12){
+      g.fillStyle='#4a3424'; g.beginPath();
+      g.arc(x+6,26,6,0,Math.PI); g.fill();
+    }
+    for (let x=0;x<W;x+=12) ln(x,0,x,22,'rgba(20,14,10,0.35)',0.8);
+    // pillars
+    r(8,26,10,114,'#4a3424'); r(302,26,10,114,'#4a3424');
+    r(10,26,3,114,'#6b4a2f'); r(304,26,3,114,'#6b4a2f');
+    // courtyard ground: stone paving
+    r(0,140,W,H-140,'#7a6850');
+    for (let y=143; y<180; y+=5){
+      ln(0,y,W,y,'rgba(60,48,36,0.16)',1/S);
+    }
+    for (let i=-8;i<20;i++){
+      ln(i*24,140,i*24-42,180,'rgba(60,48,36,0.11)',1/S);
+    }
+    for (let i=0;i<8;i++){
+      const x=14+hash(i,90)*292, y=148+hash(i,91)*28;
+      ell(x,y,4+hash(i,92)*3,1.6,'rgba(160,140,110,0.13)');
+    }
+    for (let i=0;i<6;i++){
+      const x=10+hash(i,93)*300;
+      ell(x,141+hash(i,94)*3,3+hash(i,95)*4,1.2,'rgba(80,100,60,0.16)');
+    }
+    // tree and lantern
+    drawTree(268,152,1.2,'#4f5f4a','#5e6a52');
+    // lantern on a stand
+    r(48,140,2,20,'#4a3424');
+    r(42,132,14,8,'#5a4634');
+    r(44,133,10,6,'#c9a227');
+    const fl = 1.5 + Math.sin(t*7)*0.8;
+    ell(49,136,3+fl,4+fl,'rgba(255,190,100,0.35)');
+    ell(49,136,1.6,2.2,'#ffe6a8');
+  }
+
+  function drawRiverScene(t){
+    // night
+    g.fillStyle = vgrad(0,0,0,H,[[0,'#16232c'],[0.55,'#1f2f3a'],[1,'#2a3f4a']]);
+    g.fillRect(0,0,W,H);
+    for (let i=0;i<26;i++){
+      const x=hash(i,17)*W, y=8+hash(i,18)*78;
+      g.fillStyle='rgba(239,230,210,'+(0.25+hash(i,19)*0.5)+')';
+      g.fillRect(x,y,1,1);
+    }
+    drawMoon(244,42);
+    drawMountains(112, 7, 'rgba(42,63,74,0.9)', 30);
+    drawMountains(120, 4, 'rgba(31,47,58,0.95)', 120);
+    // water
+    r(0,114,W,H-114,C.water2);
+    for (let y=118;y<146;y+=4){
+      g.fillStyle='rgba(127,159,160,'+(0.08+hash(y,20)*0.12)+')';
+      g.fillRect(0,y,W,1);
+    }
+    // moon reflection
+    for (let i=0;i<8;i++){
+      const w=10+i*3;
+      g.fillStyle='rgba(239,230,210,'+(0.20-i*0.018)+')';
+      g.fillRect(244-w/2,120+i*3,w,1);
+    }
+    // near bank: earth, with a lighter shoreline
+    poly([[0,142],[60,138],[130,144],[200,140],[260,144],[320,138],[320,180],[0,180]],'#5a4a3a');
+    poly([[0,148],[80,144],[150,150],[230,146],[320,144],[320,180],[0,180]],'#4a3c30');
+    r(0,141,W,2,'rgba(160,140,110,0.28)');
+    for (let i=0;i<8;i++){
+      const x=20+hash(i,50)*280, y=154+hash(i,51)*18;
+      ell(x,y,2+hash(i,52)*3,1.2,'rgba(40,32,26,0.35)');
+    }
+    // reeds
+    for (let i=0;i<14;i++){
+      const x=8+hash(i,21)*70, y=150+hash(i,22)*18;
+      ln(x,y,x-2+hash(i,23)*4,y-10-hash(i,24)*8,'rgba(120,110,84,0.7)',0.8);
+    }
+    for (let i=0;i<10;i++){
+      const x=250+hash(i,25)*66, y=150+hash(i,26)*14;
+      ln(x,y,x-2+hash(i,27)*4,y-9-hash(i,28)*7,'rgba(120,110,84,0.65)',0.8);
+    }
+  }
+
+  // ------------------------------------------------------------
+  // 3c. Go table
+  // ------------------------------------------------------------
+  function boardPt(i,j,TL,TR,BR,BL){
+    const u=i/16, v=j/16;
+    const tx=lerp(TL[0],TR[0],u), ty=lerp(TL[1],TR[1],u);
+    const bx=lerp(BL[0],BR[0],u), by=lerp(BL[1],BR[1],u);
+    return [lerp(tx,bx,v), lerp(ty,by,v)];
+  }
+
+  // A composed 17x17 opening: four 4-4 points, side stars, approaches,
+  // and a small centre contact. It is a plausible early-style position,
+  // not a surviving game record. Black plays first; White plays last.
+  const GO_POSITION = [
+    [3,3,'b'],  [13,3,'w'],  [3,13,'b'], [13,13,'w'],
+    [8,3,'b'],  [8,13,'w'],  [3,8,'b'],  [13,8,'w'],
+    [6,6,'b'],  [10,10,'w'], [10,6,'b'], [6,10,'w'],
+    [5,2,'b'],  [11,3,'w'],  [2,5,'b'],  [2,11,'w'],
+    [14,5,'b'], [14,11,'w'], [8,8,'b'],  [9,9,'w']
+  ];
+
+  function drawGoStone(p, color, j){
+    const rr = 2.15 + (j/16) * 0.75;
+    const rim  = color === 'b' ? '#090807' : '#b8ae98';
+    const body = color === 'b' ? '#171513' : '#ece4d2';
+    const hi   = color === 'b' ? 'rgba(170,168,158,0.55)' : 'rgba(255,255,255,0.95)';
+    // cast shadow, rim, body, specular, lower reflected light
+    ell(p[0]+0.6, p[1]+0.8, rr, rr*0.92, 'rgba(40,26,16,0.35)');
+    ell(p[0], p[1], rr, rr, rim);
+    ell(p[0], p[1], rr*0.86, rr*0.86, body);
+    ell(p[0]-rr*0.33, p[1]-rr*0.38, rr*0.30, rr*0.22, hi);
+    ell(p[0]+rr*0.28, p[1]+rr*0.42, rr*0.24, rr*0.12,
+        color === 'b' ? 'rgba(110,110,100,0.22)' : 'rgba(180,170,150,0.30)');
+  }
+
+  function drawGoTable(cx, cy, t){
+    // outer frame and inner grid surface (the grid is inset from the wood rim)
+    const TL=[cx-51,cy-14], TR=[cx+51,cy-14], BR=[cx+61,cy+20], BL=[cx-61,cy+20];
+    const GTL=[cx-44,cy-9], GTR=[cx+44,cy-9], GBR=[cx+53,cy+16], GBL=[cx-53,cy+16];
+    const PT=(i,j)=>boardPt(i,j,GTL,GTR,GBR,GBL);
+
+    // shadow and low stand
+    ell(cx, cy+30, 61, 4, 'rgba(0,0,0,0.18)');
+    r(cx-61,cy+20,122,5,'#3d2a1c');
+    r(cx-50,cy+25,6,9,'#4a3424');
+    r(cx+44,cy+25,6,9,'#4a3424');
+
+    // board thickness
+    poly([[BL[0],BL[1]],[BR[0],BR[1]],[BR[0],BR[1]+4],[BL[0],BL[1]+4]],'#5e4028');
+    // wooden frame
+    poly([TL,TR,BR,BL],'#7d5a3a');
+    poly([TL,TR,[TR[0],TR[1]+3],[TL[0],TL[1]+3]],'#a47a4a');
+    poly([TL,BL,[BL[0],BL[1]+3],[TL[0],TL[1]+3]],'#946c40');
+    // grid surface
+    poly([GTL,GTR,GBR,GBL],'#c8a566');
+    ln(GTL[0],GTL[1],GTR[0],GTR[1],'rgba(70,45,25,0.40)',1/S);
+    ln(GTL[0],GTL[1],GBL[0],GBL[1],'rgba(70,45,25,0.28)',1/S);
+
+    // wood grain on the playing surface
+    for (let i=0;i<7;i++){
+      const a=PT(0, 1.2+i*2.2);
+      const b=PT(16, 1.5+i*2.2);
+      ln(a[0],a[1],b[0],b[1],'rgba(112,74,38,0.10)',1/S);
+    }
+    // a few darker grain lines
+    for (let i=0;i<3;i++){
+      const a=PT(2+i*4, 0.8);
+      const b=PT(5+i*4, 15.8);
+      ln(a[0],a[1],b[0],b[1],'rgba(90,58,30,0.06)',1/S);
+    }
+
+    // 17x17 grid, inset from the frame
+    for (let i=0;i<=16;i++){
+      const a=PT(i,0), b=PT(i,16);
+      ln(a[0],a[1],b[0],b[1],'rgba(56,36,22,0.62)',0.48);
+    }
+    for (let j=0;j<=16;j++){
+      const a=PT(0,j), b=PT(16,j);
+      ln(a[0],a[1],b[0],b[1],'rgba(56,36,22,0.62)',0.48);
+    }
+
+    // star points: 4-4 and centre for a 17-line board
+    for (const [i,j] of [[3,3],[13,3],[3,13],[13,13],[8,8]]){
+      const p=PT(i,j);
+      ell(p[0],p[1],0.75,0.75,'rgba(46,28,16,0.85)');
+    }
+
+    // stones: a complete composed opening; the red ring marks the last move.
+    GO_POSITION.forEach(([i,j,c]) => {
+      drawGoStone(PT(i,j), c, j);
+    });
+
+    const p=PT(9,9);
+    g.strokeStyle = '#b04a38';
+    g.lineWidth = 0.9 / S;
+    g.beginPath();
+    g.ellipse(p[0], p[1], 3.15, 3.15, 0, 0, Math.PI*2);
+    g.stroke();
+    ell(p[0], p[1], 0.55, 0.55, '#b04a38');
+  }
+  // ------------------------------------------------------------
+  // 4. Characters
+  // ------------------------------------------------------------
+  function drawHead(x, topY, who, facing, t, speaking, bob){
+    const hair = who === 'lao' ? C.white1 : C.hair0;
+    const hairDark = who === 'lao' ? C.white0 : C.hair1;
+    const y = topY + bob;
+    const off = facing > 0 ? 1 : -1;
+
+    // neck
+    r(x-2, y+12, 4, 4, C.skin1);
+    // soft contour, then hair mass and face as ellipses (less blocky than the old head)
+    ell(x, y+7, 7.6, 8.2, 'rgba(20,15,12,0.28)');
+    ell(x, y+6.4, 7.3, 7.4, hair);
+    r(x-7, y+6, 2, 7, hair);
+    r(x+5, y+6, 2, 7, hair);
+    ell(x+off*0.8, y+8.2, 5.7, 6.0, C.skin0);
+    ell(x+off*0.8, y+12.2, 4.4, 1.5, C.skin1);
+    // ears
+    ell(x-6.4, y+8, 1.2, 1.8, C.skin1);
+    ell(x+6.4, y+8, 1.2, 1.8, C.skin1);
+    // hair over the forehead
+    g.fillStyle = hair;
+    g.beginPath();
+    g.moveTo(x-6.4, y+4.4);
+    g.quadraticCurveTo(x, y+1.2, x+6.4, y+4.4);
+    g.lineTo(x+6.1, y+6.4);
+    g.quadraticCurveTo(x, y+4.0, x-6.1, y+6.4);
+    g.closePath(); g.fill();
+
+    // brows
+    r(x-5+off, y+6, 3.6, 0.8, hairDark);
+    r(x+1.4+off, y+6, 3.6, 0.8, hairDark);
+    // eyes (blink)
+    const blink = ((t + (who === 'lao' ? 1.3 : 0)) % 4.2) < 0.11;
+    if (blink){
+      r(x-5+off, y+8, 4, 1, C.ink);
+      r(x+1+off, y+8, 4, 1, C.ink);
+    } else {
+      r(x-5+off, y+7.2, 1.8, 1.8, C.ink);
+      r(x+3.2+off, y+7.2, 1.8, 1.8, C.ink);
+    }
+    // nose (towards facing)
+    r(x + (facing > 0 ? 2 : -3), y+9, 0.8, 1.7, C.skin2);
+    // mouth
+    if (speaking){
+      const open = Math.floor(t*9) % 2;
+      r(x-1.8+off, y+11.2, 3.6, open ? 1.8 : 0.8, C.ink);
+    } else {
+      r(x-1.8+off, y+11.2, 3.6, 0.8, C.ink);
+    }
+    // moustache
+    if (who !== 'nan' && who !== 'you' && who !== 'shu'){
+      r(x-4+off, y+10, 3, 1, hair);
+      r(x+1+off, y+10, 3, 1, hair);
+    }
+
+    // beard
+    if (who === 'lao'){
+      ell(x, y+15, 4.6, 3.4, C.white0);
+      ell(x, y+19, 3.4, 3.8, C.white1);
+      ell(x, y+23.5, 2.2, 3.6, C.white1);
+      ell(x, y+27, 1.2, 2.4, C.white0);
+    } else if (who === 'you'){
+      r(x-2, y+13, 4, 2, C.hair0);
+    } else if (who === 'nan'){
+      // young nobleman: clean-shaven, only a shadow under the lip
+      r(x-2, y+13, 4, 1, 'rgba(40,30,24,0.28)');
+    } else if (who === 'shu'){
+      // young attendant: clean-shaven
+      r(x-2, y+13, 4, 1, 'rgba(40,30,24,0.28)');
+    } else {
+      // Confucius: a short, neat beard
+      r(x-2, y+12, 4, 2, C.hair0);
+      r(x-1, y+14, 2, 1, C.hair0);
+    }
+
+    // cap
+    if (who === 'kong'){
+      // 章甫冠: boxy cap with a front brim
+      r(x-8, y-4, 16, 4, C.ink);
+      r(x-8, y-4, 16, 1, C.wood1);
+      r(x-6, y-6, 12, 2, C.ink);
+      r(x + (facing > 0 ? 6 : -10), y-1, 4, 1, C.ink);
+      r(x-9, y-2, 1, 1, C.gold);
+    } else if (who === 'lao'){
+      // 玄冠: lower cap with side flaps
+      r(x-8, y-4, 16, 4, C.laoTrim);
+      r(x-8, y-4, 16, 1, C.wood2);
+      r(x-6, y-6, 12, 2, C.laoTrim);
+      r(x-9, y-2, 1, 5, C.laoTrim);
+      r(x+8, y-2, 1, 5, C.laoTrim);
+      r(x-1, y-6, 2, 1, C.gold);
+    } else if (who === 'nan'){
+      // 小冠: a low dark cap, no side flaps
+      r(x-7, y-4, 14, 3, C.ink2);
+      r(x-6, y-6, 12, 2, C.ink2);
+      r(x-6, y-6, 12, 1, C.bronze1);
+      r(x-1, y-6, 2, 1, C.gold);
+    } else {
+      // 布巾: a soft cloth wrap for the young attendant
+      r(x-8, y-3, 16, 3, C.youTrim);
+      r(x-7, y-5, 14, 2, C.youTrim);
+      r(x-8, y+1, 2, 4, C.youTrim);
+      r(x+6, y-2, 2, 3, C.youTrim);
+    }
+
+    if (state.detail) drawFaceDetail(who, x, y, facing, t);
+  }
+
+  function drawFaceDetail(who, x, y, facing, t){
+    const off = facing > 0 ? 1 : -1;
+    // under-eye shadow (keep the eye area open; no heavy upper lid line)
+    r(x-5+off, y+9.1, 3.2, 0.3, 'rgba(90,60,40,0.16)');
+    r(x+1.8+off, y+9.1, 3.2, 0.3, 'rgba(90,60,40,0.16)');
+    // pupil highlights
+    r(x-4.4+off, y+7.5, 0.5, 0.5, 'rgba(255,245,220,0.65)');
+    r(x+3.8+off, y+7.5, 0.5, 0.5, 'rgba(255,245,220,0.65)');
+    // nose shadow
+    r(x+(facing>0?2:-3), y+9.3, 0.6, 1.6, 'rgba(90,60,40,0.30)');
+    // lip line
+    r(x-2+off, y+11.4, 4, 0.4, 'rgba(80,40,30,0.35)');
+    r(x-1.6+off, y+12.0, 3.2, 0.3, 'rgba(180,120,90,0.20)');
+    // cheek / age lines
+    if (who === 'lao'){
+      r(x-4.2, y+9.5, 0.5, 2.2, 'rgba(90,60,40,0.22)');
+      r(x+3.7, y+9.5, 0.5, 2.2, 'rgba(90,60,40,0.22)');
+      for (let i=-2;i<=2;i++){
+        ln(x+i*1.2, y+15, x+i*1.6, y+25, 'rgba(210,200,180,0.28)', 1/S);
+      }
+    } else if (who === 'kong'){
+      for (let i=-1;i<=1;i++){
+        ln(x+i, y+13, x+i*1.2, y+15.5, 'rgba(20,16,12,0.25)', 1/S);
+      }
+    } else if (who === 'nan'){
+      r(x-2.5, y+13, 5, 0.5, 'rgba(90,60,40,0.16)');
+    }
+    // hair strands
+    for (let i=0;i<3;i++){
+      ln(x-5+i*4, y+2.5, x-4.5+i*4, y+5.5, 'rgba(255,240,210,0.10)', 1/S);
+    }
+    // cap seam
+    if (who === 'kong') r(x-6, y-5.4, 12, 0.4, 'rgba(255,230,190,0.18)');
+    if (who === 'lao')  r(x-6, y-5.4, 12, 0.4, 'rgba(220,200,170,0.14)');
+  }
+
+  function drawSeated(x, base, who, t, speaking, gesture, bow, facing){
+    const P = FIG[who] || FIG.kong;
+    const face = facing || (who === 'kong' ? 1 : -1);
+    const lean = bow ? (face > 0 ? 2 : -2) : 0;
+    const drop = bow ? 2 : 0;
+    const robe0 = P.robe0, robe1 = P.robe1, robe2 = P.robe2;
+    const trim  = P.trim,  trim2 = P.trim2;
+    const bob = Math.round(Math.sin(t*1.7 + (who === 'kong' ? 0 : 1.6)) * 0.6);
+
+    // soft contact shadow
+    ell(x, base-0.6, 20, 2.6, 'rgba(0,0,0,0.20)');
+    ell(x, base-0.2, 14, 1.2, 'rgba(0,0,0,0.26)');
+
+    // folded legs: a soft mound with two knees, so it reads as sitting
+    const lapY = base-9;
+    poly([[x-13, lapY],[x+13, lapY],[x+17, base-1],[x-17, base-1]], 'rgba(20,15,12,0.20)');
+    ell(x-8, base-4, 9.5, 5.2, robe1);
+    ell(x+8, base-4, 9.5, 5.2, robe1);
+    poly([[x-14, lapY],[x+14, lapY],[x+16, base-2],[x-16, base-2]], robe1);
+    poly([[x-2, lapY],[x+2, lapY],[x+3, base-2],[x-3, base-2]], robe0);
+    ell(x-8, lapY+2, 7, 2, robe2);
+    ell(x+8, lapY+2, 7, 2, robe2);
+    for (let i=-11; i<=11; i+=6){
+      if (i > -3 && i < 3) continue;
+      ln(x+i, lapY+3, x+i*0.9, base-3, 'rgba(20,15,12,0.12)', 0.6);
+    }
+    // curved deep-robe hem
+    poly([[x-16, base-3],[x+16, base-3],[x+14, base-1],[x-14, base-1]], trim);
+    r(x-16, base-4, 3, 1, trim);
+    r(x+13, base-4, 3, 1, trim);
+
+    g.save();
+    g.translate(lean, drop);
+
+    // body: a soft trapezoid with rounded shoulders
+    const bodyY = base - 34 + bob;
+    // far arm sits behind the torso; the body will cover its inner edge
+    drawSeatedSleeve(x, bodyY, -face, robe1, trim, false);
+    poly([[x-8, bodyY],[x+8, bodyY],[x+10, bodyY+25],[x-10, bodyY+25]], robe0);
+    ell(x, bodyY+2, 9, 3.2, robe0);
+    poly([[x-8, bodyY],[x-6, bodyY],[x-8, bodyY+25],[x-10, bodyY+25]], robe1);
+    poly([[x+6, bodyY],[x+8, bodyY],[x+10, bodyY+25],[x+8, bodyY+25]], robe2);
+    ln(x, bodyY+14, x, bodyY+24, 'rgba(20,15,12,0.18)', 0.8);
+
+    // cross collar, left lapel over right (交领右衽)
+    r(x-4, bodyY+1, 3, 4, C.white0);
+    r(x-1, bodyY+4, 3, 3, C.white0);
+    r(x+3, bodyY+1, 2, 4, trim);
+    r(x+1, bodyY+4, 2, 4, trim);
+    r(x-1, bodyY+8, 2, 4, trim);
+    r(x-5, bodyY+1, 2, 4, trim2);
+    r(x-3, bodyY+4, 2, 3, trim2);
+
+    // wide sash (大带), knot and hanging ends (绅)
+    r(x-9, base-17, 18, 4, trim);
+    r(x-2, base-17, 4, 4, C.gold);
+    r(x-1, base-13, 2, 6, trim);
+    r(x+1, base-13, 2, 8, trim);
+    // jade pendant on a cord
+    r(x+5, base-15, 1, 4, C.gold);
+    r(x+4, base-11, 3, 2, C.jade);
+
+    // 蔽膝: a formal knee panel for Confucius; a plain one for the others
+    if (who === 'kong'){
+      r(x-3, base-13, 6, 9, trim);
+      r(x-3, base-13, 6, 1, C.gold);
+      r(x-4, base-4, 8, 1, trim2);
+    } else {
+      r(x-3, base-13, 6, 8, trim);
+      r(x-3, base-13, 6, 1, trim2);
+    }
+
+    // near arm (in front)
+    drawSeatedSleeve(x, bodyY, face, robe2, trim, gesture);
+
+    // head
+    drawHead(x, base-48, who, face, t, speaking, bob);
+
+    // rim light from the key light (facing side)
+    const rim = state.scene === 'river' ? 'rgba(190,220,230,0.22)'
+              : state.scene === 'road' ? 'rgba(180,200,210,0.16)'
+              : 'rgba(255,210,140,0.20)';
+    const rimX = face > 0 ? x+10 : x-11;
+    r(rimX, bodyY+2, 0.9, 16, rim);
+    r(rimX + (face > 0 ? 0.6 : -0.6), bodyY+4, 0.4, 12, rim);
+
+    if (state.detail) drawSeatedDetail(who, x, base, bodyY, face);
+
+    g.restore();
+  }
+
+  function drawSeatedSleeve(x, bodyY, side, color, trim, gesture){
+    const outer = x + side*17;
+    const inner = x + side*10;
+    const lift = gesture ? 3 : 0;
+    const flare = gesture ? side*2 : 0;
+    const cuffY = bodyY + 18 - lift;
+
+    // shadow / upper arm behind the cloth
+    g.fillStyle = 'rgba(20,15,12,0.18)';
+    g.beginPath();
+    g.moveTo(x + side*7, bodyY+2);
+    g.quadraticCurveTo(outer + side*2, bodyY+10, outer + side*1, cuffY);
+    g.lineTo(inner, cuffY);
+    g.quadraticCurveTo(inner - side*1, bodyY+8, x + side*7, bodyY+2);
+    g.closePath(); g.fill();
+
+    // sleeve
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(outer + flare, bodyY+3 - lift);
+    g.quadraticCurveTo(outer + side*4 + flare, bodyY+12 - lift, outer + side*3, cuffY);
+    g.lineTo(inner, cuffY);
+    g.quadraticCurveTo(inner - side*1.5, bodyY+9, inner, bodyY+2);
+    g.closePath(); g.fill();
+
+    // elbow fold
+    ln(outer + side*1.5, bodyY+8, inner - side*0.5, bodyY+9.5, 'rgba(20,15,12,0.18)', 1/S);
+    // cuff
+    poly([[outer+side*0.5, cuffY-3],[inner, cuffY-3],[inner, cuffY],[outer+side*2, cuffY]], trim);
+
+    // hand: palm, thumb, finger line
+    const hx = (outer+inner)/2 + side*0.5;
+    ell(hx, cuffY+0.3, 2.3, 1.7, C.skin0);
+    ell(hx - side*1.4, cuffY-0.8, 1.1, 1.2, C.skin0);
+    ln(hx-1.2, cuffY+0.8, hx+1.2, cuffY+0.9, 'rgba(90,60,40,0.25)', 1/S);
+    r(hx+side*0.6, cuffY+0.2, 0.5, 0.5, 'rgba(255,240,220,0.35)');
+    r(inner - side*0.8, cuffY-2.6, 1.2, 0.5, 'rgba(230,220,200,0.22)');
+  }
+
+  function drawSeatedDetail(who, x, base, bodyY, face){
+    const P = FIG[who] || FIG.kong;
+    // neck shadow and shoulder seams
+    ell(x, bodyY+1.5, 6.5, 1.4, 'rgba(20,15,12,0.10)');
+    ln(x-7, bodyY+4, x-9.5, bodyY+6, 'rgba(20,15,12,0.12)', 1/S);
+    ln(x+7, bodyY+4, x+9.5, bodyY+6, 'rgba(20,15,12,0.12)', 1/S);
+    // sleeve folds
+    ln(x-15, bodyY+6, x-16, bodyY+13, 'rgba(20,15,12,0.18)', 1/S);
+    ln(x-13, bodyY+8, x-14, bodyY+15, 'rgba(20,15,12,0.12)', 1/S);
+    ln(x+12, bodyY+5, x+13, bodyY+12, 'rgba(20,15,12,0.15)', 1/S);
+    // sash weave
+    for (let i=-8;i<=8;i+=2) r(x+i, base-16.6, 0.8, 0.5, 'rgba(255,230,180,0.12)');
+    r(x-1.4, bodyY+17.2, 2.8, 0.5, 'rgba(255,240,180,0.35)');
+    // trim dashes
+    for (let i=-12;i<12;i+=4) r(x+i, base-3.2, 1.2, 0.5, P.trim2);
+    // jade highlight
+    r(x+4.4, base-12, 0.8, 0.8, 'rgba(220,255,220,0.55)');
+    // knee fold
+    ln(x-8, base-7, x-2, base-6, 'rgba(20,15,12,0.12)', 1/S);
+    ln(x+2, base-6, x+8, base-7, 'rgba(20,15,12,0.12)', 1/S);
+    // hem highlight
+    ln(x-12, base-4.6, x+12, base-4.6, 'rgba(255,230,190,0.10)', 1/S);
+  }
+
+  function drawStanding(x, base, who, t, walkPhase, bow, facing){
+    const P = FIG[who] || FIG.kong;
+    const robe0 = P.robe0, robe1 = P.robe1, robe2 = P.robe2;
+    const trim  = P.trim,  trim2 = P.trim2;
+    const face = facing || (who === 'kong' ? 1 : -1);
+    const bob = Math.round(Math.sin(t*3) * 0.5);
+    const sw = Math.round(Math.sin(walkPhase) * 1.5);
+    const lean = Math.round(bow * 2);
+    const headDrop = Math.round(bow * 2);
+
+    // soft contact shadow
+    ell(x, base-0.6, 17, 2.3, 'rgba(0,0,0,0.20)');
+    ell(x, base-0.2, 11, 1.1, 'rgba(0,0,0,0.25)');
+
+    // legs (shown below the deep-robe skirt)
+    r(x-8+sw, base-14, 6, 14, robe1);
+    r(x+2-sw, base-14, 6, 14, robe2);
+    r(x-9+sw, base-2, 7, 2, C.ink);
+    r(x+2-sw, base-2, 7, 2, C.ink);
+
+    // deep-robe skirt (深衣下裳): a soft, swaying trapezoid
+    poly([[x-10+sw, base-22],[x+10+sw, base-22],[x+14+sw, base-3],[x+9+sw, base-1],[x-9+sw, base-1],[x-14+sw, base-3]], 'rgba(20,15,12,0.20)');
+    poly([[x-10+sw, base-22],[x+10+sw, base-22],[x+14+sw, base-4],[x+9+sw, base],[x-9+sw, base],[x-14+sw, base-4]], robe0);
+    poly([[x-10+sw, base-22],[x-7+sw, base-22],[x-10+sw, base-4],[x-14+sw, base-4]], robe1);
+    poly([[x+7+sw, base-22],[x+10+sw, base-22],[x+14+sw, base-4],[x+10+sw, base-4]], robe2);
+    ln(x+sw, base-21, x+sw, base-3, 'rgba(20,15,12,0.14)', 0.7);
+    poly([[x-14+sw, base-5],[x+14+sw, base-5],[x+9+sw, base-1],[x-9+sw, base-1]], trim);
+
+    // body: a soft trapezoid with rounded shoulders
+    const bodyY = base - 36 + bob + headDrop;
+    // far arm sits behind the torso
+    drawStandingSleeve(x, bodyY, -face, robe1, trim, sw, lean);
+    poly([[x-8+lean, bodyY],[x+8+lean, bodyY],[x+10+lean, bodyY+24],[x-10+lean, bodyY+24]], robe0);
+    ell(x+lean, bodyY+2, 9, 3.2, robe0);
+    poly([[x-8+lean, bodyY],[x-6+lean, bodyY],[x-8+lean, bodyY+24],[x-10+lean, bodyY+24]], robe1);
+    poly([[x+6+lean, bodyY],[x+8+lean, bodyY],[x+10+lean, bodyY+24],[x+8+lean, bodyY+24]], robe2);
+    ln(x+lean, bodyY+13, x+lean, bodyY+23, 'rgba(20,15,12,0.18)', 0.8);
+
+    // cross collar, left lapel over right (交领右衽)
+    r(x-4+lean, bodyY+1, 3, 4, C.white0);
+    r(x-1+lean, bodyY+4, 3, 3, C.white0);
+    r(x+3+lean, bodyY+1, 2, 4, trim);
+    r(x+1+lean, bodyY+4, 2, 4, trim);
+    r(x-1+lean, bodyY+8, 2, 4, trim);
+    r(x-5+lean, bodyY+1, 2, 4, trim2);
+    r(x-3+lean, bodyY+4, 2, 3, trim2);
+
+    // wide sash (大带), knot, hanging ends (绅), jade
+    r(x-9+lean, bodyY+16, 18, 4, trim);
+    r(x-2+lean, bodyY+16, 4, 4, C.gold);
+    r(x-1+lean, bodyY+20, 2, 7, trim);
+    r(x+1+lean, bodyY+20, 2, 9, trim);
+    r(x+5+lean, bodyY+18, 1, 4, C.gold);
+    r(x+4+lean, bodyY+22, 3, 2, C.jade);
+
+    // 蔽膝
+    if (who === 'kong'){
+      r(x-3+lean, bodyY+18, 6, 12, trim);
+      r(x-3+lean, bodyY+18, 6, 1, C.gold);
+      r(x-4+lean, bodyY+29, 8, 1, trim2);
+    } else {
+      r(x-3+lean, bodyY+18, 6, 10, trim);
+      r(x-3+lean, bodyY+18, 6, 1, trim2);
+    }
+
+    // near arm (in front)
+    drawStandingSleeve(x, bodyY, face, robe2, trim, sw, lean);
+
+    // head
+    drawHead(x+lean, bodyY-14, who, face, t, false, 0);
+
+    // rim light from the key light (facing side)
+    const rim = state.scene === 'river' ? 'rgba(190,220,230,0.22)'
+              : state.scene === 'road' ? 'rgba(180,200,210,0.16)'
+              : 'rgba(255,210,140,0.20)';
+    const rimX = face > 0 ? x+11+lean : x-12+lean;
+    r(rimX, bodyY+2, 0.9, 20, rim);
+    r(rimX + (face > 0 ? 0.6 : -0.6), bodyY+4, 0.4, 15, rim);
+
+    if (state.detail) drawStandingDetail(who, x, base, bodyY, face, lean, sw);
+  }
+
+  function drawStandingSleeve(x, bodyY, side, color, trim, sw, lean){
+    const outer = x + side*18 + lean;
+    const inner = x + side*10 + lean;
+    const swing = side > 0 ? sw : -sw;
+    const top = bodyY + 4 + swing;
+    const cuffY = bodyY + 22 + swing;
+
+    // shadow / upper arm behind the cloth
+    g.fillStyle = 'rgba(20,15,12,0.16)';
+    g.beginPath();
+    g.moveTo(x + side*7 + lean, bodyY+3);
+    g.quadraticCurveTo(outer + side*2, bodyY+12+swing, outer + side*1, cuffY);
+    g.lineTo(inner, cuffY);
+    g.quadraticCurveTo(inner - side*1, bodyY+9, x + side*7 + lean, bodyY+3);
+    g.closePath(); g.fill();
+
+    // sleeve
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(outer, top);
+    g.quadraticCurveTo(outer + side*3, bodyY+14+swing, outer + side*1, cuffY);
+    g.lineTo(inner, cuffY);
+    g.quadraticCurveTo(inner - side*1, bodyY+10, inner, bodyY+3);
+    g.closePath(); g.fill();
+
+    // elbow fold
+    ln(outer + side*1.5, bodyY+10+swing, inner - side*0.5, bodyY+11+swing,
+       'rgba(20,15,12,0.18)', 1/S);
+    // cuff
+    poly([[outer+side*0.5, cuffY-3],[inner, cuffY-3],[inner, cuffY],[outer+side*2, cuffY]], trim);
+
+    // hand: palm, thumb, finger line
+    const hx = (outer+inner)/2 + side*0.5;
+    ell(hx, cuffY+0.3, 2.3, 1.7, C.skin0);
+    ell(hx - side*1.4, cuffY-0.8, 1.1, 1.2, C.skin0);
+    ln(hx-1.2, cuffY+0.8, hx+1.2, cuffY+0.9, 'rgba(90,60,40,0.25)', 1/S);
+    r(hx+side*0.6, cuffY+0.2, 0.5, 0.5, 'rgba(255,240,220,0.35)');
+    r(inner - side*0.8, cuffY-2.6, 1.2, 0.5, 'rgba(230,220,200,0.22)');
+  }
+
+  function drawStandingDetail(who, x, base, bodyY, face, lean, sw){
+    const P = FIG[who] || FIG.kong;
+    // neck shadow and shoulder seams
+    ell(x+lean, bodyY+1.5, 6.5, 1.4, 'rgba(20,15,12,0.10)');
+    ln(x-7+lean, bodyY+4, x-9.5+lean, bodyY+6, 'rgba(20,15,12,0.12)', 1/S);
+    ln(x+7+lean, bodyY+4, x+9.5+lean, bodyY+6, 'rgba(20,15,12,0.12)', 1/S);
+    // sleeve folds
+    ln(x-15+lean, bodyY+7, x-16+lean, bodyY+15, 'rgba(20,15,12,0.16)', 1/S);
+    ln(x+13+lean, bodyY+6, x+14+lean, bodyY+14, 'rgba(20,15,12,0.14)', 1/S);
+    // hem pattern
+    for (let i=-10;i<10;i+=4) r(x+i+sw, base-4.2, 1.1, 0.5, P.trim2);
+    // sash weave
+    for (let i=-8;i<=8;i+=2) r(x+i+lean, bodyY+17.2, 0.8, 0.5, 'rgba(255,230,180,0.12)');
+    r(x-1.4+lean, bodyY+17.2, 2.8, 0.5, 'rgba(255,240,180,0.35)');
+    // jade highlight
+    r(x+4.4+lean, bodyY+22.2, 0.8, 0.8, 'rgba(220,255,220,0.55)');
+    // skirt fold
+    ln(x+sw, base-20, x+sw, base-4, 'rgba(20,15,12,0.10)', 1/S);
+    // hem highlight
+    ln(x-10+sw, base-4.6, x+10+sw, base-4.6, 'rgba(255,230,190,0.10)', 1/S);
+  }
+
+  // ------------------------------------------------------------
+  // 4b. Voxel (Minecraft-like) renderer — simple first pass
+  // ------------------------------------------------------------
+  function drawVoxelHead(x, topY, who, facing, t, speaking, bob){
+    const y = topY + bob;
+    const dir = facing > 0 ? 1 : -1;
+    const hair = who === 'lao' ? C.white1 : C.hair0;
+    const hairDark = who === 'lao' ? C.white0 : C.hair1;
+    const headW = 12, headH = 12, headD = 7;
+    const skin = C.skin0, skinSide = shade(C.skin0, -0.18), skinTop = shade(C.skin0, 0.10);
+
+    // neck
+    voxelBox(x, y+11, 4, 4, 3, C.skin1, shade(C.skin1,-0.20), shade(C.skin1,0.10), dir);
+    // head cube
+    voxelBox(x, y, headW, headH, headD, skin, skinSide, skinTop, dir);
+    // hair cap
+    voxelBox(x, y-2, headW+1, 4, headD+1, hair, shade(hair,-0.18), shade(hair,0.06), dir);
+    // sideburns
+    r(x-6.4, y+3, 1.8, 6, hair);
+    r(x+4.6, y+3, 1.8, 6, hair);
+    // ear on the visible side
+    voxelBox(x - dir*6.6, y+5, 1.6, 3, 2, skin, skinSide, skinTop, dir);
+
+    // face
+    const ex = x + dir*0.6;
+    r(ex-4, y+4.2, 3, 0.8, hairDark);
+    r(ex+1, y+4.2, 3, 0.8, hairDark);
+    r(ex-4, y+5.8, 2, 2, C.ink);
+    r(ex+2, y+5.8, 2, 2, C.ink);
+    r(ex-3.5, y+6.1, 0.7, 0.7, 'rgba(255,245,220,0.75)');
+    r(ex+2.5, y+6.1, 0.7, 0.7, 'rgba(255,245,220,0.75)');
+    r(ex + dir*0.5, y+8, 1.2, 1.6, C.skin2);
+    if (speaking) r(ex-2, y+10, 4, 1.4, C.ink);
+    else r(ex-2, y+10, 4, 0.8, C.ink);
+    if (who !== 'nan' && who !== 'shu'){
+      r(ex-3, y+9.2, 2.5, 0.8, hair);
+      r(ex+0.8, y+9.2, 2.5, 0.8, hair);
+    }
+
+    // beard
+    if (who === 'lao'){
+      voxelBox(x, y+11, 8, 7, 5, C.white0, shade(C.white0,-0.12), C.white0, dir);
+      voxelBox(x, y+17, 5, 5, 4, C.white1, shade(C.white1,-0.10), C.white1, dir);
+    } else if (who === 'kong'){
+      voxelBox(x, y+11, 5, 3, 4, C.hair0, shade(C.hair0,-0.10), C.hair1, dir);
+    } else if (who === 'nan' || who === 'shu'){
+      r(ex-2, y+11.5, 4, 0.6, 'rgba(40,30,24,0.25)');
+    }
+
+    // cap
+    if (who === 'kong'){
+      voxelBox(x, y-6, 13, 3, 7, C.ink, shade(C.ink,0.18), shade(C.ink,0.08), dir);
+      voxelBox(x + dir*0.5, y-3, 14, 1.5, 8, C.ink, shade(C.ink,0.20), shade(C.ink,0.10), dir);
+      r(x-1, y-6, 2, 1, C.gold);
+    } else if (who === 'lao'){
+      voxelBox(x, y-5, 12, 3, 7, C.laoTrim, shade(C.laoTrim,0.20), shade(C.laoTrim,0.08), dir);
+      r(x-7, y-2, 1.5, 4, C.laoTrim);
+      r(x+5.5, y-2, 1.5, 4, C.laoTrim);
+      r(x-1, y-5, 2, 1, C.gold);
+    } else if (who === 'nan'){
+      voxelBox(x, y-4, 10, 2.5, 6, C.ink2, shade(C.ink2,0.20), shade(C.ink2,0.08), dir);
+      r(x-5, y-1.5, 10, 0.8, C.bronze1);
+    } else if (who === 'shu'){
+      voxelBox(x, y-3, 13, 2.5, 7, C.shuTrim, shade(C.shuTrim,0.20), shade(C.shuTrim,0.08), dir);
+      r(x-6, y-1, 12, 0.8, C.shuTrim2);
+      r(x+5, y-2, 2, 3, C.shuTrim);
+    }
+  }
+
+  function drawVoxelTorso(x, bodyY, who, dir){
+    const P = FIG[who] || FIG.kong;
+    const w = 16, h = 24, d = 8;
+    voxelBox(x, bodyY, w, h, d, P.robe0, shade(P.robe0,-0.20), shade(P.robe0,0.12), dir);
+    // front seam and side shading
+    r(x-7, bodyY+2, 1, 20, shade(P.robe0,0.08));
+    r(x+6, bodyY+2, 1, 20, shade(P.robe0,-0.12));
+    // collar
+    r(x-4, bodyY+1, 3, 4, C.white0);
+    r(x-1, bodyY+4, 3, 3, C.white0);
+    r(x+3, bodyY+1, 2, 4, P.trim);
+    r(x+1, bodyY+4, 2, 3, P.trim);
+    r(x-1, bodyY+8, 2, 4, P.trim);
+    r(x-5, bodyY+1, 2, 4, P.trim2);
+    r(x-3, bodyY+4, 2, 3, P.trim2);
+    // sash
+    r(x-8, bodyY+16, 16, 3, P.trim);
+    r(x-8, bodyY+16, 16, 0.6, shade(P.trim,0.15));
+    r(x-1.5, bodyY+16, 3, 3, C.gold);
+    r(x-1, bodyY+19, 2, 5, P.trim);
+    // 蔽膝
+    r(x-3, bodyY+18, 6, 8, P.trim);
+    r(x-3, bodyY+18, 6, 1, C.gold);
+    r(x-3, bodyY+25, 6, 0.8, P.trim2);
+  }
+
+  function drawVoxelArm(x, bodyY, side, who, gesture, swing, pose, near){
+    const P = FIG[who] || FIG.kong;
+    const seated = pose === 'seated';
+    const top = bodyY + (seated ? 4 : 3) + swing - (gesture ? 2 : 0);
+    const h = seated ? 12 : 16;
+    const w = 5, d = 5;
+    const color = near ? P.robe2 : P.robe1;
+    const cx = x + side*11;
+    voxelBox(cx, top, w, h, d, color, shade(color,-0.20), shade(color,0.10), side);
+    // cuff
+    voxelBox(cx, top+h-2, w+1, 3, d+1, P.trim, shade(P.trim,-0.20), shade(P.trim,0.10), side);
+    // hand
+    voxelBox(cx, top+h+1, 4, 4, 4, C.skin0, shade(C.skin0,-0.20), shade(C.skin0,0.10), side);
+  }
+
+  function drawVoxelLegs(x, base, who, dir, sw){
+    const P = FIG[who] || FIG.kong;
+    voxelBox(x-4+sw, base-14, 5, 11, 6, P.robe1, shade(P.robe1,-0.20), shade(P.robe1,0.10), dir);
+    voxelBox(x+4-sw, base-14, 5, 11, 6, P.robe2, shade(P.robe2,-0.20), shade(P.robe2,0.10), dir);
+    voxelBox(x-4+sw, base-3, 6, 3, 7, C.ink, shade(C.ink,0.20), shade(C.ink,0.10), dir);
+    voxelBox(x+4-sw, base-3, 6, 3, 7, C.ink, shade(C.ink,0.20), shade(C.ink,0.10), dir);
+  }
+
+  function drawVoxelSeatedLegs(x, base, who, dir){
+    const P = FIG[who] || FIG.kong;
+    voxelBox(x, base-9, 26, 6, 10, P.robe1, shade(P.robe1,-0.20), shade(P.robe1,0.10), dir);
+    voxelBox(x-8, base-7, 8, 5, 8, P.robe2, shade(P.robe2,-0.20), shade(P.robe2,0.10), dir);
+    voxelBox(x+8, base-7, 8, 5, 8, P.robe2, shade(P.robe2,-0.20), shade(P.robe2,0.10), dir);
+    r(x-13, base-3, 26, 2, P.trim);
+    r(x-1, base-9, 2, 6, shade(P.robe0,0.08));
+  }
+
+  function drawVoxelStanding(x, base, who, t, walkPhase, bow, facing){
+    const P = FIG[who] || FIG.kong;
+    const dir = facing || (who === 'kong' ? 1 : -1);
+    const bob = Math.sin(t*3) * 0.5;
+    const sw = Math.sin(walkPhase) * 1.5;
+    const lean = (bow || 0) * 2;
+    const drop = (bow || 0) * 2;
+
+    ell(x, base-0.5, 15, 2.2, 'rgba(0,0,0,0.22)');
+    drawVoxelLegs(x, base, who, dir, Math.round(sw));
+
+    const bodyY = base - 36 + bob + drop;
+    drawVoxelArm(x+lean, bodyY, -dir, who, false, -sw, 'standing', false);
+    drawVoxelTorso(x+lean, bodyY, who, dir);
+    drawVoxelArm(x+lean, bodyY, dir, who, false, sw, 'standing', true);
+    drawVoxelHead(x+lean, bodyY-14, who, dir, t, false, 0);
+
+    // key-light edge on the facing side
+    const rim = state.scene === 'river' ? 'rgba(190,220,230,0.18)'
+              : state.scene === 'road' ? 'rgba(180,200,210,0.14)'
+              : 'rgba(255,210,140,0.16)';
+    r(x+lean + dir*8.2, bodyY+2, 0.7, 20, rim);
+  }
+
+  function drawVoxelSeated(x, base, who, t, speaking, gesture, bow, facing){
+    const dir = facing || (who === 'kong' ? 1 : -1);
+    const bob = Math.sin(t*1.7) * 0.6;
+    const lean = bow ? (dir > 0 ? 2 : -2) : 0;
+    const drop = bow ? 2 : 0;
+
+    ell(x, base-0.5, 19, 2.4, 'rgba(0,0,0,0.22)');
+    drawVoxelSeatedLegs(x, base, who, dir);
+
+    const bodyY = base - 34 + bob;
+    drawVoxelArm(x+lean, bodyY, -dir, who, false, 0, 'seated', false);
+    drawVoxelTorso(x+lean, bodyY, who, dir);
+    drawVoxelArm(x+lean, bodyY, dir, who, gesture, 0, 'seated', true);
+    drawVoxelHead(x+lean, base-48+bob, who, dir, t, speaking, 0);
+
+    const rim = state.scene === 'river' ? 'rgba(190,220,230,0.18)'
+              : state.scene === 'road' ? 'rgba(180,200,210,0.14)'
+              : 'rgba(255,210,140,0.16)';
+    r(x+lean + dir*8.2, bodyY+2, 0.7, 18, rim);
+  }
+
+  // 5. Atmosphere
+  // ------------------------------------------------------------
+  const dust = [];
+  for (let i=0; i<34; i++){
+    dust.push({
+      x: 110 + hash(i,1)*100,
+      y: 40 + hash(i,2)*90,
+      s: 1 + hash(i,3)*3,
+      p: hash(i,4)*6.28
+    });
+  }
+
+  function drawBeam(t){
+    g.fillStyle = C.beam;
+    g.beginPath();
+    g.moveTo(122,50);
+    g.lineTo(162,50);
+    g.lineTo(190,130);
+    g.lineTo(108,130);
+    g.closePath();
+    g.fill();
+
+    g.fillStyle = 'rgba(255,225,170,0.045)';
+    g.beginPath();
+    g.moveTo(132,50);
+    g.lineTo(148,50);
+    g.lineTo(170,130);
+    g.lineTo(140,130);
+    g.closePath();
+    g.fill();
+  }
+
+  function drawDust(t){
+    for (const d of dust){
+      const y = ((d.y - t*d.s*2) % 100 + 100) % 100 + 36;
+      const x = d.x + Math.sin(t*0.7 + d.p) * 2;
+      g.fillStyle = 'rgba(255,228,170,' + (0.12 + 0.16*Math.abs(Math.sin(t*0.8+d.p))) + ')';
+      g.fillRect(x, y, 0.5, 0.5);
+    }
+  }
+
+  function drawRain(t){
+    g.strokeStyle = C.rain; g.lineWidth = 0.7;
+    for (let i=0;i<80;i++){
+      const x = ((hash(i,30)*380 - t*34*(0.5+hash(i,31))) % 380 + 380) % 380 - 30;
+      const y = ((hash(i,32)*210 + t*150*(0.6+hash(i,33))) % 210) - 10;
+      g.beginPath(); g.moveTo(x,y); g.lineTo(x-2,y+6); g.stroke();
+    }
+    // splashes on the road
+    for (let i=0;i<14;i++){
+      const x = 20 + hash(i,34)*280;
+      const y = 146 + hash(i,35)*26;
+      const p = (t*2 + hash(i,36)*6) % 1;
+      g.strokeStyle = 'rgba(200,220,225,'+(0.22*(1-p))+')';
+      g.beginPath(); g.ellipse(x,y,1+p*3,0.6+p*1.2,0,0,Math.PI*2); g.stroke();
+    }
+  }
+
+  function drawDragon(t, amount){
+    if (amount <= 0.01) return;
+    const a0 = t * 0.9;
+    g.globalAlpha = clamp(amount,0,1) * 0.9;
+    for (let i=0; i<26; i++){
+      const a = a0 + i * Math.PI*2/26;
+      const rx = 26 + Math.sin(t*1.1 + i*0.7)*7;
+      const ry = 11 + Math.cos(t*1.4 + i*0.5)*4;
+      const x = 244 + Math.cos(a)*rx;
+      const y = 44 + Math.sin(a)*ry;
+      g.fillStyle = i%3 === 0 ? C.gold2 : C.gold;
+      g.fillRect(Math.round(x), Math.round(y), i%4 === 0 ? 2 : 1, 1);
+    }
+    g.globalAlpha = 1;
+  }
+
+  function drawLighting(){
+    const scene = state.scene;
+    if (scene === 'gate'){
+      const gr = g.createRadialGradient(252,58,4,252,58,120);
+      gr.addColorStop(0,'rgba(255,230,180,0.22)');
+      gr.addColorStop(0.5,'rgba(255,200,140,0.07)');
+      gr.addColorStop(1,'rgba(255,190,120,0)');
+      g.fillStyle = gr; g.fillRect(0,0,W,H);
+    } else if (scene === 'road'){
+      g.fillStyle = 'rgba(70,95,100,0.10)'; g.fillRect(0,0,W,H);
+    } else if (scene === 'archive'){
+      const lx = 182, ly = 104;
+      const grad = g.createRadialGradient(lx,ly,2,lx,ly,72);
+      grad.addColorStop(0,'rgba(255,190,100,0.24)');
+      grad.addColorStop(0.35,'rgba(255,160,70,0.09)');
+      grad.addColorStop(1,'rgba(255,140,50,0)');
+      g.fillStyle = grad; g.fillRect(0,0,W,H);
+      const wg = g.createRadialGradient(142,34,2,142,34,58);
+      wg.addColorStop(0,'rgba(255,225,160,0.28)');
+      wg.addColorStop(1,'rgba(255,220,150,0)');
+      g.fillStyle = wg; g.fillRect(80,0,140,100);
+    } else if (scene === 'court'){
+      const gr = g.createRadialGradient(49,136,2,49,136,84);
+      gr.addColorStop(0,'rgba(255,190,100,0.22)');
+      gr.addColorStop(0.45,'rgba(255,160,80,0.08)');
+      gr.addColorStop(1,'rgba(255,140,60,0)');
+      g.fillStyle = gr; g.fillRect(0,0,W,H);
+      g.fillStyle = 'rgba(180,90,50,0.06)'; g.fillRect(0,0,W,H);
+    } else if (scene === 'river'){
+      const gr = g.createRadialGradient(244,42,3,244,42,110);
+      gr.addColorStop(0,'rgba(210,230,225,0.22)');
+      gr.addColorStop(0.45,'rgba(150,190,190,0.07)');
+      gr.addColorStop(1,'rgba(120,160,165,0)');
+      g.fillStyle = gr; g.fillRect(0,0,W,H);
+      g.fillStyle = 'rgba(20,40,55,0.14)'; g.fillRect(0,0,W,H);
+    }
+  }
+
+  function drawVignette(){
+    const grad = g.createRadialGradient(W/2,H/2,52,W/2,H/2,196);
+    grad.addColorStop(0,'rgba(0,0,0,0)');
+    grad.addColorStop(0.68,'rgba(10,7,5,0.16)');
+    grad.addColorStop(1,'rgba(10,7,5,0.58)');
+    g.fillStyle = grad;
+    g.fillRect(0,0,W,H);
+  }
+
+  // ------------------------------------------------------------
+  // 6. Dialogue data
+  // ------------------------------------------------------------
+const LINES = [
+    // ---- 一 · 鲁城门 ----
+    {who:'旁白', cls:'鲁君与之一乘车，两马，一竖子俱。', ven:'（我是南宫敬叔。夫子适周，我与他同行。）', src:'《史记》卷47〈孔子世家〉', note:'原文。「一竖子」是同行的年轻随从；我是南宫敬叔，不是他。', refs:['P02'], ev:'A', scene:'gate', shot:'wide'},
+    {who:'我', cls:'简册捆好。车轴也换过了。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'gate', shot:'two'},
+    {who:'孔子', cls:'丘，鲁人也。闻老聃博古知今，通礼乐之原，明道德之归，则吾师也。今将往矣。', ven:'（他把手拢在袖中，望向西边。）', src:'《孔子家语·观周》', note:'原文是孔子对南宫敬叔说的话；此处移作出发前的自述。', refs:['P13'], ev:'A', scene:'gate', shot:'right'},
+    {who:'我', cls:'夫子，洛邑有多远？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'gate', shot:'left'},
+    {who:'旁白', cls:'我握住缰绳。车轴响了一声。', ven:'', src:'拟构', note:'第一次把镜头交给我：画面即我的眼睛。', refs:[], ev:'D', scene:'gate', shot:'pov'},
+
+    // ---- 二 · 宋郑之野 ----
+    {who:'旁白', cls:'出鲁，过宋。宋是孔子祖先之国。', ven:'', src:'拟构（孔子先世为宋人）', note:'《史记·孔子世家》记孔子先世为宋贵族。路线取鲁→宋→郑→洛邑，回避「过泰山」的地理错误。', refs:[], ev:'C', scene:'road', shot:'wide'},
+    {who:'我', cls:'天变了。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'road', shot:'right'},
+    {who:'旁白', cls:'雨落在车篷上，先是几点，后来连成一片。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'road', shot:'wide'},
+    {who:'我', cls:'夫子，轴断了。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'road', shot:'pov'},
+    {who:'孔子', cls:'前面有棵大树。把车推过去。', ven:'（他先下车，踩了一脚泥。）', src:'拟构', note:'', refs:[], ev:'D', scene:'road', shot:'right'},
+    {who:'孔子', cls:'不远了。礼不会跑。', ven:'', src:'拟构', note:'双关：路还远，礼却在眼前。', refs:[], ev:'D', scene:'road', shot:'two'},
+
+    // ---- 三 · 守藏室 ----
+    {who:'老子', cls:'子来乎。坐。', ven:'（他指了指案边的席子。）', src:'拟构（「子来乎」借自《庄子·天运》）', note:'问候与动作无史料可考，为场景需要而拟。', refs:[], ev:'D', scene:'archive', shot:'wide'},
+    {who:'孔子', cls:'路上不好走。车轴断了一回。', ven:'（案上的铜灯爆了个灯花。）', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'从鲁国来？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'从鲁国来。过宋时下了雨，衣裳还没干透。', ven:'（他低头看了看自己的袖子。）', src:'拟构', note:'改「过泰山」为「过宋」：泰山不在鲁→周的路上。', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'先把湿衣裳烤烤。案上有水，自己倒。', ven:'（他把铜灯往孔子那边推了推。）', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'老子', cls:'我看你一路上没少给人讲礼吧。', ven:'（他笑了一下，胡子跟着动了动。）', src:'拟构', note:'老子的打趣，让两人先像人一样说话。', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'讲了几回。有人听，有人赶我走。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'你倒想得开。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'想不开也得走。总不能赖在人家门口。', ven:'（他摊了摊手。）', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'你问礼，还是问我？', ven:'', src:'拟构', note:'一句话把寒暄收回正题。', refs:[], ev:'D', scene:'archive', shot:'two'},
+    {who:'孔子', cls:'问礼。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'礼，是给活人用的，还是给死人用的？', ven:'', src:'拟构', note:'让老子用反问逼孔子说明：礼到底为谁而设。', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'给活人，也给后来的人。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'子所言者，其人与骨皆已朽矣，独其言在耳。', ven:'你所说的那些，制定它的人连骨头都朽了，只剩下话还在。', src:'《史记》卷63〈老子韩非列传〉', note:'原文。', refs:['P01'], ev:'A', scene:'archive', shot:'right'},
+    {who:'老子', cls:'君子得其时则驾，不得其时则蓬累而行。良贾深藏若虚，君子盛德，容貌若愚。去子之骄气与多欲，态色与淫志——是皆无益于子之身。', ven:'君子遇到时机就驾车出仕，遇不到就蓬头垢面地行走。好商人把货藏得好像没有，君子德行盛大而容貌像个愚人。去掉你的骄气与多欲、做作的神色与过大的志向——这些对你自身都没有好处。', src:'《史记》卷63〈老子韩非列传〉', note:'原文，语序略作调整。', refs:['P01'], ev:'A', scene:'archive', shot:'right', act:'gesture'},
+    {who:'孔子', cls:'先生这话，丘在路上也对自己说过。可说完，还是得赶路。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'赶路可以。别把赶路当成到家。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'那先生到了吗？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'到了。所以我不赶了。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'丘还没到。丘还得赶。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'two'},
+    {who:'孔子', cls:'丘闻之：克己复礼为仁。一日克己复礼，天下归仁焉。', ven:'我听说：约束自己、使言行归于礼，就是仁。一旦这样做，天下都会归向仁。', src:'《论语·颜渊》', note:'原文。此处由孔子引述，不是对话原文。', refs:[], ev:'A', scene:'archive', shot:'left'},
+    {who:'老子', cls:'克己。克的是谁的己？', ven:'', src:'拟构', note:'把「克己」拆开来问，是老子式的追问。', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'丘的己。克完了，剩一个能爱人的人。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'爱人，不累吗？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'累。可总得有人爱。', ven:'（他说完，自己先笑了一下。）', src:'拟构', note:'语气参照电影《孔子》中「知其不可而为之」的承担。', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'天之道，损有余而补不足；人之道则不然，损不足以奉有余。', ven:'天之道，减损有余的来补不足的；人之道却相反，减损不足的来奉养有余的。', src:'《老子》第七十七章', note:'原文。', refs:[], ev:'A', scene:'archive', shot:'two'},
+    {who:'老子', cls:'你拿人的规矩去量天，量得完吗？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'量不完。可总得有个规矩，人才不至于相食。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'规矩能救人，也能杀人。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'所以丘才要一句好规矩。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'上善若水。水善利万物而不争，处众人之所恶，故几于道。', ven:'最高的善像水。水善于利益万物而不争，停留在众人厌恶的低处，所以接近道。', src:'《老子》第八章', note:'原文。', refs:[], ev:'A', scene:'archive', shot:'two', act:'gesture'},
+    {who:'孔子', cls:'水往低处流，人往高处走。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'人往高处走，所以摔得重。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'那也不能不走。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'走可以。别把「仁」举在头上，像击鼓而求亡子。', ven:'走可以。别把「仁」举在头上，像敲着鼓去追逃犯。', src:'《庄子·天道》改写', note:'原文作「若击鼓而求亡子焉」，此处口语化。', refs:['P07'], ev:'B', scene:'archive', shot:'two'},
+    {who:'孔子', cls:'先生是说，丘的仁，是鼓声？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'鼓声能叫人，也能吓人。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'那先生的道呢？道能叫人吗？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'道不可献，不可进，不可告，不可与。中无主而不止，外无正而不行。名，公器也，不可多取；仁义，先王之蘧庐也，止可以一宿，而不可久处。', ven:'道不能献给别人，不能进奉，不能告诉，不能给予。心中没有主宰就留不住，外面没有印证就行不通。名是公器，不可多取；仁义是先王的临时旅舍，只能住一晚，不可久居。', src:'《庄子·天运》', note:'原文，节录。', refs:['P08'], ev:'A', scene:'archive', shot:'right', act:'gesture'},
+    {who:'孔子', cls:'丘知其不可而为之。', ven:'我知道做不到，还是要去做。', src:'《论语·宪问》', note:'原作他人对孔子的评语，此处移作自道。', refs:[], ev:'A', scene:'archive', shot:'left'},
+    {who:'老子', cls:'知道不可，还要为？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+    {who:'孔子', cls:'若人人都不为，天下就真的不可了。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'天快黑了。今晚住我这儿吧。', ven:'（窗外最后一点光收了。）', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'two'},
+    {who:'孔子', cls:'不打扰先生？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'left'},
+    {who:'老子', cls:'打扰。可我喜欢。', ven:'（他把案上的简往旁边挪了挪。）', src:'拟构', note:'', refs:[], ev:'D', scene:'archive', shot:'right'},
+
+    // ---- 四 · 庭院弈棋 ----
+    {who:'旁白', cls:'夫子在院里摆开棋盘。老子坐下。我在廊下看。', ven:'（棋盘是十七路，木面已经磨得发亮。）', src:'拟构', note:'孔老对弈没有史料，这一场是明标拟构；十七路棋盘为工作假设。', refs:[], ev:'D', scene:'court', shot:'wide'},
+    {who:'老子', cls:'子亦好弈？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'court', shot:'right'},
+    {who:'孔子', cls:'饱食终日，无所用心，难矣哉！不有博弈者乎？为之犹贤乎已。', ven:'整天吃饱了饭，什么心思也不用，真难办啊！不是有博弈吗？做这个，总比什么都不做好。', src:'《论语·阳货》', note:'原文。孔子提到「弈」，语气是「总比什么都不干强」，不是推崇。', refs:[], ev:'A', scene:'court', shot:'left'},
+    {who:'老子', cls:'知其白，守其黑，为天下式。', ven:'知道什么是白，却安守黑的位置，就可以成为天下的范式。', src:'《老子》第二十八章', note:'原文论知白守黑；此处借黑白棋子作譬，不是论棋。', refs:[], ev:'A', scene:'court', shot:'right'},
+    {who:'孔子', cls:'弈者举棋不定，不胜其耦。', ven:'下棋的人举着棋子拿不定主意，就赢不了对手。', src:'《左传·襄公二十五年》', note:'原文是评宁子置君不定，此处移作棋理；《左传》此条早于适周的常见系年。', refs:[], ev:'A', scene:'court', shot:'left'},
+    {who:'老子', cls:'大巧若拙。棋走到极处，看着像不会下。', ven:'', src:'《老子》第四十五章；后半句为拟构', note:'「大巧若拙」是原文；把它用在棋上，是本片的解释。', refs:[], ev:'B', scene:'court', shot:'right', act:'gesture'},
+    {who:'孔子', cls:'君子无所争，必也射乎！揖让而升，下而饮，其争也君子。', ven:'君子没有什么可争的，一定要争，就像射箭：作揖谦让着上场，射完下堂饮酒，那样的争才是君子之争。', src:'《论语·八佾》', note:'原文论射礼；此处借来说棋：争也可以有礼。', refs:[], ev:'A', scene:'court', shot:'left'},
+    {who:'老子', cls:'天之道，损有余而补不足。棋盘上也是这句话。', ven:'', src:'《老子》第七十七章；后半句为拟构', note:'前句原文；「棋盘上也是这句话」是本片的引申。', refs:[], ev:'B', scene:'court', shot:'right'},
+    {who:'我', cls:'那先生这局，是让，还是争？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'court', shot:'pov'},
+    {who:'旁白', cls:'最后一子落下。两人都没数子。我往后退了半步。', ven:'', src:'拟构', note:'棋局为拟构；红圈标最后一手，不是古谱。', refs:[], ev:'D', scene:'court', shot:'board'},
+
+    // ---- 五 · 洛邑城外 ----
+    {who:'旁白', cls:'出洛邑，到河边。月亮已经上来了。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'river', shot:'wide'},
+    {who:'老子', cls:'吾闻富贵者送人以财，仁者送人以言。吾不能富贵，窃仁者之号，送子以言：聪明深察而近于死者，好议人者也；博辩广大而危其身者，发人之恶者也。为人子者毋以有己，为人臣者毋以有己。', ven:'我听说富贵者送人财物，仁者送人言语。我不能富贵，只好借仁者之名送你几句话：聪明深察而接近死亡的人，是好议论别人的人；博辩广大而危及自身的人，是揭发别人短处的人。做儿子不要只顾自己，做臣子不要只顾自己。', src:'《史记》卷47〈孔子世家〉；《孔子家语·观周》', note:'原文，两本略有异文。', refs:['P02','P13'], ev:'A', scene:'river', shot:'right'},
+    {who:'孔子', cls:'丘敬奉教。战战兢兢，如临深渊，如履薄冰。', ven:'我恭敬地接受教诲。战战兢兢，好像站在深渊边，好像踩在薄冰上。', src:'《孔子家语·观周》；《诗经·小雅·小旻》', note:'「敬奉教」为《家语》原文；「战战兢兢」四句引《诗经》，亦见《家语·观周》。', refs:['P13'], ev:'A', scene:'river', shot:'left', act:'bow'},
+    {who:'旁白', cls:'老子转身走了。没有回头。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'river', shot:'wide', move:[{who:'lao', to:360, dur:3.0, after:'standing', face:1}]},
+    {who:'孔子', cls:'鸟，吾知其能飞；鱼，吾知其能游；兽，吾知其能走。走者可以为罔，游者可以为纶，飞者可以为矰。至于龙，吾不能知其乘风云而上天。吾今日见老子，其犹龙邪！', ven:'鸟，我知道它能飞；鱼，我知道它能游；兽，我知道它能跑。跑的可以用网，游的可以用线，飞的可以用箭。至于龙，我不知道它怎样乘风云上天。我今天见老子，他大概就像龙吧！', src:'《史记》卷63〈老子韩非列传〉', note:'原文。这是孔子离开后对弟子说的话；此处你就在旁边，所以直接说给你听。', refs:['P01'], ev:'A', scene:'river', shot:'two', effect:'dragon'},
+    {who:'我', cls:'夫子，龙是什么样？', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'river', shot:'left'},
+    {who:'孔子', cls:'龙在云里。你没看见，也算看见了。', ven:'', src:'拟构', note:'本片对「其犹龙邪」的解释：龙不是瑞兽，是看不见的东西。', refs:[], ev:'D', scene:'river', shot:'right'},
+    {who:'旁白', cls:'车走远了。河面上只剩月光。', ven:'', src:'拟构', note:'', refs:[], ev:'D', scene:'river', shot:'wide', move:[{who:'kong', to:-40, dur:4.0, after:'standing', face:-1},{who:'nan', to:-80, dur:4.0, after:'standing', face:-1}]}
+  ];
+
+  // ------------------------------------------------------------
+  // 7. State
+  // ------------------------------------------------------------
+  // Free-dialogue pool. These are teaching improvisations, not sources.
+  const FREE = [
+    {theme:'礼', tags:['礼','规矩','简'], kong:{cls:'先生，礼若只写在简上，还算礼吗？', ven:'礼如果只写在竹简上，还能算礼吗？'}, lao:{cls:'简上的礼，是给人看的；人身上的礼，才是给人活的。', ven:'写在简上的礼是给人看的；活在身上的礼才是给人用的。'}},
+    {theme:'仁', tags:['仁','爱','心'], kong:{cls:'丘讲仁，是怕人心凉了。', ven:'我讲仁，是怕人心变冷。'}, lao:{cls:'心凉了，靠仁焐得热吗？不如先别让它凉。', ven:'心冷了，靠仁能焐热吗？不如一开始就别让它冷。'}},
+    {theme:'道', tags:['道','路','走'], kong:{cls:'道若无人走，还是道吗？', ven:'道如果没有人走，还能叫道吗？'}, lao:{cls:'道不等人走。人走了，才叫路。', ven:'道不等人。人走出来的，才叫路。'}},
+    {theme:'水', tags:['水','低','高'], kong:{cls:'水往低处流，人往高处走。', ven:'水往低处流，人往高处走。'}, lao:{cls:'人往高处走，别把水忘了。', ven:'人往高处走，别忘了水。'}},
+    {theme:'龙', tags:['龙','飞'], kong:{cls:'先生真像龙。', ven:'先生真像龙。'}, lao:{cls:'龙会飞，我不会。我只是坐得久。', ven:'龙会飞，我不会。我只是坐得久。'}},
+    {theme:'日常', tags:['水','凉','渴'], kong:{cls:'这水有点凉了。', ven:'这水有点凉了。'}, lao:{cls:'凉水照得见人，热水照不见。', ven:'凉水能照见人，热水照不见。'}},
+    {theme:'天下', tags:['天下','政治','做事'], kong:{cls:'天下无道，丘想出来做点事。', ven:'天下无道，我想出来做点事。'}, lao:{cls:'想做就做，别把天下背在背上。', ven:'想做就做，别把天下背在背上。'}},
+    {theme:'弟子', tags:['弟子','学生','三千'], kong:{cls:'丘有弟子三千，贤者七十二。', ven:'我有三千弟子，贤能的七十二人。'}, lao:{cls:'三千人里，有多少人记得住你？', ven:'三千人里，有多少人记得住你？'}},
+    {theme:'诗乐', tags:['诗','音乐','韶'], kong:{cls:'丘在齐闻韶，三月不知肉味。', ven:'我在齐国听韶乐，三个月尝不出肉味。'}, lao:{cls:'肉味忘了，韶味还在吗？', ven:'肉味忘了，韶乐的味道还在吗？'}},
+    {theme:'死', tags:['死','活'], kong:{cls:'先生怕死吗？', ven:'先生怕死吗？'}, lao:{cls:'怕。可我怕的是没活明白，不是死。', ven:'怕。可我怕的是没活明白，不是死。'}},
+    {theme:'名', tags:['名','名声'], kong:{cls:'君子疾没世而名不称焉。', ven:'君子担心死后名声不被人称道。'}, lao:{cls:'名是公器。借来用用，别当成自己的。', ven:'名是公器。借来用用，别当成自己的。'}},
+    {theme:'学', tags:['学','学而'], kong:{cls:'学而时习之，不亦说乎。', ven:'学了又时常温习，不也快乐吗？'}, lao:{cls:'学得越多，越知道自己不知道。', ven:'学得越多，越知道自己不知道。'}},
+    {theme:'政', tags:['政','为政','北辰'], kong:{cls:'为政以德，譬如北辰。', ven:'用德行治理国家，就像北极星。'}, lao:{cls:'北辰不动，众星自转。你动得太多。', ven:'北极星不动，众星自己转。你动得太多。'}},
+    {theme:'朋友', tags:['朋友','远方'], kong:{cls:'有朋自远方来，不亦乐乎。', ven:'有朋友从远方来，不也快乐吗？'}, lao:{cls:'我就是那个远方的朋友。', ven:'我就是那个远方的朋友。'}},
+    {theme:'留宿', tags:['留宿','住','天黑'], kong:{cls:'天晚了，丘该走了。', ven:'天晚了，我该走了。'}, lao:{cls:'住下吧。明天再走。', ven:'住下吧。明天再走。'}},
+    {theme:'雨', tags:['雨','宋','路'], kong:{cls:'宋国那场雨，下得真大。', ven:'宋国那场雨，下得真大。'}, lao:{cls:'雨大，路就难走；路难走，人才会停。', ven:'雨大，路就难走；路难走，人才会停。'}},
+    {theme:'年龄', tags:['年龄','高寿','老'], kong:{cls:'先生真的记不清自己多大？', ven:'先生真的记不清自己多大？'}, lao:{cls:'记那么清做什么？记得住今天就够了。', ven:'记那么清做什么？记得住今天就够了。'}},
+    {theme:'助葬', tags:['助葬','巷党','丧礼'], kong:{cls:'先生助葬于巷党，为什么先止哭？', ven:'先生在巷党助葬，为什么先让人停止哭声？'}, lao:{cls:'哭声太响，听不见天变。', ven:'哭声太响，听不见天变。'}},
+    {theme:'仁义', tags:['仁义','禽兽'], kong:{cls:'没有仁义，人跟禽兽有什么分别？', ven:'没有仁义，人和禽兽有什么区别？'}, lao:{cls:'分别不在仁义，在你会不会问这句话。', ven:'区别不在仁义，在你会不会问这句话。'}},
+    {theme:'教', tags:['教','道','指'], kong:{cls:'道可以教吗？', ven:'道可以教吗？'}, lao:{cls:'可以指。不能替人走。', ven:'可以指。不能替人走。'}}
+  ];
+
+
+  const SCENES = {
+    gate: {
+      n:'一', name:'鲁城门', place:'鲁 · 城门',
+      shots:{wide:{x:160,y:100,z:1}, two:{x:160,y:106,z:1.12}, left:{x:130,y:112,z:1.45}, right:{x:195,y:112,z:1.45}, pov:{x:160,y:120,z:1.25}}
+    },
+    road: {
+      n:'二', name:'宋郑之野', place:'宋郑之野',
+      shots:{wide:{x:160,y:105,z:1}, two:{x:170,y:112,z:1.12}, left:{x:140,y:118,z:1.45}, right:{x:210,y:118,z:1.45}, pov:{x:150,y:125,z:1.2}}
+    },
+    archive: {
+      n:'三', name:'守藏室', place:'周 · 守藏室',
+      shots:{wide:{x:160,y:92,z:1}, two:{x:160,y:96,z:1.15}, left:{x:95,y:100,z:1.55}, right:{x:225,y:100,z:1.55}, board:{x:160,y:100,z:1.2}, pov:{x:160,y:100,z:1.15}}
+    },
+    court: {
+      n:'四', name:'庭院', place:'守藏室 · 庭院',
+      shots:{wide:{x:160,y:110,z:1}, two:{x:160,y:116,z:1.1}, left:{x:112,y:124,z:1.28}, right:{x:208,y:124,z:1.28}, board:{x:160,y:150,z:1.7}, pov:{x:160,y:150,z:1.7}}
+    },
+    river: {
+      n:'五', name:'洛邑城外', place:'洛邑 · 河边',
+      shots:{wide:{x:160,y:100,z:1}, two:{x:160,y:108,z:1.12}, left:{x:125,y:118,z:1.4}, right:{x:205,y:118,z:1.4}, pov:{x:160,y:120,z:1.2}}
+    }
+  };
+
+  // Where each character stands/sits in each scene.
+  const SCENE_CAST = {
+    gate:    {kong:{x:150, pose:'standing', facing:1},  shu:{x:225, pose:'standing', facing:-1}, lao:{x:430, pose:'standing', facing:-1}},
+    road:    {kong:{x:170, pose:'standing', facing:1},  shu:{x:120, pose:'standing', facing:1},  lao:{x:430, pose:'standing', facing:-1}},
+    archive: {kong:{x:105, pose:'seated',   facing:1},  lao:{x:215, pose:'seated',   facing:-1}, shu:{x:430, pose:'standing', facing:-1}},
+    court:   {kong:{x:105, pose:'seated',   facing:1},  lao:{x:215, pose:'seated',   facing:-1}, shu:{x:300, pose:'standing', facing:-1}},
+    river:   {kong:{x:120, pose:'standing', facing:1},  lao:{x:208, pose:'standing', facing:-1}, shu:{x:430, pose:'standing', facing:1}}
+  };
+
+  const cast = {
+    kong: {x:105, pose:'seated', facing:1,  walk:0},
+    lao:  {x:215, pose:'seated', facing:-1, walk:0},
+    shu:  {x:430, pose:'standing', facing:-1, walk:0}
+  };
+
+  function resetCast(scene){
+    const p = SCENE_CAST[scene] || SCENE_CAST.archive;
+    for (const k of ['kong','lao','shu']){
+      const c = p[k] || {x:430, pose:'standing', facing:-1};
+      cast[k] = {x:c.x, pose:c.pose, facing:c.facing, walk:0};
+    }
+  }
+
+  const state = {
+    t: 0,
+    playing: true,
+    mode: 'intro',        // intro | dialogue | ending
+    introT: 0,
+    line: 0,
+    char: 0,
+    wait: 0,
+    lastN: -1,
+    subtitle: true,
+    sourceOpen: false,
+    scene: 'gate',
+    sceneFade: 1,
+    detail: true,
+    voxel: true,
+    pixel: 3,
+    cam: {x:160, y:100, z:1},
+    camT: {x:160, y:100, z:1},
+    dragon: 0,
+    fade: 1,
+    fadingOut: false,
+    endT: 0,
+    endShown: false,
+    moves: [],
+    loop: false,
+    free: false,
+    freeQueue: [],
+    freeHistory: [],
+    freeLast: null,
+    freeApi: false,
+    freeApiTried: false,
+    freeBusy: false,
+    freeReq: 0,
+    scriptLine: 0
+  };
+
+  // ------------------------------------------------------------
+  // 8. UI
+  // ------------------------------------------------------------
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    title: $('titleCard'),
+    hud: $('hud'),
+    speaker: $('speaker'),
+    sourceTag: $('sourceTag'),
+    evidence: $('evidence'),
+    placeTag: $('placeTag'),
+    sceneCard: $('sceneCard'),
+    classical: $('classical'),
+    vernacular: $('vernacular'),
+    hint: $('hint'),
+    panel: $('sourcePanel'),
+    panelQuote: $('panelQuote'),
+    panelRef: $('panelRef'),
+    panelNote: $('panelNote'),
+    endCard: $('endCard'),
+    btnPlay: $('btnPlay'),
+    btnNext: $('btnNext'),
+    btnSkip: $('btnSkip'),
+    btnSub: $('btnSub'),
+    btnPixel: $('btnPixel'),
+    btnLoop: $('btnLoop'),
+    btnFree: $('btnFree'),
+    freePanel: $('freePanel'),
+    freeInput: $('freeInput'),
+    freeAsk: $('freeAsk'),
+    freeNext: $('freeNext'),
+    freeExit: $('freeExit'),
+    freeStatus: $('freeStatus'),
+    btnSource: $('btnSource'),
+    btnRestart: $('btnRestart'),
+    btnReplay: $('btnReplay'),
+    btnContinue: $('btnContinue'),
+    btnEndSource: $('btnEndSource'),
+    closePanel: $('closePanel')
+  };
+
+  function activeLines(){
+    return state.free ? state.freeQueue : LINES;
+  }
+
+  function currentLine(){
+    const arr = activeLines();
+    return arr[state.line] || arr[arr.length - 1] || LINES[0];
+  }
+
+  const EV = {
+    A: 'A · 原文',
+    B: 'B · 改写',
+    C: 'C · 综合',
+    D: 'D · 拟构'
+  };
+
+  let sceneTimer = null;
+
+  function showSceneCard(scene){
+    const S = SCENES[scene];
+    if (!S) return;
+    if (document.documentElement.classList.contains('still')) return;
+    el.sceneCard.innerHTML = '<span class="num">' + S.n + '</span><span class="name">' + S.name + '</span>';
+    el.sceneCard.classList.remove('show');
+    void el.sceneCard.offsetWidth;
+    el.sceneCard.classList.add('show');
+    clearTimeout(sceneTimer);
+    sceneTimer = setTimeout(() => el.sceneCard.classList.remove('show'), 3300);
+  }
+
+  function updatePanel(){
+    const L = currentLine();
+    if (state.mode === 'intro'){
+      el.panelQuote.textContent = '开场：鲁君与之一乘车，两马，一竖子俱。';
+      el.panelRef.textContent = '《史记》卷47〈孔子世家〉　·　资料库：P02';
+      el.panelNote.textContent = '「一竖子」是史书对随行童子的全部记载。你是这个没有名字的人。';
+      return;
+    }
+    el.panelQuote.textContent = L.cls;
+    el.panelRef.textContent = L.src + (L.refs && L.refs.length ? '　·　资料库：' + L.refs.join('、') : '');
+    el.panelNote.textContent = (L.note || '') + (L.ev ? '　［证据 ' + L.ev + '］' : '');
+  }
+
+  function setLine(i){
+    state.line = i;
+    state.char = 0;
+    state.wait = 0;
+    state.lastN = -1;
+    const L = currentLine();
+    const scene = L.scene || state.scene;
+    const sceneChanged = scene !== state.scene;
+    if (sceneChanged){
+      state.scene = scene;
+      resetCast(scene);
+      state.sceneFade = 1;
+      showSceneCard(scene);
+    }
+    const shots = SCENES[scene] ? SCENES[scene].shots : SCENES.archive.shots;
+    state.camT = shots[L.shot] || shots.wide || {x:160, y:100, z:1};
+    el.placeTag.textContent = SCENES[scene] ? SCENES[scene].place : '';
+
+    // start scripted moves for this line (script mode only)
+    state.moves = [];
+    const cues = state.free ? [] : (L.move || []);
+    for (const m of cues){
+      const c = cast[m.who];
+      if (!c) continue;
+      if (m.face) c.facing = m.face;
+      c.pose = 'walking';
+      state.moves.push({...m, fromX: c.x, t: 0});
+    }
+
+    el.speaker.textContent = L.who;
+    el.speaker.className = L.who === '老子' ? 'lao' : L.who === '竖子' ? 'shu' : L.who === '旁白' ? 'narrator' : L.who === '我' ? 'you' : '';
+    el.sourceTag.textContent = L.src;
+    el.evidence.textContent = EV[L.ev] || EV.D;
+    el.evidence.className = L.ev || 'D';
+    el.classical.textContent = '';
+    el.vernacular.textContent = L.ven;
+    el.vernacular.hidden = !state.subtitle;
+
+    if (L.effect === 'dragon') state.dragon = 1;
+    updatePanel();
+
+    // static preview: no camera glide, no typewriter
+    if (document.documentElement.classList.contains('still')){
+      state.cam = {x: state.camT.x, y: state.camT.y, z: state.camT.z};
+      state.char = Array.from(L.cls).length;
+      state.sceneFade = 0;
+      state.fade = 0;
+      for (const m of state.moves){
+        cast[m.who].x = m.to;
+        cast[m.who].pose = m.after;
+        cast[m.who].walk = 0;
+      }
+      state.moves = [];
+    }
+
+    // restart the HUD fade for each speaker change
+    el.hud.classList.remove('show');
+    void el.hud.offsetWidth;
+    el.hud.classList.add('show');
+  }
+
+  function nextLine(){
+    if (state.mode === 'intro'){
+      skipIntro();
+      return;
+    }
+    if (state.mode === 'ending') return;
+    if (state.free && state.freeBusy) return;
+
+    const L = currentLine();
+    const chars = Array.from(L.cls);
+    if (Math.floor(state.char) < chars.length){
+      state.char = chars.length;
+      state.wait = 0;
+      return;
+    }
+    const arr = activeLines();
+    if (state.line >= arr.length - 1){
+      if (state.free){
+        generateFreeExchange('');
+        return;
+      }
+      startEnding();
+      return;
+    }
+    setLine(state.line + 1);
+  }
+
+  function skipIntro(fadeIn){
+    if (state.mode !== 'intro') return;
+    state.mode = 'dialogue';
+    state.introT = 0;
+    state.fade = fadeIn ? 1 : 0;
+    state.fadingOut = false;
+    state.moves = [];
+    state.scene = 'gate';
+    state.sceneFade = 1;
+    resetCast('gate');
+    el.title.classList.add('hide');
+    el.hud.classList.add('show');
+    setLine(0);
+  }
+
+  function startEnding(){
+    if (state.mode === 'ending') return;
+    state.mode = 'ending';
+    state.endT = 0;
+    state.endShown = false;
+    state.moves = [];
+    state.camT = {x:160, y:100, z:1.03};
+    el.hud.classList.remove('show');
+  }
+
+  function showEndCard(){
+    if (state.endShown) return;
+    state.endShown = true;
+    el.endCard.classList.add('show');
+  }
+
+  function restartDialogue(){
+    state.mode = 'dialogue';
+    state.playing = true;
+    state.line = 0;
+    state.char = 0;
+    state.wait = 0;
+    state.lastN = -1;
+    state.dragon = 0;
+    state.fade = 1;
+    state.endT = 0;
+    state.endShown = false;
+    state.moves = [];
+    state.free = false;
+    state.freeQueue = [];
+    state.freeHistory = [];
+    state.freeLast = null;
+    state.freeBusy = false;
+    state.scene = 'gate';
+    state.sceneFade = 1;
+    state.cam = {x:160, y:100, z:1};
+    state.camT = {x:160, y:100, z:1};
+    resetCast('gate');
+    el.placeTag.textContent = SCENES.gate.place;
+    el.sceneCard.classList.remove('show');
+    clearTimeout(sceneTimer);
+    el.endCard.classList.remove('show');
+    el.freePanel.classList.remove('open');
+    el.btnFree.textContent = '自由对话';
+    el.btnFree.setAttribute('aria-pressed','false');
+    el.hud.classList.add('show');
+    el.btnPlay.textContent = '暂停';
+    setLine(0);
+  }
+
+  function setFreeStatus(text){
+    el.freeStatus.textContent = text;
+  }
+
+  function pickFree(keyword){
+    const q = (keyword || '').trim();
+    let pool = FREE;
+    if (q){
+      pool = FREE.filter(e =>
+        e.tags.some(t => q.includes(t) || t.includes(q)) ||
+        (e.theme && (q.includes(e.theme) || e.theme.includes(q)))
+      );
+    }
+    if (!pool.length) pool = FREE;
+    let ex = pool[Math.floor(Math.random()*pool.length)];
+    if (ex === state.freeLast && pool.length > 1){
+      ex = pool[(pool.indexOf(ex)+1) % pool.length];
+    }
+    state.freeLast = ex;
+    return ex;
+  }
+
+  function appendFreeLines(kongText, laoText, theme, question, source){
+    const start = state.freeQueue.length;
+    const cleanQ = (question || '').trim();
+    if (cleanQ){
+      state.freeQueue.push({who:'我', cls:cleanQ, ven:'', src:'我的提问', note:'', refs:[], shot:'two'});
+      state.freeHistory.push({who:'我', cls:cleanQ});
+    }
+    const note = '自由对话：以人物思想为线索的即兴，不是史料。';
+    const src = (source || '即兴') + (theme ? ' · ' + theme : '');
+    state.freeQueue.push({who:'孔子', cls:kongText, ven:'', src, note, refs:[], shot:'left', act:'gesture'});
+    state.freeQueue.push({who:'老子', cls:laoText, ven:'', src, note, refs:[], shot:'right', act:'gesture'});
+    state.freeHistory.push({who:'孔子', cls:kongText}, {who:'老子', cls:laoText});
+    if (state.freeHistory.length > 16) state.freeHistory = state.freeHistory.slice(-16);
+    setLine(start);
+  }
+
+  function localFreeExchange(question){
+    const ex = pickFree(question);
+    appendFreeLines(ex.kong.cls, ex.lao.cls, ex.theme, question, '本地即兴');
+  }
+
+  async function generateFreeExchange(question, force){
+    if (!state.free || (state.freeBusy && !force)) return;
+    const req = state.freeReq;
+    state.freeBusy = true;
+    setFreeStatus('正在想……');
+    el.freeNext.disabled = true;
+    el.freeAsk.disabled = true;
+    let timer = null;
+    try {
+      if (state.freeApi){
+        const controller = new AbortController();
+        timer = setTimeout(() => controller.abort(), 12000);
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          signal: controller.signal,
+          body: JSON.stringify({
+            history: state.freeHistory.slice(-10),
+            question: (question || '').trim()
+          })
+        });
+        clearTimeout(timer);
+        timer = null;
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!state.free || req !== state.freeReq) return;
+        if (!data || !data.kong || !data.lao) throw new Error('bad JSON');
+        appendFreeLines(data.kong, data.lao, data.topic || '即兴', question, 'AI 即兴');
+        setFreeStatus('AI 即兴');
+        state.freeBusy = false;
+        el.freeNext.disabled = false;
+        el.freeAsk.disabled = false;
+        return;
+      }
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+      if (req !== state.freeReq) return;
+      state.freeApi = false;
+      state.freeApiTried = true;
+      setFreeStatus('本地即兴（API 不可用）');
+    }
+    localFreeExchange(question);
+    state.freeBusy = false;
+    el.freeNext.disabled = false;
+    el.freeAsk.disabled = false;
+    setFreeStatus(state.freeApi ? 'AI 即兴' : (state.freeApiTried ? '本地即兴（未连接 API）' : '本地即兴'));
+  }
+
+  function startFree(){
+    if (state.free) return;
+    state.scriptLine = state.mode === 'dialogue' ? state.line : 0;
+    state.free = true;
+    state.freeQueue = [{who:'旁白', cls:'（自由对话：正在起头……）', ven:'', src:'自由对话', note:'', refs:[], shot:'two'}];
+    state.freeHistory = [];
+    state.freeLast = null;
+    state.freeBusy = true;
+    state.freeReq++;
+    state.freeApiTried = false;
+    state.mode = 'dialogue';
+    state.fade = 0;
+    state.moves = [];
+    state.line = 0;
+    state.char = 0;
+    state.wait = 0;
+    state.playing = true;
+    state.scene = 'archive';
+    state.sceneFade = 1;
+    resetCast('archive');
+    el.placeTag.textContent = SCENES.archive.place;
+    el.title.classList.add('hide');
+    el.title.style.display = 'none';
+    el.endCard.classList.remove('show');
+    el.hud.classList.add('show');
+    el.freePanel.classList.add('open');
+    el.freePanel.setAttribute('aria-hidden','false');
+    el.freeInput.value = '';
+    el.freeNext.disabled = false;
+    el.freeAsk.disabled = false;
+    el.btnFree.textContent = '回到剧本';
+    el.btnFree.setAttribute('aria-pressed','true');
+    el.btnPlay.textContent = '暂停';
+    setLine(0);
+    setFreeStatus('正在连接……');
+    fetch('/api/health')
+      .then(r => r.ok ? r.json() : Promise.reject(new Error('no api')))
+      .then(d => {
+        state.freeApi = !!(d && d.ok);
+        state.freeApiTried = true;
+        setFreeStatus(state.freeApi ? 'AI 即兴' : '本地即兴');
+        generateFreeExchange('', true);
+      })
+      .catch(() => {
+        state.freeApi = false;
+        state.freeApiTried = true;
+        setFreeStatus('本地即兴（未连接 API）');
+        generateFreeExchange('', true);
+      });
+  }
+
+  function exitFree(){
+    if (!state.free) return;
+    state.free = false;
+    state.freeQueue = [];
+    state.freeHistory = [];
+    state.freeLast = null;
+    state.freeBusy = false;
+    state.freeReq++;
+    state.mode = 'dialogue';
+    state.fade = 0;
+    state.moves = [];
+    el.freeNext.disabled = false;
+    el.freeAsk.disabled = false;
+    state.scene = 'archive';
+    resetCast('archive');
+    el.freePanel.classList.remove('open');
+    el.freePanel.setAttribute('aria-hidden','true');
+    el.btnFree.textContent = '自由对话';
+    el.btnFree.setAttribute('aria-pressed','false');
+    setFreeStatus('本地即兴');
+    setLine(Math.min(state.scriptLine || 0, LINES.length - 1));
+  }
+
+  function toggleFree(){
+    state.free ? exitFree() : startFree();
+  }
+
+  function restart(){
+    state.t = 0;
+    state.playing = true;
+    state.mode = 'intro';
+    state.introT = 0;
+    state.line = 0;
+    state.char = 0;
+    state.wait = 0;
+    state.lastN = -1;
+    state.cam = {x:160, y:100, z:1};
+    state.camT = {x:160, y:100, z:1};
+    state.dragon = 0;
+    state.fade = 1;
+    state.fadingOut = false;
+    state.endT = 0;
+    state.endShown = false;
+    state.sourceOpen = false;
+    state.moves = [];
+    state.free = false;
+    state.freeQueue = [];
+    state.freeHistory = [];
+    state.freeLast = null;
+    state.freeBusy = false;
+    state.scriptLine = 0;
+    state.scene = 'gate';
+    state.sceneFade = 1;
+    resetCast('gate');
+    el.placeTag.textContent = SCENES.gate.place;
+    el.sceneCard.classList.remove('show');
+    clearTimeout(sceneTimer);
+
+    el.endCard.classList.remove('show');
+    el.freePanel.classList.remove('open');
+    el.panel.classList.remove('open');
+    el.hud.classList.remove('show');
+    el.title.classList.remove('hide');
+    el.title.style.display = '';
+    el.btnPlay.textContent = '暂停';
+    el.btnFree.textContent = '自由对话';
+    el.btnFree.setAttribute('aria-pressed','false');
+    el.btnSource.setAttribute('aria-pressed','false');
+    el.panel.setAttribute('aria-hidden','true');
+    updatePanel();
+  }
+
+  function togglePlay(){
+    state.playing = !state.playing;
+    el.btnPlay.textContent = state.playing ? '暂停' : '继续';
+  }
+
+  function toggleSubtitle(){
+    state.subtitle = !state.subtitle;
+    el.vernacular.hidden = !state.subtitle;
+    el.btnSub.textContent = '字幕：' + (state.subtitle ? '开' : '关');
+    el.btnSub.setAttribute('aria-pressed', String(state.subtitle));
+  }
+
+  function updatePixelBtn(){
+    el.btnPixel.textContent = state.pixel === 0 ? '像素：关' : '像素：' + state.pixel + '×';
+    el.btnPixel.setAttribute('aria-pressed', String(state.pixel > 0));
+  }
+
+  function cyclePixel(){
+    state.pixel = state.pixel === 3 ? 2 : state.pixel === 2 ? 0 : 3;
+    updatePixelBtn();
+  }
+
+  function toggleLoop(){
+    state.loop = !state.loop;
+    el.btnLoop.textContent = '循环：' + (state.loop ? '开' : '关');
+    el.btnLoop.setAttribute('aria-pressed', String(state.loop));
+  }
+
+  function togglePanel(force){
+    const open = typeof force === 'boolean' ? force : !state.sourceOpen;
+    state.sourceOpen = open;
+    el.panel.classList.toggle('open', open);
+    el.panel.setAttribute('aria-hidden', String(!open));
+    el.btnSource.setAttribute('aria-pressed', String(open));
+    if (open) updatePanel();
+  }
+
+  // ------------------------------------------------------------
+  // 9. Intro timeline
+  // ------------------------------------------------------------
+  function kongziIntro(){
+    const t = state.introT;
+    const walkStart = 0.9, walkEnd = 3.8;
+    if (t < walkStart) return {x:100, walk:0, bow:0};
+    if (t < walkEnd){
+      const p = (t - walkStart) / (walkEnd - walkStart);
+      return {x:100 + 50 * p, walk: t * 9, bow:0};
+    }
+    return {x:150, walk:0, bow: clamp((t - walkEnd) / 0.7, 0, 1)};
+  }
+
+  // ------------------------------------------------------------
+  // 10. Scene composition
+  // ------------------------------------------------------------
+  function baseY(scene){
+    if (scene === 'archive') return 130;
+    if (scene === 'court') return 160;
+    return 150;
+  }
+
+  function drawScene(){
+    const t = state.t;
+    const scene = state.scene;
+
+    if (scene === 'gate') drawGateScene(t);
+    else if (scene === 'road') drawRoadScene(t);
+    else if (scene === 'archive') drawArchiveCached(t);
+    else if (scene === 'court') drawCourtScene(t);
+    else if (scene === 'river') drawRiverScene(t);
+    else { drawWall(t); drawBeam(t); }
+
+    if (state.mode === 'intro'){
+      const k = kongziIntro();
+      if (state.voxel){
+        drawVoxelStanding(225, baseY('gate'), 'shu', t, 0, 0, -1);
+        drawVoxelStanding(k.x, baseY('gate'), 'kong', t, k.walk, k.bow, 1);
+      } else {
+        drawStanding(225, baseY('gate'), 'shu', t, 0, 0, -1);
+        drawStanding(k.x, baseY('gate'), 'kong', t, k.walk, k.bow, 1);
+      }
+      drawDust(t);
+      return;
+    }
+
+    const L = currentLine();
+    const kongSpeak = L.who === '孔子';
+    const laoSpeak = L.who === '老子';
+    const shuSpeak = L.who === '竖子';
+    const gesture = L.act === 'gesture';
+    const bow = L.act === 'bow';
+
+    if (scene === 'court'){
+      drawCharacter('kong', kongSpeak, gesture && kongSpeak, bow && kongSpeak);
+      drawCharacter('lao', laoSpeak, gesture && laoSpeak, bow && laoSpeak);
+      drawCharacter('shu', shuSpeak, gesture && shuSpeak, bow && shuSpeak);
+      drawGoTable(160, 150, t);
+    } else {
+      if (!(scene === 'river' && state.line >= 70)) drawCharacter('lao', laoSpeak, gesture && laoSpeak, bow && laoSpeak);
+      if (!(scene === 'river' && state.line >= 73)) drawCharacter('shu', shuSpeak, gesture && shuSpeak, bow && shuSpeak);
+      if (!(scene === 'river' && state.line >= 73)) drawCharacter('kong', kongSpeak, gesture && kongSpeak, bow && kongSpeak);
+    }
+
+    if (scene === 'road') drawRain(t);
+    if (scene === 'archive' || scene === 'court') drawDust(t);
+
+    if (state.dragon > 0.01){
+      drawDragon(t, state.dragon);
+      state.dragon = Math.max(0, state.dragon - 0.006);
+    }
+  }
+
+  function drawCharacter(who, speaking, gesture, bow){
+    const c = cast[who];
+    if (!c) return;
+    const base = baseY(state.scene);
+    if (state.voxel){
+      if (c.pose === 'seated') drawVoxelSeated(c.x, base, who, state.t, speaking, gesture, bow, c.facing);
+      else drawVoxelStanding(c.x, base, who, state.t, c.walk, bow, c.facing);
+    } else if (c.pose === 'seated'){
+      drawSeated(c.x, base, who, state.t, speaking, gesture, bow, c.facing);
+    } else {
+      drawStanding(c.x, base, who, state.t, c.walk, bow, c.facing);
+    }
+  }
+
+  function updateMoves(dt){
+    if (!state.moves.length) return;
+    for (const m of state.moves){
+      m.t += dt;
+      const p = clamp(m.t / m.dur, 0, 1);
+      const e = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+      const c = cast[m.who];
+      c.x = lerp(m.fromX, m.to, e);
+      c.walk += dt * 10;
+      if (p >= 1){ c.x = m.to; c.pose = m.after; c.walk = 0; }
+    }
+    state.moves = state.moves.filter(m => m.t < m.dur);
+  }
+
+  // ------------------------------------------------------------
+  // 11. Render loop
+  // ------------------------------------------------------------
+  let last = performance.now();
+
+  function frame(now){
+    let dt = (now - last) / 1000;
+    last = now;
+    dt = Math.min(dt, 0.05);
+    if (!state.playing) dt = 0;
+
+    update(dt);
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  function update(dt){
+    if (dt <= 0) return;
+    state.t += dt;
+    updateMoves(dt);
+    if (state.sceneFade > 0) state.sceneFade = Math.max(0, state.sceneFade - dt * 2.0);
+
+    // camera smoothing
+    const k = 1 - Math.pow(0.0015, dt);
+    state.cam.x = lerp(state.cam.x, state.camT.x, k);
+    state.cam.y = lerp(state.cam.y, state.camT.y, k);
+    state.cam.z = lerp(state.cam.z, state.camT.z, k);
+
+    if (state.mode === 'intro'){
+      state.introT += dt;
+      if (state.introT < 1.2){
+        state.fade = clamp(1 - state.introT / 0.8, 0, 1);
+      } else {
+        state.fade = 0;
+      }
+      if (state.introT > 1.1){
+        el.title.classList.add('hide');
+      }
+      if (state.introT > 4.3){
+        state.fade = clamp((state.introT - 4.3) / 0.6, 0, 1);
+      }
+      if (state.introT > 5.0){
+        skipIntro(true);
+      }
+      return;
+    }
+
+    if (state.mode === 'dialogue'){
+      const L = currentLine();
+      const chars = Array.from(L.cls);
+      if (state.char < chars.length){
+        state.char += dt * 26;
+        if (state.char > chars.length) state.char = chars.length;
+      } else if (state.moves.length){
+        // let them finish walking before the next line
+        state.wait = 0;
+      } else {
+        state.wait += dt;
+        const hold = L.hold || 2.4 + chars.length * 0.018;
+        if (state.wait > hold) nextLine();
+      }
+      // fade in after skip
+      if (state.fade > 0) state.fade = Math.max(0, state.fade - dt * 2);
+      return;
+    }
+
+    if (state.mode === 'ending'){
+      state.endT += dt;
+      state.fade = clamp(state.endT / 1.8, 0, 1);
+      if (state.endT > 1.8) showEndCard();
+      if (state.loop && state.endT > 8) restartDialogue();
+      return;
+    }
+  }
+
+  function render(){
+    // ---- draw world at 3x (960x540) ----
+    g.setTransform(1,0,0,1,0,0);
+    g.clearRect(0,0,world.width,world.height);
+    g.fillStyle = '#0b0907';
+    g.fillRect(0,0,world.width,world.height);
+
+    const z = state.cam.z;
+    const tx = W/2 - state.cam.x * z;
+    const ty = H/2 - state.cam.y * z;
+    g.setTransform(S*z, 0, 0, S*z, S*tx, S*ty);
+
+    drawScene();
+    drawLighting();
+
+    // vignette / fades in logical coordinates
+    g.setTransform(S,0,0,S,0,0);
+    drawVignette();
+    if (state.fade > 0.001){
+      g.fillStyle = 'rgba(0,0,0,' + clamp(state.fade,0,1) + ')';
+      g.fillRect(0,0,W,H);
+    }
+    if (state.sceneFade > 0.001){
+      g.fillStyle = 'rgba(8,6,4,' + clamp(state.sceneFade,0,1) + ')';
+      g.fillRect(0,0,W,H);
+    }
+
+    // ---- display: optional pixelation pass ----
+    if (state.pixel > 0){
+      const cssW = canvas.clientWidth || 1120;
+      const factor = state.pixel;
+      const pw = Math.max(160, Math.round(cssW / factor));
+      const ph = Math.max(90, Math.round(pw * 9 / 16));
+      if (pixelBuf.width !== pw || pixelBuf.height !== ph){
+        pixelBuf.width = pw; pixelBuf.height = ph;
+      }
+      pixelCtx.imageSmoothingEnabled = true;
+      pixelCtx.imageSmoothingQuality = 'high';
+      pixelCtx.clearRect(0,0,pw,ph);
+      pixelCtx.drawImage(world, 0,0,world.width,world.height, 0,0,pw,ph);
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(pixelBuf, 0,0,pw,ph, 0,0,canvas.width,canvas.height);
+    } else {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(world, 0,0,world.width,world.height, 0,0,canvas.width,canvas.height);
+    }
+  }
+
+  // ------------------------------------------------------------
+  // 12. Dialogue text rendering (typewriter)
+  // ------------------------------------------------------------
+  function renderText(){
+    if (state.mode !== 'dialogue') return;
+    const L = currentLine();
+    const chars = Array.from(L.cls);
+    const n = Math.floor(state.char);
+    if (n !== state.lastN){
+      state.lastN = n;
+      el.classical.textContent = chars.slice(0, n).join('');
+    }
+    const done = n >= chars.length;
+    el.hint.style.opacity = done ? '1' : '0.15';
+  }
+
+  // text update runs every frame, independent of canvas
+  (function textLoop(){
+    renderText();
+    requestAnimationFrame(textLoop);
+  })();
+
+  // ------------------------------------------------------------
+  // 13. Events
+  // ------------------------------------------------------------
+  el.btnPlay.addEventListener('click', togglePlay);
+  el.btnNext.addEventListener('click', nextLine);
+  el.btnSkip.addEventListener('click', () => skipIntro());
+  el.btnSub.addEventListener('click', toggleSubtitle);
+  el.btnPixel.addEventListener('click', cyclePixel);
+  el.btnLoop.addEventListener('click', toggleLoop);
+  el.btnFree.addEventListener('click', toggleFree);
+  el.freeNext.addEventListener('click', () => generateFreeExchange(''));
+  el.freeAsk.addEventListener('click', () => {
+    const q = el.freeInput.value.trim();
+    if (q) generateFreeExchange(q);
+    else el.freeInput.focus();
+  });
+  el.freeInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      e.stopPropagation();
+      el.freeAsk.click();
+    }
+  });
+  el.freeExit.addEventListener('click', exitFree);
+  el.btnSource.addEventListener('click', () => togglePanel());
+  el.btnRestart.addEventListener('click', restart);
+  el.btnReplay.addEventListener('click', restart);
+  el.btnContinue.addEventListener('click', restartDialogue);
+  el.btnEndSource.addEventListener('click', () => {
+    el.endCard.classList.remove('show');
+    togglePanel(true);
+  });
+  el.closePanel.addEventListener('click', () => togglePanel(false));
+
+  el.title.addEventListener('click', () => skipIntro());
+
+  window.addEventListener('keydown', (e) => {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight'){
+      e.preventDefault();
+      nextLine();
+    } else if (e.key === 'p' || e.key === 'P'){
+      togglePlay();
+    } else if (e.key === 'r' || e.key === 'R'){
+      restart();
+    } else if (e.key === 's' || e.key === 'S'){
+      toggleSubtitle();
+    } else if (e.key === 'x' || e.key === 'X'){
+      cyclePixel();
+    } else if (e.key === 'l' || e.key === 'L'){
+      toggleLoop();
+    } else if (e.key === 'f' || e.key === 'F'){
+      toggleFree();
+    } else if (e.key === 'h' || e.key === 'H'){
+      togglePanel();
+    } else if (e.key === 'Escape'){
+      togglePanel(false);
+    }
+  });
+
+  // click on the frame (but not controls/panel) advances
+  document.getElementById('frame').addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    if (e.target.closest('#sourcePanel')) return;
+    if (e.target.closest('#freePanel')) return;
+    if (e.target.closest('#endCard')) return;
+    nextLine();
+  }, true);
+
+  // ------------------------------------------------------------
+  // 14. Boot
+  // ------------------------------------------------------------
+  resetCast('gate');
+  el.placeTag.textContent = SCENES.gate.place;
+  updatePanel();
+  setLine(0);
+  el.hud.classList.remove('show');
+
+  // Preview shortcut: ?skip=1 jumps straight to the dialogue; ?skip=1&line=5
+  // jumps to a later line. Useful for screenshots and for embedding in slides.
+  // ?scene=archive|court|river jumps to the first line of a scene.
+  const params = new URLSearchParams(location.search);
+  state.detail = params.get('detail') !== '0';
+  state.voxel = params.get('voxel') !== '0';
+  const pxParam = parseInt(params.get('px') || '3', 10);
+  state.pixel = (pxParam === 0 || pxParam === 2 || pxParam === 3) ? pxParam : 3;
+  updatePixelBtn();
+  if (params.get('still') === '1'){
+    document.documentElement.classList.add('still');
+    state.sceneFade = 0;
+    state.fade = 0;
+  }
+  if (params.get('skip') === '1'){
+    skipIntro();
+    const n = parseInt(params.get('line') || '0', 10);
+    if (n > 0 && n < LINES.length) setLine(n);
+  }
+  const wantScene = params.get('scene');
+  if (wantScene){
+    const idx = LINES.findIndex(l => l.scene === wantScene);
+    if (idx >= 0){
+      if (state.mode === 'intro') skipIntro();
+      setLine(idx);
+    }
+  }
+  if (params.get('free') === '1'){
+    startFree();
+  }
+  if (params.get('end') === '1'){
+    state.mode = 'ending';
+    state.endT = 2;
+    state.fade = 1;
+    state.scene = 'river';
+    resetCast('river');
+    state.cam = {x:160, y:100, z:1.03};
+    state.camT = {x:160, y:100, z:1.03};
+    el.placeTag.textContent = SCENES.river.place;
+    el.hud.classList.remove('show');
+    el.title.classList.add('hide');
+    el.title.style.display = 'none';
+    el.endCard.style.transition = 'none';
+    showEndCard();
+  }
+
+  // Small debug hook for rehearsals and tests; harmless in normal viewing.
+  window.__scene = {state, cast, SCENES, SCENE_CAST, LINES, GO_POSITION, GO_LINES: 17, tick: (dt) => update(dt)};
+
+  fitCanvas();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

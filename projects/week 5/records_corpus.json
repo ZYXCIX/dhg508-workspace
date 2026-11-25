@@ -1,0 +1,3322 @@
+{
+  "source": "sources/raw/*.txt（二十四史，殆知阁古代文献）",
+  "source_path": "https://github.com/garychowcmu/daizhigev20",
+  "topic": "历代长城称谓不同：战国与秦称长城，汉称塞/障塞/亭障，北朝称长堑/塞围，隋称长城，金称界壕/壕堑，明称边墙/边垣/塞垣",
+  "criteria": "收录明确记载长城/边墙本体的句子：修筑、增建、损毁、战事、地理建置、关隘、方略议论、戍守作用等；排除比喻用法（倚之若长城）与同名地名（长城岭/山/岛、墙子岭、蒙墙口），以及城/宫/庙/围/狱等普通墙垣。",
+  "generated": "2026-11-18",
+  "count": 201,
+  "works": [
+    {
+      "id": "SJ",
+      "title": "史记",
+      "author": "司马迁",
+      "dynasty": "西汉",
+      "era": "秦汉",
+      "period": "qin",
+      "url": "https://github.com/garychowcmu/daizhigev20",
+      "license": "公有领域（二十四史原文）",
+      "n": 27
+    },
+    {
+      "id": "HS",
+      "title": "汉书",
+      "author": "班固",
+      "dynasty": "东汉",
+      "era": "汉",
+      "period": "han",
+      "url": "https://github.com/garychowcmu/daizhigev20",
+      "license": "公有领域（二十四史原文）",
+      "n": 32
+    },
+    {
+      "id": "HHS",
+      "title": "后汉书",
+      "author": "范晔",
+      "dynasty": "南朝宋",
+      "era": "汉",
+      "period": "han",
+      "url": "https://github.com/garychowcmu/daizhigev20",
+      "license": "公有领域（二十四史原文）",
+      "n": 21
+    },
+    {
+      "id": "WS",
+      "title": "魏书",
+      "author": "魏收",
+      "dynasty": "北齐",
+      "era": "北朝",
+      "period": "beichao",
+      "url": "https://github.com/garychowcmu/daizhigev20",
+      "license": "公有领域（二十四史原文）",
+      "n": 19
+    },
+    {
+      "id": "BQS",
+      "title": "北齐书",
+      "author": "李百药",
+      "dynasty": "唐",
+      "era": "北朝",
+      "period": "beichao",
+      "url": "https://github.com/garychowcmu/daizhigev20",
+      "license": "公有领域（二十四史原文）",
+      "n": 19
+    },
+    {
+      "id": "ZS",
+      "title": "周书",
+      "author": "令狐德棻",
+      "dynasty": "唐",
+      "era": "北朝",
+      "period": "beichao",
+      "url": "https://github.com/garychowcmu/daizhigev20",
+      "license": "公有领域（二十四史原文）",
+      "n": 14
+    },
+    {
+      "id": "SS",
+      "title": "隋书",
+      "author": "魏征",
+      "dynasty": "唐",
+      "era": "隋",
+      "period": "sui",
+      "url": "https://github.com/garychowcmu/daizhigev20",
+      "license": "公有领域（二十四史原文）",
+      "n": 50
+    },
+    {
+      "id": "JS",
+      "title": "金史",
+      "author": "脱脱",
+      "dynasty": "元",
+      "era": "金",
+      "period": "jin",
+      "url": "https://github.com/garychowcmu/daizhigev20",
+      "license": "公有领域（二十四史原文）",
+      "n": 19
+    }
+  ],
+  "records": [
+    {
+      "id": "SJ-001",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷五",
+      "section": "本纪",
+      "line": 453,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "魏筑长城，自郑滨洛以北，有上郡。"
+    },
+    {
+      "id": "SJ-002",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷六",
+      "section": "本纪",
+      "line": 530,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "又使蒙恬渡河取高阙、阳山、北假中，筑亭障以逐戎人。"
+    },
+    {
+      "id": "SJ-003",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷六",
+      "section": "本纪",
+      "line": 531,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "三十四年，適治狱吏不直者，筑长城及南越地。"
+    },
+    {
+      "id": "SJ-004",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷六",
+      "section": "本纪",
+      "line": 573,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "乃使蒙恬北筑长城而守藩篱，卻匈奴七百馀里，胡人不敢南下而牧马，士不敢弯弓而报怨。"
+    },
+    {
+      "id": "SJ-005",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷四十",
+      "section": "其他",
+      "line": 2486,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "若王之於弋诚好而不厌，则出宝弓，碆新缴，射噣鸟於东海，还盖长城以为防，朝射东莒，夕发浿丘，夜加即墨，顾据午道，则长城之东收而太山之北举矣。"
+    },
+    {
+      "id": "SJ-006",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷四十六",
+      "section": "其他",
+      "line": 2698,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "惠王请献观以和解，赵人归我长城。"
+    },
+    {
+      "id": "SJ-007",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷五十六",
+      "section": "其他",
+      "line": 3128,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "追至长城，定上谷十二县，右北平十六县，辽西、辽东二十九县，渔阳二十二县。"
+    },
+    {
+      "id": "SJ-008",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷六十九",
+      "section": "列传",
+      "line": 3606,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "又说魏襄王曰：“大王之地，南有鸿沟、陈、汝南、许、郾、昆阳、召陵、舞阳、新都、新郪，东有淮、颍、煮枣、无胥，西有长城之界，北有河外、卷、衍、酸枣，地方千里。"
+    },
+    {
+      "id": "SJ-009",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷六十九",
+      "section": "列传",
+      "line": 3637,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城",
+        "钜防"
+      ],
+      "text": "”燕王曰：“吾闻齐有清济、浊河可以为固，长城、钜防足以为塞，诚有之乎？"
+    },
+    {
+      "id": "SJ-010",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷六十九",
+      "section": "列传",
+      "line": 3637,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城",
+        "钜防"
+      ],
+      "text": "民力罢敝，虽有长城、钜防，恶足以为塞！"
+    },
+    {
+      "id": "SJ-011",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷七十",
+      "section": "列传",
+      "line": 3721,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "今大王不事秦，秦下甲云中、九原，驱赵而攻燕，则易水、长城非大王之有也。"
+    },
+    {
+      "id": "SJ-012",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷八十五",
+      "section": "列传",
+      "line": 4220,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "意有所出，则长城之南，易水以北，未有所定也。"
+    },
+    {
+      "id": "SJ-013",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷八十八",
+      "section": "列传",
+      "line": 4296,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "筑长城，因地形，用制险塞，起临洮，至辽东，延袤万馀里。"
+    },
+    {
+      "id": "SJ-014",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷八十八",
+      "section": "列传",
+      "line": 4310,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城",
+        "亭障"
+      ],
+      "text": "太史公曰：吾適北边，自直道归，行观蒙恬所为秦筑长城亭障，堑山堙谷，通直道，固轻百姓力矣。"
+    },
+    {
+      "id": "SJ-015",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷八十八",
+      "section": "列传",
+      "line": 4316,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "关隘",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "北有长城之役，南有五岭之戍，外内骚动，百姓罢敝，头会箕敛，以供军费，财匮力尽，民不聊生。"
+    },
+    {
+      "id": "SJ-016",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷九十三",
+      "section": "列传",
+      "line": 4456,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "燕王绾悉将其宫人家属骑数千居长城下，侯伺，幸上病愈，自入谢。"
+    },
+    {
+      "id": "SJ-017",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百八",
+      "section": "列传",
+      "line": 4941,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "於是单于入汉长城武州塞。"
+    },
+    {
+      "id": "SJ-018",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百十",
+      "section": "列传",
+      "line": 4984,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "於是秦有陇西、北地、上郡，筑长城以拒胡。"
+    },
+    {
+      "id": "SJ-019",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百十",
+      "section": "列传",
+      "line": 4984,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "筑长城，自代并阴山下，至高阙为塞。"
+    },
+    {
+      "id": "SJ-020",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百十",
+      "section": "列传",
+      "line": 4984,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "燕亦筑长城，自造阳至襄平。"
+    },
+    {
+      "id": "SJ-021",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百十",
+      "section": "列传",
+      "line": 4985,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "关隘",
+      "status": "auto",
+      "terms": [
+        "故塞"
+      ],
+      "text": "十馀年而蒙恬死，诸侯畔秦，中国扰乱，诸秦所徙適戍边者皆复去，於是匈奴得宽，复稍度河南与中国界於故塞。"
+    },
+    {
+      "id": "SJ-022",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百十",
+      "section": "列传",
+      "line": 5012,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "先帝制：长城以北，引弓之国，受命单于；长城以内，冠带之室，朕亦制之。"
+    },
+    {
+      "id": "SJ-023",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百十",
+      "section": "列传",
+      "line": 5020,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "匈奴自单于以下皆亲汉，往来长城下。"
+    },
+    {
+      "id": "SJ-024",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百一十一",
+      "section": "列传",
+      "line": 5079,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "故塞"
+      ],
+      "text": "居顷之，乃分徙降者边五郡故塞外，而皆在河南，因其故俗，为属国。"
+    },
+    {
+      "id": "SJ-025",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百一十五",
+      "section": "列传",
+      "line": 5198,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "故塞"
+      ],
+      "text": "汉兴，为其远难守，复修辽东故塞，至浿水为界，属燕。"
+    },
+    {
+      "id": "SJ-026",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百一十八",
+      "section": "列传",
+      "line": 5339,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "遣蒙恬筑长城，东西数千里，暴兵露师常数十万，死者不可胜数，僵尸千里，流血顷亩，百姓力竭，欲为乱者十家而五。"
+    },
+    {
+      "id": "SJ-027",
+      "work_id": "SJ",
+      "work": "史记",
+      "volume": "卷一百二十三",
+      "section": "列传",
+      "line": 5510,
+      "dynasty": "秦汉",
+      "period": "qin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "匈奴右方居盐泽以东，至陇西长城，南接羌，鬲汉道焉。"
+    },
+    {
+      "id": "HS-001",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷六",
+      "section": "本纪",
+      "line": 649,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "”行自云阳，北历上郡、西河、五原，出长城，北登单于台，至朔方，临北河。"
+    },
+    {
+      "id": "HS-002",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷二十七下",
+      "section": "其他",
+      "line": 2868,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "遂自贤圣，燔《诗》、《书》，坑儒士；奢淫暴虐，务欲广地；南戍五岭，北筑长城，以备胡、越；堑山填谷，西起临洮，东至辽东，径数千里。"
+    },
+    {
+      "id": "HS-003",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷二十八上",
+      "section": "志",
+      "line": 3090,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "有长城，号曰方城。"
+    },
+    {
+      "id": "HS-004",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷二十八下",
+      "section": "志",
+      "line": 3293,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "自日南障塞、徐闻、合浦船行可五月，有都元国，又船行可四月，有邑卢没国；又船行可二十余日，有谌离国；步行可十余日，有夫甘都卢国。"
+    },
+    {
+      "id": "HS-005",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷三十一",
+      "section": "列传",
+      "line": 4028,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "乃使蒙恬北筑长城而守籓篱，却匈奴七百余里，胡人不敢南下而牧马，士不敢弯弓而报怨。"
+    },
+    {
+      "id": "HS-006",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷三十二",
+      "section": "列传",
+      "line": 4031,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "关隘",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "至诸县，说其豪桀曰：“秦为乱政虐刑，残灭天下，北为长城之役，南有五领之戍，外内骚动，百姓罢敝，头会箕敛，以供军费，财匮力尽，重以苛法，使天下父子不相聊。"
+    },
+    {
+      "id": "HS-007",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷三十四",
+      "section": "列传",
+      "line": 4037,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "绾悉将其宫人家属，骑数千，居长城下侯伺，幸上病愈，自入谢。"
+    },
+    {
+      "id": "HS-008",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷四十",
+      "section": "列传",
+      "line": 4055,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "追至长城，定上谷十二县、右北平十六县、辽东二十九县、渔阳二十二县。"
+    },
+    {
+      "id": "HS-009",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷四十五",
+      "section": "列传",
+      "line": 4070,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "遣蒙恬筑长城，东西数千里。"
+    },
+    {
+      "id": "HS-010",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷五十一",
+      "section": "列传",
+      "line": 4092,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "昔者，秦政力并万国，富有天下，破六国以为郡县，筑长城以为关塞。"
+    },
+    {
+      "id": "HS-011",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷五十五",
+      "section": "列传",
+      "line": 4108,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "故塞"
+      ],
+      "text": "”乃分处降者干边五郡故塞外，而皆在河南，因其故俗为属国。"
+    },
+    {
+      "id": "HS-012",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷六十",
+      "section": "列传",
+      "line": 4132,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "损毁",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "其春，丞相方进薨，业上书言：“方进本与长深结厚，更相称荐，长陷大恶，独得不坐，苟欲障塞前过，不为陛下广持平例，又无恐惧之心，反因时信其邪辟，报睚眦怨。"
+    },
+    {
+      "id": "HS-013",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷六十一",
+      "section": "列传",
+      "line": 4136,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "酒泉列亭障至玉门矣。"
+    },
+    {
+      "id": "HS-014",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷六十三",
+      "section": "列传",
+      "line": 4144,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "秦始皇即位三十九年，内平六国，外攘四夷，死人如乱麻，暴骨长城之下，头卢相属于道，不一日而无兵。"
+    },
+    {
+      "id": "HS-015",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷六十四下",
+      "section": "列传",
+      "line": 4152,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "然地南不过闽越，北不过太原，而天下溃畔，祸卒在于二世之末，《长城之歌》至今未绝。"
+    },
+    {
+      "id": "HS-016",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷六十四下",
+      "section": "列传",
+      "line": 4152,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "当此之时，寇贼并起，军旅数发，父战死于前，子斗伤于后，女子乘亭障，孤兒号于道，老母寡妇饮泣巷哭，遥设虚祭，想魂乎万里之外。"
+    },
+    {
+      "id": "HS-017",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四上",
+      "section": "列传",
+      "line": 4276,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "于是秦有陇西、北地、上郡，筑长城以距胡。"
+    },
+    {
+      "id": "HS-018",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四上",
+      "section": "列传",
+      "line": 4276,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "燕亦筑长城，自造阳至襄平，置上谷、渔阳、右北平、辽西、辽东郡以距胡。"
+    },
+    {
+      "id": "HS-019",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四上",
+      "section": "列传",
+      "line": 4276,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "故塞"
+      ],
+      "text": "十有余年而蒙恬死，诸侯畔秦，中国扰乱，诸秦所徙適边者皆复去，于是匈奴得宽，复稍度河南与中国界于故塞。"
+    },
+    {
+      "id": "HS-020",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四上",
+      "section": "列传",
+      "line": 4276,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "先帝制，长城以北引弓之国受令单于，长城以内冠带之室朕亦制之，使万民耕织，射猎衣食，父子毋离，臣主相安，俱无暴虐。"
+    },
+    {
+      "id": "HS-021",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四上",
+      "section": "列传",
+      "line": 4276,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "匈奴自单于以下皆亲汉，往来长城下。"
+    },
+    {
+      "id": "HS-022",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四上",
+      "section": "列传",
+      "line": 4276,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "其秋，匈奴大人云中、定襄、五原、朔方，杀略数千人，败数二千石而去，行坏光禄所筑亭障。"
+    },
+    {
+      "id": "HS-023",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四上",
+      "section": "列传",
+      "line": 4276,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "其明年，匈奴三千余骑入五原，略杀数千人，后数万骑南旁塞猎，行攻塞外亭障，略取吏民去。"
+    },
+    {
+      "id": "HS-024",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四下",
+      "section": "列传",
+      "line": 4280,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "臣恐议者不深虑其终始，欲以一切省徭戍，十年之外，百岁之内，卒有它变，障塞破坏，亭隧灭绝，当更发屯缮治，累世之功不可卒复，九也。"
+    },
+    {
+      "id": "HS-025",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四下",
+      "section": "列传",
+      "line": 4280,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "中国四方皆有关梁障塞，非独以备塞外也，亦以防中国奸邪放纵，出为寇害，故明法度以专众心也。"
+    },
+    {
+      "id": "HS-026",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四下",
+      "section": "列传",
+      "line": 4280,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "”单于曰：“孝宣、孝元皇帝哀怜父呼韩邪单于，从长城以北匈奴有之。"
+    },
+    {
+      "id": "HS-027",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四下",
+      "section": "列传",
+      "line": 4280,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "以秦始皇之强，蒙恬之威，带甲四十余万，然不敢窥西河，乃筑长城以界之。"
+    },
+    {
+      "id": "HS-028",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四下",
+      "section": "列传",
+      "line": 4280,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "”单于曰：“孝宣、孝元皇帝哀怜，为作约束，自长城以南天子有之，长城以北单于有之。"
+    },
+    {
+      "id": "HS-029",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十四下",
+      "section": "列传",
+      "line": 4280,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "夫赋敛行赂不足以当三军之费，城郭之固无以异于贞士之约，而使边城守境之民父兄缓带，稚子咽哺，胡马不窥于长城，而羽檄不行于中国，不亦便于天下乎！"
+    },
+    {
+      "id": "HS-030",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十五",
+      "section": "列传",
+      "line": 4284,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "故塞"
+      ],
+      "text": "汉兴，为远难守，复修辽东故塞，至浿水为界，属燕。"
+    },
+    {
+      "id": "HS-031",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十六上",
+      "section": "列传",
+      "line": 4288,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "及秦始皇攘却戎狄，筑长城，界中国，然西不过临洮。"
+    },
+    {
+      "id": "HS-032",
+      "work_id": "HS",
+      "work": "汉书",
+      "volume": "卷九十六上",
+      "section": "列传",
+      "line": 4288,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "于是汉列亭障至玉门矣。"
+    },
+    {
+      "id": "HHS-001",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷三",
+      "section": "本纪",
+      "line": 836,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "” 戊辰，进幸中山，遣使者祠北岳，出长城。"
+    },
+    {
+      "id": "HHS-002",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷六",
+      "section": "本纪",
+      "line": 1428,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "严□障塞，缮设屯备，立秋之后，简习戎马。"
+    },
+    {
+      "id": "HHS-003",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷二十",
+      "section": "列传",
+      "line": 3284,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "诏霸将□刑徒六千余人，与杜茂治飞狐道，堆石布土，筑起亭障，自代至平城三百余里。"
+    },
+    {
+      "id": "HHS-004",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷二十",
+      "section": "列传",
+      "line": 3306,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "朝廷以为忧，益增缘边兵，郡有数千人，又遣诸将分屯障塞。"
+    },
+    {
+      "id": "HHS-005",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷二十二",
+      "section": "列传",
+      "line": 3402,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "又代骠骑大将军杜茂缮治障塞，自西河至渭桥，河上至安邑，太原至井陉，中山至邺，皆筑保壁，起烽燧，十里一候。"
+    },
+    {
+      "id": "HHS-006",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷二十四",
+      "section": "列传",
+      "line": 3542,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "明年秋，援乃将三千骑出高柳，行鴈门、代郡、上谷障塞。"
+    },
+    {
+      "id": "HHS-007",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷四十七",
+      "section": "列传",
+      "line": 5360,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "勇上议曰：“昔孝武皇帝患匈奴强盛，兼总百蛮，以逼障塞。"
+    },
+    {
+      "id": "HHS-008",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷四十八",
+      "section": "列传",
+      "line": 5395,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "终复上书曰：“秦筑长城，功役繁兴，胡亥不革，卒亡四海。"
+    },
+    {
+      "id": "HHS-009",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷四十八",
+      "section": "列传",
+      "line": 5428,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "“鲜卑隔在漠北，犬羊为髃，无君长之帅，庐落之居，而天性贪暴，不拘信义，故数犯障塞，且无宁岁。"
+    },
+    {
+      "id": "HHS-010",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷五十一",
+      "section": "列传",
+      "line": 5647,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "则善吏知奉公之佑，恶者觉营私之祸，胡马可不窥长城，塞下无候望之患矣。"
+    },
+    {
+      "id": "HHS-011",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷六十五",
+      "section": "列传",
+      "line": 6802,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "奂不听，遂进屯长城，收集兵士，遣将王韂招诱东羌，因据龟兹，使南匈奴不得交通东羌。"
+    },
+    {
+      "id": "HHS-012",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷八十六",
+      "section": "列传",
+      "line": 8754,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "率厉兵马，修障塞，降集髃夷，甚得其和。"
+    },
+    {
+      "id": "HHS-013",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷八十七",
+      "section": "列传",
+      "line": 8814,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "秦既兼天下，使蒙恬将兵略地，西逐诸戎，北却觽狄，筑长城以界之，觽羌不复南度。"
+    },
+    {
+      "id": "HHS-014",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷八十七",
+      "section": "列传",
+      "line": 8815,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城",
+        "障塞"
+      ],
+      "text": "于是障塞亭燧出长城外数千里。"
+    },
+    {
+      "id": "HHS-015",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷八十九",
+      "section": "列传",
+      "line": 9006,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "弱女乘于亭障，孤儿号于道路。"
+    },
+    {
+      "id": "HHS-016",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷八十九",
+      "section": "列传",
+      "line": 9037,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "先是朔方以西障塞多不修复，鲜卑因此数寇南部，杀渐将王。"
+    },
+    {
+      "id": "HHS-017",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷八十九",
+      "section": "列传",
+      "line": 9037,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "单于忧恐，上言求复障塞，顺帝从之。"
+    },
+    {
+      "id": "HHS-018",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷九十",
+      "section": "列传",
+      "line": 9112,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城",
+        "塞垣"
+      ],
+      "text": "天设山河，秦筑长城，汉起塞垣，所以别内外，异殊俗也。"
+    },
+    {
+      "id": "HHS-019",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷九十",
+      "section": "列传",
+      "line": 9113,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "夫恤民救急，虽成郡列县，尚犹□之，况障塞之外，未尝为民居者乎！"
+    },
+    {
+      "id": "HHS-020",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷九十",
+      "section": "列传",
+      "line": 10191,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "及秦兼诸侯，置三十六郡，其所杀伤，三分居二；犹以余力，行参夷之刑，收太半之赋，北筑长城四十余万，南戍五岭五十余万，阿房、骊山七十余万，十余年闲，百姓死没，相踵于路。"
+    },
+    {
+      "id": "HHS-021",
+      "work_id": "HHS",
+      "work": "后汉书",
+      "volume": "卷九十",
+      "section": "列传",
+      "line": 10199,
+      "dynasty": "汉",
+      "period": "han",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "**卷**有长城，经阳武到密。"
+    },
+    {
+      "id": "WS-001",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷一",
+      "section": "本纪",
+      "line": 169,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "自杏城以北八十里，迄长城原，夹道立碣，与晋分界。"
+    },
+    {
+      "id": "WS-002",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷二",
+      "section": "本纪",
+      "line": 304,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "以所获高车众起鹿苑，南因台阴，北距长城，东包白登，属之西山，广轮数十里。"
+    },
+    {
+      "id": "WS-003",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷三",
+      "section": "本纪",
+      "line": 348,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "十有二月丁巳，车驾北巡，至长城而还。"
+    },
+    {
+      "id": "WS-004",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷三",
+      "section": "本纪",
+      "line": 381,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "二月戊辰，筑长城于长川之南，起自赤城，西至五原，延袤二千余里，备置戍卫。"
+    },
+    {
+      "id": "WS-005",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷四上",
+      "section": "本纪",
+      "line": 465,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "塞围"
+      ],
+      "text": "丙戌，发司、幽、定、冀四州十万人筑畿上塞围，起上谷，西至于河，广袤皆千里。"
+    },
+    {
+      "id": "WS-006",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷二十二",
+      "section": "列传",
+      "line": 1862,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "征和龙，贼自西门出，将犯外围，陈击退之，追斩至长城下。"
+    },
+    {
+      "id": "WS-007",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷十五",
+      "section": "列传",
+      "line": 2951,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "白曜遂筑长城，围三重，更造攻具，日夜攻击。"
+    },
+    {
+      "id": "WS-008",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷十六",
+      "section": "列传",
+      "line": 3709,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "昔周命南仲，城彼朔方；赵灵、秦始，长城是筑；汉之孝武，踵其前事。"
+    },
+    {
+      "id": "WS-009",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷十六",
+      "section": "列传",
+      "line": 3709,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "《易》称天险不可升，地险山川丘陵，王公设险以守其国，长城之谓欤？"
+    },
+    {
+      "id": "WS-010",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷十六",
+      "section": "列传",
+      "line": 3709,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "今宜依故于六镇之北筑长城，以御北虏。"
+    },
+    {
+      "id": "WS-011",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷十六",
+      "section": "列传",
+      "line": 3710,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "狄若来拒，与之决战，若其不来，然后散分其地，以筑长城。"
+    },
+    {
+      "id": "WS-012",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷十六",
+      "section": "列传",
+      "line": 3711,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "计筑长城，其利有五：罢游防之苦，其利一也；北部放牧，无抄掠之患，其利二也；登城观敌，以逸待劳，其利三也；省境防之虞，息无时之备，其利四也；岁常游运，永得不匮，其利五也。"
+    },
+    {
+      "id": "WS-013",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷十七",
+      "section": "列传",
+      "line": 4663,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "愚见如允，乞遣大使往凉州、敦煌及于西海，躬行山谷要害之所，亲阅亭障远近之宜，商量士马，校练粮仗，部分见定，处置得所。"
+    },
+    {
+      "id": "WS-014",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷十八",
+      "section": "列传",
+      "line": 5022,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "天光令贺拔岳率千骑先驱，至岐州界长城西，与丑奴行台尉迟菩萨相遇，遂破擒之，获骑士三千，步卒万余。"
+    },
+    {
+      "id": "WS-015",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷一百二",
+      "section": "列传",
+      "line": 6532,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "因驱至平城，即以高车众起鹿苑，南因台阴，北距长城，东包白登，属之西山。"
+    },
+    {
+      "id": "WS-016",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷一百二",
+      "section": "列传",
+      "line": 7148,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "塞垣"
+      ],
+      "text": "占曰“内宫几室，主命将，易塞垣，有土功之事，其地又齐、卫也”。"
+    },
+    {
+      "id": "WS-017",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷一百二",
+      "section": "列传",
+      "line": 7148,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "八年春，筑长城，距五原二千余里，置守卒，以备蠕蠕。"
+    },
+    {
+      "id": "WS-018",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷一百二",
+      "section": "列传",
+      "line": 7231,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "塞垣"
+      ],
+      "text": "天象若曰：将有髦头之兵，凭陵塞垣，与大司马合战。"
+    },
+    {
+      "id": "WS-019",
+      "work_id": "WS",
+      "work": "魏书",
+      "volume": "卷一百六上",
+      "section": "志",
+      "line": 7902,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "武强　　索卢　　中水有长城、三总山。"
+    },
+    {
+      "id": "BQS-001",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷二",
+      "section": "本纪",
+      "line": 108,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "进军长城，龙门都督薛崇礼降。"
+    },
+    {
+      "id": "BQS-002",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷四",
+      "section": "本纪",
+      "line": 231,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "关隘",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "冬十月乙未，至黄栌岭，仍起长城，北至社干戍四百余里，立三十六戍。"
+    },
+    {
+      "id": "BQS-003",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷四",
+      "section": "本纪",
+      "line": 233,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长堑"
+      ],
+      "text": "冬十月丁酉，帝至平州，遂从西道趣长堑。"
+    },
+    {
+      "id": "BQS-004",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷四",
+      "section": "本纪",
+      "line": 235,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "十二月庚申，帝北巡至达速岭，览山川险要，将起长城。"
+    },
+    {
+      "id": "BQS-005",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷四",
+      "section": "本纪",
+      "line": 237,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "是年，发夫一百八十万人筑长城，自幽州北夏口至恒州九百余里。"
+    },
+    {
+      "id": "BQS-006",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷四",
+      "section": "本纪",
+      "line": 243,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "先是，自西河总秦戍筑长城东至于海，前后所筑东西凡三千余里，率十里一戍，其要害置州镇，凡二十五所。"
+    },
+    {
+      "id": "BQS-007",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷四",
+      "section": "本纪",
+      "line": 245,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "是年，于长城内筑重城，自库洛拔而东至于坞纥戍，凡四百余里。"
+    },
+    {
+      "id": "BQS-008",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷六",
+      "section": "本纪",
+      "line": 291,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "是月，帝亲戎北讨库莫奚，出长城，虏奔遁，分兵致讨，大获牛马，括总入晋阳宫。"
+    },
+    {
+      "id": "BQS-009",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷七",
+      "section": "本纪",
+      "line": 317,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "突厥寇幽州，入长城，虏掠而还。"
+    },
+    {
+      "id": "BQS-010",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷十三",
+      "section": "列传",
+      "line": 568,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "六年，诏睿领山东兵数万监筑长城。"
+    },
+    {
+      "id": "BQS-011",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷十三",
+      "section": "列传",
+      "line": 570,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "八年，征睿赴邺，仍除北朔州刺史，都督北燕、北蔚、北恒三州，及库推以西黄河以东长城诸镇诸军事。"
+    },
+    {
+      "id": "BQS-012",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷十七",
+      "section": "列传",
+      "line": 760,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "河清二年四月，光率步骑二万筑勋掌城于轵关西，仍筑长城二百里，置十三戍。"
+    },
+    {
+      "id": "BQS-013",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷二十二",
+      "section": "列传",
+      "line": 1176,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "」天保末，以职出为筑长城子使。"
+    },
+    {
+      "id": "BQS-014",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷二十二",
+      "section": "列传",
+      "line": 1176,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "」既至役所，作《筑长城赋》，其略曰：「板则紫柏，杵则木瓜，何斯材而斯用也？"
+    },
+    {
+      "id": "BQS-015",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷二十五",
+      "section": "列传",
+      "line": 1353,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "授仪同三司，监筑长城大使，领步骑数千镇防北境。"
+    },
+    {
+      "id": "BQS-016",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷二十五",
+      "section": "列传",
+      "line": 1377,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长堑"
+      ],
+      "text": "皇建中，诏于洛州西界掘长堑三百里，置城戍以防间谍。"
+    },
+    {
+      "id": "BQS-017",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷四十一",
+      "section": "列传",
+      "line": 2377,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "时初筑长城，镇戍未立，突厥强盛，虑或侵边，仍诏景安与诸军缘塞以备守。"
+    },
+    {
+      "id": "BQS-018",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷四十二",
+      "section": "列传",
+      "line": 2471,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "显祖亲御六军，北攘突厥，仍诏斐监筑长城。"
+    },
+    {
+      "id": "BQS-019",
+      "work_id": "BQS",
+      "work": "北齐书",
+      "volume": "卷五十",
+      "section": "列传",
+      "line": 3326,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "显祖知其轻薄，不令王与小人相亲善，责其戏狎过度，徙长城。"
+    },
+    {
+      "id": "ZS-001",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷二",
+      "section": "本纪",
+      "line": 219,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "下安阳，至原州，历北长城，大狩。"
+    },
+    {
+      "id": "ZS-002",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷五",
+      "section": "本纪",
+      "line": 527,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "四年春正月庚申，杨忠破齐长城，至晋阳而还。"
+    },
+    {
+      "id": "ZS-003",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷七",
+      "section": "本纪",
+      "line": 996,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "发山东诸州民，修长城。"
+    },
+    {
+      "id": "ZS-004",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷十",
+      "section": "列传",
+      "line": 1132,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "故塞"
+      ],
+      "text": "及悦败，北走出故塞，导率骑追之，至牵屯山及悦，斩之，传首京师。"
+    },
+    {
+      "id": "ZS-005",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷十一",
+      "section": "列传",
+      "line": 1202,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "破齐长城，至并州而还。"
+    },
+    {
+      "id": "ZS-006",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷十九",
+      "section": "列传",
+      "line": 1760,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "」又令突厥使者驰至而告曰：「可汗更入并州，留兵马十余万在长城下，故遣问公，若有稽胡不服，欲来共公破之。"
+    },
+    {
+      "id": "ZS-007",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷二十五",
+      "section": "列传",
+      "line": 2156,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "天光钦远才望，特相引接，除伏波将军、长城郡守、原州大中正。"
+    },
+    {
+      "id": "ZS-008",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷二十八",
+      "section": "列传",
+      "line": 2412,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "三年，从柱国杨忠引突厥破齐长城，至并州而还，以敦为殿。"
+    },
+    {
+      "id": "ZS-009",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷二十九",
+      "section": "列传",
+      "line": 2558,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "宪复遣雄与柱国宇文盛于齐长城已西，连营防御。"
+    },
+    {
+      "id": "ZS-010",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷二十九",
+      "section": "列传",
+      "line": 2558,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长堑"
+      ],
+      "text": "营外先有长堑，大将军韩欢与孝先交战不利，雄身负排，率所部二十余人，据堑力战，孝先等乃止。"
+    },
+    {
+      "id": "ZS-011",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷三十",
+      "section": "列传",
+      "line": 2646,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "诏翼巡长城，立亭鄣。"
+    },
+    {
+      "id": "ZS-012",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷三十",
+      "section": "列传",
+      "line": 2660,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "征江陵功，封一子长城县侯，邑千户。"
+    },
+    {
+      "id": "ZS-013",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷三十一",
+      "section": "列传",
+      "line": 2690,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长堑"
+      ],
+      "text": "孝宽复掘长堑，要其地道，仍饬战士屯堑。"
+    },
+    {
+      "id": "ZS-014",
+      "work_id": "ZS",
+      "work": "周书",
+      "volume": "卷三十六",
+      "section": "列传",
+      "line": 3208,
+      "dynasty": "北朝",
+      "period": "beichao",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "父虬，早以名德着闻，仕历瓜州司马、炖煌郡守、郢州刺史，封长城县子。"
+    },
+    {
+      "id": "SS-001",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷一",
+      "section": "本纪",
+      "line": 118,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "是月，发稽胡修筑长城，二旬而罢。"
+    },
+    {
+      "id": "SS-002",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷一",
+      "section": "本纪",
+      "line": 119,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "己未，高宝宁寇平州，突厥入长城。"
+    },
+    {
+      "id": "SS-003",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷一",
+      "section": "本纪",
+      "line": 123,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "丁亥，发丁男十一万修筑长城，二旬而罢。"
+    },
+    {
+      "id": "SS-004",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷一",
+      "section": "本纪",
+      "line": 124,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "是月，发丁男十万余修筑长城，二旬而罢。"
+    },
+    {
+      "id": "SS-005",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷三",
+      "section": "本纪",
+      "line": 171,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "发丁男百余万筑长城，西距榆林，东至紫河，一旬而罢，死者十五六。"
+    },
+    {
+      "id": "SS-006",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷三",
+      "section": "本纪",
+      "line": 172,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "乙丑，车驾幸五原，因出塞巡长城。"
+    },
+    {
+      "id": "SS-007",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷三",
+      "section": "本纪",
+      "line": 172,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "秋七月辛巳，发丁男二十余万筑长城，自榆谷而东。"
+    },
+    {
+      "id": "SS-008",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷三",
+      "section": "本纪",
+      "line": 172,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "辛巳，诏免长城役者一年租赋。"
+    },
+    {
+      "id": "SS-009",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2267,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "”其后，筑长城，讨吐谷浑及高丽，兵戎岁驾，略无宁息。"
+    },
+    {
+      "id": "SS-010",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2379,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "先是大发卒筑长城四百余里，劳役之应也。"
+    },
+    {
+      "id": "SS-011",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2381,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "损毁",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "突厥二十万众毁长城，寇恆州。"
+    },
+    {
+      "id": "SS-012",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2384,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "时发卒百余万筑长城，帝亲巡塞表，百姓失业，道殣相望。"
+    },
+    {
+      "id": "SS-013",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2418,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "帝不悟，遂起长城之役。"
+    },
+    {
+      "id": "SS-014",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2421,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "齐河清元年九月，沧州及长城之下，地多生毛，或白或黑，长四五寸，近白祥也。"
+    },
+    {
+      "id": "SS-015",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2421,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "时北筑长城，内兴三台，人苦劳役。"
+    },
+    {
+      "id": "SS-016",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2486,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "’今外筑长城，内修三台，故致灾也。"
+    },
+    {
+      "id": "SS-017",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2518,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "仁寿中，仁寿宫及长城之下，数闻鬼哭。"
+    },
+    {
+      "id": "SS-018",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2528,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "其后建东都，筑长城，开沟洫。"
+    },
+    {
+      "id": "SS-019",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2604,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "”是时，帝每岁巡幸，北事长城，西通且末，国内虚耗，天戒若曰，除厩马，无事巡幸。"
+    },
+    {
+      "id": "SS-020",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2608,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "关隘",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "秦氏起自西戎，力正天下，驱之以刑罚，弃之以仁恩，以太半之收，长城绝于地脉，以头会之敛，屯戍穷于岭外。"
+    },
+    {
+      "id": "SS-021",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2609,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "长城御河，不计于人力，运驴武马，指期于百姓，天下死于役而家伤于财。"
+    },
+    {
+      "id": "SS-022",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2614,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "损毁",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "北兴长城之役，南有金陵之战，其后南征诸将，频岁陷没，士马死者以数十万计。"
+    },
+    {
+      "id": "SS-023",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2614,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "孝昭皇建中，平州刺史嵇晔建议，开幽州督亢旧陂，长城左右营屯，岁收稻粟数十万石，北境得以周赡。"
+    },
+    {
+      "id": "SS-024",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2624,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "帝乃令朔州总管赵仲卿，于长城以北大兴屯田，以实塞下。"
+    },
+    {
+      "id": "SS-025",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷十五",
+      "section": "志",
+      "line": 2636,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "又兴众百万，北筑长城，西距榆林，东至紫河，绵亘千余里，死者太半。"
+    },
+    {
+      "id": "SS-026",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷七",
+      "section": "志",
+      "line": 3066,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "有长城、滹沱水、泒水、唐山。"
+    },
+    {
+      "id": "SS-027",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷七",
+      "section": "志",
+      "line": 3144,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "长城平陈废，仁寿二年复。"
+    },
+    {
+      "id": "SS-028",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷三十七",
+      "section": "列传",
+      "line": 5863,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "恆弟荣，官至合州刺史、长城县公。"
+    },
+    {
+      "id": "SS-029",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十一",
+      "section": "列传",
+      "line": 5997,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "帝时侈靡，声色滋甚，又起长城之役。"
+    },
+    {
+      "id": "SS-030",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十一",
+      "section": "列传",
+      "line": 6007,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "及长城之役，威谏止之。"
+    },
+    {
+      "id": "SS-031",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十三",
+      "section": "列传",
+      "line": 6047,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "帝复大怒，下书令子崇巡行长城。"
+    },
+    {
+      "id": "SS-032",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十五",
+      "section": "列传",
+      "line": 6158,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "岁馀，发南汾州胡千馀人北筑长城，在途皆亡。"
+    },
+    {
+      "id": "SS-033",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十五",
+      "section": "列传",
+      "line": 6158,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "月馀皆至，并赴长城，上下书劳勉之。"
+    },
+    {
+      "id": "SS-034",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十五",
+      "section": "列传",
+      "line": 6269,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "高祖新立，由是大惧，修筑长城，发兵屯北境，命阴寿镇幽州，虞庆则镇并州，屯兵数万人以为之备。"
+    },
+    {
+      "id": "SS-035",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十五",
+      "section": "列传",
+      "line": 6276,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "雍闾大惧，复共达头同盟，合力掩袭染干，大战于长城下。"
+    },
+    {
+      "id": "SS-036",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十五",
+      "section": "列传",
+      "line": 6276,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "晟又奏：“染干部落归者既众，虽在长城之内，犹被雍闾抄略，往来辛苦，不得宁居。"
+    },
+    {
+      "id": "SS-037",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十五",
+      "section": "列传",
+      "line": 6283,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "塞垣"
+      ],
+      "text": "倾巢尽落，屈膝稽颡，塞垣绝鸣镝之旅，渭桥有单于之拜。"
+    },
+    {
+      "id": "SS-038",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷四十五",
+      "section": "列传",
+      "line": 6331,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "田仁恭，字长贵，平凉长城人也。"
+    },
+    {
+      "id": "SS-039",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷五十六",
+      "section": "列传",
+      "line": 6379,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "”又言：“长城之役，幸非急务。"
+    },
+    {
+      "id": "SS-040",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷三十七",
+      "section": "列传",
+      "line": 6410,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "匈河瀚海，龙荒狼望，种落陆梁，时犯亭障。"
+    },
+    {
+      "id": "SS-041",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷六十",
+      "section": "列传",
+      "line": 6486,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "令发丁三万，于朔方、灵武筑长城，东至黄河，西拒绥州，南至勃出岭，绵亘七百里。"
+    },
+    {
+      "id": "SS-042",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷六十二",
+      "section": "列传",
+      "line": 6530,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "韶尝奉使检行长城，其后王穿池起三山，韶既还，自锁而谏，王谢而罢之。"
+    },
+    {
+      "id": "SS-043",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷六十三",
+      "section": "列传",
+      "line": 6584,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "会起长城之役，诏玄监督之。"
+    },
+    {
+      "id": "SS-044",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷六十八",
+      "section": "列传",
+      "line": 6731,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "及长城之役，诏恺规度之。"
+    },
+    {
+      "id": "SS-045",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷六十八",
+      "section": "列传",
+      "line": 6743,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "长城之役，毗总其事。"
+    },
+    {
+      "id": "SS-046",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷七十六",
+      "section": "列传",
+      "line": 6976,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "其《与越公书》、《建东都诏》、《冬至受朝诗》及《拟饮马长城窟》，并存雅体，归于典制。"
+    },
+    {
+      "id": "SS-047",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷八十",
+      "section": "列传",
+      "line": 7139,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "夫人总兵与长城侯陈霸先会于灨石。"
+    },
+    {
+      "id": "SS-048",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷八十四",
+      "section": "列传",
+      "line": 7289,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "上敕缘边修保鄣，峻长城，以备之，仍命重将出镇幽、并。"
+    },
+    {
+      "id": "SS-049",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷八十四",
+      "section": "列传",
+      "line": 7297,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "或南入长城，或住白道，人民羊马，遍满山谷。"
+    },
+    {
+      "id": "SS-050",
+      "work_id": "SS",
+      "work": "隋书",
+      "volume": "卷八十四",
+      "section": "列传",
+      "line": 7320,
+      "dynasty": "隋",
+      "period": "sui",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "塞垣"
+      ],
+      "text": "智谋之士，议和亲于庙堂之上，折冲之臣，论奋击于塞垣之下。"
+    },
+    {
+      "id": "JS-001",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷二",
+      "section": "本纪",
+      "line": 226,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "曷懒甸长城，高丽增筑三尺。"
+    },
+    {
+      "id": "JS-002",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷二十四",
+      "section": "志",
+      "line": 2042,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "界壕"
+      ],
+      "text": "金之壤地封疆，东极吉里迷兀的改诸野人之境，北自蒲与路之北三千余里，火鲁火疃谋克地为边，右旋入泰州婆卢火所浚界壕而西，经临潢、金山，跨庆、桓、抚、昌、净州之北，出天山外，包东胜，接西夏，逾黄河，复西历葭州及米脂寨，出临洮府，会州、积石之外，与生羌地相错。"
+    },
+    {
+      "id": "JS-003",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷二十四",
+      "section": "志",
+      "line": 2159,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "壕堑"
+      ],
+      "text": "评事移剌每言：“东北及临潢所置，土脊樵绝，当令所徙之民姑逐水草以居，分遣丁壮营毕，开壕堑以备边。"
+    },
+    {
+      "id": "JS-004",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷二十四",
+      "section": "志",
+      "line": 2159,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "壕堑"
+      ],
+      "text": "四月，遣吏部郎中奚胡失海经画壕堑，旋为沙雪堙塞，不足为御。"
+    },
+    {
+      "id": "JS-005",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷二十五",
+      "section": "志",
+      "line": 2378,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "界壕"
+      ],
+      "text": "大定二十八年命规措界壕于唐、邓间。"
+    },
+    {
+      "id": "JS-006",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷四十七",
+      "section": "志",
+      "line": 4108,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "上曰：“工部尚书张九思执强不通，向遣刷官田，凡犯秦、汉以来名称，如长城、燕子城之类者，皆以为官田。"
+    },
+    {
+      "id": "JS-007",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷五十五",
+      "section": "志",
+      "line": 4527,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "关隘",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "掌兵籍、军器、城隍、镇戍、厩牧、铺驿、车辂、仪杖、郡邑图志、险阻、障塞　、远方归化之事。"
+    },
+    {
+      "id": "JS-008",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷五十八",
+      "section": "志",
+      "line": 4901,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "亭障"
+      ],
+      "text": "且沿河亭障各驻乡兵，彼皆白徒，皆不可用，不若以此军代之，以省其出。"
+    },
+    {
+      "id": "JS-009",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷六十",
+      "section": "表",
+      "line": 4936,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "战事",
+      "status": "auto",
+      "terms": [
+        "故塞"
+      ],
+      "text": "宋之失计有三，撤三关故塞不能固燕山塞，汴京城下之盟竭公私之帑以约质，立染楚而不力战而江左称臣。"
+    },
+    {
+      "id": "JS-010",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷八十六",
+      "section": "列传",
+      "line": 6412,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "古筑长城备北，徒耗民力，无益于事。"
+    },
+    {
+      "id": "JS-011",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷八十八",
+      "section": "列传",
+      "line": 6499,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "壕堑"
+      ],
+      "text": "参知政事宗叙请置沿边壕堑，良弼曰：“敌国果来伐，此岂可御哉？"
+    },
+    {
+      "id": "JS-012",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷八十九",
+      "section": "列传",
+      "line": 6570,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "损毁",
+      "status": "auto",
+      "terms": [
+        "障塞"
+      ],
+      "text": "今障塞决河，复故道为一，再决而南则南京忧，再决而北则山东、河北皆可忧。"
+    },
+    {
+      "id": "JS-013",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷九十四",
+      "section": "列传",
+      "line": 6855,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "塞垣"
+      ],
+      "text": "时北阻珝迫近塞垣，邻部欲立功以夸雄上国，议邀安国俱行讨之。"
+    },
+    {
+      "id": "JS-014",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷九十四",
+      "section": "列传",
+      "line": 6861,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城",
+        "壕堑"
+      ],
+      "text": "迹襄之开筑壕堑以自固，其犹元魏、北齐之长城欤？"
+    },
+    {
+      "id": "JS-015",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷九十五",
+      "section": "列传",
+      "line": 6887,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "壕堑"
+      ],
+      "text": "初，明昌间，有司建议，自西南、西北路，沿临潢达泰州，开筑壕堑以备大兵，役者三万人，连年未就。"
+    },
+    {
+      "id": "JS-016",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷一百一",
+      "section": "列传",
+      "line": 7235,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "壕堑"
+      ],
+      "text": "明昌末，修北边壕堑，立堡塞，以劳进官三阶，授大理正。"
+    },
+    {
+      "id": "JS-017",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷一百十三",
+      "section": "列传",
+      "line": 7926,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "壕堑"
+      ],
+      "text": "是日，大兵驱汉俘及妇女老幼负薪草填壕堑，城上箭镞四下如雨，顷刻壕为之平。"
+    },
+    {
+      "id": "JS-018",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷一百二十三",
+      "section": "列传",
+      "line": 8453,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "记载",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "愿公以谦虚待下，忠孝结人，明赏罚，平赋税，上以分圣主宵旰之忧，下以为河东长城之托。"
+    },
+    {
+      "id": "JS-019",
+      "work_id": "JS",
+      "work": "金史",
+      "volume": "卷一百三十五",
+      "section": "列传",
+      "line": 9121,
+      "dynasty": "金",
+      "period": "jin",
+      "category": "修筑",
+      "status": "auto",
+      "terms": [
+        "长城"
+      ],
+      "text": "三年，高丽增筑长城三尺，边吏发兵止之，弗从，报曰：“修补旧城。"
+    }
+  ]
+}

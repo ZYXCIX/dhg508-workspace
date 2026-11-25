@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>适周 · 我的所见 | 孔子问礼五场动画</title>
+<style>
+  :root{
+    --ink:#0b0907;
+    --ink2:#17130f;
+    --paper:#e9dcc0;
+    --paper2:#c8b795;
+    --muted:#8f7f62;
+    --red:#8f3b2e;
+    --red2:#b04a38;
+    --gold:#c9a227;
+    --line:#3a2f22;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--ink);color:var(--paper);font-family:var(--sans)}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(143,59,46,.12), transparent 60%),
+      radial-gradient(ellipse at 50% 100%, rgba(201,162,39,.06), transparent 55%),
+      var(--ink);
+  }
+  .wrap{width:min(1120px,100%);margin:0 auto;padding:clamp(18px,4vw,54px) clamp(14px,3vw,28px)}
+  header{display:flex;align-items:center;gap:clamp(14px,3vw,26px);margin-bottom:clamp(16px,3vw,28px)}
+  .seal{
+    width:clamp(48px,6vw,64px);height:clamp(48px,6vw,64px);flex:none;
+    background:var(--red);color:#f6e6c8;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1;
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.25), 0 8px 24px rgba(0,0,0,.45);
+  }
+  .kicker{font-size:10px;letter-spacing:.28em;color:var(--muted);margin-bottom:8px}
+  h1{
+    margin:0;font-family:var(--serif);font-weight:600;
+    font-size:clamp(38px,7vw,86px);line-height:1;letter-spacing:.26em;text-indent:.26em;
+    color:#f1e4c6;text-shadow:0 2px 0 #000, 0 10px 30px rgba(0,0,0,.55);
+  }
+  .sub{margin:10px 0 0;font-size:clamp(12px,1.6vw,16px);letter-spacing:.22em;color:#b9a888}
+  .tag{
+    display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.18em;color:#7d6c50;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:5px 10px;
+  }
+  .stage{
+    position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;
+    border:2px solid #3a2f26;box-shadow:0 0 0 4px #15110d, 0 26px 70px rgba(0,0,0,.6);
+  }
+  .stage iframe{display:block;width:100%;height:100%;border:0;background:#0b0907}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .btn{
+    display:inline-block;text-decoration:none;font-size:12px;letter-spacing:.12em;
+    color:#d8c8a8;background:rgba(26,20,14,.85);border:1px solid #5a4a36;
+    padding:10px 16px;transition:border-color .15s,color .15s,background .15s;
+  }
+  .btn:hover{border-color:var(--gold);color:#fff8e6;background:rgba(45,34,22,.95)}
+  .btn.primary{
+    background:var(--red);border-color:var(--red2);color:#f8e9c9;
+    box-shadow:0 2px 0 rgba(0,0,0,.45);
+  }
+  .btn.primary:hover{background:var(--red2);border-color:#d0604a}
+  .meta{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;
+    margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11px;line-height:1.8;color:var(--muted);
+  }
+  .meta b{color:#b9a888;font-weight:600}
+  footer{margin-top:18px;font-size:10px;line-height:1.8;color:#6f604a}
+  footer a{color:#9b8a6b;text-decoration:none;border-bottom:1px solid #3a2f22}
+  footer a:hover{color:#e7d6b2;border-color:var(--gold)}
+  @media (max-width:620px){
+    header{align-items:flex-start}
+    .meta{flex-direction:column}
+    .actions .btn{flex:1;text-align:center}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="seal">周</div>
+    <div>
+      <div class="kicker">WEEK 09 · 史料情境重建 · 非史实纪录</div>
+      <h1>适周</h1>
+      <p class="sub">孔子问礼 · 我的所见</p>
+      <div class="tag">第一人称 · 南宫敬叔 · 74 句</div>
+    </div>
+  </header>
+
+  <div class="stage">
+    <iframe src="code/journey.html?skip=1&amp;still=1&amp;scene=archive" title="守藏室静态预览"></iframe>
+  </div>
+
+  <div class="actions">
+    <a class="btn primary" href="code/journey.html">进入五场动画</a>
+    <a class="btn" href="code/journey.html?skip=1&amp;still=1&amp;line=65">看棋盘特写</a>
+    <a class="btn" href="code/journey.html?skip=1&amp;still=1&amp;line=24">看人物特写</a>
+    <a class="btn" href="code/blockbench/viewer.html">Blockbench 模型</a>
+    <a class="btn" href="code/blockbench/journey3d.html">五场 3D</a>
+    <a class="btn" href="code/blockbench/scene.html">守藏室 3D</a>
+  </div>
+
+  <div class="meta">
+    <div><b>五场</b>　鲁城门 → 宋郑之野 → 守藏室 → 庭院弈棋 → 洛邑河边</div>
+    <div><b>怎么用</b>　点击画面／空格下一句；P 暂停；S 字幕；L 循环；F 自由对话；H 史料</div>
+  </div>
+
+  <footer>
+    场景、年龄、服饰按先秦两汉材料设计；服色、冠式、灯具、棋盘道数含拟构成分，不是考古复原。文言引文见每句出处。<br>
+    说明：<a href="README.md">README</a> · <a href="research/notes/scene_design.md">场景设计</a> · <a href="research/notes/go_scene.md">围棋边界</a>
+  </footer>
+</div>
+</body>
+</html>

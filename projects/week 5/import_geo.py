@@ -27,13 +27,40 @@
     geo_rasters(name, mime, width, height, minx, miny, maxx, maxy, data) -- 栅格
 
 图层：china(省界)、world(各国)、ocean(海洋)、greatwall(长城走向)、passes(关隘)
+      + geo/ 目录下的本地图层（见下）
+
 栅格：terrain（投影后的地形晕渲 JPEG）
+
+本地图层（geo/ 目录，EPSG:4326 GeoJSON）
+----------------------------------------
+    把自绘/描好的 GeoJSON 放进 geo/ 目录即自动登记，无需改本文件：
+
+        geo/wall_han__hexi.geojson      ┐
+        geo/wall_han__liaodong.geojson  ├→ 合并为图层 wall_han
+        geo/wall_jin.geojson            →  图层 wall_jin
+
+    命名规则：<图层名>[__<分段名>].geojson，双下划线之前即图层名。
+
+    可选在 geo/layers.json 里写标题与授权（缺省则用图层名 / “自绘”）：
+
+        { "wall_han": { "title": "汉长城",
+                        "license": "自绘，据《河西汉塞调查与研究》",
+                        "simplify": 0.0002 } }
+
+    坐标必须是经纬度（EPSG:4326）。若坐标超出 ±180 / ±90，会报错并提示
+    在 QGIS 里重新导出为 EPSG:4326，避免把投影坐标错当成经纬度入库。
+
+    本地要素的 properties 会原样保留（name / period / wall_type /
+    confidence / source 等），前端可据此分线型、分颜色。
 
 用法
 ----
-    python import_geo.py            # 缺失时下载并导入（含地形）
-    python import_geo.py --fresh    # 强制重新下载源数据
-    python import_geo.py --no-terrain   # 跳过地形栅格
+    python import_geo.py                 # 全量导入（含地形）
+    python import_geo.py --fresh         # 强制重新下载远程源
+    python import_geo.py --no-terrain    # 跳过地形栅格
+    python import_geo.py --only wall_han # 只重建指定图层，其它层与地形不动
+    python import_geo.py --only wall_han,wall_jin
+    python import_geo.py --list          # 列出所有可导入图层及文件
 """
 
 import io
@@ -48,6 +75,8 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(HERE, "greatwall.db")
+GEO_DIR = os.path.join(HERE, "geo")            # 本地自绘图层目录
+LAYER_META_PATH = os.path.join(GEO_DIR, "layers.json")
 
 # --- 投影参数（必须与 map.html 一致）---------------------------------------
 R = 6371008.8          # 球体半径（米）
@@ -125,6 +154,68 @@ def raster_bounds():
     return view_bounds()
 
 
+# --- 图层登记 ---------------------------------------------------------------
+def load_layer_meta():
+    """读取 geo/layers.json（可选），返回 {图层名: {title, license, simplify}}。"""
+    if not os.path.isfile(LAYER_META_PATH):
+        return {}
+    try:
+        with open(LAYER_META_PATH, "r", encoding="utf-8-sig") as fh:
+            meta = json.load(fh)
+    except Exception as exc:
+        raise SystemExit("ERROR: 无法解析 %s: %s" % (LAYER_META_PATH, exc))
+    if not isinstance(meta, dict):
+        raise SystemExit("ERROR: %s 应为 {图层名: {...}} 对象" % LAYER_META_PATH)
+    return meta
+
+
+def scan_local_layers():
+    """扫描 geo/*.geojson，按 <layer>[__<part>] 归并到同一图层。"""
+    found = {}
+    if not os.path.isdir(GEO_DIR):
+        return found
+    for fn in sorted(os.listdir(GEO_DIR)):
+        if not fn.lower().endswith(".geojson"):
+            continue
+        path = os.path.join(GEO_DIR, fn)
+        if not os.path.isfile(path):
+            continue
+        layer = os.path.splitext(fn)[0].split("__", 1)[0].strip()
+        if layer:
+            found.setdefault(layer, []).append(path)
+    return found
+
+
+def build_sources():
+    """合并内置源与本地图层，返回统一的 {layer: spec}。"""
+    meta = load_layer_meta()
+    specs = {}
+    for key, spec in SOURCES.items():
+        m = meta.get(key, {})
+        specs[key] = {
+            "files": [spec["file"]],
+            "url": spec["url"],
+            "title": m.get("title", spec["title"]),
+            "license": m.get("license", spec["license"]),
+            "simplify": m.get("simplify", spec["simplify"]),
+            "local": False,
+        }
+    for layer, paths in scan_local_layers().items():
+        if layer in specs:
+            raise SystemExit(
+                "ERROR: 本地图层 %s 与内置图层重名，请改名（%s）" % (layer, paths[0]))
+        m = meta.get(layer, {})
+        specs[layer] = {
+            "files": paths,
+            "url": "",
+            "title": m.get("title", layer),
+            "license": m.get("license", "自绘"),
+            "simplify": m.get("simplify", 0.0002),
+            "local": True,
+        }
+    return specs
+
+
 # --- 下载 / 抽稀 ------------------------------------------------------------
 def download(url, path):
     print("  downloading %s" % url)
@@ -134,10 +225,27 @@ def download(url, path):
 
 
 def ensure_source(key, spec, fresh=False):
-    if fresh or not os.path.isfile(spec["file"]):
-        download(spec["url"], spec["file"])
-    with open(spec["file"], "r", encoding="utf-8") as fh:
-        return json.load(fh)
+    """远程源按需下载；本地图层只检查文件是否存在。"""
+    path = spec["files"][0]
+    if spec["url"] and (fresh or not os.path.isfile(path)):
+        download(spec["url"], path)
+    if not os.path.isfile(path):
+        hint = ("请把 GeoJSON 放进 %s 目录" % GEO_DIR) if spec["local"] else "下载源不可用"
+        raise SystemExit("ERROR: 找不到数据文件 %s（%s）" % (path, hint))
+    return path
+
+
+def read_features(path):
+    # utf-8-sig：兼容 Windows 工具（记事本/Excel/部分导出器）加的 BOM
+    with open(path, "r", encoding="utf-8-sig") as fh:
+        doc = json.load(fh)
+    if isinstance(doc, dict) and doc.get("type") == "FeatureCollection":
+        return doc.get("features") or []
+    if isinstance(doc, dict) and doc.get("type") == "Feature":
+        return [doc]
+    if isinstance(doc, list):
+        return doc
+    raise SystemExit("ERROR: %s 不是合法 GeoJSON（缺 type=FeatureCollection）" % path)
 
 
 def _perp(p, a, b):
@@ -207,24 +315,41 @@ def count_points(geom):
     return flat(c) if c else 0
 
 
-def lat_range(geom):
-    """返回几何体的纬度范围 (min, max)。"""
-    lo, hi = 90.0, -90.0
+def geom_bounds(geom):
+    """返回几何体经纬度范围 (minx, miny, maxx, maxy)；无坐标时返回 None。"""
+    box = [None, None, None, None]
 
     def walk(x):
-        nonlocal lo, hi
         if x and isinstance(x[0], (int, float)):
-            lat = x[1]
-            if lat < lo:
-                lo = lat
-            if lat > hi:
-                hi = lat
+            lon, lat = float(x[0]), float(x[1])
+            if box[0] is None or lon < box[0]:
+                box[0] = lon
+            if box[1] is None or lat < box[1]:
+                box[1] = lat
+            if box[2] is None or lon > box[2]:
+                box[2] = lon
+            if box[3] is None or lat > box[3]:
+                box[3] = lat
         else:
             for i in x:
                 walk(i)
 
     walk(geom.get("coordinates"))
-    return lo, hi
+    return None if box[0] is None else tuple(box)
+
+
+def check_wgs84(path, feats):
+    """本地图层若混入投影坐标（远超 ±180/±90），直接报错而不是静默错位。"""
+    for feat in feats:
+        geom = feat.get("geometry") if isinstance(feat, dict) else None
+        if not geom:
+            continue
+        b = geom_bounds(geom)
+        if b and (b[0] < -180.5 or b[2] > 180.5 or b[1] < -90.5 or b[3] > 90.5):
+            raise SystemExit(
+                "ERROR: %s 不是经纬度坐标（x=%.1f..%.1f, y=%.1f..%.1f）。\n"
+                "       请在 QGIS 中按 EPSG:4326 重新导出，勿直接导出投影坐标。"
+                % (path, b[0], b[2], b[1], b[3]))
 
 
 # --- 地形栅格（DEM 瓦片 -> 晕渲图）-----------------------------------------
@@ -359,47 +484,114 @@ def build_terrain_rasters(dem, x0, y0, z, out_w=2000):
 
 
 # --- 主流程 -----------------------------------------------------------------
-def build(fresh=False, terrain=True):
-    import sqlite3
+GEO_SCHEMA = (
+    "CREATE TABLE IF NOT EXISTS geo_layers(layer TEXT PRIMARY KEY, title TEXT,"
+    "  source TEXT, license TEXT, n INTEGER);"
+    "CREATE TABLE IF NOT EXISTS geo_features(layer TEXT NOT NULL, fid INTEGER NOT NULL,"
+    "  name TEXT, geom_type TEXT NOT NULL, geom TEXT NOT NULL, props TEXT,"
+    "  PRIMARY KEY(layer, fid));"
+    "CREATE INDEX IF NOT EXISTS idx_geo_layer ON geo_features(layer);"
+    "CREATE TABLE IF NOT EXISTS geo_rasters(name TEXT PRIMARY KEY, mime TEXT,"
+    "  width INTEGER, height INTEGER, minx REAL, miny REAL, maxx REAL, maxy REAL,"
+    "  data BLOB);"
+)
 
-    layers, features = [], {}
-    for key, spec in SOURCES.items():
-        print("layer %-10s ..." % key)
-        fc = ensure_source(key, spec, fresh)
-        rows, pts = [], 0
-        for feat in fc.get("features", []):
+
+def layer_rows(key, spec, fresh=False):
+    """读取并规范化一个图层的全部要素。"""
+    ensure_source(key, spec, fresh)
+    rows, pts, skipped = [], 0, 0
+    for path in spec["files"]:
+        feats = [f for f in read_features(path) if isinstance(f, dict)]
+        if spec["local"]:
+            check_wgs84(path, feats)
+        for feat in feats:
             geom = feat.get("geometry")
             if not geom:
                 continue
-            # 跳过极南要素（南极洲等）：在兰勃特投影下绕极点自相交，会填满整幅图
-            if lat_range(geom)[1] < -5.0:
+            b = geom_bounds(geom)
+            # 跳过极南要素（南极洲等）：兰勃特投影下绕极点自相交、会填满整幅图
+            if b and b[3] < -5.0:
+                skipped += 1
                 continue
             geom = simplify_geometry(geom, spec["simplify"])
             pts += count_points(geom)
-            nm, keep = _extract_meta(feat.get("properties") or {})
+            props = feat.get("properties") or {}
+            if spec["local"]:
+                # 本地图层保留全部属性（period / wall_type / confidence / source…）
+                nm = str(props.get("name") or
+                         os.path.splitext(os.path.basename(path))[0])
+                keep = props
+            else:
+                nm, keep = _extract_meta(props)
             rows.append((nm, geom["type"],
                          json.dumps(geom, ensure_ascii=False, separators=(",", ":")),
                          json.dumps(keep, ensure_ascii=False, separators=(",", ":"))))
-        features[key] = rows
-        layers.append((key, spec["title"], spec["url"], spec["license"], len(rows)))
-        print("  features=%d points=%d" % (len(rows), pts))
+    print("  files=%d features=%d points=%d%s" % (
+        len(spec["files"]), len(rows), pts,
+        ("  skipped=%d" % skipped) if skipped else ""))
+    return rows
 
-    # 中国国界：由省级行政区（DataV，含藏南、台湾，符合中国主张）合并而成
+
+def china_border_rows():
+    """中国国界：由省级行政区（DataV，含藏南、台湾，符合中国主张）合并而成。"""
     from shapely.geometry import shape, mapping
     from shapely.ops import unary_union
     from shapely import make_valid
-    china_fc = ensure_source("china", SOURCES["china"])
+
+    spec = {"files": [SOURCES["china"]["file"]], "url": SOURCES["china"]["url"],
+            "local": False}
+    path = ensure_source("china", spec)
     geoms = [make_valid(shape(f["geometry"]))
-             for f in china_fc.get("features", []) if f.get("geometry")]
+             for f in read_features(path) if f.get("geometry")]
     union = simplify_geometry(json.loads(json.dumps(mapping(unary_union(geoms)))), 0.004)
-    features["china_border"] = [("中国国界", union["type"],
-        json.dumps(union, ensure_ascii=False, separators=(",", ":")), "{}")]
-    layers.append(("china_border", "中国国界", "DataV 省级行政区合并",
-                   "DataV.GeoAtlas (aliyun)", 1))
-    print("layer %-10s ...\n  features=1 points=%d" % ("china_border", count_points(union)))
+    return [("中国国界", union["type"],
+             json.dumps(union, ensure_ascii=False, separators=(",", ":")), "{}")]
+
+
+def _source_label(spec):
+    """geo_layers.source 字段：本地写文件名，内置写 URL。"""
+    if spec["url"]:
+        return spec["url"]
+    return "; ".join(os.path.relpath(p, HERE).replace("\\", "/") for p in spec["files"])
+
+
+def build(fresh=False, terrain=True, only=None):
+    import sqlite3
+
+    specs = build_sources()
+    only = list(only or [])
+    if only:
+        unknown = [k for k in only if k not in specs and k != "china_border"]
+        if unknown:
+            raise SystemExit("ERROR: 未知图层 %s\n可用图层：%s"
+                             % (", ".join(unknown), ", ".join(specs)))
+        targets = [k for k in specs if k in only]
+    else:
+        targets = list(specs)
+
+    layers, features = [], {}
+    for key in targets:
+        print("layer %-14s ..." % key)
+        rows = layer_rows(key, specs[key], fresh)
+        features[key] = rows
+        layers.append((key, specs[key]["title"], _source_label(specs[key]),
+                       specs[key]["license"], len(rows)))
+
+    want_border = ("china_border" in only) if only else True
+    if want_border:
+        print("layer %-14s ..." % "china_border")
+        rows = china_border_rows()
+        features["china_border"] = rows
+        layers.append(("china_border", "中国国界", "DataV 省级行政区合并",
+                       "DataV.GeoAtlas (aliyun)", len(rows)))
+        print("  features=1 points=%d" % count_points(json.loads(rows[0][2])))
 
     rasters = []
-    if terrain:
+    if only:
+        if terrain:
+            print("  （--only 模式跳过地形栅格；需重建地形时请去掉 --only）")
+    elif terrain:
         print("terrain ...")
         dem, x0, y0, z = build_dem()
         data, W, H, minx, miny, maxx, maxy = build_terrain_rasters(dem, x0, y0, z)
@@ -408,25 +600,22 @@ def build(fresh=False, terrain=True):
 
     conn = sqlite3.connect(DB_PATH)
     try:
-        conn.executescript(
-            "DROP TABLE IF EXISTS geo_features;"
-            "DROP TABLE IF EXISTS geo_layers;"
-            "CREATE TABLE geo_layers(layer TEXT PRIMARY KEY, title TEXT, source TEXT,"
-            "  license TEXT, n INTEGER);"
-            "CREATE TABLE geo_features(layer TEXT NOT NULL, fid INTEGER NOT NULL, name TEXT,"
-            "  geom_type TEXT NOT NULL, geom TEXT NOT NULL, props TEXT,"
-            "  PRIMARY KEY(layer, fid));"
-            "CREATE INDEX idx_geo_layer ON geo_features(layer);"
-            "CREATE TABLE IF NOT EXISTS geo_rasters(name TEXT PRIMARY KEY, mime TEXT,"
-            "  width INTEGER, height INTEGER, minx REAL, miny REAL, maxx REAL, maxy REAL,"
-            "  data BLOB);"
-        )
+        conn.executescript(GEO_SCHEMA)
+        keys = list(features)
+        if only:
+            # 只删本层，其它图层原样保留
+            q = ",".join("?" * len(keys))
+            conn.execute("DELETE FROM geo_features WHERE layer IN (%s)" % q, keys)
+            conn.execute("DELETE FROM geo_layers WHERE layer IN (%s)" % q, keys)
+        else:
+            conn.execute("DELETE FROM geo_features")
+            conn.execute("DELETE FROM geo_layers")
         conn.executemany("INSERT INTO geo_layers VALUES (?,?,?,?,?)", layers)
         for key, rows in features.items():
             conn.executemany("INSERT INTO geo_features VALUES (?,?,?,?,?,?)",
                              [(key, i, nm, gt, gj, pj)
                               for i, (nm, gt, gj, pj) in enumerate(rows)])
-        if terrain:
+        if rasters:
             conn.execute("DELETE FROM geo_rasters")
             conn.executemany("INSERT INTO geo_rasters VALUES (?,?,?,?,?,?,?,?,?)", rasters)
         conn.commit()
@@ -435,18 +624,52 @@ def build(fresh=False, terrain=True):
     return layers, rasters
 
 
+def parse_only(argv):
+    """支持 --only a,b 与 --only=a,b 两种写法。"""
+    vals, i = [], 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--only" and i + 1 < len(argv):
+            vals.extend(s.strip() for s in argv[i + 1].split(",") if s.strip())
+            i += 2
+            continue
+        if a.startswith("--only="):
+            vals.extend(s.strip() for s in a.split("=", 1)[1].split(",") if s.strip())
+        i += 1
+    return vals
+
+
+def list_layers():
+    specs = build_sources()
+    print("可用图层（%d）：" % (len(specs) + 1))
+    for key, spec in specs.items():
+        kind = "本地" if spec["local"] else "内置"
+        files = "; ".join(os.path.relpath(p, HERE).replace("\\", "/")
+                          for p in spec["files"])
+        print("  %-14s %-4s %-18s %s" % (key, kind, spec["title"], files))
+    print("  %-14s %-4s %-18s %s" % ("china_border", "派生", "中国国界", "(由 china 合并)"))
+    return 0
+
+
 def main(argv):
+    if "--list" in argv or "-l" in argv:
+        return list_layers()
+
     fresh = "--fresh" in argv
     terrain = "--no-terrain" not in argv
+    only = parse_only(argv)
     if not os.path.isfile(DB_PATH):
         sys.stderr.write("ERROR: %s 不存在，请先运行 build_db.py\n" % DB_PATH)
         return 1
-    layers, rasters = build(fresh, terrain)
+
+    layers, rasters = build(fresh, terrain, only)
     print("\nImported into %s:" % DB_PATH)
     for layer, title, _s, lic, n in layers:
-        print("  %-10s %-14s features=%d  (%s)" % (layer, title, n, lic))
+        print("  %-14s %-18s features=%-5d (%s)" % (layer, title, n, lic))
     for name, mime, W, H, *_ in rasters:
-        print("  raster %-8s %s %dx%d" % (name, mime, W, H))
+        print("  raster %-10s %s %dx%d" % (name, mime, W, H))
+    if only:
+        print("模式：仅更新 %s，其它图层保持原样。" % ", ".join(l[0] for l in layers))
     print("db size: %.1f KB" % (os.path.getsize(DB_PATH) / 1024.0))
     return 0
 

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>适周 · 视觉架构图</title>
+<style>
+  :root{
+    --ink:#0b0907;
+    --panel:#14100c;
+    --panel2:#1b1510;
+    --paper:#e9dcc0;
+    --paper2:#c8b795;
+    --muted:#9b8a6b;
+    --line:#3a2f22;
+    --line2:#4a3a2a;
+    --red:#8f3b2e;
+    --red2:#b04a38;
+    --gold:#c9a227;
+    --blue:#3f5f6b;
+    --green:#5e7a5a;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--ink);
+    background-image:
+      linear-gradient(rgba(233,220,192,.032) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(233,220,192,.032) 1px, transparent 1px),
+      radial-gradient(ellipse at 50% 0%, rgba(143,59,46,.13), transparent 58%),
+      radial-gradient(ellipse at 50% 100%, rgba(201,162,39,.06), transparent 55%);
+    background-size:32px 32px,32px 32px,100% 100%,100% 100%;
+    color:var(--paper);
+    font-family:var(--sans);
+    line-height:1.65;
+  }
+  .wrap{width:min(1360px,100%);margin:0 auto;padding:44px clamp(16px,3.4vw,34px) 70px}
+  header{
+    display:flex;align-items:flex-start;gap:clamp(16px,3vw,28px);
+    border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:26px;
+  }
+  .seal{
+    width:clamp(54px,7vw,76px);height:clamp(54px,7vw,76px);flex:none;
+    background:var(--red);color:#f6e6c8;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:clamp(30px,4vw,44px);line-height:1;
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.45);
+  }
+  .kicker{font-size:10px;letter-spacing:.28em;color:var(--muted);margin-bottom:8px}
+  h1{
+    margin:0;font-family:var(--serif);font-weight:600;
+    font-size:clamp(38px,6.4vw,78px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;
+    color:#f1e4c6;text-shadow:0 2px 0 #000,0 12px 34px rgba(0,0,0,.5);
+  }
+  .sub{margin:10px 0 0;font-size:clamp(12px,1.6vw,16px);letter-spacing:.16em;color:var(--paper2)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{
+    font-size:10px;letter-spacing:.1em;color:var(--paper2);
+    border:1px solid var(--line2);background:rgba(20,16,12,.55);padding:4px 8px;
+  }
+  .chip b{color:var(--gold);font-weight:600}
+  .print-btn{
+    margin-left:auto;flex:none;background:var(--red);border:1px solid var(--red2);color:#f8e9c9;
+    font-family:var(--sans);font-size:11px;letter-spacing:.12em;padding:9px 14px;cursor:pointer;
+    box-shadow:0 2px 0 rgba(0,0,0,.45);
+  }
+  .print-btn:hover{background:var(--red2)}
+  section{margin-top:22px}
+  .panel{
+    position:relative;background:var(--panel);border:1px solid var(--line);
+    padding:clamp(16px,2.2vw,26px);box-shadow:0 14px 40px rgba(0,0,0,.28);
+  }
+  .panel::before,.panel::after{
+    content:"";position:absolute;width:8px;height:8px;background:var(--gold);opacity:.55;
+  }
+  .panel::before{left:-1px;top:-1px}
+  .panel::after{right:-1px;bottom:-1px}
+  .panel-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .num{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;background:var(--red);color:#f8e9c9;
+    font-family:var(--serif);font-size:14px;line-height:1;
+  }
+  .panel h2{margin:0;font-family:var(--serif);font-size:clamp(18px,2.4vw,26px);font-weight:600;letter-spacing:.12em;color:#f1e4c6}
+  .panel .lede{margin-left:auto;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+  .cols{display:grid;gap:14px}
+  .cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{
+    background:var(--panel2);border:1px solid var(--line);padding:14px 15px;
+    border-top:2px solid var(--line2);
+  }
+  .card h3{margin:0 0 6px;font-family:var(--serif);font-size:16px;letter-spacing:.08em;color:var(--paper)}
+  .card p{margin:0;font-size:12px;line-height:1.75;color:var(--paper2)}
+  .card .small{font-size:11px;color:var(--muted)}
+  .card.red{border-top-color:var(--red)}
+  .card.blue{border-top-color:var(--blue)}
+  .card.green{border-top-color:var(--green)}
+  .card.gold{border-top-color:var(--gold)}
+  .scene-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+  .scene{
+    position:relative;background:var(--panel2);border:1px solid var(--line);
+    padding:12px 12px 14px;border-top:3px solid var(--line2);
+  }
+  .scene .roman{font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:.12em}
+  .scene .place{font-family:var(--serif);font-size:17px;margin-top:3px;color:#f1e4c6}
+  .scene .time{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:.06em}
+  .scene .fn{font-size:11px;line-height:1.65;color:var(--paper2);margin-top:8px}
+  .scene .src{font-size:10px;line-height:1.55;color:var(--muted);margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+  .scene.blue{border-top-color:var(--blue)}
+  .scene.red{border-top-color:var(--red)}
+  .scene.green{border-top-color:var(--green)}
+  .scene.gold{border-top-color:var(--gold)}
+  .diagram{width:100%;height:auto;display:block}
+  .diagram text{font-family:var(--sans)}
+  .svg-title{fill:#e9dcc0;font-size:13.5px;font-weight:600}
+  .svg-sub{fill:#9b8a6b;font-size:10.5px}
+  .svg-mono{fill:#c9a227;font-size:10px;font-family:var(--mono)}
+  .svg-small{fill:#9b8a6b;font-size:9.5px}
+  .svg-text{fill:#e9dcc0;font-size:11.5px}
+  .svg-gold{fill:#c9a227}
+  .svg-red{fill:#b04a38}
+  .svg-box{fill:#1b1510;stroke:#4a3a2a;stroke-width:1.2}
+  .svg-box-a{fill:rgba(143,59,46,.16);stroke:#8f3b2e;stroke-width:1.2}
+  .svg-box-b{fill:rgba(63,95,107,.16);stroke:#3f5f6b;stroke-width:1.2}
+  .svg-box-c{fill:rgba(94,122,90,.16);stroke:#5e7a5a;stroke-width:1.2}
+  .svg-box-d{fill:rgba(201,162,39,.10);stroke:#8a6a2a;stroke-width:1.2}
+  .svg-line{stroke:#4a3a2a;stroke-width:1.2;fill:none}
+  .svg-arrow{stroke:#c9a227;stroke-width:1.5;fill:none}
+  .svg-arrow-r{stroke:#b04a38;stroke-width:1.5;fill:none}
+  .svg-dash{stroke-dasharray:5 5}
+  .svg-grid{stroke:rgba(233,220,192,.10);stroke-width:1}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:10.5px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;display:inline-block;border:1px solid rgba(0,0,0,.3)}
+  .dot.red{background:var(--red)}
+  .dot.blue{background:var(--blue)}
+  .dot.green{background:var(--green)}
+  .dot.gold{background:var(--gold)}
+  .dot.grey{background:var(--line2)}
+  .table{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:0;border:1px solid var(--line);margin-top:4px}
+  .table > div{padding:9px 11px;border-bottom:1px solid var(--line);font-size:11.5px;line-height:1.65;color:var(--paper2)}
+  .table > div:nth-child(-n+3){background:rgba(201,162,39,.07);color:var(--paper);font-size:10px;letter-spacing:.12em}
+  .table > div:nth-last-child(-n+3){border-bottom:0}
+  .badge{display:inline-block;font-size:10px;letter-spacing:.08em;padding:2px 6px;border:1px solid var(--line2);color:var(--paper2)}
+  .badge.A{color:#ffe9a8;border-color:#8a6a2a}
+  .badge.B{color:#d8c8a8;border-color:#6a5a42}
+  .badge.C{color:#b7c4b0;border-color:#4f5f4a}
+  .badge.D{color:#c8a090;border-color:#6a4a3a}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .list{margin:0;padding-left:18px;font-size:12px;line-height:1.8;color:var(--paper2)}
+  .list li{margin-bottom:4px}
+  .list b{color:var(--paper)}
+  .note{margin-top:12px;font-size:10.5px;line-height:1.75;color:var(--muted);border-top:1px solid var(--line);padding-top:9px}
+  .footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:11px;line-height:1.8;color:#8f7f62}
+  .footer b{color:var(--muted)}
+  .footer code{font-family:var(--mono);font-size:10px;color:var(--gold)}
+  .mono{font-family:var(--mono);font-size:10px;color:var(--gold)}
+  @media (max-width:900px){
+    .cols3,.scene-strip{grid-template-columns:1fr 1fr}
+    .two-col{grid-template-columns:1fr}
+    .table{grid-template-columns:1fr}
+    .table > div:nth-child(-n+3){display:none}
+    .panel .lede{display:none}
+  }
+  @media (max-width:560px){
+    .cols3,.scene-strip{grid-template-columns:1fr}
+    header{flex-wrap:wrap}
+    .print-btn{margin-left:0}
+    h1{font-size:32px;letter-spacing:.1em;text-indent:.1em}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    .wrap{max-width:100%;padding:0}
+    .no-print{display:none}
+    .panel{background:#fff;border-color:#bbb;box-shadow:none;break-inside:avoid}
+    .panel::before,.panel::after{display:none}
+    h1,.panel h2,.card h3{color:#111}
+    .sub,.card p,.list,.table > div,.note,.footer{color:#333}
+    .chip,.scene,.card{background:#f7f3ea;border-color:#bbb}
+    .scene .place,.scene .fn{color:#222}
+    .diagram{filter:invert(1) grayscale(1) contrast(1.05)}
+    .svg-box,.svg-box-a,.svg-box-b,.svg-box-c,.svg-box-d{fill:#f4f1e8}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="seal">周</div>
+    <div>
+      <div class="kicker">WEEK 09 · 孔子适周问礼 · 设计文档</div>
+      <h1>适周 · 视觉架构图</h1>
+      <p class="sub">孔子问礼／第一人称南宫敬叔／五场 74 句／方块像素人物</p>
+      <div class="meta">
+        <span class="chip"><b>单文件</b> 离线</span>
+        <span class="chip"><b>5</b> 场</span>
+        <span class="chip"><b>74</b> 句</span>
+        <span class="chip"><b>10</b> 文献 / <b>16</b> 条文本</span>
+        <span class="chip"><b>2026-11-18</b></span>
+      </div>
+    </div>
+    <button class="print-btn no-print" onclick="window.print()">打印 / 存 PDF</button>
+  </header>
+
+  <section class="panel">
+    <div class="panel-head"><span class="num">一</span><h2>一句话与三层结构</h2><span class="lede">体验 / 证据 / 技术</span></div>
+    <div class="cols cols3">
+      <div class="card red">
+        <h3>体验层</h3>
+        <p>以南宫敬叔的「我」走进五个场景：城门出发、宋郑遇雨、守藏室问礼、庭院弈棋、洛邑送别。画面里不出现我；同行的竖子可见。</p>
+        <p class="small">第一人称镜头 · 方块像素人物 · 场景卡 · 字幕</p>
+      </div>
+      <div class="card gold">
+        <h3>证据层</h3>
+        <p>每句标 A 原文 / B 改写 / C 综合 / D 拟构；文言引文有出处，拟构不冒充史料。数据库保留系年异说，不合并。</p>
+        <p class="small">P01 / P02 / P13 · 《论语》 · 《老子》 · 《庄子》 · 《左传》</p>
+      </div>
+      <div class="card blue">
+        <h3>技术层</h3>
+        <p>单文件 HTML + Canvas；320×180 逻辑坐标，960×540 栅格化，3× 像素化后最近邻放大；可选 AI 代理，失败自动回退本地池。</p>
+        <p class="small">无需构建 · 可双击 · 可嵌入 slides iframe</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="num">二</span><h2>系统架构</h2><span class="lede">史料 → 数据库 → 影片 → 交付</span></div>
+    <svg class="diagram" viewBox="0 0 1200 560" role="img" aria-label="系统架构图：史料 JSON 经建库脚本进入 SQLite，影片读取脚本数据，经场景引擎、渲染器和 HUD 输出；可选 AI 代理。">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a227"/></marker>
+        <marker id="arwR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b04a38"/></marker>
+      </defs>
+
+      <text x="30" y="26" class="svg-mono">A · 史料与数据库</text>
+
+      <rect class="svg-box" x="30" y="44" width="250" height="88"/>
+      <text x="46" y="68" class="svg-mono">sources/processed/</text>
+      <text x="46" y="86" class="svg-title">passages.json</text>
+      <text x="46" y="106" class="svg-sub">10 种文献 · 16 条文本 · 5 条系年</text>
+      <text x="46" y="121" class="svg-small">每条有 evidence / historicity / locator</text>
+
+      <rect class="svg-box" x="330" y="44" width="200" height="88"/>
+      <text x="346" y="68" class="svg-mono">code/build_db.py</text>
+      <text x="346" y="86" class="svg-title">建库</text>
+      <text x="346" y="106" class="svg-sub">JSON → SQLite</text>
+      <text x="346" y="121" class="svg-small">校验字段与引用</text>
+
+      <rect class="svg-box" x="580" y="44" width="250" height="88"/>
+      <text x="596" y="68" class="svg-mono">artifacts/</text>
+      <text x="596" y="86" class="svg-title">confucius_laozi.db</text>
+      <text x="596" y="106" class="svg-sub">SQLite · 不入 git · 可重建</text>
+      <text x="596" y="121" class="svg-small">材料库，不是事实库</text>
+
+      <rect class="svg-box" x="880" y="44" width="290" height="88"/>
+      <text x="896" y="68" class="svg-mono">code/validate.py / query.py</text>
+      <text x="896" y="86" class="svg-title">检查与检索</text>
+      <text x="896" y="106" class="svg-sub">validate · stats · list · show</text>
+      <text x="896" y="121" class="svg-small">课堂演示前先跑一遍</text>
+
+      <path d="M280 88 H330" class="svg-arrow" marker-end="url(#arw)"/>
+      <text x="292" y="79" class="svg-small">build</text>
+      <path d="M530 88 H580" class="svg-arrow" marker-end="url(#arw)"/>
+      <text x="544" y="79" class="svg-small">write</text>
+      <path d="M830 88 H880" class="svg-arrow" marker-end="url(#arw)"/>
+      <text x="844" y="79" class="svg-small">query</text>
+
+      <text x="30" y="190" class="svg-mono">B · 影片运行时</text>
+
+      <path d="M155 132 V190" class="svg-arrow svg-dash" marker-end="url(#arw)"/>
+      <text x="166" y="166" class="svg-small">script data</text>
+
+      <rect class="svg-box-a" x="30" y="196" width="250" height="92"/>
+      <text x="46" y="220" class="svg-mono">code/journey.html</text>
+      <text x="46" y="238" class="svg-title">影片单文件</text>
+      <text x="46" y="258" class="svg-sub">74 句 · 五场状态机</text>
+      <text x="46" y="273" class="svg-small">LINES / SCENES / SCENE_CAST</text>
+
+      <rect class="svg-box" x="330" y="196" width="220" height="92"/>
+      <text x="346" y="220" class="svg-mono">Scene Engine</text>
+      <text x="346" y="238" class="svg-title">场景与镜头</text>
+      <text x="346" y="258" class="svg-sub">scene · camera · evidence</text>
+      <text x="346" y="273" class="svg-small">setLine / sceneFade / move</text>
+
+      <rect class="svg-box" x="600" y="196" width="220" height="92"/>
+      <text x="616" y="220" class="svg-mono">Renderer</text>
+      <text x="616" y="238" class="svg-title">3× 栅格 + 像素化</text>
+      <text x="616" y="258" class="svg-sub">背景缓存 · voxel NPCs</text>
+      <text x="616" y="273" class="svg-small">320×180 → 960×540 → px</text>
+
+      <rect class="svg-box" x="870" y="196" width="300" height="92"/>
+      <text x="886" y="220" class="svg-mono">DOM HUD</text>
+      <text x="886" y="238" class="svg-title">字幕 / 史料 / 控制</text>
+      <text x="886" y="258" class="svg-sub">HTML 覆盖层，不像素化</text>
+      <text x="886" y="273" class="svg-small">typewriter · evidence badge</text>
+
+      <path d="M280 242 H330" class="svg-arrow" marker-end="url(#arw)"/>
+      <text x="292" y="233" class="svg-small">state</text>
+      <path d="M550 242 H600" class="svg-arrow" marker-end="url(#arw)"/>
+      <text x="562" y="233" class="svg-small">draw</text>
+      <path d="M820 242 H870" class="svg-arrow" marker-end="url(#arw)"/>
+      <text x="832" y="233" class="svg-small">overlay</text>
+
+      <text x="30" y="340" class="svg-mono">C · 交付与可选层</text>
+
+      <path d="M120 288 V350" class="svg-arrow svg-dash" marker-end="url(#arw)"/>
+      <path d="M270 288 L430 350" class="svg-arrow svg-dash" marker-end="url(#arw)"/>
+      <text x="118" y="322" class="svg-small">copy</text>
+      <text x="322" y="322" class="svg-small">copy</text>
+
+      <rect class="svg-box" x="30" y="350" width="240" height="80"/>
+      <text x="46" y="374" class="svg-mono">index.html</text>
+      <text x="46" y="392" class="svg-title">项目入口</text>
+      <text x="46" y="410" class="svg-sub">预览 + 入口</text>
+
+      <rect class="svg-box" x="310" y="350" width="240" height="80"/>
+      <text x="326" y="374" class="svg-mono">research/outputs/public/</text>
+      <text x="326" y="392" class="svg-title">journey.html</text>
+      <text x="326" y="410" class="svg-sub">slides iframe 使用</text>
+
+      <rect class="svg-box" x="870" y="350" width="300" height="80"/>
+      <text x="886" y="374" class="svg-mono">code/chat_server.py</text>
+      <text x="886" y="392" class="svg-title">可选 AI 代理</text>
+      <text x="886" y="410" class="svg-sub">DeepSeek · key 只在服务器</text>
+
+      <rect class="svg-box" x="590" y="350" width="240" height="80"/>
+      <text x="606" y="374" class="svg-mono">FREE pool</text>
+      <text x="606" y="392" class="svg-title">本地即兴回退</text>
+      <text x="606" y="410" class="svg-sub">无 key / 超时 / 失败时自动切换</text>
+
+      <path d="M930 288 V350" class="svg-arrow" marker-end="url(#arw)"/>
+      <text x="942" y="322" class="svg-small">F</text>
+      <path d="M870 390 H830" class="svg-arrow svg-dash" marker-end="url(#arw)"/>
+      <text x="838" y="382" class="svg-small">回退</text>
+
+      <text x="30" y="480" class="svg-small">所有路径均在 <tspan class="svg-gold">projects/week-09/</tspan> 下；影片不依赖网络，AI 只是可选层。</text>
+      <text x="30" y="500" class="svg-small">数据库是「材料库」，不是「事实库」：同一件事有多个版本，保留冲突。</text>
+      <text x="30" y="520" class="svg-small">五场影片是「2D Canvas + 像素化」；另有 Blockbench/Three.js 守藏室 3D 试点。</text>
+      <text x="30" y="540" class="svg-small">Blockbench 源模型与 3D 试点在 <tspan class="svg-gold">code/blockbench/</tspan>；尚未替换五场影片。</text>
+    </svg>
+    <div class="legend">
+      <span><i class="dot red"></i>影片 / 主路径</span>
+      <span><i class="dot blue"></i>运行时 / 渲染</span>
+      <span><i class="dot gold"></i>可选 / 外部</span>
+      <span><i class="dot grey"></i>数据 / 工具</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="num">三</span><h2>五场流程</h2><span class="lede">时间 · 室内外 · 证据</span></div>
+    <div class="scene-strip">
+      <div class="scene blue">
+        <div class="roman">一</div><div class="place">鲁城门</div><div class="time">晨 · 米黄＋石青 · 室外</div>
+        <div class="fn">装车出发；一车两马；竖子在场，我在画外。</div>
+        <div class="src">P02 / P13 · A + D</div>
+      </div>
+      <div class="scene blue">
+        <div class="roman">二</div><div class="place">宋郑之野</div><div class="time">雨 · 灰青 · 室外</div>
+        <div class="fn">过宋遇雨，车轴断；礼不会跑。</div>
+        <div class="src">拟构 · C + D</div>
+      </div>
+      <div class="scene red">
+        <div class="roman">三</div><div class="place">守藏室</div><div class="time">日暮 · 赭＋灯暖 · 室内</div>
+        <div class="fn">问礼主戏；其人与骨、仁与累、道与水。</div>
+        <div class="src">P01 / P02 / P13 · 论语 / 老子 / 庄子</div>
+      </div>
+      <div class="scene green">
+        <div class="roman">四</div><div class="place">庭院弈棋</div><div class="time">黄昏 · 朱紫 · 室外</div>
+        <div class="fn">候见时我与竖子弈棋；孔子旁观，老子在门口。</div>
+        <div class="src">《论语·阳货》 / 《左传》 · A + D</div>
+      </div>
+      <div class="scene gold">
+        <div class="roman">五</div><div class="place">洛邑河边</div><div class="time">夜 · 墨蓝＋月 · 室外</div>
+        <div class="fn">老子送言；其犹龙邪；车走远。</div>
+        <div class="src">P02 / P13 / P01 · A</div>
+      </div>
+    </div>
+
+    <svg class="diagram" viewBox="0 0 1200 330" role="img" aria-label="对话状态流程图：开场经五场到结尾；守藏室分出自由对话分支，失败回退本地池。">
+      <defs>
+        <marker id="arw2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a227"/></marker>
+      </defs>
+
+      <rect class="svg-box" x="20" y="60" width="130" height="58"/>
+      <text x="34" y="82" class="svg-gold">00</text><text x="34" y="100" class="svg-title">开场</text><text x="34" y="112" class="svg-small">title / intro</text>
+
+      <rect class="svg-box-b" x="180" y="60" width="130" height="58"/>
+      <text x="194" y="82" class="svg-gold">01</text><text x="194" y="100" class="svg-title">城门</text><text x="194" y="112" class="svg-small">gate</text>
+
+      <rect class="svg-box-b" x="340" y="60" width="130" height="58"/>
+      <text x="354" y="82" class="svg-gold">02</text><text x="354" y="100" class="svg-title">雨路</text><text x="354" y="112" class="svg-small">road</text>
+
+      <rect class="svg-box-a" x="500" y="60" width="130" height="58"/>
+      <text x="514" y="82" class="svg-gold">03</text><text x="514" y="100" class="svg-title">守藏室</text><text x="514" y="112" class="svg-small">archive</text>
+
+      <rect class="svg-box-c" x="660" y="60" width="130" height="58"/>
+      <text x="674" y="82" class="svg-gold">04</text><text x="674" y="100" class="svg-title">庭院</text><text x="674" y="112" class="svg-small">court</text>
+
+      <rect class="svg-box-b" x="820" y="60" width="130" height="58"/>
+      <text x="834" y="82" class="svg-gold">05</text><text x="834" y="100" class="svg-title">河边</text><text x="834" y="112" class="svg-small">river</text>
+
+      <rect class="svg-box-d" x="980" y="60" width="150" height="58"/>
+      <text x="994" y="82" class="svg-gold">06</text><text x="994" y="100" class="svg-title">结尾</text><text x="994" y="112" class="svg-small">ending</text>
+
+      <path d="M150 89 H180" class="svg-arrow" marker-end="url(#arw2)"/>
+      <path d="M310 89 H340" class="svg-arrow" marker-end="url(#arw2)"/>
+      <path d="M470 89 H500" class="svg-arrow" marker-end="url(#arw2)"/>
+      <path d="M630 89 H660" class="svg-arrow" marker-end="url(#arw2)"/>
+      <path d="M790 89 H820" class="svg-arrow" marker-end="url(#arw2)"/>
+      <path d="M950 89 H980" class="svg-arrow" marker-end="url(#arw2)"/>
+
+      <text x="20" y="160" class="svg-small">每次 setLine：场景切换 → resetCast → 相机 → 证据徽章 → 走位 → 打字机 → 自动/点击下一句</text>
+
+      <rect class="svg-box-a" x="450" y="190" width="240" height="60"/>
+      <text x="466" y="212" class="svg-mono">F · 自由对话</text>
+      <text x="466" y="230" class="svg-small">本地 20 组即兴池</text>
+      <text x="466" y="243" class="svg-small">AI 可用时走 /api/chat</text>
+
+      <path d="M565 118 V190" class="svg-arrow svg-dash" marker-end="url(#arw2)"/>
+      <text x="576" y="154" class="svg-small">F</text>
+      <text x="338" y="212" class="svg-small">Esc · 回到剧本</text>
+      <text x="338" y="228" class="svg-small">不写入史料</text>
+
+      <rect class="svg-box" x="730" y="190" width="250" height="60"/>
+      <text x="746" y="212" class="svg-mono">API health</text>
+      <text x="746" y="230" class="svg-small">有 key → AI 即兴</text>
+      <text x="746" y="243" class="svg-small">无 key / 超时 → 本地回退</text>
+
+      <path d="M690 220 H730" class="svg-arrow" marker-end="url(#arw2)"/>
+      <text x="696" y="212" class="svg-small">try</text>
+
+      <text x="20" y="296" class="svg-small">A 原文 / B 改写 / C 综合 / D 拟构；自由对话永远标「即兴」，不进入史料库。</text>
+    </svg>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="num">四</span><h2>空间平面图</h2><span class="lede">守藏室 / 庭院 · 非考古复原</span></div>
+    <svg class="diagram" viewBox="0 0 1200 520" role="img" aria-label="守藏室与庭院平面示意图：标出孔子、老子、竖子、我（南宫敬叔）的视点、棋盘与主要陈设。">
+      <!-- left: archive -->
+      <text x="30" y="28" class="svg-mono">A · 守藏室（室内）</text>
+      <rect class="svg-box" x="60" y="60" width="480" height="380"/>
+      <rect class="svg-box" x="60" y="60" width="480" height="12" fill="#2a2118"/>
+      <rect class="svg-box" x="60" y="60" width="12" height="380" fill="#2a2118"/>
+      <rect class="svg-box" x="528" y="60" width="12" height="380" fill="#2a2118"/>
+
+      <!-- shelves -->
+      <rect class="svg-box" x="92" y="104" width="76" height="52"/>
+      <text x="106" y="126" class="svg-small">竹简架</text>
+      <text x="106" y="142" class="svg-small">（左）</text>
+      <rect class="svg-box" x="438" y="104" width="70" height="170"/>
+      <text x="452" y="126" class="svg-small">竹简架</text>
+      <text x="452" y="142" class="svg-small">（右）</text>
+
+      <!-- window -->
+      <rect class="svg-box-d" x="250" y="56" width="100" height="10"/>
+      <text x="268" y="50" class="svg-small">窗 · 光柱</text>
+
+      <!-- table and lamp -->
+      <rect class="svg-box" x="268" y="220" width="104" height="52"/>
+      <text x="286" y="242" class="svg-small">低案</text>
+      <circle cx="344" cy="234" r="5" fill="#c9a227"/>
+      <text x="354" y="238" class="svg-small">灯</text>
+
+      <!-- mats -->
+      <rect class="svg-box" x="164" y="302" width="84" height="28"/>
+      <rect class="svg-box" x="360" y="302" width="84" height="28"/>
+      <text x="176" y="321" class="svg-small">席</text>
+      <text x="372" y="321" class="svg-small">席</text>
+
+      <!-- characters -->
+      <circle cx="206" cy="300" r="11" fill="#3f5f6b" stroke="#e9dcc0" stroke-width="1"/>
+      <text x="174" y="286" class="svg-text">孔子</text>
+      <circle cx="402" cy="300" r="11" fill="#6b543a" stroke="#e9dcc0" stroke-width="1"/>
+      <text x="370" y="286" class="svg-text">老子</text>
+
+      <!-- POV -->
+      <circle cx="300" cy="392" r="9" fill="none" stroke="#b04a38" stroke-width="1.5"/>
+      <circle cx="300" cy="392" r="3" fill="#b04a38"/>
+      <path d="M300 392 L206 300" class="svg-arrow-r svg-dash"/>
+      <path d="M300 392 L402 300" class="svg-arrow-r svg-dash"/>
+      <text x="230" y="420" class="svg-red">我（南宫敬叔）在画外 · 视点</text>
+
+      <!-- door / shu offscreen -->
+      <rect class="svg-box" x="528" y="330" width="12" height="70" fill="#2a2118"/>
+      <text x="500" y="450" class="svg-small">门 · 竖子 x=430（画外）</text>
+      <text x="90" y="450" class="svg-small">镜头在眼高；不出现我的身体</text>
+
+      <!-- right: court -->
+      <text x="650" y="28" class="svg-mono">B · 庭院（室外）</text>
+      <rect class="svg-box" x="660" y="60" width="500" height="380"/>
+      <rect class="svg-box" x="660" y="60" width="500" height="12" fill="#2a2118"/>
+
+      <!-- eave / wall -->
+      <text x="690" y="48" class="svg-small">檐 · 院墙</text>
+      <rect class="svg-box" x="660" y="72" width="500" height="36" fill="rgba(42,33,24,.7)"/>
+
+      <!-- board -->
+      <rect class="svg-box-d" x="850" y="230" width="130" height="70"/>
+      <g stroke="rgba(201,162,39,.45)" stroke-width=".7">
+        <path d="M860 238 H970 M860 248 H970 M860 258 H970 M860 268 H970 M860 278 H970 M860 288 H970"/>
+        <path d="M862 236 V294 M882 236 V294 M902 236 V294 M922 236 V294 M942 236 V294 M962 236 V294"/>
+      </g>
+      <text x="872" y="222" class="svg-text">棋盘 · 十七路（待核）· 20 手拟构</text>
+      <circle cx="925" cy="264" r="3" fill="#111"/>
+      <circle cx="945" cy="254" r="3" fill="#e9dcc0"/>
+
+      <!-- characters -->
+      <circle cx="760" cy="180" r="11" fill="#3f5f6b" stroke="#e9dcc0" stroke-width="1"/>
+      <text x="728" y="166" class="svg-text">孔子（立）</text>
+      <rect class="svg-box" x="1000" y="286" width="26" height="30" fill="#5a5a50" stroke="#e9dcc0"/>
+      <text x="986" y="274" class="svg-text">竖子（坐）</text>
+      <circle cx="1090" cy="160" r="11" fill="#6b543a" stroke="#e9dcc0" stroke-width="1"/>
+      <text x="1058" y="146" class="svg-text">老子（门）</text>
+
+      <!-- POV -->
+      <circle cx="910" cy="382" r="9" fill="none" stroke="#b04a38" stroke-width="1.5"/>
+      <circle cx="910" cy="382" r="3" fill="#b04a38"/>
+      <path d="M910 382 L915 300" class="svg-arrow-r svg-dash"/>
+      <text x="820" y="412" class="svg-red">我（南宫敬叔）在画外 · 视点</text>
+
+      <!-- tree / lantern -->
+      <circle cx="1090" cy="350" r="18" fill="rgba(94,122,90,.35)" stroke="#5e7a5a"/>
+      <text x="1072" y="380" class="svg-small">树</text>
+      <circle cx="700" cy="310" r="5" fill="#c9a227"/>
+      <text x="676" y="330" class="svg-small">灯</text>
+
+      <text x="690" y="450" class="svg-small">我坐棋盘这一边；竖子在对岸；孔子立左，老子在门。</text>
+      <text x="30" y="500" class="svg-small">示意图，不是考古平面图；尺寸与位置为构图服务。</text>
+    </svg>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="num">五</span><h2>渲染管线</h2><span class="lede">逻辑坐标 → 3× → 像素化 → 屏幕</span></div>
+    <svg class="diagram" viewBox="0 0 1200 310" role="img" aria-label="渲染管线：320×180 逻辑坐标，960×540 栅格化，约 373×210 像素缓冲，1120×630 屏幕；DOM HUD 不像素化。">
+      <defs>
+        <marker id="arw3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c9a227"/></marker>
+      </defs>
+
+      <rect class="svg-box" x="30" y="70" width="190" height="90"/>
+      <text x="46" y="96" class="svg-mono">logical</text>
+      <text x="46" y="116" class="svg-title">320 × 180</text>
+      <text x="46" y="136" class="svg-sub">场景 / 人物 / 相机</text>
+      <text x="46" y="151" class="svg-small">坐标不取整</text>
+
+      <rect class="svg-box" x="260" y="70" width="210" height="90"/>
+      <text x="276" y="96" class="svg-mono">world canvas</text>
+      <text x="276" y="116" class="svg-title">960 × 540</text>
+      <text x="276" y="136" class="svg-sub">3× 栅格化</text>
+      <text x="276" y="151" class="svg-small">背景缓存 / 方块人物</text>
+
+      <rect class="svg-box" x="510" y="70" width="210" height="90"/>
+      <text x="526" y="96" class="svg-mono">pixel buffer</text>
+      <text x="526" y="116" class="svg-title">≈ 373 × 210</text>
+      <text x="526" y="136" class="svg-sub">按 3× 降采样</text>
+      <text x="526" y="151" class="svg-small">先平滑平均，再放大</text>
+
+      <rect class="svg-box-d" x="760" y="70" width="230" height="90"/>
+      <text x="776" y="96" class="svg-mono">display</text>
+      <text x="776" y="116" class="svg-title">1120 × 630</text>
+      <text x="776" y="136" class="svg-sub">最近邻放大</text>
+      <text x="776" y="151" class="svg-small">像素块清晰，HUD 仍锐利</text>
+
+      <path d="M220 115 H260" class="svg-arrow" marker-end="url(#arw3)"/>
+      <text x="226" y="106" class="svg-small">draw</text>
+      <path d="M470 115 H510" class="svg-arrow" marker-end="url(#arw3)"/>
+      <text x="482" y="106" class="svg-small">1/3</text>
+      <path d="M720 115 H760" class="svg-arrow" marker-end="url(#arw3)"/>
+      <text x="732" y="106" class="svg-small">NN</text>
+
+      <rect class="svg-box" x="260" y="210" width="210" height="52"/>
+      <text x="276" y="232" class="svg-mono">background cache</text>
+      <text x="276" y="250" class="svg-small">守藏室静态图 · 灯焰动态</text>
+
+      <rect class="svg-box" x="510" y="210" width="210" height="52"/>
+      <text x="526" y="232" class="svg-mono">voxel NPCs</text>
+      <text x="526" y="250" class="svg-small">孔子 / 老子 / 竖子 · 方块</text>
+
+      <rect class="svg-box" x="760" y="20" width="230" height="34"/>
+      <text x="776" y="42" class="svg-small">DOM HUD：字幕 / 史料 / 控制 · 不像素化</text>
+
+      <!-- pixel grid -->
+      <g stroke="rgba(201,162,39,.55)" stroke-width=".7">
+        <path d="M800 190 H860 M800 200 H860 M800 210 H860 M800 220 H860"/>
+        <path d="M800 190 V220 M815 190 V220 M830 190 V220 M845 190 V220 M860 190 V220"/>
+      </g>
+      <text x="870" y="208" class="svg-small">3× 像素块</text>
+
+      <text x="30" y="300" class="svg-small">?px=0 关闭像素化 · ?px=2 较弱 · ?px=3 默认 · ?voxel=0 回退旧平滑人物</text>
+    </svg>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="num">六</span><h2>证据与边界</h2><span class="lede">每条材料能证明什么</span></div>
+    <div class="table">
+      <div>材料</div><div>文类 / 年代</div><div>能证明什么 / 不能证明什么</div>
+      <div>P01《史记》卷63</div><div>汉代史书</div><div>适周问礼的完整叙事；「其犹龙邪」是对弟子语。不能当现场记录。</div>
+      <div>P02《史记》卷47</div><div>汉代史书</div><div>南宫敬叔请行、一车两马一竖子；「盖见老子云」有存疑语气。</div>
+      <div>P03–P06《礼记·曾子问》</div><div>礼书引述，汉编定</div><div>老聃是礼制权威；不是哲学对手，也没有完整会面故事。</div>
+      <div>P07–P11《庄子》</div><div>诸子寓言</div><div>「南之沛」「五十一岁」是另一会面；不能与会面混为一时。</div>
+      <div>P15 / O02</div><div>东汉碑刻 / 汉画像石</div><div>老子神化与图像母题；武氏祠画的是「巷党助葬」，不是适周。</div>
+    </div>
+    <div class="cols cols3" style="margin-top:14px">
+      <div class="card red"><h3><span class="badge A">A</span> 原文</h3><p>「其人与骨皆已朽矣」P01；「不有博弈者乎」《论语·阳货》；「弈者举棋不定」《左传》。</p></div>
+      <div class="card gold"><h3><span class="badge B">B</span> 改写</h3><p>「别把仁举在头上，像击鼓而求亡子」——《庄子·天道》口语化。</p></div>
+      <div class="card blue"><h3><span class="badge C">C</span> 综合</h3><p>「壮年」「过宋」、把不同篇的礼学材料合成一场对话。</p></div>
+    </div>
+    <div class="cols cols2" style="margin-top:14px">
+      <div class="card green"><h3>是</h3><ul class="list"><li>有出处的史料情境重建</li><li>每句可查来源的短片</li><li>第一人称「我」（南宫敬叔）的观察</li><li>方块像素人物 + 手绘背景</li></ul></div>
+      <div class="card red"><h3>不是</h3><ul class="list"><li>考古复原或会面现场录音</li><li>南宫敬叔的内心实录</li><li>孔老对弈的史料</li><li>五场全部 3D 化（目前只有守藏室试点）</li></ul></div>
+    </div>
+    <p class="note">所有「我」的动作、心理与寒暄都是教学拟构；标 A 的文言引文才是原文。围棋棋盘暂用十七路，道数待核；20 手局面为拟构开局，不是古谱。</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><span class="num">七</span><h2>三个待定</h2><span class="lede">下一步需要拍板</span></div>
+    <div class="cols cols3">
+      <div class="card gold">
+        <h3>1 · 系年</h3>
+        <p>保留 D01/D02/D03 三种系年，还是选一个具体年份？现在影片写「壮年」，不标公元。</p>
+        <p class="small">选项：保留异说 / 选前518 / 做时间线角标</p>
+      </div>
+      <div class="card red">
+        <h3>2 · 「我」是谁</h3>
+        <p>南宫敬叔是 P02 的同行者，但他在守藏室内的位置、内心独白、与竖子下棋都是拟构。</p>
+        <p class="small">选项：保留南宫敬叔 / 回到竖子 / 用合成「随行者」</p>
+      </div>
+      <div class="card green">
+        <h3>3 · 围棋</h3>
+        <p>《论语》《左传》证明「弈」存在，不证明这场棋。十七路和 20 手局面都只是工作假设。</p>
+        <p class="small">选项：保留为候见拟构 / 改成回忆 / 删掉</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <b>文件</b> <code>docs/architecture-explainer.html</code> · <b>影片</b> <code>code/journey.html</code> · <b>数据</b> <code>sources/processed/passages.json</code> · <b>库</b> <code>artifacts/confucius_laozi.db</code><br>
+    本图是设计说明，不是考古复原。史料出处见每句标注；完整材料见 week-09 的 SQLite 资料库。
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 直达某一场：journey3d.html?scene=court ；?line=2 选台词 -->
+<title>适周 · 全场景三维 · Blockbench 五场</title>
+<style>
+  :root{
+    --ink:#0b0907; --paper:#e9dcc0; --muted:#9b8a6b; --line:#3a2f22;
+    --red:#8f3b2e; --gold:#c9a227;
+    --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font-family:var(--sans);overflow:hidden}
+  #stage{position:fixed;inset:0;display:block;width:100%;height:100%;image-rendering:pixelated;cursor:grab}
+  #stage.dragging{cursor:grabbing}
+  #vignette{position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,rgba(0,0,0,0) 46%,rgba(0,0,0,.38) 100%)}
+  #title{position:fixed;top:22px;left:26px;z-index:3;pointer-events:none;text-shadow:0 2px 14px #000}
+  #title .kicker{font-size:10px;letter-spacing:.24em;color:var(--muted);margin-bottom:8px}
+  #title h1{margin:0;font-family:var(--serif);font-size:clamp(20px,2.9vw,34px);letter-spacing:.14em;color:#f1e4c6}
+  #title p{margin:7px 0 0;font-size:11px;letter-spacing:.08em;color:#b9a888}
+  #legend{position:fixed;top:22px;right:26px;z-index:3;text-align:right;font-size:10px;line-height:1.9;color:#a99879;text-shadow:0 1px 8px #000}
+  #legend b{color:#d8c8a8;font-weight:600}
+  #legend code{font-family:ui-monospace,Consolas,monospace;color:#c9b892}
+  #subtitle{
+    position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:3;
+    width:min(860px,90vw);text-align:center;pointer-events:auto;cursor:pointer;text-shadow:0 2px 12px #000;
+    transition:opacity .18s ease;
+  }
+  #subtitle .who{
+    display:inline-block;background:var(--red);color:#f8e9c9;font-family:var(--serif);
+    font-size:12px;letter-spacing:.18em;padding:3px 10px 2px;
+  }
+  #subtitle p{
+    margin:9px 0 6px;font-family:var(--serif);font-size:clamp(15px,2vw,23px);
+    line-height:1.72;letter-spacing:.03em;color:#f3e7ca;
+  }
+  #subtitle .src{font-size:10px;letter-spacing:.08em;color:#9b8a6b}
+  #controls{
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:4;
+    display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;
+    padding:8px 10px;background:rgba(14,11,8,.86);border:1px solid var(--line);
+    box-shadow:0 10px 30px rgba(0,0,0,.5);backdrop-filter:blur(6px);
+  }
+  button,a.btn{
+    display:inline-block;text-decoration:none;text-align:center;
+    font-family:var(--sans);font-size:11px;letter-spacing:.08em;color:#d8c8a8;
+    background:rgba(30,24,18,.9);border:1px solid #5a4a36;padding:7px 11px;cursor:pointer;
+  }
+  button:hover,a.btn:hover,button[aria-pressed="true"]{border-color:var(--gold);color:#ffe9a8}
+  button.scene.on{border-color:var(--gold);color:#ffe9a8;background:#3a2a18}
+  #reticle{position:fixed;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;z-index:2;
+    border:1px solid rgba(233,220,192,.5);pointer-events:none;border-radius:50%}
+  #fade{position:fixed;inset:0;background:#0b0907;z-index:8;pointer-events:none;opacity:0;
+    transition:opacity .22s ease}
+  #fade.on{opacity:1}
+  #status{
+    position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(11,9,7,.92);font-size:12px;line-height:1.9;letter-spacing:.1em;color:#b9a888;text-align:center;padding:24px;
+  }
+  #status code{font-family:ui-monospace,Consolas,monospace;color:var(--gold)}
+  #debug{
+    position:fixed;left:26px;bottom:110px;z-index:3;display:none;
+    font-family:ui-monospace,Consolas,monospace;font-size:9px;line-height:1.7;color:#8fbf9f;
+    background:rgba(8,10,8,.72);border:1px solid #2f4a38;padding:6px 8px;pointer-events:none;white-space:pre;
+  }
+  #intro{
+    position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at 50% 38%,rgba(22,16,10,.55),rgba(6,5,4,.93));
+    opacity:0;pointer-events:none;transition:opacity .6s ease;
+  }
+  #intro.show{opacity:1;pointer-events:auto}
+  .introCard{
+    width:min(720px,92vw);text-align:center;padding:34px clamp(18px,4vw,44px) 28px;
+    border:1px solid #4a3a28;background:rgba(10,8,6,.92);backdrop-filter:blur(6px);
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .introCard .seal{
+    width:56px;height:56px;margin:0 auto 18px;background:var(--red);color:#f6e6c8;
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:32px;
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.45);
+  }
+  .introCard .kicker{font-size:10px;letter-spacing:.26em;color:var(--muted);margin-bottom:10px}
+  .introCard h1{
+    margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(42px,8vw,76px);
+    letter-spacing:.28em;text-indent:.28em;color:#f1e4c6;text-shadow:0 2px 0 #000,0 10px 30px rgba(0,0,0,.55);
+  }
+  .introCard .sub{margin:10px 0 0;font-size:12px;letter-spacing:.2em;color:#b9a888}
+  .introCard .lede{margin:18px auto 0;max-width:520px;font-family:var(--serif);font-size:14px;line-height:1.9;color:#cdbd9c}
+  .sceneRow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:20px 0 16px}
+  .sceneRow button{font-size:11px;padding:7px 10px}
+  #btnEnter{
+    font-family:var(--serif);font-size:16px;letter-spacing:.34em;text-indent:.34em;
+    padding:11px 40px;background:var(--red);border:1px solid #d0604a;color:#f8e9c9;
+    box-shadow:0 3px 0 rgba(0,0,0,.45);
+  }
+  #btnEnter:hover{background:#a8483a;border-color:#e07a60;color:#fff4dc}
+  .introCard .fine{margin:18px 0 0;font-size:10px;letter-spacing:.08em;color:#7d6c50;line-height:1.8}
+  @media (max-width:700px){
+    #title{top:14px;left:14px}
+    #legend{display:none}
+    #controls{bottom:12px;width:calc(100% - 20px);gap:4px}
+    button,a.btn{flex:1;font-size:10px;padding:6px 5px}
+    #subtitle{bottom:120px}
+  }
+</style>
+<script type="importmap">
+{"imports":{"three":"../vendor/three.module.js"}}
+</script>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="vignette"></div>
+<div id="reticle"></div>
+
+<div id="title">
+  <div class="kicker">BLOCKBENCH · THREE.JS · 第一人称 · 五场</div>
+  <h1 id="sceneName">一 · 鲁城门</h1>
+  <p id="sceneNote">晨 · 米黄 + 石青 · 一车两马一竖子</p>
+</div>
+
+<div id="legend">
+  <b>模型</b> <code id="modelList">gate.bbmodel</code><br>
+  拖拽转头 · 滚轮视野<br>
+  <b>1–5</b> 换场 · <b>← →</b> 台词 · <b>A</b> 巡场
+</div>
+
+<div id="subtitle">
+  <div class="who" id="who">旁白</div>
+  <p id="line">鲁君与之一乘车，两马，一竖子俱。</p>
+  <div class="src" id="src">《史记》卷47〈孔子世家〉</div>
+</div>
+
+<div id="controls">
+  <button class="scene on" data-scene="gate">一 城门</button>
+  <button class="scene" data-scene="road">二 雨路</button>
+  <button class="scene" data-scene="archive">三 守藏室</button>
+  <button class="scene" data-scene="court">四 弈棋</button>
+  <button class="scene" data-scene="river">五 河边</button>
+  <button id="btnReset">重置视角</button>
+  <button id="btnTour" aria-pressed="false">巡场</button>
+  <button id="btnPixel" aria-pressed="false">像素：关</button>
+  <a class="btn" href="scene.html">守藏室旧版</a>
+  <a class="btn" href="../journey.html">回 2D 影片</a>
+</div>
+
+<div id="fade"></div>
+<div id="debug"></div>
+
+<div id="intro">
+  <div class="introCard">
+    <div class="seal">周</div>
+    <div class="kicker">DAIHUM · 史料情境重建 · 非史实纪录</div>
+    <h1>适周</h1>
+    <p class="sub">孔子问礼 · 第一人称 · 五场三维</p>
+    <p class="lede">你是南宫敬叔。随孔子自鲁适周，在守藏室听老子说话，在庭院看他们下完一盘棋。</p>
+    <div class="sceneRow">
+      <button data-go="gate">一 鲁城门</button>
+      <button data-go="road">二 宋郑之野</button>
+      <button data-go="archive">三 守藏室</button>
+      <button data-go="court">四 庭院弈棋</button>
+      <button data-go="river">五 洛邑河边</button>
+    </div>
+    <button id="btnEnter">进入</button>
+    <p class="fine">拖拽转头 · 1–5 换场 · ← → 台词 · 需通过本地服务器打开</p>
+  </div>
+</div>
+<div id="status">正在读取 Blockbench 五场模型…<br><span style="font-size:10px;color:#8a7a5e">（需通过 http:// 打开，双击文件会被浏览器拦截）</span></div>
+
+<script>
+/* file:// 下浏览器会拦截 ES module 与 fetch，先给一句明确提示 */
+(function () {
+  var s = document.getElementById('status');
+  if (location.protocol === 'file:') {
+    s.innerHTML = '<div>这一页必须通过本地服务器打开。<br><br>' +
+      '在项目文件夹运行 <code>python -m http.server 8000</code>，<br>' +
+      '再访问 <code>http://localhost:8000/code/blockbench/journey3d.html</code>。<br><br>' +
+      '双击文件时，浏览器会拦截 three.js 模块与 .bbmodel 的读取。</div>';
+    return;
+  }
+  setTimeout(function () {
+    var el = document.getElementById('status');
+    if (!el || el.style.display === 'none') return;
+    if (el.textContent.indexOf('读取失败') !== -1) return;
+    el.innerHTML = '<div>8 秒还没加载完，多半是服务器根目录不对。<br><br>' +
+      '请在 <b>项目根目录</b>（和 index.html 同一层）运行 <code>python -m http.server 8000</code>，<br>' +
+      '再访问 <code>http://localhost:8000/code/blockbench/journey3d.html</code>。<br><br>' +
+      '如果在 <code>code/blockbench</code> 里起服务器，<code>../vendor/three.module.js</code> 会 404。</div>';
+  }, 8000);
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// ---------------------------------------------------------------------------
+// 1. Scene definitions — five locations of 适周
+// ---------------------------------------------------------------------------
+const SCENES = {
+  gate: {
+    no: '一', name: '鲁城门', note: '晨 · 米黄 + 石青 · 一车两马一竖子',
+    models: 'gate.bbmodel + kongzi + shu',
+    sky: ['#7f9a9a', '#d6c8a2', '#e6d2a4'],
+    fog: ['#d9caa5', 200, 440],
+    light: { hemiSky: 0xffe6b8, hemiGround: 0x4a3a28, hemi: 1.15, key: 0xffd9a0, keyI: 1.6,
+             keyPos: [70, 90, 60], fill: 0x8aa4b4, fillI: 0.45, ambient: 0.32 },
+    cam: { x: 30, y: 26, z: 112, yaw: 0.2, pitch: -0.06, fov: 58 },
+    lines: [
+      { who: '旁白', text: '鲁君与之一乘车，两马，一竖子俱。', src: '《史记》卷47〈孔子世家〉　· P02　· A', listen: 'calm' },
+      { who: '孔子', text: '丘，鲁人也。闻老聃博古知今，通礼乐之原，明道德之归，则吾师也。今将往矣。', src: '《孔子家语·观周》　· P13　· A', mood: 'warm', listen: 'calm' },
+      { who: '我', text: '夫子，洛邑有多远？', src: '拟构　· D', listen: 'warm' }
+    ]
+  },
+  road: {
+    no: '二', name: '宋郑之野', note: '雨 · 灰青 · 过宋遇雨，车轴断',
+    models: 'road.bbmodel + kongzi + shu',
+    sky: ['#6b7672', '#8e968b', '#a8a48f'],
+    fog: ['#8e968b', 120, 300],
+    light: { hemiSky: 0xcfd8d2, hemiGround: 0x33342a, hemi: 0.95, key: 0xb8c4c0, keyI: 0.85,
+             keyPos: [30, 70, 30], fill: 0x607080, fillI: 0.55, ambient: 0.4 },
+    cam: { x: 8, y: 24, z: 102, yaw: 0.02, pitch: -0.05, fov: 58 },
+    lines: [
+      { who: '旁白', text: '出鲁，过宋。宋是孔子祖先之国。', src: '拟构（孔子先世为宋人）　· C', listen: 'calm' },
+      { who: '旁白', text: '雨落在车篷上，先是几点，后来连成一片。', src: '拟构　· D', listen: 'sad' },
+      { who: '我', text: '夫子，轴断了。', src: '拟构　· D', listen: 'think' }
+    ]
+  },
+  archive: {
+    no: '三', name: '守藏室', note: '日暮 · 赭 + 灯暖 · 问礼主戏',
+    models: 'archive.bbmodel + kongzi_seated + laozi_seated',
+    sky: ['#0d0a08', '#120d09', '#181009'],
+    fog: ['#120d09', 180, 360],
+    light: { hemiSky: 0xffe0b0, hemiGround: 0x1a1510, hemi: 1.35, key: 0xffd9a0, keyI: 2.4,
+             keyPos: [0, 42, -44], fill: 0xffd9a0, fillI: 0.85, ambient: 1.0 },
+    cam: { x: 0, y: 24, z: 66, yaw: 0, pitch: -0.12, fov: 58 },
+    lines: [
+      { who: '老子', text: '子来乎。坐。', src: '拟构（「子来乎」借自《庄子·天运》）　· D', mood: 'warm', listen: 'calm' },
+      { who: '老子', text: '子所言者，其人与骨皆已朽矣，独其言在耳。', src: '《史记》卷63〈老子韩非列传〉　· P01　· A', mood: 'stern', listen: 'think' },
+      { who: '老子', text: '上善若水。水善利万物而不争，处众人之所恶，故几于道。', src: '《老子》第八章　· A', mood: 'calm', listen: 'warm' }
+    ]
+  },
+  court: {
+    no: '四', name: '庭院弈棋', note: '黄昏 · 朱紫 · 孔老对弈，我在一旁看',
+    models: 'court.bbmodel + kongzi_seated + laozi_seated',
+    sky: ['#543a4c', '#a2644c', '#c98d60'],
+    fog: ['#8a5a4c', 130, 320],
+    light: { hemiSky: 0xffc9a0, hemiGround: 0x2a1a18, hemi: 1.1, key: 0xffb070, keyI: 1.45,
+             keyPos: [-60, 60, 40], fill: 0x6a4a6a, fillI: 0.5, ambient: 0.38 },
+    cam: { x: 0, y: 32, z: 64, yaw: 0, pitch: -0.30, fov: 60 },
+    lines: [
+      { who: '老子', text: '知其白，守其黑，为天下式。', src: '《老子》第二十八章　· A', mood: 'calm', listen: 'think' },
+      { who: '孔子', text: '弈者举棋不定，不胜其耦。', src: '《左传·襄公二十五年》　· A', mood: 'think', listen: 'calm' },
+      { who: '我', text: '那先生这局，是让，还是争？', src: '拟构　· D', listen: 'calm' }
+    ]
+  },
+  river: {
+    no: '五', name: '洛邑河边', note: '夜 · 墨蓝 + 月 · 送言与「其犹龙邪」',
+    models: 'river.bbmodel + kongzi + laozi + shu',
+    sky: ['#0c1824', '#183040', '#2c4a58'],
+    fog: ['#18303c', 160, 420],
+    light: { hemiSky: 0x9fc4d8, hemiGround: 0x080e14, hemi: 0.8, key: 0xbcd8e8, keyI: 1.1,
+             keyPos: [-70, 80, -120], fill: 0x2a4050, fillI: 0.4, ambient: 0.3 },
+    cam: { x: 0, y: 24, z: 90, yaw: 0, pitch: -0.02, fov: 58 },
+    lines: [
+      { who: '老子', text: '吾闻富贵者送人以财，仁者送人以言。吾不能富贵，窃仁者之号，送子以言。', src: '《史记》卷47〈孔子世家〉　· P02　· A', mood: 'calm', listen: 'sad' },
+      { who: '孔子', text: '鸟，吾知其能飞；鱼，吾知其能游；兽，吾知其能走……吾今日见老子，其犹龙邪！', src: '《史记》卷63〈老子韩非列传〉　· P01　· A', mood: 'wonder', listen: 'calm' },
+      { who: '旁白', text: '车走远了。河面上只剩月光。', src: '拟构　· D', listen: 'sad' }
+    ]
+  }
+};
+
+const ORDER = ['gate', 'road', 'archive', 'court', 'river'];
+
+const SCENE_CAST = {
+  gate: { '孔子': 'kongzi', '竖子': 'shu' },
+  road: { '孔子': 'kongzi', '竖子': 'shu' },
+  archive: { '孔子': 'kongzi', '老子': 'laozi' },
+  court: { '孔子': 'kongzi', '老子': 'laozi' },
+  river: { '孔子': 'kongzi', '老子': 'laozi', '竖子': 'shu' }
+};
+
+const params = new URLSearchParams(location.search);
+const startScene = ORDER.includes(params.get('scene') || '') ? params.get('scene') : 'gate';
+const startLine = Math.max(0, Math.min(2, Number(params.get('line') || 0) || 0));
+const warm = Math.min(60, Math.max(0, Number(params.get('warm') || 0) || 0));
+const debugEl = params.get('debug') ? document.getElementById('debug') : null;
+if (debugEl) debugEl.style.display = 'block';
+const skipIntro = params.get('skip') === '1' || params.has('scene');
+
+// ---------------------------------------------------------------------------
+// 2. Renderer, camera, controls
+// ---------------------------------------------------------------------------
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 500);
+
+let pixel = params.get('px') === '2' ? 2 : 1;
+if (pixel === 2) {
+  const pb = document.getElementById('btnPixel');
+  pb.textContent = '像素：2×';
+  pb.setAttribute('aria-pressed', 'true');
+}
+let yaw = 0, pitch = 0;
+let active = 'gate';
+let lineIndex = 0;
+let eyePos = { x: 0, y: 22, z: 50 };
+let dragging = false, lastX = 0, lastY = 0;
+let t = 0;
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  canvas.style.imageRendering = pixel > 1 ? 'pixelated' : 'auto';
+  renderer.setPixelRatio(pixel > 1 ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(Math.max(1, Math.floor(w / pixel)), Math.max(1, Math.floor(h / pixel)), false);
+}
+window.addEventListener('resize', resize);
+
+function updateCamera() {
+  const dir = new THREE.Vector3(
+    -Math.sin(yaw) * Math.cos(pitch),
+    Math.sin(pitch),
+    -Math.cos(yaw) * Math.cos(pitch)
+  );
+  camera.position.set(eyePos.x, eyePos.y + Math.sin(t * 1.1) * 0.05, eyePos.z);
+  camera.lookAt(camera.position.clone().add(dir));
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  dragging = true; lastX = e.clientX; lastY = e.clientY;
+  canvas.classList.add('dragging');
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointerup', (e) => {
+  dragging = false; canvas.classList.remove('dragging');
+  try { canvas.releasePointerCapture(e.pointerId); } catch {}
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!dragging) return;
+  yaw -= (e.clientX - lastX) * 0.004;
+  pitch = THREE.MathUtils.clamp(pitch - (e.clientY - lastY) * 0.003, -0.62, 0.42);
+  yaw = THREE.MathUtils.clamp(yaw, -1.15, 1.15);
+  lastX = e.clientX; lastY = e.clientY;
+});
+canvas.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  camera.fov = THREE.MathUtils.clamp(camera.fov + e.deltaY * 0.02, 40, 80);
+  camera.updateProjectionMatrix();
+}, { passive: false });
+
+// ---------------------------------------------------------------------------
+// 3. Sky, fog and lights
+// ---------------------------------------------------------------------------
+function skyTexture([top, mid, bottom]) {
+  const c = document.createElement('canvas');
+  c.width = 2; c.height = 256;
+  const g = c.getContext('2d');
+  const grd = g.createLinearGradient(0, 0, 0, 256);
+  grd.addColorStop(0, top);
+  grd.addColorStop(0.55, mid);
+  grd.addColorStop(1, bottom);
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 2, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 1);
+const key = new THREE.DirectionalLight(0xffffff, 1);
+const fill = new THREE.DirectionalLight(0xffffff, 0.5);
+const ambient = new THREE.AmbientLight(0xffffff, 0.4);
+scene.add(hemi, key, fill, ambient);
+
+function applyPalette(id) {
+  const cfg = SCENES[id];
+  scene.background = skyTexture(cfg.sky);
+  scene.fog = new THREE.Fog(new THREE.Color(cfg.fog[0]), cfg.fog[1], cfg.fog[2]);
+  const L = cfg.light;
+  hemi.color.setHex(L.hemiSky);
+  hemi.groundColor.setHex(L.hemiGround);
+  hemi.intensity = L.hemi;
+  key.color.setHex(L.key);
+  key.intensity = L.keyI;
+  key.position.set(...L.keyPos);
+  key.target.position.set(0, 10, 0);
+  key.target.updateMatrixWorld();
+  fill.color.setHex(L.fill);
+  fill.intensity = L.fillI;
+  fill.position.set(-40, 30, 40);
+  ambient.intensity = L.ambient;
+  document.getElementById('sceneName').textContent = `${cfg.no} · ${cfg.name}`;
+  document.getElementById('sceneNote').textContent = cfg.note;
+  document.getElementById('modelList').textContent = cfg.models;
+}
+
+// ---------------------------------------------------------------------------
+// 4. Atlas materials + Blockbench model loading
+// ---------------------------------------------------------------------------
+const loader = new THREE.TextureLoader();
+let atlas = null;
+const matCache = new Map();
+
+function patchMaterial(face) {
+  const uv = face?.uv || [0, 0, 8, 8];
+  const key = uv.join(',');
+  let mat = matCache.get(key);
+  if (mat) return mat;
+  const map = atlas.clone();
+  map.needsUpdate = true;
+  map.repeat.set((uv[2] - uv[0]) / 64, (uv[3] - uv[1]) / 64);
+  map.offset.set(uv[0] / 64, 1 - uv[3] / 64);
+  mat = new THREE.MeshLambertMaterial({ map });
+  matCache.set(key, mat);
+  return mat;
+}
+
+function cubeMesh(el) {
+  const [x0, y0, z0] = el.from;
+  const [x1, y1, z1] = el.to;
+  const w = x1 - x0, h = y1 - y0, d = z1 - z0;
+  if (w <= 0 || h <= 0 || d <= 0) return null;
+  const face = el.faces?.south || el.faces?.north || el.faces?.east || Object.values(el.faces || {})[0];
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), patchMaterial(face));
+  mesh.position.set(x0 + w / 2, y0 + h / 2, z0 + d / 2);
+  return mesh;
+}
+
+function buildSet(data) {
+  const root = new THREE.Group();
+  const stoneBlack = new THREE.MeshPhongMaterial({ color: 0x17130f, specular: 0x2a2a2a, shininess: 50 });
+  const stoneWhite = new THREE.MeshPhongMaterial({ color: 0xe8e0cc, specular: 0x444444, shininess: 46 });
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xb04a38 });
+  let ringBox = null;
+
+  for (const el of data.elements || []) {
+    if (el.type !== 'cube') continue;
+    const [x0, y0, z0] = el.from;
+    const [x1, y1, z1] = el.to;
+    const w = x1 - x0, h = y1 - y0, d = z1 - z0;
+    if (w <= 0 || h <= 0 || d <= 0) continue;
+
+    // Go stones: a biconvex lens (squashed sphere) instead of a square block
+    if (/^stone(_\d+)?$/.test(el.name)) {
+      const uv = el.faces?.south?.uv || [0, 0, 8, 8];
+      const black = uv[1] >= 16;
+      const r = Math.min(w, d) / 2 - 0.03;
+      const thick = 0.30;
+      const geo = new THREE.SphereGeometry(r, 22, 12);
+      geo.scale(1, thick, 1);
+      const mesh = new THREE.Mesh(geo, black ? stoneBlack : stoneWhite);
+      mesh.position.set(x0 + w / 2, y0 + r * thick, z0 + d / 2);
+      root.add(mesh);
+      continue;
+    }
+
+    // last-move mark: replace the four square bars with a thin red ring
+    if (/^last_[nsew]$/.test(el.name)) {
+      if (!ringBox) ringBox = { minX: x0, maxX: x1, minZ: z0, maxZ: z1, minY: y0 };
+      else {
+        ringBox.minX = Math.min(ringBox.minX, x0);
+        ringBox.maxX = Math.max(ringBox.maxX, x1);
+        ringBox.minZ = Math.min(ringBox.minZ, z0);
+        ringBox.maxZ = Math.max(ringBox.maxZ, z1);
+        ringBox.minY = Math.min(ringBox.minY, y0);
+      }
+      continue;
+    }
+
+    const mesh = cubeMesh(el);
+    if (!mesh) continue;
+    // paper windows read as lit surfaces rather than flat grey panels
+    if (el.name === 'window_paper') {
+      mesh.material = new THREE.MeshBasicMaterial({ color: 0xf0d49a });
+    }
+    root.add(mesh);
+  }
+
+  if (ringBox) {
+    const cx = (ringBox.minX + ringBox.maxX) / 2;
+    const cz = (ringBox.minZ + ringBox.maxZ) / 2;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.035, 8, 36), ringMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(cx, ringBox.minY + 0.02, cz);
+    root.add(ring);
+  }
+
+  root.name = data.name || 'set';
+  root.updateMatrixWorld(true);
+  return root;
+}
+
+const PIVOT_FALLBACK = {
+  body: [0, 12, 0],
+  head: [0, 24, 0],
+  armL: [-6, 24, 0],
+  armR: [6, 24, 0],
+  legs: [0, 0, 0]
+};
+
+const HEAD_RE = /^(head|hair_top|hair_back|ear_[lr]|eye_[lr]|brow_[lr]|pupil_[lr]|nose|mouth|moustache_[lr]|beard|beard_main|beard_low|cap_.+|cloth|cloth_knot)$/;
+
+function pivotKey(name) {
+  const n = name.replace(/^seated\//, '');
+  if (n === 'leg_l' || n === 'foot_l') return 'legL';
+  if (n === 'leg_r' || n === 'foot_r') return 'legR';
+  if (n === 'arm_l' || n === 'cuff_l' || n === 'hand_l') return 'armL';
+  if (n === 'arm_r' || n === 'cuff_r' || n === 'hand_r') return 'armR';
+  if (n === 'lap' || n === 'hem' || n === 'knee_l' || n === 'knee_r') return 'legs';
+  if (HEAD_RE.test(n)) return 'head';
+  return 'body';
+}
+
+function buildCharacter(data) {
+  const cubes = [];
+  let minX = Infinity, minY = Infinity, minZ = Infinity;
+  let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+  for (const el of data.elements || []) {
+    if (el.type !== 'cube') continue;
+    const [x0, y0, z0] = el.from;
+    const [x1, y1, z1] = el.to;
+    if (x1 <= x0 || y1 <= y0 || z1 <= z0) continue;
+    minX = Math.min(minX, x0); minY = Math.min(minY, y0); minZ = Math.min(minZ, z0);
+    maxX = Math.max(maxX, x1); maxY = Math.max(maxY, y1); maxZ = Math.max(maxZ, z1);
+    cubes.push({ el, x0, y0, z0, x1, y1, z1 });
+  }
+  const dx = -(minX + maxX) / 2;
+  const dy = -minY;
+  const dz = -(minZ + maxZ) / 2;
+
+  // Group origins come from the .bbmodel outliner, so seated models keep
+  // their lowered shoulders and hips instead of a hard-coded skeleton.
+  const origins = {};
+  for (const g of data.outliner || []) {
+    if (g && g.name && Array.isArray(g.origin)) origins[g.name] = g.origin;
+  }
+  const base = (key) => origins[key] || PIVOT_FALLBACK[key];
+  const legs = base('legs');
+  const pivotsAt = {
+    body: base('body'),
+    head: base('head'),
+    armL: base('armL'),
+    armR: base('armR'),
+    legs,
+    legL: [legs[0] - 2, legs[1] + 12, legs[2]],
+    legR: [legs[0] + 2, legs[1] + 12, legs[2]]
+  };
+
+  const root = new THREE.Group();
+  const pivots = {};
+  for (const [key, [px, py, pz]] of Object.entries(pivotsAt)) {
+    const g = new THREE.Group();
+    g.position.set(px + dx, py + dy, pz + dz);
+    root.add(g);
+    pivots[key] = g;
+  }
+
+  const parts = {};
+  for (const c of cubes) {
+    const mesh = cubeMesh(c.el);
+    if (!mesh) continue;
+    const key = pivotKey(c.el.name);
+    const pivot = pivots[key] || pivots.body;
+    mesh.position.set(
+      (c.x0 + c.x1) / 2 + dx - pivot.position.x,
+      (c.y0 + c.y1) / 2 + dy - pivot.position.y,
+      (c.z0 + c.z1) / 2 + dz - pivot.position.z
+    );
+    mesh.userData.baseY = mesh.position.y;
+    pivot.add(mesh);
+    const short = c.el.name.replace(/^seated\//, '');
+    if (!(short in parts)) parts[short] = mesh;
+  }
+  return { group: root, pivots, parts };
+}
+
+const shadowTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+  grd.addColorStop(0, 'rgba(0,0,0,0.5)');
+  grd.addColorStop(0.6, 'rgba(0,0,0,0.22)');
+  grd.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+
+function groundShadow(w, d) {
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(w, d),
+    new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.y = 0.06;
+  return mesh;
+}
+
+// ---------------------------------------------------------------------------
+// 4b. Actor: walking, speaking, expressions
+// ---------------------------------------------------------------------------
+const MOODS = {
+  neutral: { brow: 0, browY: 0, eye: 1, mouthX: 1, mouthY: 1 },
+  calm:    { brow: 0.05, browY: 0, eye: 0.88, mouthX: 1, mouthY: 0.95 },
+  warm:    { brow: 0.13, browY: 0.10, eye: 0.92, mouthX: 1.16, mouthY: 1 },
+  think:   { brow: -0.18, browY: 0.05, eye: 0.66, mouthX: 0.92, mouthY: 0.92 },
+  stern:   { brow: -0.34, browY: -0.14, eye: 0.72, mouthX: 1, mouthY: 0.62 },
+  wonder:  { brow: 0.42, browY: 0.34, eye: 1.18, mouthX: 0.94, mouthY: 1.25 },
+  sad:     { brow: 0.30, browY: 0.08, eye: 0.72, mouthX: 0.92, mouthY: 0.8 },
+  wry:     { brow: -0.10, browY: 0.06, eye: 0.8, mouthX: 1.1, mouthY: 0.92 }
+};
+
+class Actor {
+  constructor(built, opts) {
+    this.built = built;
+    this.obj = new THREE.Group();
+    this.obj.add(built.group);
+    this.pos = { x: opts.x, z: opts.z };
+    this.home = { x: opts.x, z: opts.z, rotY: opts.rotY || 0 };
+    this.heading = opts.rotY || 0;
+    this.headingTarget = this.heading;
+    this.obj.position.set(opts.x, 0, opts.z);
+    this.obj.rotation.y = this.heading;
+    this.seated = Boolean(opts.seated);
+    this.wander = opts.wander || 0;
+    this.headTurn = opts.headTurn || 0;
+    this.speed = opts.speed || 11;
+    this.target = null;
+    this.moving = false;
+    this.idle = 1.2 + Math.random() * 3;
+    this.phase = Math.random() * 6.28;
+    this.legAmp = 0;
+    this.armAmp = 0;
+    this.mood = 'neutral';
+    this.pose = { ...MOODS.neutral };
+    this.speaking = false;
+    this.speakTimer = 0;
+    this.blink = 0;
+    this.blinkIn = 1 + Math.random() * 3;
+    this.time = Math.random() * 20;
+    this.shadow = groundShadow(opts.shadowW || 16, opts.shadowD || 12);
+    this.shadow.position.set(opts.x, 0.06, opts.z);
+  }
+
+  reset() {
+    this.pos = { x: this.home.x, z: this.home.z };
+    this.obj.position.set(this.home.x, 0, this.home.z);
+    this.heading = this.home.rotY;
+    this.headingTarget = this.home.rotY;
+    this.obj.rotation.y = this.heading;
+    this.target = null;
+    this.moving = false;
+    this.idle = 1.2 + Math.random() * 3;
+    this.speaking = false;
+    this.speakTimer = 0;
+    this.mood = 'neutral';
+    this.pose = { ...MOODS.neutral };
+    this.legAmp = 0;
+    this.armAmp = 0;
+    this.shadow.position.set(this.home.x, 0.06, this.home.z);
+  }
+
+  say(mood) {
+    this.mood = mood || 'neutral';
+    this.speaking = true;
+    this.speakTimer = 6.5;
+  }
+
+  listen(mood) {
+    this.speaking = false;
+    this.speakTimer = 0;
+    this.mood = mood || 'neutral';
+  }
+
+  pickTarget() {
+    const a = Math.random() * Math.PI * 2;
+    const r = 2 + Math.random() * Math.max(1, this.wander - 2);
+    this.target = {
+      x: this.home.x + Math.cos(a) * r,
+      z: this.home.z + Math.sin(a) * r
+    };
+    this.moving = true;
+  }
+
+  walkTo(x, z) {
+    this.target = { x, z };
+    this.moving = true;
+  }
+
+  turnTo(rotY) {
+    this.headingTarget = rotY;
+  }
+
+  update(dt) {
+    this.time += dt;
+
+    if (this.speaking) {
+      this.speakTimer -= dt;
+      if (this.speakTimer <= 0) this.speaking = false;
+    }
+
+    // blend toward the current expression
+    const target = MOODS[this.mood] || MOODS.neutral;
+    for (const k of Object.keys(target)) {
+      this.pose[k] += (target[k] - this.pose[k]) * Math.min(1, dt * 5);
+    }
+
+    this.blinkIn -= dt;
+    if (this.blinkIn <= 0) {
+      this.blink = 0.14;
+      this.blinkIn = 2 + Math.random() * 4;
+    }
+    if (this.blink > 0) this.blink -= dt;
+
+    // walk toward the current target; freeze while the actor is speaking
+    let walking = false;
+    if (!this.seated && !this.speaking) {
+      if (this.moving) {
+        const dx = this.target.x - this.pos.x;
+        const dz = this.target.z - this.pos.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.7) {
+          this.moving = false;
+          this.idle = 3 + Math.random() * 5;
+        } else {
+          const step = Math.min(dist, this.speed * dt);
+          this.pos.x += (dx / dist) * step;
+          this.pos.z += (dz / dist) * step;
+          let delta = Math.atan2(dx, dz) - this.heading;
+          while (delta > Math.PI) delta -= Math.PI * 2;
+          while (delta < -Math.PI) delta += Math.PI * 2;
+          this.heading += delta * Math.min(1, dt * 7);
+          this.phase += dt * 8;
+          walking = true;
+        }
+      } else if (this.wander > 0) {
+        this.idle -= dt;
+        if (this.idle <= 0) this.pickTarget();
+      }
+    }
+
+    this.legAmp += ((walking ? 1 : 0) - this.legAmp) * Math.min(1, dt * 8);
+    this.armAmp += ((walking ? 1 : 0) - this.armAmp) * Math.min(1, dt * 8);
+
+    // when standing still, turn toward the current staging direction
+    if (!this.moving && !this.speaking) {
+      let back = this.headingTarget - this.heading;
+      while (back > Math.PI) back -= Math.PI * 2;
+      while (back < -Math.PI) back += Math.PI * 2;
+      this.heading += back * Math.min(1, dt * 2.5);
+    }
+
+    const bob = Math.abs(Math.sin(this.phase)) * 0.7 * this.legAmp;
+    this.obj.position.set(this.pos.x, bob, this.pos.z);
+    this.obj.rotation.y = this.heading;
+    this.obj.rotation.z = Math.sin(this.phase) * 0.02 * this.legAmp;
+    this.shadow.position.set(this.pos.x, 0.06, this.pos.z);
+
+    const p = this.built.pivots;
+    const legSwing = Math.sin(this.phase) * 0.55 * this.legAmp;
+    const armSwing = Math.sin(this.phase) * 0.42 * this.armAmp;
+    const gesture = this.speaking ? (this.seated ? -0.12 : -0.38) - Math.sin(this.time * 1.9) * 0.04 : 0;
+
+    if (p.legL) p.legL.rotation.x = legSwing;
+    if (p.legR) p.legR.rotation.x = -legSwing;
+    if (p.armL) p.armL.rotation.x = -armSwing + Math.sin(this.time * 0.8) * 0.02;
+    if (p.armR) p.armR.rotation.x = armSwing + gesture + Math.sin(this.time * 0.8 + 1) * 0.02;
+
+    if (p.body) {
+      p.body.rotation.x = this.speaking ? Math.sin(this.time * 1.3) * 0.025 : Math.sin(this.time * 1.1) * 0.008;
+      p.body.rotation.z = Math.sin(this.phase) * 0.035 * this.legAmp;
+    }
+    if (p.head) {
+      p.head.rotation.x = this.speaking ? Math.sin(this.time * 2.4) * 0.035 : Math.sin(this.time * 0.9) * 0.012;
+      p.head.rotation.y = this.headTurn + (this.speaking ? Math.sin(this.time * 0.7) * 0.06 : 0);
+    }
+
+    // face
+    const pose = this.pose;
+    const P = this.built.parts;
+    const blinkScale = this.blink > 0 ? 0.16 : 1;
+    if (P.eye_l) P.eye_l.scale.y = pose.eye * blinkScale;
+    if (P.eye_r) P.eye_r.scale.y = pose.eye * blinkScale;
+    if (P.pupil_l) P.pupil_l.scale.y = pose.eye * blinkScale;
+    if (P.pupil_r) P.pupil_r.scale.y = pose.eye * blinkScale;
+    if (P.brow_l) {
+      P.brow_l.rotation.z = pose.brow;
+      P.brow_l.position.y = P.brow_l.userData.baseY + pose.browY;
+    }
+    if (P.brow_r) {
+      P.brow_r.rotation.z = -pose.brow;
+      P.brow_r.position.y = P.brow_r.userData.baseY + pose.browY;
+    }
+    if (P.mouth) {
+      P.mouth.scale.x = pose.mouthX;
+      const talk = this.speaking ? 1 + 0.8 * Math.abs(Math.sin(this.time * 9)) : 1;
+      P.mouth.scale.y = pose.mouthY * talk;
+    }
+  }
+}
+
+function radialTexture(color, opacity = 0.9) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  const grd = g.createRadialGradient(64, 64, 2, 64, 64, 62);
+  grd.addColorStop(0, color);
+  grd.addColorStop(0.35, color);
+  grd.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalAlpha = opacity;
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 128, 128);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function glowSprite(color, size, opacity = 0.9) {
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: radialTexture(color, opacity), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  sprite.scale.set(size, size, 1);
+  return sprite;
+}
+
+async function loadModel(name) {
+  const res = await fetch(`${name}.bbmodel`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+  return res.json();
+}
+
+// ---------------------------------------------------------------------------
+// 5. Build the five sets and place the cast
+// ---------------------------------------------------------------------------
+const roots = {};
+const extras = {};
+const actors = { gate: {}, road: {}, archive: {}, court: {}, river: {} };
+
+function addSceneRoot(id, setData) {
+  const root = buildSet(setData);
+  root.visible = false;
+  scene.add(root);
+  roots[id] = root;
+  return root;
+}
+
+function addActor(sceneId, model, opts) {
+  const actor = new Actor(buildCharacter(model), opts);
+  actors[sceneId][opts.key] = actor;
+  roots[sceneId].add(actor.obj);
+  roots[sceneId].add(actor.shadow);
+  return actor;
+}
+
+function createWeather(id, root) {
+  if (id === 'road') {
+    const n = 760;
+    const pos = new Float32Array(n * 6);
+    const vel = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = (Math.random() - 0.5) * 150;
+      const y = Math.random() * 74;
+      const z = (Math.random() - 0.5) * 150;
+      const len = 2.4 + Math.random() * 2.8;
+      pos[i * 6] = x; pos[i * 6 + 1] = y; pos[i * 6 + 2] = z;
+      pos[i * 6 + 3] = x; pos[i * 6 + 4] = y - len; pos[i * 6 + 5] = z;
+      vel[i] = 26 + Math.random() * 26;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const rain = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({
+      color: 0xc8d4d6, transparent: true, opacity: 0.42
+    }));
+    rain.userData.vel = vel;
+    root.add(rain);
+    extras.road = { rain };
+  }
+
+  if (id === 'archive') {
+    const n = 140;
+    const pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 58;
+      pos[i * 3 + 1] = 4 + Math.random() * 38;
+      pos[i * 3 + 2] = -44 + Math.random() * 118;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const dust = new THREE.Points(geo, new THREE.PointsMaterial({
+      color: 0xffd9a0, size: 0.16, transparent: true, opacity: 0.55, depthWrite: false
+    }));
+    root.add(dust);
+    const lamp = new THREE.PointLight(0xffb65a, 3.4, 42, 2);
+    lamp.position.set(0, 13, 0);
+    root.add(lamp);
+    for (const x of [-18, 18]) {
+      const lantern = new THREE.PointLight(0xffb65a, 2.0, 46, 2);
+      lantern.position.set(x, 34, 4);
+      root.add(lantern);
+      const glow = glowSprite('rgba(255,190,110,0.75)', 10, 0.75);
+      glow.position.set(x, 34, 4);
+      root.add(glow);
+    }
+    const windowGlow = glowSprite('rgba(255,205,130,0.5)', 34, 0.55);
+    windowGlow.position.set(0, 27, -46);
+    root.add(windowGlow);
+    extras.archive = { dust, lamp };
+  }
+
+  if (id === 'court') {
+    for (const x of [-56, 56]) {
+      const lamp = new THREE.PointLight(0xffa050, 2.2, 60, 2);
+      lamp.position.set(x, 29, 40);
+      root.add(lamp);
+      const glow = glowSprite('rgba(255,180,90,0.9)', 18);
+      glow.position.set(x, 29, 40);
+      root.add(glow);
+    }
+    const n = 70;
+    const pos = new Float32Array(n * 3);
+    const drift = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 110;
+      pos[i * 3 + 1] = 6 + Math.random() * 40;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 110;
+      drift[i] = Math.random() * 6;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const leaves = new THREE.Points(geo, new THREE.PointsMaterial({
+      color: 0xc9a227, size: 0.35, transparent: true, opacity: 0.55, depthWrite: false
+    }));
+    leaves.userData.drift = drift;
+    root.add(leaves);
+    extras.court = { leaves };
+  }
+
+  if (id === 'river') {
+    const moonGlow = glowSprite('rgba(210,235,240,0.55)', 62, 0.7);
+    moonGlow.position.set(-66, 86, -130);
+    root.add(moonGlow);
+    const moonDisc = glowSprite('rgba(255,255,248,1)', 15, 1);
+    moonDisc.position.set(-66, 86, -129);
+    root.add(moonDisc);
+    const reflect = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 64),
+      new THREE.MeshBasicMaterial({
+        map: radialTexture('rgba(190,220,225,0.75)', 0.8),
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+      })
+    );
+    reflect.rotation.x = -Math.PI / 2;
+    reflect.position.set(-50, -0.5, -20);
+    root.add(reflect);
+    extras.river = { moonGlow, reflect };
+  }
+}
+
+async function boot() {
+  const status = document.getElementById('status');
+  atlas = await new Promise((resolve, reject) => {
+    loader.load('cast_texture.png', (tex) => {
+      tex.magFilter = THREE.NearestFilter;
+      tex.minFilter = THREE.NearestFilter;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.generateMipmaps = false;
+      resolve(tex);
+    }, undefined, reject);
+  });
+
+  const [gate, road, archive, court, river, kongzi, laozi, shu, kongziSeated, laoziSeated, shuSeated] =
+    await Promise.all([
+      'gate', 'road', 'archive', 'court', 'river',
+      'kongzi', 'laozi', 'shu', 'kongzi_seated', 'laozi_seated', 'shu_seated'
+    ].map(loadModel));
+
+  const sets = { gate, road, archive, court, river };
+  for (const id of ORDER) {
+    const root = addSceneRoot(id, sets[id]);
+    createWeather(id, root);
+  }
+
+  // 一 · 鲁城门：孔子与竖子在车旁
+  addActor('gate', kongzi, { key: 'kongzi', x: -8, z: 46, rotY: 0.18, wander: 5 });
+  addActor('gate', shu, { key: 'shu', x: 44, z: 54, rotY: -0.25, wander: 6, shadowW: 14, shadowD: 10 });
+
+  // 二 · 宋郑之野：孔子立在断轴车旁
+  addActor('road', kongzi, { key: 'kongzi', x: -8, z: 44, rotY: 0.18, wander: 6 });
+  addActor('road', shu, { key: 'shu', x: 26, z: 34, rotY: -0.25, wander: 7, shadowW: 14, shadowD: 10 });
+
+  // 三 · 守藏室：对坐
+  addActor('archive', kongziSeated, { key: 'kongzi', x: -9.5, z: 0, rotY: Math.PI * 0.36, seated: true, shadowW: 20, shadowD: 16 });
+  addActor('archive', laoziSeated, { key: 'laozi', x: 9.5, z: 0, rotY: -Math.PI * 0.36, seated: true, shadowW: 20, shadowD: 16 });
+
+  // 四 · 庭院弈棋：孔老对坐，我在侧面观战（两人各朝镜头偏 30°，便于看清表情）
+  addActor('court', kongziSeated, { key: 'kongzi', x: -18, z: 0, rotY: Math.PI / 2 - 0.55, seated: true, shadowW: 20, shadowD: 16 });
+  addActor('court', laoziSeated, { key: 'laozi', x: 18, z: 0, rotY: -Math.PI / 2 + 0.55, seated: true, shadowW: 20, shadowD: 16 });
+
+  // 五 · 洛邑河边：老子先说话，最后一句才转身走开
+  addActor('river', kongzi, { key: 'kongzi', x: -13, z: 34, rotY: 0.15, wander: 5 });
+  addActor('river', shu, { key: 'shu', x: 30, z: 26, rotY: -0.2, wander: 7, shadowW: 14, shadowD: 10 });
+  addActor('river', laozi, { key: 'laozi', x: 18, z: 12, rotY: -0.85, wander: 0, shadowW: 16, shadowD: 12 });
+
+  applyPalette(startScene);
+  roots[startScene].visible = true;
+  active = startScene;
+  lineIndex = startLine;
+  document.querySelectorAll('button.scene').forEach((b) => {
+    b.classList.toggle('on', b.dataset.scene === startScene);
+  });
+  setCamera(startScene);
+  renderCaptions();
+  // ?warm=秒数：先把表演快进一段，方便截图与检查（默认 0）
+  for (let i = 0; i < warm * 60; i++) {
+    t += 1 / 60;
+    for (const actor of Object.values(actors[startScene])) actor.update(1 / 60);
+  }
+  resize();
+  status.style.display = 'none';
+  if (!skipIntro) {
+    if (params.get('intro') === '1') {
+      introEl.style.transition = 'none';
+      introEl.classList.add('show');
+    } else {
+      setTimeout(() => introEl.classList.add('show'), 250);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+// ---------------------------------------------------------------------------
+// 6. Scene switching and captions
+// ---------------------------------------------------------------------------
+function setCamera(id) {
+  const cam = SCENES[id].cam;
+  eyePos = { x: cam.x, y: cam.y, z: cam.z };
+  yaw = cam.yaw;
+  pitch = cam.pitch;
+  camera.fov = cam.fov;
+  camera.updateProjectionMatrix();
+  updateCamera();
+}
+
+function applyLineMood() {
+  const line = SCENES[active].lines[Math.min(lineIndex, SCENES[active].lines.length - 1)];
+  const cast = SCENE_CAST[active] || {};
+  const speaker = line.who === '旁白' ? null : cast[line.who];
+  for (const [key, actor] of Object.entries(actors[active])) {
+    if (speaker && key === speaker) actor.say(line.mood || 'warm');
+    else actor.listen(line.listen || 'calm');
+  }
+  // 第五场：说到「老子转身走了」，他才转身沿河岸走开
+  if (active === 'river' && lineIndex === 2) {
+    const lao = actors.river.laozi;
+    if (lao) {
+      lao.walkTo(26, 8);
+      lao.turnTo(Math.PI * 0.98);
+    }
+  }
+}
+
+function renderCaptions() {
+  const lines = SCENES[active].lines;
+  const item = lines[Math.min(lineIndex, lines.length - 1)];
+  const who = document.getElementById('who');
+  who.textContent = item.who;
+  who.style.background = item.who === '我' ? '#5c4a2e'
+    : item.who === '孔子' ? '#2f4256'
+    : item.who === '老子' ? '#7a5a3c' : '#8f3b2e';
+  document.getElementById('line').textContent = item.text;
+  document.getElementById('src').textContent = item.src;
+  const sub = document.getElementById('subtitle');
+  sub.style.opacity = '0';
+  requestAnimationFrame(() => { sub.style.opacity = '1'; });
+  applyLineMood();
+}
+
+function setScene(id) {
+  if (!roots[id] || id === active) return;
+  const fade = document.getElementById('fade');
+  fade.classList.add('on');
+  document.querySelectorAll('button.scene').forEach((b) => {
+    b.classList.toggle('on', b.dataset.scene === id);
+  });
+  setTimeout(() => {
+    roots[active].visible = false;
+    active = id;
+    lineIndex = 0;
+    for (const actor of Object.values(actors[id])) actor.reset();
+    roots[active].visible = true;
+    applyPalette(id);
+    setCamera(id);
+    renderCaptions();
+    fade.classList.remove('on');
+  }, 220);
+}
+
+document.querySelectorAll('button.scene').forEach((btn) => {
+  btn.addEventListener('click', () => setScene(btn.dataset.scene));
+});
+
+const introEl = document.getElementById('intro');
+function closeIntro() {
+  introEl.classList.remove('show');
+}
+document.getElementById('btnEnter').addEventListener('click', closeIntro);
+document.querySelectorAll('#intro [data-go]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    closeIntro();
+    setScene(btn.dataset.go);
+  });
+});
+
+document.getElementById('btnReset').addEventListener('click', () => setCamera(active));
+document.getElementById('btnPixel').addEventListener('click', (e) => {
+  pixel = pixel === 2 ? 1 : 2;
+  e.currentTarget.textContent = pixel === 2 ? '像素：2×' : '像素：关';
+  e.currentTarget.setAttribute('aria-pressed', String(pixel === 2));
+  resize();
+});
+
+let tour = 0;
+function toggleTour() {
+  tour = tour ? 0 : 1;
+  const btn = document.getElementById('btnTour');
+  btn.setAttribute('aria-pressed', String(Boolean(tour)));
+  btn.textContent = tour ? '巡场中' : '巡场';
+}
+document.getElementById('btnTour').addEventListener('click', toggleTour);
+
+let tourClock = 0;
+function tickTour(dt) {
+  if (!tour) { tourClock = 0; return; }
+  tourClock += dt;
+  if (tourClock > 11) {
+    tourClock = 0;
+    const next = ORDER[(ORDER.indexOf(active) + 1) % ORDER.length];
+    setScene(next);
+  }
+}
+
+window.addEventListener('keydown', (e) => {
+  if (introEl.classList.contains('show')) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      closeIntro();
+    }
+    return;
+  }
+  const n = Number(e.key);
+  if (n >= 1 && n <= 5) { setScene(ORDER[n - 1]); return; }
+  if (e.key === 'ArrowRight') {
+    lineIndex = (lineIndex + 1) % SCENES[active].lines.length;
+    renderCaptions();
+  } else if (e.key === 'ArrowLeft') {
+    lineIndex = (lineIndex - 1 + SCENES[active].lines.length) % SCENES[active].lines.length;
+    renderCaptions();
+  } else if (e.key === 'r' || e.key === 'R') {
+    setCamera(active);
+  } else if (e.key === 'p' || e.key === 'P') {
+    document.getElementById('btnPixel').click();
+  } else if (e.key === 'a' || e.key === 'A') {
+    toggleTour();
+  }
+});
+
+// click the subtitle area to advance a line
+document.getElementById('subtitle').addEventListener('click', () => {
+  lineIndex = (lineIndex + 1) % SCENES[active].lines.length;
+  renderCaptions();
+});
+
+// ---------------------------------------------------------------------------
+// 7. Frame loop
+// ---------------------------------------------------------------------------
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+  last = now;
+  t += dt;
+
+  updateCamera();
+  tickTour(dt);
+
+  for (const actor of Object.values(actors[active])) actor.update(dt);
+
+  const rain = extras.road?.rain;
+  if (rain) {
+    const pos = rain.geometry.attributes.position;
+    const vel = rain.userData.vel;
+    for (let i = 0; i < vel.length; i++) {
+      const d = vel[i] * dt;
+      let y0 = pos.getY(i * 2) - d;
+      let y1 = pos.getY(i * 2 + 1) - d;
+      if (y0 < 0) {
+        const lift = 74;
+        y0 += lift;
+        y1 += lift;
+      }
+      pos.setY(i * 2, y0);
+      pos.setY(i * 2 + 1, y1);
+    }
+    pos.needsUpdate = true;
+    rain.visible = active === 'road';
+  }
+
+  const dust = extras.archive?.dust;
+  if (dust) {
+    dust.rotation.y = t * 0.01;
+    dust.visible = active === 'archive';
+  }
+
+  const leaves = extras.court?.leaves;
+  if (leaves) {
+    const pos = leaves.geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      let y = pos.getY(i) - dt * (2 + leaves.userData.drift[i]);
+      let x = pos.getX(i) + Math.sin(t * 0.7 + i) * dt * 1.4;
+      if (y < 0.5) { y = 34 + Math.random() * 10; }
+      pos.setY(i, y);
+      pos.setX(i, x);
+    }
+    pos.needsUpdate = true;
+    leaves.visible = active === 'court';
+  }
+
+  if (debugEl) {
+    const rows = Object.entries(actors[active]).map(([key, a]) => {
+      const leg = a.built.pivots.legL ? a.built.pivots.legL.rotation.x.toFixed(2) : '--';
+      return `${key.padEnd(6)} x${a.pos.x.toFixed(1).padStart(6)} z${a.pos.z.toFixed(1).padStart(6)}`
+        + ` ${a.moving ? 'walk' : 'idle'} ${a.speaking ? 'say ' : '    '} ${a.mood.padEnd(7)} leg${leg}`;
+    });
+    debugEl.textContent = `${active}  t=${t.toFixed(1)}  line=${lineIndex}\n${rows.join('\n')}`;
+  }
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+window.__scene3d = { actors, SCENES, setScene, get active() { return active; } };
+
+boot().catch((err) => {
+  document.getElementById('status').innerHTML = `<div>读取失败：${String(err.message || err)}<br><br>
+    请用 <code>python -m http.server 8000</code> 打开本页，<br>
+    然后访问 <code>http://localhost:8000/code/blockbench/journey3d.html</code>。</div>`;
+});
+
+resize();
+updateCamera();
+</script>
+</body>
+</html>
