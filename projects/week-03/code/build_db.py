@@ -7,7 +7,6 @@ Reads:
 
 Writes:
   artifacts/great_wall.db                   the live database (gitignored)
-  artifacts/db_build_report.json            build + verification summary (gitignored)
 
 Run from the project root:
     python -X utf8 code/build_db.py
@@ -26,7 +25,6 @@ MANIFEST_PATH = ROOT / "sources" / "raw" / "manifest.json"
 RAW_DIR = ROOT / "sources" / "raw"
 ARTIFACTS = ROOT / "artifacts"
 DB_PATH = ARTIFACTS / "great_wall.db"
-REPORT_PATH = ARTIFACTS / "db_build_report.json"
 
 REF_RE = re.compile(r"<ref[^>]*>.*?</ref>|<ref[^>]*/>", re.S)
 
@@ -229,7 +227,6 @@ def main() -> None:
 
     # --- facts + verification -------------------------------------------
     failures = []
-    details = []
     people_cache: dict[str, int] = {}
     places_cache: dict[str, int] = {}
     tags_cache: dict[str, int] = {}
@@ -293,8 +290,6 @@ def main() -> None:
                 "INSERT OR IGNORE INTO fact_tags (fact_id, tag_id) VALUES (?,?)",
                 (fid, tid),
             )
-        details.append({"id": fid, "source_id": sid, "raw_line": line_no, "quote_ok": ok})
-
     if failures:
         for msg in failures:
             print("[VERIFY FAIL]", msg)
@@ -333,36 +328,13 @@ def main() -> None:
     integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
     conn.close()
 
-    report = {
-        "built_at_utc": built_at,
-        "db_path": str(DB_PATH.relative_to(ROOT)),
-        "db_bytes": DB_PATH.stat().st_size,
-        "integrity_check": integrity,
-        "foreign_key_errors": len(fk_errors),
-        "counts": {
-            "facts": n_facts,
-            "sources": n_sources,
-            "people": n_people,
-            "places": n_places,
-            "tags": n_tags,
-        },
-        "quote_verification": {
-            "checked": len(details),
-            "passed": sum(1 for d in details if d["quote_ok"]),
-            "failed": 0,
-            "details": details,
-        },
-    }
-    REPORT_PATH.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
     print(
         f"Built {DB_PATH} ({DB_PATH.stat().st_size:,} bytes): "
         f"{n_facts} facts, {n_sources} sources, {n_people} people, "
         f"{n_places} places, {n_tags} tags"
     )
     print(f"Integrity: {integrity}; foreign-key errors: {len(fk_errors)}")
-    print(f"Quote verification: {len(details)}/{len(details)} matched raw source text")
+    print(f"Quote verification: {n_facts}/{n_facts} matched raw source text")
 
 
 if __name__ == "__main__":

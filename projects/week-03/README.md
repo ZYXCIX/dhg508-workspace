@@ -2,7 +2,7 @@
 
 ## 数据库概览
 
-- **数据库**：`artifacts/great_wall.db`（SQLite 3，本地生成，已被 `.gitignore` 忽略）
+- **数据库**：`artifacts/great_wall.db`（SQLite 3，已允许提交进 Git）
 - **规模**：95 条事实、16 种史料、72 个人名/族名、142 个地名、66 个标签
 - **时间跨度**：战国（秦、赵、燕）→ 秦 → 西汉/新 → 东汉 → 北魏 → 北齐 → 隋 → 金 → 明 → 清（康熙三十年）
 - **主题**：历代长城/边墙/塞围/界壕的修筑、修缮与停罢；役夫、费用、驻守、烽堠、敌台、关隘、九边制度；和亲、边界、互市与罢塞争议；史臣与帝王评价
@@ -20,7 +20,7 @@ projects/week-03/
 ├── questions.md                           # 未决问题
 ├── artifacts/
 │   ├── README.md
-│   └── great_wall.db                      # SQLite 数据库（gitignored）
+│   └── great_wall.db                      # SQLite 数据库（已纳入 Git 跟踪）
 ├── code/
 │   ├── README.md
 │   └── build_db.py                        # 建库 + 引文校验
@@ -45,7 +45,7 @@ projects/week-03/
 python -X utf8 code/build_db.py
 ```
 
-脚本会重建 `artifacts/great_wall.db` 并生成 `artifacts/db_build_report.json`（校验摘要，gitignored）。新增事实只需编辑 `great_wall_facts.json` 后重跑该命令。
+脚本会重建 `artifacts/great_wall.db`，并在构建时逐条校验引文。新增事实只需编辑 `great_wall_facts.json` 后重跑该命令。
 
 ## 怎么用
 
@@ -59,6 +59,6 @@ conn.row_factory = sqlite3.Row
 
 ## 大文件与 Git
 
-- `.gitignore` 忽略 `artifacts/**`、`*.db`、`*.sqlite` 等生成产物；`great_wall.db` 与 `db_build_report.json` 不提交 Git。
+- `.gitignore` 一般忽略 `artifacts/**`、`*.db`、`*.sqlite` 等生成产物，但通过 `!artifacts/great_wall.db` 明确允许 `great_wall.db` 进入 Git 跟踪。
 - `sources/raw/*.txt` 与 `sources/processed/great_wall_facts.json` 体积小，作为研究记录保留入库。
 - 不写入任何 API key 或敏感信息。

@@ -39,9 +39,9 @@
     - F052 引《隋书·炀帝纪》“死者十五六”，一般理解为十之五六，但库中未加注；回答时宜保留原文表述，不作绝对化解释。
 
 12. **交付与复现（现状）**
-    - 数据库文件按项目规则留在 `artifacts/great_wall.db`（被 `.gitignore` 忽略），可由 `sources/processed/great_wall_facts.json` + `sources/raw/*.txt` + `code/build_db.py` 在本地重建；构建时同时生成 `artifacts/db_build_report.json`。
+    - 数据库文件 `artifacts/great_wall.db` 已明确允许进入 Git 跟踪；仍可由 `sources/processed/great_wall_facts.json` + `sources/raw/*.txt` + `code/build_db.py` 在本地重建。
     - 当前 `code/` 中只保留 `build_db.py`；早期辅助脚本（抓取、查询、打开、独立校验脚本）已不在现有项目结构中。既有抽样回查记录保存在 `research/outputs/verification_log.txt`，但不能直接用旧命令重跑。
-    - 若要随作业提交 SQLite 文件本身，需要另行确认是否允许二进制/本地数据库入库，或改交构建脚本与压缩包。
+    - 若重建数据库，需把新的 `great_wall.db` 一并加入 Git 提交，避免仓库中的版本与源数据不一致。
 
 13. **文档与工具一致性**
     - `README.md` 与 `skill.md` 已按当前文件夹结构改写为“Python 标准库 `sqlite3` 直接查库 + `code/build_db.py` 重建”的用法。

@@ -121,7 +121,7 @@ F008
 
 ## 7. 维护边界
 
-- 新增/修订事实：修改 `sources/processed/great_wall_facts.json` → 运行 `python -X utf8 code/build_db.py`（构建时会自动核对引文，并重写 `artifacts/great_wall.db` 与 `artifacts/db_build_report.json`）。
+- 新增/修订事实：修改 `sources/processed/great_wall_facts.json` → 运行 `python -X utf8 code/build_db.py`（构建时会自动核对引文，并重写 `artifacts/great_wall.db`）。
 - 新增事实的 `quote` 必须能在 `sources/raw/<对应文件>` 中逐字找到，否则构建会失败。
 - 未决问题统一记录在 `questions.md`，不要在回答中把它们当作已定结论。
-- 不泄露任何 API key；不把 `artifacts/` 中的数据库和报告提交到 Git。
+- 不泄露任何 API key；`artifacts/great_wall.db` 已明确允许进入 Git，`artifacts/` 中其他生成产物仍不提交。
