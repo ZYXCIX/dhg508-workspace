@@ -56,9 +56,3 @@ import sqlite3
 
 conn = sqlite3.connect("artifacts/great_wall.db")
 conn.row_factory = sqlite3.Row
-
-## 大文件与 Git
-
-- `.gitignore` 一般忽略 `artifacts/**`、`*.db`、`*.sqlite` 等生成产物，但通过 `!artifacts/great_wall.db` 明确允许 `great_wall.db` 进入 Git 跟踪。
-- `sources/raw/*.txt` 与 `sources/processed/great_wall_facts.json` 体积小，作为研究记录保留入库。
-- 不写入任何 API key 或敏感信息。
