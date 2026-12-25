@@ -46,7 +46,7 @@ week-09/
 ├── code/validate.py                  ← 建库前检查 JSON
 ├── code/query.py                     ← 查询工具
 ├── code/journey.html                 ← 五场对话动画（2D Canvas）
-├── code/blockbench/scene.html        ← 守藏室 3D 试点（Blockbench + Three.js）
+├── code/blockbench/journey3d.html    ← 五场 3D（Blockbench + Three.js）
 ├── artifacts/confucius_laozi.db      ← 生成物（gitignored，可重建）
 ├── skill/                            ← 数据库技能（索引＋检索＋维护＋原则）
 │   ├── SKILL.md

@@ -1,0 +1,17 @@
+1. Answer one question：
+When did the first railway in China begin operating?
+
+2. Find two pieces of evidence
+Find at least two pieces of evidence from two credible sources, using the open Internet or academic databases. Keep the links or references.
+
+Evaluate the evidence, not just the website. “PKU's website says so” is not sufficient evidence by itself. Find the records or documents supporting the claim and explain why they support your answer. Does “admitting women,” for example, mean allowing them to attend classes or formally enrolling them?
+
+3. OCR at least one source
+At least one source must need OCR: a scan or photograph whose text has not yet been converted into machine-readable text.
+
+Ask OpenCode to help you try these methods in this order:
+
+Start with an LLM API: OpenRouter or DeepSeek, using the guides above.
+Then try the PaddleOCR API if the first result needs improvement.
+As a last resort, use OpenCode's own vision capabilities.
+You do not need to try all three if an earlier method works well. Check the output against the original image. If you try more than one method, compare the results and choose the one that works best for your source. Use the checked text to support your answer.

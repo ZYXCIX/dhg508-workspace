@@ -6,16 +6,16 @@ const ROOT = process.cwd();
 const DIR = resolve(ROOT, 'code/blockbench');
 const MODELS = ['kongzi', 'laozi', 'shu', 'kongzi_seated', 'laozi_seated', 'shu_seated', 'cast', 'gate', 'road', 'archive', 'court', 'river'];
 const EXPECTED_CUBES = {
-  kongzi: 38,
-  laozi: 40,
-  shu: 31,
-  kongzi_seated: 36,
-  laozi_seated: 38,
-  shu_seated: 30,
-  cast: 109,
+  kongzi: 40,
+  laozi: 42,
+  shu: 33,
+  kongzi_seated: 38,
+  laozi_seated: 40,
+  shu_seated: 32,
+  cast: 115,
   gate: 101,
   road: 48,
-  archive: 313,
+  archive: 359,
   court: 133,
   river: 74
 };
@@ -129,24 +129,21 @@ describe('Blockbench source models', () => {
     expect(page).toContain('TorusGeometry');
     expect(page).toContain('id="intro"');
     expect(page).toContain('btnEnter');
+    expect(page).toContain('btnPlay');
+    expect(page).toContain('EV_LABELS');
+    expect(page).toContain('bowAmt');
   });
 
-  it('has a first-person archive scene with seated models', () => {
-    const scene = readFileSync(resolve(DIR, 'scene.html'), 'utf8');
-    expect(scene).toContain("loadModel('kongzi_seated')");
-    expect(scene).toContain("loadModel('laozi_seated')");
-    expect(scene).toContain('第一人称');
-    expect(scene).toContain('const EYE');
-  });
-
-  it('documents how to open and export the files', () => {
+  it('documents how to open and export the files, without the old scene page', () => {
     const readme = readFileSync(resolve(DIR, 'README.md'), 'utf8');
     expect(readme).toContain('cast.bbmodel');
     expect(readme).toContain('Blockbench');
     expect(readme).toContain('GLTF');
     expect(readme).toContain('Java Entity');
+    expect(readme).not.toContain('scene.html');
     const index = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
     expect(index).toContain('code/blockbench/viewer.html');
-    expect(index).toContain('code/blockbench/scene.html');
+    expect(index).toContain('code/blockbench/journey3d.html');
+    expect(index).not.toContain('code/blockbench/scene.html');
   });
 });

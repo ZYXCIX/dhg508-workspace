@@ -6,8 +6,8 @@
 
 - **五场对话动画（v2）**：`code/journey.html`，320×180 逻辑坐标、960×540 3× 栅格；第一人称「我」（南宫敬叔）视角，画面里不出现我；同行的「竖子」为可见方块随从；人物为 Minecraft 式方块小人，背景仍为绢本设色；室内外五场（鲁城门→宋郑之野→守藏室→庭院弈棋→洛邑河边），庭院改为孔老对弈、我在一旁观战（明标拟构）；`?detail=0` 可关背景细节层，`?px=0|2|3` 调像素化。
 - **视觉架构图**：`docs/architecture-explainer.html`，单文件设计文档；含系统架构、五场状态流程、守藏室／庭院平面图、渲染管线与史料边界。**不放进应用入口**，只作为文档保留。
-- **Blockbench 源模型**：`code/blockbench/`，`cast.bbmodel` + `kongzi/laozi/shu` 单体 + 坐姿变体 + 64×64 图集；五场布景各一个原生模型（`gate / road / archive / court / river`）；`viewer.html` 三人预览，`scene.html` 守藏室旧版，`journey3d.html` 五场第一人称 3D：带入场页，人物会走动，发言时有表情与手势。
-- **Vitest 测试**：`tests/journey.test.js` + `tests/blockbench.test.js`，52 项；检查五场、74 句、第一人称、孔老对弈标注拟构、17 路棋局、12 个 Blockbench 模型与文档链接。
+- **Blockbench 源模型**：`code/blockbench/`，`cast.bbmodel` + `kongzi/laozi/shu` 单体 + 坐姿变体 + 64×64 图集；五场布景各一个原生模型（`gate / road / archive / court / river`）；`viewer.html` 三人预览，`journey3d.html` 五场第一人称 3D：带入场页，人物会走动，发言时有表情与手势。
+- **Vitest 测试**：`tests/journey.test.js` + `tests/blockbench.test.js`，51 项；检查五场、74 句、第一人称、孔老对弈标注拟构、17 路棋局、12 个 Blockbench 模型与文档链接。
 - **史料数据库**：10 种文献、16 条文本、5 条系年异说、2 件碑刻／图像、10 项研究文献。
 - **自由对话**：本地即兴池（离线可用）＋可选的 DeepSeek 代理（`code/chat_server.py`）；AI 生成的内容标为「AI 即兴」，不是史料。
 - 资料来源：`sources/processed/passages.json`
@@ -30,7 +30,6 @@ python -m http.server 8000
 # 项目入口（预览 + 链接）：http://localhost:8000/
 # 五场版：http://localhost:8000/code/journey.html
 # 五场 3D：http://localhost:8000/code/blockbench/journey3d.html
-# 守藏室 3D（旧版）：http://localhost:8000/code/blockbench/scene.html
 ```
 
 3D 页面要读 `.bbmodel`，**不能双击打开**（浏览器会拦截模块与文件读取）。直接运行项目根目录的：
@@ -173,7 +172,6 @@ week-09/
 │   │   ├── river.bbmodel
 │   │   ├── cast_texture.png
 │   │   ├── viewer.html
-│   │   ├── scene.html
 │   │   ├── journey3d.html
 │   │   └── build_models.py
 │   └── chat_server.py

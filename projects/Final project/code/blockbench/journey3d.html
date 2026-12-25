@@ -30,13 +30,30 @@
     width:min(860px,90vw);text-align:center;pointer-events:auto;cursor:pointer;text-shadow:0 2px 12px #000;
     transition:opacity .18s ease;
   }
+  #subtitle .meta{
+    display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
+  }
   #subtitle .who{
     display:inline-block;background:var(--red);color:#f8e9c9;font-family:var(--serif);
     font-size:12px;letter-spacing:.18em;padding:3px 10px 2px;
   }
+  #subtitle .ev{
+    display:inline-block;font-size:10px;letter-spacing:.1em;padding:3px 7px 2px;
+    border:1px solid rgba(255,255,255,.22);color:#f3e7ca;background:rgba(20,16,12,.78);
+  }
+  #subtitle .ev.ev-A{background:#274434;border-color:#5b8f6e;color:#d9f2e1}
+  #subtitle .ev.ev-B{background:#473a1e;border-color:#a88940;color:#f5e4b3}
+  #subtitle .ev.ev-C{background:#3a2f46;border-color:#826b9c;color:#e6daf5}
+  #subtitle .ev.ev-D{background:#3b2b22;border-color:#7d5e4a;color:#dfcbb8}
+  #subtitle .progress{
+    font-size:10px;letter-spacing:.1em;color:#a99879;padding:2px 4px;
+  }
   #subtitle p{
-    margin:9px 0 6px;font-family:var(--serif);font-size:clamp(15px,2vw,23px);
-    line-height:1.72;letter-spacing:.03em;color:#f3e7ca;
+    margin:9px 0 5px;font-family:var(--serif);font-size:clamp(15px,2vw,23px);
+    line-height:1.68;letter-spacing:.03em;color:#f3e7ca;
+  }
+  #subtitle .ven{
+    margin:0 0 6px;font-size:clamp(11px,1.25vw,13px);line-height:1.6;color:#c9b896;
   }
   #subtitle .src{font-size:10px;letter-spacing:.08em;color:#9b8a6b}
   #controls{
@@ -125,12 +142,17 @@
 <div id="legend">
   <b>模型</b> <code id="modelList">gate.bbmodel</code><br>
   拖拽转头 · 滚轮视野<br>
-  <b>1–5</b> 换场 · <b>← →</b> 台词 · <b>A</b> 巡场
+  <b>1–5</b> 换场 · <b>← → / 空格</b> 台词 · <b>A</b> 巡场
 </div>
 
-<div id="subtitle">
-  <div class="who" id="who">旁白</div>
+<div id="subtitle" title="点击进入下一句">
+  <div class="meta">
+    <span class="who" id="who">旁白</span>
+    <span class="ev ev-A" id="ev">A · 原文</span>
+    <span class="progress" id="progress">1 / 5</span>
+  </div>
   <p id="line">鲁君与之一乘车，两马，一竖子俱。</p>
+  <div class="ven" id="ven"></div>
   <div class="src" id="src">《史记》卷47〈孔子世家〉</div>
 </div>
 
@@ -140,10 +162,12 @@
   <button class="scene" data-scene="archive">三 守藏室</button>
   <button class="scene" data-scene="court">四 弈棋</button>
   <button class="scene" data-scene="river">五 河边</button>
+  <button id="btnPrev" title="上一句 (←)">‹</button>
+  <button id="btnPlay" aria-pressed="false" title="自动播放对话">自动播放</button>
+  <button id="btnNext" title="下一句 (→ / 空格)">›</button>
   <button id="btnReset">重置视角</button>
   <button id="btnTour" aria-pressed="false">巡场</button>
   <button id="btnPixel" aria-pressed="false">像素：关</button>
-  <a class="btn" href="scene.html">守藏室旧版</a>
   <a class="btn" href="../journey.html">回 2D 影片</a>
 </div>
 
@@ -199,6 +223,13 @@ import * as THREE from 'three';
 // ---------------------------------------------------------------------------
 // 1. Scene definitions — five locations of 适周
 // ---------------------------------------------------------------------------
+const EV_LABELS = {
+  A: 'A · 原文',
+  B: 'B · 引申',
+  C: 'C · 史料背景',
+  D: 'D · 拟构'
+};
+
 const SCENES = {
   gate: {
     no: '一', name: '鲁城门', note: '晨 · 米黄 + 石青 · 一车两马一竖子',
@@ -207,11 +238,13 @@ const SCENES = {
     fog: ['#d9caa5', 200, 440],
     light: { hemiSky: 0xffe6b8, hemiGround: 0x4a3a28, hemi: 1.15, key: 0xffd9a0, keyI: 1.6,
              keyPos: [70, 90, 60], fill: 0x8aa4b4, fillI: 0.45, ambient: 0.32 },
-    cam: { x: 30, y: 26, z: 112, yaw: 0.2, pitch: -0.06, fov: 58 },
+    cam: { x: 32, y: 28, z: 120, yaw: 0.2, pitch: -0.05, fov: 58 },
     lines: [
-      { who: '旁白', text: '鲁君与之一乘车，两马，一竖子俱。', src: '《史记》卷47〈孔子世家〉　· P02　· A', listen: 'calm' },
-      { who: '孔子', text: '丘，鲁人也。闻老聃博古知今，通礼乐之原，明道德之归，则吾师也。今将往矣。', src: '《孔子家语·观周》　· P13　· A', mood: 'warm', listen: 'calm' },
-      { who: '我', text: '夫子，洛邑有多远？', src: '拟构　· D', listen: 'warm' }
+      { who: '旁白', text: '鲁君与之一乘车，两马，一竖子俱。', ven: '（我是南宫敬叔。夫子适周，我与他同行。）', src: '《史记》卷47〈孔子世家〉 · P02', ev: 'A', listen: 'calm', cues: [{ who: 'shu', walk: [36, 50], end: -0.3 }] },
+      { who: '我', text: '简册捆好。车轴也换过了。', ven: '', src: '拟构', ev: 'D', listen: 'calm' },
+      { who: '孔子', text: '丘，鲁人也。闻老聃博古知今，通礼乐之原，明道德之归，则吾师也。今将往矣。', ven: '（他把手拢在袖中，望向西边。）', src: '《孔子家语·观周》 · P13', ev: 'A', mood: 'warm', listen: 'calm', act: 'gesture', cues: [{ who: 'kongzi', walk: [-10, 34], end: 0.15 }] },
+      { who: '我', text: '夫子，洛邑有多远？', ven: '', src: '拟构', ev: 'D', listen: 'warm', cues: [{ who: 'kongzi', walk: [-8, 46], end: 0.2 }] },
+      { who: '旁白', text: '我握住缰绳。车轴响了一声。', ven: '', src: '拟构', ev: 'D', listen: 'calm' }
     ]
   },
   road: {
@@ -221,25 +254,70 @@ const SCENES = {
     fog: ['#8e968b', 120, 300],
     light: { hemiSky: 0xcfd8d2, hemiGround: 0x33342a, hemi: 0.95, key: 0xb8c4c0, keyI: 0.85,
              keyPos: [30, 70, 30], fill: 0x607080, fillI: 0.55, ambient: 0.4 },
-    cam: { x: 8, y: 24, z: 102, yaw: 0.02, pitch: -0.05, fov: 58 },
+    cam: { x: 8, y: 26, z: 112, yaw: 0.02, pitch: -0.05, fov: 58 },
     lines: [
-      { who: '旁白', text: '出鲁，过宋。宋是孔子祖先之国。', src: '拟构（孔子先世为宋人）　· C', listen: 'calm' },
-      { who: '旁白', text: '雨落在车篷上，先是几点，后来连成一片。', src: '拟构　· D', listen: 'sad' },
-      { who: '我', text: '夫子，轴断了。', src: '拟构　· D', listen: 'think' }
+      { who: '旁白', text: '出鲁，过宋。宋是孔子祖先之国。', ven: '', src: '拟构（孔子先世为宋人）', ev: 'C', listen: 'calm', cues: [{ who: 'kongzi', walk: [-8, 34], end: 0.18 }, { who: 'shu', walk: [26, 26], end: -0.25 }] },
+      { who: '我', text: '天变了。', ven: '', src: '拟构', ev: 'D', listen: 'calm' },
+      { who: '旁白', text: '雨落在车篷上，先是几点，后来连成一片。', ven: '', src: '拟构', ev: 'D', listen: 'sad', cues: [{ who: 'shu', walk: [34, 14], end: -0.4 }] },
+      { who: '我', text: '夫子，轴断了。', ven: '', src: '拟构', ev: 'D', listen: 'think', cues: [{ who: 'kongzi', walk: [-14, 22], end: 0.7 }, { who: 'shu', walk: [10, 26], end: -0.3 }] },
+      { who: '孔子', text: '前面有棵大树。把车推过去。', ven: '（他先下车，踩了一脚泥。）', src: '拟构', ev: 'D', mood: 'calm', listen: 'calm', act: 'gesture' },
+      { who: '孔子', text: '不远了。礼不会跑。', ven: '', src: '拟构', ev: 'D', mood: 'wry', listen: 'warm' }
     ]
   },
   archive: {
     no: '三', name: '守藏室', note: '日暮 · 赭 + 灯暖 · 问礼主戏',
     models: 'archive.bbmodel + kongzi_seated + laozi_seated',
     sky: ['#0d0a08', '#120d09', '#181009'],
-    fog: ['#120d09', 180, 360],
+    fog: ['#120d09', 200, 420],
     light: { hemiSky: 0xffe0b0, hemiGround: 0x1a1510, hemi: 1.35, key: 0xffd9a0, keyI: 2.4,
-             keyPos: [0, 42, -44], fill: 0xffd9a0, fillI: 0.85, ambient: 1.0 },
-    cam: { x: 0, y: 24, z: 66, yaw: 0, pitch: -0.12, fov: 58 },
+             keyPos: [0, 48, -52], fill: 0xffd9a0, fillI: 0.85, ambient: 1.0 },
+    cam: { x: 0, y: 27, z: 76, yaw: 0, pitch: -0.10, fov: 58 },
     lines: [
-      { who: '老子', text: '子来乎。坐。', src: '拟构（「子来乎」借自《庄子·天运》）　· D', mood: 'warm', listen: 'calm' },
-      { who: '老子', text: '子所言者，其人与骨皆已朽矣，独其言在耳。', src: '《史记》卷63〈老子韩非列传〉　· P01　· A', mood: 'stern', listen: 'think' },
-      { who: '老子', text: '上善若水。水善利万物而不争，处众人之所恶，故几于道。', src: '《老子》第八章　· A', mood: 'calm', listen: 'warm' }
+      { who: '老子', text: '子来乎。坐。', ven: '（他指了指案边的席子。）', src: '拟构（「子来乎」借自《庄子·天运》）', ev: 'D', mood: 'warm', listen: 'calm', act: 'gesture' },
+      { who: '孔子', text: '路上不好走。车轴断了一回。', ven: '（案上的铜灯爆了个灯花。）', src: '拟构', ev: 'D', mood: 'calm', listen: 'warm' },
+      { who: '老子', text: '从鲁国来？', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'calm' },
+      { who: '孔子', text: '从鲁国来。过宋时下了雨，衣裳还没干透。', ven: '（他低头看了看自己的袖子。）', src: '拟构', ev: 'D', mood: 'calm', listen: 'warm' },
+      { who: '老子', text: '先把湿衣裳烤烤。案上有水，自己倒。', ven: '（他把铜灯往孔子那边推了推。）', src: '拟构', ev: 'D', mood: 'warm', listen: 'warm', act: 'gesture' },
+      { who: '老子', text: '我看你一路上没少给人讲礼吧。', ven: '（他笑了一下，胡子跟着动了动。）', src: '拟构', ev: 'D', mood: 'wry', listen: 'calm' },
+      { who: '孔子', text: '讲了几回。有人听，有人赶我走。', ven: '', src: '拟构', ev: 'D', mood: 'wry', listen: 'warm' },
+      { who: '老子', text: '你倒想得开。', ven: '', src: '拟构', ev: 'D', mood: 'warm', listen: 'calm' },
+      { who: '孔子', text: '想不开也得走。总不能赖在人家门口。', ven: '（他摊了摊手。）', src: '拟构', ev: 'D', mood: 'wry', listen: 'wry', act: 'gesture' },
+      { who: '老子', text: '你问礼，还是问我？', ven: '', src: '拟构', ev: 'D', mood: 'think', listen: 'think' },
+      { who: '孔子', text: '问礼。', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'calm' },
+      { who: '老子', text: '礼，是给活人用的，还是给死人用的？', ven: '', src: '拟构', ev: 'D', mood: 'stern', listen: 'think' },
+      { who: '孔子', text: '给活人，也给后来的人。', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'think' },
+      { who: '老子', text: '子所言者，其人与骨皆已朽矣，独其言在耳。', ven: '你所说的那些，制定它的人连骨头都朽了，只剩下话还在。', src: '《史记》卷63〈老子韩非列传〉 · P01', ev: 'A', mood: 'stern', listen: 'think' },
+      { who: '老子', text: '君子得其时则驾，不得其时则蓬累而行。良贾深藏若虚，君子盛德，容貌若愚。去子之骄气与多欲，态色与淫志——是皆无益于子之身。', ven: '君子遇到时机就驾车出仕，遇不到就蓬头垢面地行走。好商人把货藏得好像没有，君子德行盛大而容貌像个愚人。去掉你的骄气与多欲、做作的神色与过大的志向——这些对你自身都没有好处。', src: '《史记》卷63〈老子韩非列传〉 · P01', ev: 'A', mood: 'stern', listen: 'think', act: 'gesture' },
+      { who: '孔子', text: '先生这话，丘在路上也对自己说过。可说完，还是得赶路。', ven: '', src: '拟构', ev: 'D', mood: 'sad', listen: 'calm' },
+      { who: '老子', text: '赶路可以。别把赶路当成到家。', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'think' },
+      { who: '孔子', text: '那先生到了吗？', ven: '', src: '拟构', ev: 'D', mood: 'think', listen: 'calm' },
+      { who: '老子', text: '到了。所以我不赶了。', ven: '', src: '拟构', ev: 'D', mood: 'warm', listen: 'think' },
+      { who: '孔子', text: '丘还没到。丘还得赶。', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'warm' },
+      { who: '孔子', text: '丘闻之：克己复礼为仁。一日克己复礼，天下归仁焉。', ven: '我听说：约束自己、使言行归于礼，就是仁。一旦这样做，天下都会归向仁。', src: '《论语·颜渊》', ev: 'A', mood: 'warm', listen: 'think' },
+      { who: '老子', text: '克己。克的是谁的己？', ven: '', src: '拟构', ev: 'D', mood: 'think', listen: 'think' },
+      { who: '孔子', text: '丘的己。克完了，剩一个能爱人的人。', ven: '', src: '拟构', ev: 'D', mood: 'warm', listen: 'calm' },
+      { who: '老子', text: '爱人，不累吗？', ven: '', src: '拟构', ev: 'D', mood: 'wry', listen: 'calm' },
+      { who: '孔子', text: '累。可总得有人爱。', ven: '（他说完，自己先笑了一下。）', src: '拟构', ev: 'D', mood: 'warm', listen: 'warm' },
+      { who: '老子', text: '天之道，损有余而补不足；人之道则不然，损不足以奉有余。', ven: '天之道，减损有余的来补不足的；人之道却相反，减损不足的来奉养有余的。', src: '《老子》第七十七章', ev: 'A', mood: 'calm', listen: 'think' },
+      { who: '老子', text: '你拿人的规矩去量天，量得完吗？', ven: '', src: '拟构', ev: 'D', mood: 'think', listen: 'think' },
+      { who: '孔子', text: '量不完。可总得有个规矩，人才不至于相食。', ven: '', src: '拟构', ev: 'D', mood: 'stern', listen: 'calm' },
+      { who: '老子', text: '规矩能救人，也能杀人。', ven: '', src: '拟构', ev: 'D', mood: 'stern', listen: 'think' },
+      { who: '孔子', text: '所以丘才要一句好规矩。', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'warm' },
+      { who: '老子', text: '上善若水。水善利万物而不争，处众人之所恶，故几于道。', ven: '最高的善像水。水善于利益万物而不争，停留在众人厌恶的低处，所以接近道。', src: '《老子》第八章', ev: 'A', mood: 'calm', listen: 'warm', act: 'gesture' },
+      { who: '孔子', text: '水往低处流，人往高处走。', ven: '', src: '拟构', ev: 'D', mood: 'think', listen: 'calm' },
+      { who: '老子', text: '人往高处走，所以摔得重。', ven: '', src: '拟构', ev: 'D', mood: 'wry', listen: 'think' },
+      { who: '孔子', text: '那也不能不走。', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'warm' },
+      { who: '老子', text: '走可以。别把「仁」举在头上，像击鼓而求亡子。', ven: '走可以。别把「仁」举在头上，像敲着鼓去追逃犯。', src: '《庄子·天道》改写 · P07', ev: 'B', mood: 'stern', listen: 'think' },
+      { who: '孔子', text: '先生是说，丘的仁，是鼓声？', ven: '', src: '拟构', ev: 'D', mood: 'think', listen: 'calm' },
+      { who: '老子', text: '鼓声能叫人，也能吓人。', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'think' },
+      { who: '孔子', text: '那先生的道呢？道能叫人吗？', ven: '', src: '拟构', ev: 'D', mood: 'think', listen: 'calm' },
+      { who: '老子', text: '道不可献，不可进，不可告，不可与。中无主而不止，外无正而不行。名，公器也，不可多取；仁义，先王之蘧庐也，止可以一宿，而不可久处。', ven: '道不能献给别人，不能进奉，不能告诉，不能给予。心中没有主宰就留不住，外面没有印证就行不通。名是公器，不可多取；仁义是先王的临时旅舍，只能住一晚，不可久居。', src: '《庄子·天运》 · P08', ev: 'A', mood: 'calm', listen: 'think', act: 'gesture' },
+      { who: '孔子', text: '丘知其不可而为之。', ven: '我知道做不到，还是要去做。', src: '《论语·宪问》', ev: 'A', mood: 'stern', listen: 'warm' },
+      { who: '老子', text: '知道不可，还要为？', ven: '', src: '拟构', ev: 'D', mood: 'wonder', listen: 'calm' },
+      { who: '孔子', text: '若人人都不为，天下就真的不可了。', ven: '', src: '拟构', ev: 'D', mood: 'warm', listen: 'warm' },
+      { who: '老子', text: '天快黑了。今晚住我这儿吧。', ven: '（窗外最后一点光收了。）', src: '拟构', ev: 'D', mood: 'warm', listen: 'warm' },
+      { who: '孔子', text: '不打扰先生？', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'warm' },
+      { who: '老子', text: '打扰。可我喜欢。', ven: '（他把案上的简往旁边挪了挪。）', src: '拟构', ev: 'D', mood: 'warm', listen: 'warm' }
     ]
   },
   court: {
@@ -249,11 +327,18 @@ const SCENES = {
     fog: ['#8a5a4c', 130, 320],
     light: { hemiSky: 0xffc9a0, hemiGround: 0x2a1a18, hemi: 1.1, key: 0xffb070, keyI: 1.45,
              keyPos: [-60, 60, 40], fill: 0x6a4a6a, fillI: 0.5, ambient: 0.38 },
-    cam: { x: 0, y: 32, z: 64, yaw: 0, pitch: -0.30, fov: 60 },
+    cam: { x: 0, y: 34, z: 72, yaw: 0, pitch: -0.30, fov: 60 },
     lines: [
-      { who: '老子', text: '知其白，守其黑，为天下式。', src: '《老子》第二十八章　· A', mood: 'calm', listen: 'think' },
-      { who: '孔子', text: '弈者举棋不定，不胜其耦。', src: '《左传·襄公二十五年》　· A', mood: 'think', listen: 'calm' },
-      { who: '我', text: '那先生这局，是让，还是争？', src: '拟构　· D', listen: 'calm' }
+      { who: '旁白', text: '夫子在院里摆开棋盘。老子坐下。我在廊下看。', ven: '（棋盘是十七路，木面已经磨得发亮。）', src: '拟构', ev: 'D', listen: 'calm' },
+      { who: '老子', text: '子亦好弈？', ven: '', src: '拟构', ev: 'D', mood: 'warm', listen: 'calm' },
+      { who: '孔子', text: '饱食终日，无所用心，难矣哉！不有博弈者乎？为之犹贤乎已。', ven: '整天吃饱了饭，什么心思也不用，真难办啊！不是有博弈吗？做这个，总比什么都不做好。', src: '《论语·阳货》', ev: 'A', mood: 'calm', listen: 'warm' },
+      { who: '老子', text: '知其白，守其黑，为天下式。', ven: '知道什么是白，却安守黑的位置，就可以成为天下的范式。', src: '《老子》第二十八章', ev: 'A', mood: 'calm', listen: 'think' },
+      { who: '孔子', text: '弈者举棋不定，不胜其耦。', ven: '下棋的人举着棋子拿不定主意，就赢不了对手。', src: '《左传·襄公二十五年》', ev: 'A', mood: 'think', listen: 'calm' },
+      { who: '老子', text: '大巧若拙。棋走到极处，看着像不会下。', ven: '', src: '《老子》第四十五章；后半句为拟构', ev: 'B', mood: 'wry', listen: 'think', act: 'gesture' },
+      { who: '孔子', text: '君子无所争，必也射乎！揖让而升，下而饮，其争也君子。', ven: '君子没有什么可争的，一定要争，就像射箭：作揖谦让着上场，射完下堂饮酒，那样的争才是君子之争。', src: '《论语·八佾》', ev: 'A', mood: 'warm', listen: 'calm' },
+      { who: '老子', text: '天之道，损有余而补不足。棋盘上也是这句话。', ven: '', src: '《老子》第七十七章；后半句为拟构', ev: 'B', mood: 'calm', listen: 'think' },
+      { who: '我', text: '那先生这局，是让，还是争？', ven: '', src: '拟构', ev: 'D', listen: 'calm' },
+      { who: '旁白', text: '最后一子落下。两人都没数子。我往后退了半步。', ven: '', src: '拟构', ev: 'D', listen: 'calm' }
     ]
   },
   river: {
@@ -263,11 +348,16 @@ const SCENES = {
     fog: ['#18303c', 160, 420],
     light: { hemiSky: 0x9fc4d8, hemiGround: 0x080e14, hemi: 0.8, key: 0xbcd8e8, keyI: 1.1,
              keyPos: [-70, 80, -120], fill: 0x2a4050, fillI: 0.4, ambient: 0.3 },
-    cam: { x: 0, y: 24, z: 90, yaw: 0, pitch: -0.02, fov: 58 },
+    cam: { x: 0, y: 26, z: 100, yaw: 0, pitch: -0.02, fov: 58 },
     lines: [
-      { who: '老子', text: '吾闻富贵者送人以财，仁者送人以言。吾不能富贵，窃仁者之号，送子以言。', src: '《史记》卷47〈孔子世家〉　· P02　· A', mood: 'calm', listen: 'sad' },
-      { who: '孔子', text: '鸟，吾知其能飞；鱼，吾知其能游；兽，吾知其能走……吾今日见老子，其犹龙邪！', src: '《史记》卷63〈老子韩非列传〉　· P01　· A', mood: 'wonder', listen: 'calm' },
-      { who: '旁白', text: '车走远了。河面上只剩月光。', src: '拟构　· D', listen: 'sad' }
+      { who: '旁白', text: '出洛邑，到河边。月亮已经上来了。', ven: '', src: '拟构', ev: 'D', listen: 'calm' },
+      { who: '老子', text: '吾闻富贵者送人以财，仁者送人以言。吾不能富贵，窃仁者之号，送子以言：聪明深察而近于死者，好议人者也；博辩广大而危其身者，发人之恶者也。为人子者毋以有己，为人臣者毋以有己。', ven: '我听说富贵者送人财物，仁者送人言语。我不能富贵，只好借仁者之名送你几句话：聪明深察而接近死亡的人，是好议论别人的人；博辩广大而危及自身的人，是揭发别人短处的人。做儿子不要只顾自己，做臣子不要只顾自己。', src: '《史记》卷47〈孔子世家〉 · P02', ev: 'A', mood: 'calm', listen: 'sad' },
+      { who: '孔子', text: '丘敬奉教。战战兢兢，如临深渊，如履薄冰。', ven: '我恭敬地接受教诲。战战兢兢，好像站在深渊边，好像踩在薄冰上。', src: '《孔子家语·观周》；《诗经·小雅·小旻》 · P13', ev: 'A', mood: 'sad', listen: 'calm', act: 'bow' },
+      { who: '旁白', text: '老子转身走了。没有回头。', ven: '', src: '拟构', ev: 'D', listen: 'sad', cues: [{ who: 'laozi', walk: [26, 8], end: Math.PI * 0.98 }] },
+      { who: '孔子', text: '鸟，吾知其能飞；鱼，吾知其能游；兽，吾知其能走。走者可以为罔，游者可以为纶，飞者可以为矰。至于龙，吾不能知其乘风云而上天。吾今日见老子，其犹龙邪！', ven: '鸟，我知道它能飞；鱼，我知道它能游；兽，我知道它能跑。跑的可以用网，游的可以用线，飞的可以用箭。至于龙，我不知道它怎样乘风云上天。我今天见老子，他大概就像龙吧！', src: '《史记》卷63〈老子韩非列传〉 · P01', ev: 'A', mood: 'wonder', listen: 'calm', cues: [{ who: 'kongzi', walk: [-10, 24], end: 1.4 }] },
+      { who: '我', text: '夫子，龙是什么样？', ven: '', src: '拟构', ev: 'D', listen: 'calm' },
+      { who: '孔子', text: '龙在云里。你没看见，也算看见了。', ven: '', src: '拟构', ev: 'D', mood: 'calm', listen: 'warm' },
+      { who: '旁白', text: '车走远了。河面上只剩月光。', ven: '', src: '拟构', ev: 'D', listen: 'sad', cues: [{ who: 'kongzi', turn: 1.2 }, { who: 'shu', turn: 0.9 }] }
     ]
   }
 };
@@ -284,7 +374,7 @@ const SCENE_CAST = {
 
 const params = new URLSearchParams(location.search);
 const startScene = ORDER.includes(params.get('scene') || '') ? params.get('scene') : 'gate';
-const startLine = Math.max(0, Math.min(2, Number(params.get('line') || 0) || 0));
+const startLine = Math.max(0, Math.min(SCENES[startScene].lines.length - 1, Number(params.get('line') || 0) || 0));
 const warm = Math.min(60, Math.max(0, Number(params.get('warm') || 0) || 0));
 const debugEl = params.get('debug') ? document.getElementById('debug') : null;
 if (debugEl) debugEl.style.display = 'block';
@@ -459,6 +549,14 @@ function buildSet(data) {
       const mesh = new THREE.Mesh(geo, black ? stoneBlack : stoneWhite);
       mesh.position.set(x0 + w / 2, y0 + r * thick, z0 + d / 2);
       root.add(mesh);
+
+      const shadow = new THREE.Mesh(
+        new THREE.CircleGeometry(r * 1.04, 18),
+        new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false })
+      );
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.set(x0 + w / 2, y0 + 0.01, z0 + d / 2);
+      root.add(shadow);
       continue;
     }
 
@@ -506,7 +604,7 @@ const PIVOT_FALLBACK = {
   legs: [0, 0, 0]
 };
 
-const HEAD_RE = /^(head|hair_top|hair_back|ear_[lr]|eye_[lr]|brow_[lr]|pupil_[lr]|nose|mouth|moustache_[lr]|beard|beard_main|beard_low|cap_.+|cloth|cloth_knot)$/;
+const HEAD_RE = /^(head|hair_top|hair_back|ear_[lr]|eye_[lr]|brow_[lr]|pupil_[lr]|nose|mouth|mouth_corner_[lr]|moustache_[lr]|beard|beard_main|beard_low|cap_.+|cloth|cloth_knot)$/;
 
 function pivotKey(name) {
   const n = name.replace(/^seated\//, '');
@@ -575,6 +673,7 @@ function buildCharacter(data) {
       (c.z0 + c.z1) / 2 + dz - pivot.position.z
     );
     mesh.userData.baseY = mesh.position.y;
+    mesh.userData.baseX = mesh.position.x;
     pivot.add(mesh);
     const short = c.el.name.replace(/^seated\//, '');
     if (!(short in parts)) parts[short] = mesh;
@@ -609,14 +708,14 @@ function groundShadow(w, d) {
 // 4b. Actor: walking, speaking, expressions
 // ---------------------------------------------------------------------------
 const MOODS = {
-  neutral: { brow: 0, browY: 0, eye: 1, mouthX: 1, mouthY: 1 },
-  calm:    { brow: 0.05, browY: 0, eye: 0.88, mouthX: 1, mouthY: 0.95 },
-  warm:    { brow: 0.13, browY: 0.10, eye: 0.92, mouthX: 1.16, mouthY: 1 },
-  think:   { brow: -0.18, browY: 0.05, eye: 0.66, mouthX: 0.92, mouthY: 0.92 },
-  stern:   { brow: -0.34, browY: -0.14, eye: 0.72, mouthX: 1, mouthY: 0.62 },
-  wonder:  { brow: 0.42, browY: 0.34, eye: 1.18, mouthX: 0.94, mouthY: 1.25 },
-  sad:     { brow: 0.30, browY: 0.08, eye: 0.72, mouthX: 0.92, mouthY: 0.8 },
-  wry:     { brow: -0.10, browY: 0.06, eye: 0.8, mouthX: 1.1, mouthY: 0.92 }
+  neutral: { brow: 0.04, browY: 0.02, browAsym: 0, eye: 1, mouthX: 1, mouthY: 1, smile: 0.2, gazeX: 0, gazeY: 0, tilt: 0 },
+  calm:    { brow: 0.08, browY: 0.05, browAsym: 0, eye: 0.94, mouthX: 1.02, mouthY: 0.95, smile: 0.35, gazeX: 0, gazeY: 0, tilt: 0 },
+  warm:    { brow: 0.18, browY: 0.20, browAsym: 0.04, eye: 0.92, mouthX: 1.14, mouthY: 1.0, smile: 1.1, gazeX: 0.02, gazeY: 0.04, tilt: 0.04 },
+  think:   { brow: -0.14, browY: 0.10, browAsym: 0.16, eye: 0.68, mouthX: 0.92, mouthY: 0.9, smile: 0.0, gazeX: -0.20, gazeY: 0.12, tilt: -0.06 },
+  stern:   { brow: -0.32, browY: -0.14, browAsym: 0, eye: 0.72, mouthX: 1.02, mouthY: 0.65, smile: -0.35, gazeX: 0.04, gazeY: -0.02, tilt: -0.02 },
+  wonder:  { brow: 0.46, browY: 0.42, browAsym: 0.06, eye: 1.20, mouthX: 0.90, mouthY: 1.25, smile: 0.3, gazeX: 0, gazeY: 0.16, tilt: 0.09 },
+  sad:     { brow: 0.18, browY: 0.06, browAsym: 0, eye: 0.76, mouthX: 0.92, mouthY: 0.85, smile: -0.35, gazeX: -0.04, gazeY: -0.10, tilt: -0.04 },
+  wry:     { brow: -0.08, browY: 0.14, browAsym: 0.26, eye: 0.78, mouthX: 1.06, mouthY: 0.92, smile: 0.8, gazeX: 0.16, gazeY: 0.05, tilt: 0.07 }
 };
 
 class Actor {
@@ -636,6 +735,7 @@ class Actor {
     this.speed = opts.speed || 11;
     this.target = null;
     this.moving = false;
+    this.endRot = null;
     this.idle = 1.2 + Math.random() * 3;
     this.phase = Math.random() * 6.28;
     this.legAmp = 0;
@@ -646,6 +746,15 @@ class Actor {
     this.speakTimer = 0;
     this.blink = 0;
     this.blinkIn = 1 + Math.random() * 3;
+    this.blinkQueue = 0;
+    this.saccadeX = 0;
+    this.saccadeY = 0;
+    this.saccadeIn = 1.5;
+    this.browFlash = 0;
+    this.nodT = 0;
+    this.act = null;
+    this.actT = 0;
+    this.reactIn = 2 + Math.random() * 3;
     this.time = Math.random() * 20;
     this.shadow = groundShadow(opts.shadowW || 16, opts.shadowD || 12);
     this.shadow.position.set(opts.x, 0.06, opts.z);
@@ -659,6 +768,7 @@ class Actor {
     this.obj.rotation.y = this.heading;
     this.target = null;
     this.moving = false;
+    this.endRot = null;
     this.idle = 1.2 + Math.random() * 3;
     this.speaking = false;
     this.speakTimer = 0;
@@ -666,19 +776,33 @@ class Actor {
     this.pose = { ...MOODS.neutral };
     this.legAmp = 0;
     this.armAmp = 0;
+    this.blink = 0;
+    this.blinkQueue = 0;
+    this.saccadeX = 0;
+    this.saccadeY = 0;
+    this.browFlash = 0;
+    this.nodT = 0;
+    this.act = null;
+    this.actT = 0;
+    this.reactIn = 2 + Math.random() * 3;
     this.shadow.position.set(this.home.x, 0.06, this.home.z);
   }
 
-  say(mood) {
+  say(mood, act = null) {
     this.mood = mood || 'neutral';
     this.speaking = true;
     this.speakTimer = 6.5;
+    this.browFlash = 0.35;
+    this.nodT = 0.28;
+    this.act = act || null;
+    this.actT = act === 'bow' ? 1.5 : act === 'gesture' ? 1.2 : 0;
   }
 
   listen(mood) {
     this.speaking = false;
     this.speakTimer = 0;
     this.mood = mood || 'neutral';
+    this.browFlash = 0.25;
   }
 
   pickTarget() {
@@ -691,8 +815,9 @@ class Actor {
     this.moving = true;
   }
 
-  walkTo(x, z) {
+  walkTo(x, z, endRot = null) {
     this.target = { x, z };
+    this.endRot = endRot;
     this.moving = true;
   }
 
@@ -716,10 +841,36 @@ class Actor {
 
     this.blinkIn -= dt;
     if (this.blinkIn <= 0) {
-      this.blink = 0.14;
+      this.blink = 0.13;
       this.blinkIn = 2 + Math.random() * 4;
+      if (Math.random() < 0.25) this.blinkQueue = 0.18;
+    }
+    if (this.blinkQueue > 0) {
+      this.blinkQueue -= dt;
+      if (this.blinkQueue <= 0) this.blink = 0.11;
     }
     if (this.blink > 0) this.blink -= dt;
+
+    // small eye movements keep the face alive (Minecraft-style snappy glances)
+    this.saccadeIn -= dt;
+    if (this.saccadeIn <= 0) {
+      this.saccadeX = (Math.random() - 0.5) * 0.14;
+      this.saccadeY = (Math.random() - 0.5) * 0.09;
+      this.saccadeIn = 1.0 + Math.random() * 2.2;
+    }
+    this.saccadeX *= Math.max(0, 1 - dt * 1.8);
+    this.saccadeY *= Math.max(0, 1 - dt * 1.8);
+
+    // listeners nod and lift their brows now and then
+    if (!this.speaking && !this.moving) {
+      this.reactIn -= dt;
+      if (this.reactIn <= 0) {
+        this.reactIn = 2.5 + Math.random() * 4;
+        this.nodT = 0.4;
+        this.browFlash = 0.35;
+      }
+    }
+    this.browFlash = Math.max(0, this.browFlash - dt * 1.6);
 
     // walk toward the current target; freeze while the actor is speaking
     let walking = false;
@@ -731,6 +882,10 @@ class Actor {
         if (dist < 0.7) {
           this.moving = false;
           this.idle = 3 + Math.random() * 5;
+          if (this.endRot !== null && this.endRot !== undefined) {
+            this.headingTarget = this.endRot;
+            this.endRot = null;
+          }
         } else {
           const step = Math.min(dist, this.speed * dt);
           this.pos.x += (dx / dist) * step;
@@ -766,45 +921,87 @@ class Actor {
     this.shadow.position.set(this.pos.x, 0.06, this.pos.z);
 
     const p = this.built.pivots;
+    const pose = this.pose;
+    const P = this.built.parts;
     const legSwing = Math.sin(this.phase) * 0.55 * this.legAmp;
     const armSwing = Math.sin(this.phase) * 0.42 * this.armAmp;
-    const gesture = this.speaking ? (this.seated ? -0.12 : -0.38) - Math.sin(this.time * 1.9) * 0.04 : 0;
+    if (this.actT > 0) {
+      this.actT = Math.max(0, this.actT - dt);
+      if (this.actT === 0) this.act = null;
+    }
+    const bowAmt = this.act === 'bow' ? Math.sin((1 - this.actT / 1.5) * Math.PI) : 0;
+    const gestureBoost = this.act === 'gesture' ? -0.24 : 0;
+    const gesture = this.speaking
+      ? (this.seated ? -0.12 : -0.38) + gestureBoost - Math.sin(this.time * 1.9) * 0.04
+      : 0;
 
     if (p.legL) p.legL.rotation.x = legSwing;
     if (p.legR) p.legR.rotation.x = -legSwing;
-    if (p.armL) p.armL.rotation.x = -armSwing + Math.sin(this.time * 0.8) * 0.02;
-    if (p.armR) p.armR.rotation.x = armSwing + gesture + Math.sin(this.time * 0.8 + 1) * 0.02;
+    if (p.armL) p.armL.rotation.x = -armSwing + Math.sin(this.time * 0.8) * 0.02 + bowAmt * 0.28;
+    if (p.armR) p.armR.rotation.x = armSwing + gesture + Math.sin(this.time * 0.8 + 1) * 0.02 + bowAmt * 0.28;
 
     if (p.body) {
-      p.body.rotation.x = this.speaking ? Math.sin(this.time * 1.3) * 0.025 : Math.sin(this.time * 1.1) * 0.008;
+      p.body.rotation.x = (this.speaking ? Math.sin(this.time * 1.3) * 0.025 : Math.sin(this.time * 1.1) * 0.008) + bowAmt * 0.32;
       p.body.rotation.z = Math.sin(this.phase) * 0.035 * this.legAmp;
     }
+    let nod = 0;
+    if (this.nodT > 0) {
+      this.nodT -= dt;
+      nod = Math.sin((1 - Math.max(0, this.nodT) / 0.4) * Math.PI) * 0.12;
+    }
     if (p.head) {
-      p.head.rotation.x = this.speaking ? Math.sin(this.time * 2.4) * 0.035 : Math.sin(this.time * 0.9) * 0.012;
-      p.head.rotation.y = this.headTurn + (this.speaking ? Math.sin(this.time * 0.7) * 0.06 : 0);
+      p.head.rotation.x = (this.speaking ? Math.sin(this.time * 2.4) * 0.04 : Math.sin(this.time * 0.9) * 0.012) + nod + bowAmt * 0.26;
+      p.head.rotation.y = this.headTurn + (this.speaking ? Math.sin(this.time * 0.7) * 0.09 : 0) + this.saccadeX * 0.5;
+      p.head.rotation.z = pose.tilt;
     }
 
-    // face
-    const pose = this.pose;
-    const P = this.built.parts;
-    const blinkScale = this.blink > 0 ? 0.16 : 1;
-    if (P.eye_l) P.eye_l.scale.y = pose.eye * blinkScale;
-    if (P.eye_r) P.eye_r.scale.y = pose.eye * blinkScale;
-    if (P.pupil_l) P.pupil_l.scale.y = pose.eye * blinkScale;
-    if (P.pupil_r) P.pupil_r.scale.y = pose.eye * blinkScale;
+    // face (Minecraft-style crisp blocky eyes, stepped mouth & pixel-snapped gaze)
+    const blinkScale = this.blink > 0 ? 0.08 : 1;
+    const squintX = 1 - Math.max(0, pose.smile) * 0.04;
+    if (P.eye_l) { P.eye_l.scale.y = pose.eye * blinkScale; P.eye_l.scale.x = squintX; }
+    if (P.eye_r) { P.eye_r.scale.y = pose.eye * blinkScale; P.eye_r.scale.x = squintX; }
+    const rawGazeX = THREE.MathUtils.clamp(pose.gazeX * 0.65 + this.saccadeX * 0.7, -0.16, 0.16);
+    const rawGazeY = THREE.MathUtils.clamp(pose.gazeY * 0.7 + this.saccadeY * 0.65, -0.10, 0.10);
+    // snap gaze slightly so pupils feel like Minecraft pixel-grid shifts
+    const gazeX = Math.round(rawGazeX * 24) / 24;
+    const gazeY = Math.round(rawGazeY * 24) / 24;
+    if (P.pupil_l) {
+      P.pupil_l.scale.y = pose.eye * blinkScale;
+      P.pupil_l.scale.x = squintX;
+      P.pupil_l.position.x = P.pupil_l.userData.baseX + gazeX;
+      P.pupil_l.position.y = P.pupil_l.userData.baseY + gazeY;
+    }
+    if (P.pupil_r) {
+      P.pupil_r.scale.y = pose.eye * blinkScale;
+      P.pupil_r.scale.x = squintX;
+      P.pupil_r.position.x = P.pupil_r.userData.baseX + gazeX;
+      P.pupil_r.position.y = P.pupil_r.userData.baseY + gazeY;
+    }
+    const browLift = pose.browY + this.browFlash * 0.45;
     if (P.brow_l) {
-      P.brow_l.rotation.z = pose.brow;
-      P.brow_l.position.y = P.brow_l.userData.baseY + pose.browY;
+      P.brow_l.rotation.z = pose.brow + pose.browAsym;
+      P.brow_l.position.y = P.brow_l.userData.baseY + browLift;
     }
     if (P.brow_r) {
-      P.brow_r.rotation.z = -pose.brow;
-      P.brow_r.position.y = P.brow_r.userData.baseY + pose.browY;
+      P.brow_r.rotation.z = -pose.brow + pose.browAsym;
+      P.brow_r.position.y = P.brow_r.userData.baseY + browLift;
     }
     if (P.mouth) {
-      P.mouth.scale.x = pose.mouthX;
-      const talk = this.speaking ? 1 + 0.8 * Math.abs(Math.sin(this.time * 9)) : 1;
-      P.mouth.scale.y = pose.mouthY * talk;
+      // stepped Minecraft-style blocky mouth open/close, anchored downward so it never clips nose/moustache
+      const wave = 0.5 + 0.35 * Math.sin(this.time * 13) + 0.25 * Math.sin(this.time * 21 + 1.1);
+      const talkStep = this.speaking ? (wave > 0.72 ? 1.35 : wave > 0.42 ? 1.05 : 0.65) : 1;
+      const sy = THREE.MathUtils.clamp(pose.mouthY * talkStep, 0.5, 1.4);
+      P.mouth.scale.y = sy;
+      P.mouth.scale.x = pose.mouthX * (this.speaking && talkStep > 1.2 ? 0.94 : 1 + Math.max(0, pose.smile) * 0.08);
+      P.mouth.position.y = P.mouth.userData.baseY - Math.max(0, sy - 1) * 0.28;
     }
+    const cornerLift = THREE.MathUtils.clamp(Math.round(pose.smile * 0.18 * 16) / 16, -0.12, 0.22);
+    for (const side of ['l', 'r']) {
+      const corner = P['mouth_corner_' + side];
+      if (corner) corner.position.y = corner.userData.baseY + cornerLift;
+    }
+    const beard = P.beard_main || P.beard;
+    if (beard) beard.position.y = beard.userData.baseY - (this.speaking ? 0.08 * Math.abs(Math.sin(this.time * 10)) : 0);
   }
 }
 
@@ -886,12 +1083,12 @@ function createWeather(id, root) {
   }
 
   if (id === 'archive') {
-    const n = 140;
+    const n = 180;
     const pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 58;
-      pos[i * 3 + 1] = 4 + Math.random() * 38;
-      pos[i * 3 + 2] = -44 + Math.random() * 118;
+      pos[i * 3] = (Math.random() - 0.5) * 72;
+      pos[i * 3 + 1] = 4 + Math.random() * 44;
+      pos[i * 3 + 2] = -56 + Math.random() * 150;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -899,19 +1096,19 @@ function createWeather(id, root) {
       color: 0xffd9a0, size: 0.16, transparent: true, opacity: 0.55, depthWrite: false
     }));
     root.add(dust);
-    const lamp = new THREE.PointLight(0xffb65a, 3.4, 42, 2);
+    const lamp = new THREE.PointLight(0xffb65a, 3.6, 55, 2);
     lamp.position.set(0, 13, 0);
     root.add(lamp);
-    for (const x of [-18, 18]) {
-      const lantern = new THREE.PointLight(0xffb65a, 2.0, 46, 2);
-      lantern.position.set(x, 34, 4);
+    for (const x of [-24, 24]) {
+      const lantern = new THREE.PointLight(0xffb65a, 2.2, 58, 2);
+      lantern.position.set(x, 37, 12);
       root.add(lantern);
-      const glow = glowSprite('rgba(255,190,110,0.75)', 10, 0.75);
-      glow.position.set(x, 34, 4);
+      const glow = glowSprite('rgba(255,190,110,0.75)', 12, 0.75);
+      glow.position.set(x, 37, 12);
       root.add(glow);
     }
-    const windowGlow = glowSprite('rgba(255,205,130,0.5)', 34, 0.55);
-    windowGlow.position.set(0, 27, -46);
+    const windowGlow = glowSprite('rgba(255,205,130,0.5)', 40, 0.55);
+    windowGlow.position.set(0, 31, -58);
     root.add(windowGlow);
     extras.archive = { dust, lamp };
   }
@@ -990,25 +1187,25 @@ async function boot() {
   }
 
   // 一 · 鲁城门：孔子与竖子在车旁
-  addActor('gate', kongzi, { key: 'kongzi', x: -8, z: 46, rotY: 0.18, wander: 5 });
-  addActor('gate', shu, { key: 'shu', x: 44, z: 54, rotY: -0.25, wander: 6, shadowW: 14, shadowD: 10 });
+  addActor('gate', kongzi, { key: 'kongzi', x: -8, z: 46, rotY: 0.18 });
+  addActor('gate', shu, { key: 'shu', x: 44, z: 54, rotY: -0.25, shadowW: 14, shadowD: 10 });
 
   // 二 · 宋郑之野：孔子立在断轴车旁
-  addActor('road', kongzi, { key: 'kongzi', x: -8, z: 44, rotY: 0.18, wander: 6 });
-  addActor('road', shu, { key: 'shu', x: 26, z: 34, rotY: -0.25, wander: 7, shadowW: 14, shadowD: 10 });
+  addActor('road', kongzi, { key: 'kongzi', x: -8, z: 44, rotY: 0.18 });
+  addActor('road', shu, { key: 'shu', x: 26, z: 34, rotY: -0.25, shadowW: 14, shadowD: 10 });
 
   // 三 · 守藏室：对坐
-  addActor('archive', kongziSeated, { key: 'kongzi', x: -9.5, z: 0, rotY: Math.PI * 0.36, seated: true, shadowW: 20, shadowD: 16 });
-  addActor('archive', laoziSeated, { key: 'laozi', x: 9.5, z: 0, rotY: -Math.PI * 0.36, seated: true, shadowW: 20, shadowD: 16 });
+  addActor('archive', kongziSeated, { key: 'kongzi', x: -12, z: 0, rotY: Math.PI * 0.36, seated: true, shadowW: 20, shadowD: 16 });
+  addActor('archive', laoziSeated, { key: 'laozi', x: 12, z: 0, rotY: -Math.PI * 0.36, seated: true, shadowW: 20, shadowD: 16 });
 
   // 四 · 庭院弈棋：孔老对坐，我在侧面观战（两人各朝镜头偏 30°，便于看清表情）
   addActor('court', kongziSeated, { key: 'kongzi', x: -18, z: 0, rotY: Math.PI / 2 - 0.55, seated: true, shadowW: 20, shadowD: 16 });
   addActor('court', laoziSeated, { key: 'laozi', x: 18, z: 0, rotY: -Math.PI / 2 + 0.55, seated: true, shadowW: 20, shadowD: 16 });
 
   // 五 · 洛邑河边：老子先说话，最后一句才转身走开
-  addActor('river', kongzi, { key: 'kongzi', x: -13, z: 34, rotY: 0.15, wander: 5 });
-  addActor('river', shu, { key: 'shu', x: 30, z: 26, rotY: -0.2, wander: 7, shadowW: 14, shadowD: 10 });
-  addActor('river', laozi, { key: 'laozi', x: 18, z: 12, rotY: -0.85, wander: 0, shadowW: 16, shadowD: 12 });
+  addActor('river', kongzi, { key: 'kongzi', x: -13, z: 34, rotY: 0.15 });
+  addActor('river', shu, { key: 'shu', x: 30, z: 26, rotY: -0.2, shadowW: 14, shadowD: 10 });
+  addActor('river', laozi, { key: 'laozi', x: 18, z: 12, rotY: -0.85, shadowW: 16, shadowD: 12 });
 
   applyPalette(startScene);
   roots[startScene].visible = true;
@@ -1055,28 +1252,36 @@ function applyLineMood() {
   const cast = SCENE_CAST[active] || {};
   const speaker = line.who === '旁白' ? null : cast[line.who];
   for (const [key, actor] of Object.entries(actors[active])) {
-    if (speaker && key === speaker) actor.say(line.mood || 'warm');
+    if (speaker && key === speaker) actor.say(line.mood || 'warm', line.act || null);
     else actor.listen(line.listen || 'calm');
   }
-  // 第五场：说到「老子转身走了」，他才转身沿河岸走开
-  if (active === 'river' && lineIndex === 2) {
-    const lao = actors.river.laozi;
-    if (lao) {
-      lao.walkTo(26, 8);
-      lao.turnTo(Math.PI * 0.98);
-    }
+  // movement is scripted per line, so the blocking matches what is being said
+  for (const cue of line.cues || []) {
+    const actor = actors[active][cue.who];
+    if (!actor) continue;
+    if (cue.walk) actor.walkTo(cue.walk[0], cue.walk[1], cue.end ?? null);
+    else if (cue.turn !== undefined) actor.turnTo(cue.turn);
   }
 }
 
 function renderCaptions() {
   const lines = SCENES[active].lines;
-  const item = lines[Math.min(lineIndex, lines.length - 1)];
+  const idx = Math.min(lineIndex, lines.length - 1);
+  const item = lines[idx];
   const who = document.getElementById('who');
   who.textContent = item.who;
   who.style.background = item.who === '我' ? '#5c4a2e'
     : item.who === '孔子' ? '#2f4256'
     : item.who === '老子' ? '#7a5a3c' : '#8f3b2e';
+  const evEl = document.getElementById('ev');
+  const ev = item.ev || 'D';
+  evEl.className = `ev ev-${ev}`;
+  evEl.textContent = EV_LABELS[ev] || ev;
+  document.getElementById('progress').textContent = `${idx + 1} / ${lines.length}`;
   document.getElementById('line').textContent = item.text;
+  const venEl = document.getElementById('ven');
+  venEl.textContent = item.ven || '';
+  venEl.style.display = item.ven ? 'block' : 'none';
   document.getElementById('src').textContent = item.src;
   const sub = document.getElementById('subtitle');
   sub.style.opacity = '0';
@@ -1084,7 +1289,25 @@ function renderCaptions() {
   applyLineMood();
 }
 
-function setScene(id) {
+function stepLine(delta) {
+  const lines = SCENES[active].lines;
+  const nextIdx = lineIndex + delta;
+  if (nextIdx >= lines.length) {
+    const nextScene = ORDER[(ORDER.indexOf(active) + 1) % ORDER.length];
+    setScene(nextScene);
+    return;
+  }
+  if (nextIdx < 0) {
+    const prevScene = ORDER[(ORDER.indexOf(active) - 1 + ORDER.length) % ORDER.length];
+    setScene(prevScene, SCENES[prevScene].lines.length - 1);
+    return;
+  }
+  lineIndex = nextIdx;
+  playClock = 0;
+  renderCaptions();
+}
+
+function setScene(id, targetLine = 0) {
   if (!roots[id] || id === active) return;
   const fade = document.getElementById('fade');
   fade.classList.add('on');
@@ -1094,7 +1317,8 @@ function setScene(id) {
   setTimeout(() => {
     roots[active].visible = false;
     active = id;
-    lineIndex = 0;
+    lineIndex = Math.max(0, Math.min(SCENES[id].lines.length - 1, targetLine));
+    playClock = 0;
     for (const actor of Object.values(actors[id])) actor.reset();
     roots[active].visible = true;
     applyPalette(id);
@@ -1128,6 +1352,30 @@ document.getElementById('btnPixel').addEventListener('click', (e) => {
   resize();
 });
 
+let autoPlay = 0;
+let playClock = 0;
+function togglePlay() {
+  autoPlay = autoPlay ? 0 : 1;
+  playClock = 0;
+  const btn = document.getElementById('btnPlay');
+  btn.setAttribute('aria-pressed', String(Boolean(autoPlay)));
+  btn.textContent = autoPlay ? '暂停' : '自动播放';
+}
+document.getElementById('btnPrev').addEventListener('click', () => stepLine(-1));
+document.getElementById('btnNext').addEventListener('click', () => stepLine(1));
+document.getElementById('btnPlay').addEventListener('click', togglePlay);
+
+function tickPlay(dt) {
+  if (!autoPlay) return;
+  const item = SCENES[active].lines[Math.min(lineIndex, SCENES[active].lines.length - 1)];
+  const dur = Math.max(4.5, Math.min(11, 2.5 + (item.text.length + (item.ven ? item.ven.length * 0.4 : 0)) * 0.11));
+  playClock += dt;
+  if (playClock >= dur) {
+    playClock = 0;
+    stepLine(1);
+  }
+}
+
 let tour = 0;
 function toggleTour() {
   tour = tour ? 0 : 1;
@@ -1158,12 +1406,11 @@ window.addEventListener('keydown', (e) => {
   }
   const n = Number(e.key);
   if (n >= 1 && n <= 5) { setScene(ORDER[n - 1]); return; }
-  if (e.key === 'ArrowRight') {
-    lineIndex = (lineIndex + 1) % SCENES[active].lines.length;
-    renderCaptions();
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    stepLine(1);
   } else if (e.key === 'ArrowLeft') {
-    lineIndex = (lineIndex - 1 + SCENES[active].lines.length) % SCENES[active].lines.length;
-    renderCaptions();
+    stepLine(-1);
   } else if (e.key === 'r' || e.key === 'R') {
     setCamera(active);
   } else if (e.key === 'p' || e.key === 'P') {
@@ -1175,8 +1422,7 @@ window.addEventListener('keydown', (e) => {
 
 // click the subtitle area to advance a line
 document.getElementById('subtitle').addEventListener('click', () => {
-  lineIndex = (lineIndex + 1) % SCENES[active].lines.length;
-  renderCaptions();
+  stepLine(1);
 });
 
 // ---------------------------------------------------------------------------
@@ -1190,6 +1436,7 @@ function frame(now) {
 
   updateCamera();
   tickTour(dt);
+  tickPlay(dt);
 
   for (const actor of Object.values(actors[active])) actor.update(dt);
 

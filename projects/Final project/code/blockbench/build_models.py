@@ -303,15 +303,19 @@ def make_character(kind: str, ox: float = 0.0, combined: bool = False) -> tuple[
     cube("hair_back", (-4.2, 24, -4.4), (4.2, 31, -3.6), P["hair"], "head")
     cube("ear_l", (-4.4, 26, -1), (-4, 28, 1), skin_shadow, "head")
     cube("ear_r", (4, 26, -1), (4.4, 28, 1), skin_shadow, "head")
-    cube("eye_l", (-3, 28.2, 3.9), (-1, 29.8, 4.2), paper, "head")
-    cube("eye_r", (1, 28.2, 3.9), (3, 29.8, 4.2), paper, "head")
-    cube("pupil_l", (-2.5, 28.4, 4.18), (-1.5, 29.6, 4.32), ink, "head")
-    cube("pupil_r", (1.5, 28.4, 4.18), (2.5, 29.6, 4.32), ink, "head")
-    cube("nose", (-0.5, 27.2, 3.9), (0.5, 28.4, 4.35), skin_shadow, "head")
-    cube("mouth", (-1.5, 25.6, 3.9), (1.5, 26.4, 4.2), ink, "head")
+    # Minecraft 8x8 head grid: 2x1 eyes (outer white, inner 1x1 pupil), 2x1 nose & blocky mouth
+    cube("eye_l", (-3.0, 27.5, 3.92), (-1.0, 28.5, 4.18), paper, "head")
+    cube("eye_r", (1.0, 27.5, 3.92), (3.0, 28.5, 4.18), paper, "head")
+    cube("pupil_l", (-2.0, 27.5, 4.16), (-1.0, 28.5, 4.28), ink, "head")
+    cube("pupil_r", (1.0, 27.5, 4.16), (2.0, 28.5, 4.28), ink, "head")
+    cube("nose", (-1.0, 26.5, 3.92), (1.0, 27.5, 4.28), skin_shadow, "head")
+    cube("mouth", (-1.0, 25.4, 3.92), (1.0, 26.3, 4.20), ink, "head")
+    # mouth corners lift or drop to make smiles and frowns readable
+    cube("mouth_corner_l", (-1.6, 25.4, 3.95), (-1.0, 26.0, 4.18), ink, "head")
+    cube("mouth_corner_r", (1.0, 25.4, 3.95), (1.6, 26.0, 4.18), ink, "head")
     # eyebrows: the only face parts meant to move for expressions
-    cube("brow_l", (-3.2, 30.25, 4.02), (-1.2, 30.8, 4.3), P["brow"], "head")
-    cube("brow_r", (1.2, 30.25, 4.02), (3.2, 30.8, 4.3), P["brow"], "head")
+    cube("brow_l", (-3.1, 28.8, 4.02), (-1.0, 29.4, 4.28), P["brow"], "head")
+    cube("brow_r", (1.0, 28.8, 4.02), (3.1, 29.4, 4.28), P["brow"], "head")
 
     if kind != "shu":
         cube("moustache_l", (-2.5, 26.4, 3.9), (-0.5, 27.2, 4.4), P["beard"], "head")
@@ -559,91 +563,94 @@ def road_cubes():
 
 def archive_cubes():
     c = []
-    W, Z0, Z1, H = 32, -48, 78, 46
+    W, Z0, Z1, H = 40, -60, 100, 52
     B(c, "floor", (-W, -0.6, Z0 - 2), (W, 0, Z1 + 2), 38, "ground")
-    B(c, "rug", (-13, 0, -6), (13, 0.25, 6), 42, "ground")
+    B(c, "rug", (-18, 0, -11), (18, 0.25, 11), 42, "ground")
 
     # back wall around a large paper window
-    B(c, "wall_l", (-W, 0, Z0 - 2), (-8, H, Z0), 36, "architecture")
-    B(c, "wall_r", (8, 0, Z0 - 2), (W, H, Z0), 36, "architecture")
-    B(c, "wall_low", (-8, 0, Z0 - 2), (8, 18, Z0), 36, "architecture")
-    B(c, "wall_high", (-8, 36, Z0 - 2), (8, H, Z0), 36, "architecture")
-    B(c, "window_paper", (-8, 18, Z0 - 1.4), (8, 36, Z0 - 1), 21, "architecture")
-    for i in range(-7, 8, 2):
-        B(c, "lattice_v", (i - 0.3, 18, Z0 - 1.2), (i + 0.3, 36, Z0 - 0.9), 38, "architecture")
-    for j in range(19, 36, 2):
-        B(c, "lattice_h", (-8, j - 0.3, Z0 - 1.2), (8, j + 0.3, Z0 - 0.9), 38, "architecture")
+    B(c, "wall_l", (-W, 0, Z0 - 2), (-10, H, Z0), 36, "architecture")
+    B(c, "wall_r", (10, 0, Z0 - 2), (W, H, Z0), 36, "architecture")
+    B(c, "wall_low", (-10, 0, Z0 - 2), (10, 20, Z0), 36, "architecture")
+    B(c, "wall_high", (-10, 42, Z0 - 2), (10, H, Z0), 36, "architecture")
+    B(c, "window_paper", (-10, 20, Z0 - 1.4), (10, 42, Z0 - 1), 21, "architecture")
+    for i in range(-9, 10, 2):
+        B(c, "lattice_v", (i - 0.3, 20, Z0 - 1.2), (i + 0.3, 42, Z0 - 0.9), 38, "architecture")
+    for j in range(21, 42, 2):
+        B(c, "lattice_h", (-10, j - 0.3, Z0 - 1.2), (10, j + 0.3, Z0 - 0.9), 38, "architecture")
 
     B(c, "side_l", (-W, 0, Z0), (-W + 2, H, Z1), 36, "architecture")
     B(c, "side_r", (W - 2, 0, Z0), (W, H, Z1), 36, "architecture")
     B(c, "ceiling", (-W, H, Z0 - 2), (W, H + 1, Z1 + 2), 38, "architecture")
-    for z in range(Z0, Z1, 10):
+    for z in range(Z0, Z1, 12):
         B(c, "beam_z", (-W, H - 1, z), (W, H, z + 1), 39, "architecture")
-    for x in range(-W + 4, W, 10):
+    for x in range(-W + 4, W, 12):
         B(c, "beam_x", (x, H - 1, Z0), (x + 1, H, Z1), 39, "architecture")
 
     # timber pillars with stone bases
-    for x in (-20, 20):
-        for z in (-36, 34):
-            B(c, "pillar_base", (x - 4, 0, z - 4), (x + 4, 2, z + 4), 24, "architecture")
+    for x in (-26, 26):
+        for z in (-44, 44):
+            B(c, "pillar_base", (x - 4.5, 0, z - 4.5), (x + 4.5, 2, z + 4.5), 24, "architecture")
             B(c, "pillar", (x - 1.5, 2, z - 1.5), (x + 1.5, H - 1, z + 1.5), 38, "architecture")
 
-    # shelves: two bays on each side wall
+    # shelves: two long bays on each side wall
     def shelf(cx, z0, z1):
-        B(c, "shelf_back", (cx - 1, 0, z0), (cx + 1, 35, z1), 38, "props")
+        side = 1 if cx < 0 else -1
+        B(c, "shelf_back", (cx - 1, 0, z0), (cx + 1, 40, z1), 38, "props")
         for y in (5, 12, 19, 26, 33):
             B(c, "shelf_board", (cx - 1.6, y, z0 - 0.5), (cx + 1.6, y + 0.6, z1 + 0.5), 39, "props")
-            for i in range(10):
-                z = z0 + 1 + i * 2
+            for i in range(12):
+                z = z0 + 1 + i * 2.0
                 h = 2 + ((i * 5) % 4) * 0.4
-                B(c, "slip", (cx - 0.5, y + 0.6, z), (cx + 0.5, y + 0.6 + h, z + 1.2),
+                x0 = cx + side * 0.4
+                x1 = cx + side * 1.6
+                B(c, "slip", (min(x0, x1), y + 0.6, z), (max(x0, x1), y + 0.6 + h, z + 1.4),
                   10 if i % 4 == 0 else 40, "props")
 
-    shelf(-29, -38, -16)
-    shelf(-29, -6, 16)
-    shelf(29, -38, -16)
-    shelf(29, -6, 16)
+    shelf(-36, -50, -24)
+    shelf(-36, -6, 20)
+    shelf(36, -50, -24)
+    shelf(36, -6, 20)
 
-    # hanging scrolls on the side walls
-    for x, z in ((-31.6, -6), (31.6, 16)):
-        B(c, "scroll_rod", (x - 0.4, 31, z - 4), (x + 0.4, 32, z + 4), 38, "props")
-        B(c, "scroll", (x - 0.3, 21, z - 3.5), (x + 0.3, 31, z + 3.5), 21, "props")
-    B(c, "scroll_back", (-3, 38, Z0 + 0.4), (3, 45, Z0 + 0.7), 21, "props")
+    # hanging scrolls on the side walls and above the window
+    for x, z in ((-39.6, -2), (39.6, 28)):
+        B(c, "scroll_rod", (x - 0.4, 36, z - 4), (x + 0.4, 37, z + 4), 38, "props")
+        B(c, "scroll", (x - 0.3, 25, z - 3.5), (x + 0.3, 36, z + 3.5), 21, "props")
+    B(c, "scroll_back", (-4, 44, Z0 + 0.4), (4, 51, Z0 + 0.7), 21, "props")
 
-    # low cabinet under the window, so the wall reads with depth
-    B(c, "cabinet", (-9, 0, Z0 + 1), (9, 7, Z0 + 4.5), 38, "props")
-    B(c, "cabinet_top", (-9.5, 7, Z0 + 0.6), (9.5, 7.8, Z0 + 5), 39, "props")
-    B(c, "cabinet_door_l", (-8.4, 1, Z0 + 4.5), (-0.6, 6, Z0 + 4.9), 22, "props")
-    B(c, "cabinet_door_r", (0.6, 1, Z0 + 4.5), (8.4, 6, Z0 + 4.9), 22, "props")
+    # low cabinet under the window
+    B(c, "cabinet", (-10, 0, Z0 + 1), (10, 7, Z0 + 4.5), 38, "props")
+    B(c, "cabinet_top", (-10.5, 7, Z0 + 0.6), (10.5, 7.8, Z0 + 5), 39, "props")
+    B(c, "cabinet_door_l", (-9.4, 1, Z0 + 4.5), (-0.6, 6, Z0 + 4.9), 22, "props")
+    B(c, "cabinet_door_r", (0.6, 1, Z0 + 4.5), (9.4, 6, Z0 + 4.9), 22, "props")
     B(c, "ding", (-3, 7.8, Z0 + 1.6), (3, 10.6, Z0 + 4.2), 18, "props")
     B(c, "ding_leg_l", (-2.4, 7.2, Z0 + 2.4), (-1.8, 7.8, Z0 + 3.4), 18, "props")
     B(c, "ding_leg_r", (1.8, 7.2, Z0 + 2.4), (2.4, 7.8, Z0 + 3.4), 18, "props")
 
     # low table with a bronze lamp
-    B(c, "table_top", (-6, 8, -4), (6, 9, 4), 22, "props")
-    for x in (-5, 5):
-        for z in (-3, 3):
+    B(c, "table_top", (-8, 8, -5), (8, 9, 5), 22, "props")
+    for x in (-6.5, 6.5):
+        for z in (-3.5, 3.5):
             B(c, "table_leg", (x - 0.4, 0, z - 0.4), (x + 0.4, 8, z + 0.4), 38, "props")
     B(c, "lamp_base", (-1.4, 9, -1.4), (1.4, 10.7, 1.4), 18, "props")
     B(c, "lamp_cup", (-1.1, 10.7, -1.1), (1.1, 11.3, 1.1), 18, "props")
     B(c, "lamp_flame", (-0.5, 11.3, -0.5), (0.5, 12.7, 0.5), 45, "props")
-    B(c, "water_pot", (-5.4, 9, 1.6), (-4, 10.3, 3), 18, "props")
-    B(c, "slip_stack", (3.6, 9, -3.2), (5.2, 9.8, -1.6), 40, "props")
+    B(c, "water_pot", (-7.4, 9, 1.6), (-6, 10.3, 3), 18, "props")
+    B(c, "slip_stack", (4.6, 9, -4.2), (6.2, 9.8, -2.6), 40, "props")
 
-    for x in (-9.5, 9.5):
+    for x in (-12, 12):
         B(c, "mat", (x - 5.5, 0, -4.5), (x + 5.5, 0.3, 4.5), 42, "props")
 
-    # hanging lanterns light the aisles of the larger hall
-    for x in (-18, 18):
-        z = 4
-        B(c, "lantern_chain", (x - 0.2, 37, z - 0.2), (x + 0.2, H, z + 0.2), 38, "props")
-        B(c, "lantern_cap", (x - 1.8, 36, z - 1.8), (x + 1.8, 37, z + 1.8), 18, "props")
-        B(c, "lantern_body", (x - 1.5, 31, z - 1.5), (x + 1.5, 36, z + 1.5), 44, "props")
-        B(c, "lantern_base", (x - 1.8, 30, z - 1.8), (x + 1.8, 31, z + 1.8), 18, "props")
+    # hanging lanterns light the aisles
+    for x in (-24, 24):
+        z = 12
+        B(c, "lantern_chain", (x - 0.2, 41, z - 0.2), (x + 0.2, H, z + 0.2), 38, "props")
+        B(c, "lantern_cap", (x - 1.8, 40, z - 1.8), (x + 1.8, 41, z + 1.8), 18, "props")
+        B(c, "lantern_body", (x - 1.5, 34, z - 1.5), (x + 1.5, 40, z + 1.5), 44, "props")
+        B(c, "lantern_base", (x - 1.8, 33, z - 1.8), (x + 1.8, 34, z + 1.8), 18, "props")
 
-    B(c, "doorframe_l", (-W, 0, Z1 - 2), (-18, 34, Z1), 38, "architecture")
-    B(c, "doorframe_r", (18, 0, Z1 - 2), (W, 34, Z1), 38, "architecture")
-    B(c, "door_lintel", (-W, 34, Z1 - 2), (W, H, Z1), 38, "architecture")
+    B(c, "doorframe_l", (-W, 0, Z1 - 2), (-22, 36, Z1), 38, "architecture")
+    B(c, "doorframe_r", (22, 0, Z1 - 2), (W, 36, Z1), 38, "architecture")
+    B(c, "door_lintel", (-W, 36, Z1 - 2), (W, H, Z1), 38, "architecture")
     return c
 
 
@@ -658,20 +665,20 @@ GO_POSITION = [
 
 def court_cubes():
     c = []
-    B(c, "ground", (-70, -0.5, -70), (70, 0, 70), 26, "ground")
+    B(c, "ground", (-70, -0.5, -70), (70, 0, 92), 26, "ground")
     for i in range(-60, 61, 12):
-        B(c, "seam_x", (i - 0.3, 0, -70), (i + 0.3, 0.08, 70), 25, "ground")
+        B(c, "seam_x", (i - 0.3, 0, -70), (i + 0.3, 0.08, 92), 25, "ground")
         B(c, "seam_z", (-70, 0, i - 0.3), (70, 0.08, i + 0.3), 25, "ground")
 
     # courtyard walls, open on the camera side
     B(c, "wall_back", (-70, 0, -66), (70, 30, -60), 36, "architecture")
-    B(c, "wall_l", (-70, 0, -60), (-64, 30, 60), 36, "architecture")
-    B(c, "wall_r", (64, 0, -60), (70, 30, 60), 36, "architecture")
+    B(c, "wall_l", (-70, 0, -60), (-64, 30, 84), 36, "architecture")
+    B(c, "wall_r", (64, 0, -60), (70, 30, 84), 36, "architecture")
     for x in range(-66, 70, 12):
         B(c, "wall_cap", (x, 30, -67), (x + 12, 32, -59), 34, "architecture")
-    B(c, "gate_l", (-70, 0, 58), (-14, 32, 64), 36, "architecture")
-    B(c, "gate_r", (14, 0, 58), (70, 32, 64), 36, "architecture")
-    B(c, "gate_top", (-14, 26, 58), (14, 34, 64), 34, "architecture")
+    B(c, "gate_l", (-70, 0, 78), (-14, 32, 84), 36, "architecture")
+    B(c, "gate_r", (14, 0, 78), (70, 32, 84), 36, "architecture")
+    B(c, "gate_top", (-14, 26, 78), (14, 34, 84), 34, "architecture")
 
     # back corridor
     for x in (-42, -21, 21, 42):

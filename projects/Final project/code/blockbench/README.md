@@ -22,15 +22,13 @@
 | `river.bbmodel` | 五 · 洛邑河边：河岸、水面、芦苇、柳、渡船、洛邑城墙剪影 |
 | `cast_texture.png` | 64×64 像素图集；已内嵌进全部 `.bbmodel` |
 | `cast_preview.png` | 三人预览图（viewer 截图） |
-| `scene_preview.png` | 守藏室第一人称预览（scene 截图） |
 | `viewer.html` | 浏览器预览：直接读 `.bbmodel` 的方块和 UV |
-| `scene.html` | 守藏室第一人称场景（旧版，房间为程序生成） |
 | `journey3d.html` | **五场第一人称 3D**：读五个场景 `.bbmodel`，1–5 换场 |
 | `build_models.py` | 可重跑：改颜色/尺寸/布局后重新生成全部文件 |
 
 ![三人预览](cast_preview.png)
 
-![守藏室第一人称](scene_preview.png)
+![入场页 · 五场 3D](journey3d_intro.png)
 
 ![鲁城门 · 五场 3D](journey3d_preview.png)
 
@@ -52,14 +50,13 @@
 python -m http.server 8000
 # 五场总览：http://localhost:8000/code/blockbench/journey3d.html
 # 直达某场：journey3d.html?scene=gate|road|archive|court|river
-# 守藏室旧版：http://localhost:8000/code/blockbench/scene.html
 ```
 
 **不能双击打开**：页面用 ES module + `fetch` 读 `.bbmodel`，`file://` 下会被浏览器拦截，只会停在「正在读取…」。在项目根目录双击 `serve-3d.cmd`，或手动起服务器再访问上面的地址。
 
 - 镜头仍是第一人称「我」（南宫敬叔）：机位约 20–24 px，画面里不出现我的身体。
 - **入场页**：首次进入显示标题页（周 · 适周 · 五场按钮 · 「进入」）；按 Enter、点「进入」或直接点某一场开始。`?scene=…` 与 `?skip=1` 会跳过入场页。
-- **人物会走动**：城门／雨路／河边的站立人物各有一个小的活动范围，空闲 1–4 秒后自己走几步、停下、转回原来的朝向；说话时停住，用点头和手势代替走动。
+- **人物走动**：不再随机游走；每句台词可以带 `cues`（`walk: [x,z]`、`end` 转身角度、`turn`），走到与该句内容对应的位置。例如孔子说「今将往矣」才走向城门，听说「轴断了」才走到断轴车旁，旁白说「老子转身走了」时老子才转身走开。
 - **发言有表情**：说话人张嘴（连续开合）、抬手、点头；听者按台词切换表情（平静／思量／柔和／严峻／惊讶／怅然），眉毛抬落、眼睛收窄或睁大，并随机眨眼。表情写在 `SCENES` 每句的 `mood` 与 `listen` 上。
 - 1–5 换场，← → 换该场台词，A 巡场，P 切像素，R 重置视角；拖拽转头、滚轮调视野。
 - 画质：默认按原生分辨率渲染（像素化关闭）；按 P 或加 `?px=2` 回到 2× 像素化。高 DPI 屏会按 devicePixelRatio 提高渲染分辨率。
@@ -72,11 +69,12 @@ python -m http.server 8000
 
 - **坐标**：Y 向上，脚底 `y=0`，头顶约 `y=32`，冠顶约 `y=36`；正面朝 `+Z`。
 - **比例**：头 8×8×8，躯干 10×12×6，臂 4×12×4，腿 4×12×4；孔子/老子加长袍，竖子短衣。
-- **场景尺度**：1 单位 ≈ 人物 1/32 身高；城墙高 46，城楼顶 81，院墙 30，守藏室 64×126×46（2026-11-25 扩建，原 44×90×36）。
+- **场景尺度**：1 单位 ≈ 人物 1/32 身高；城墙高 46，城楼顶 81，院墙 30，守藏室 80×160×52（两次扩建：44×90×36 → 64×126×46 → 80×160×52）。
 - **贴图**：64×64，8×8 色块图集；人物用 24 色，场景扩到 55 色（石、土、水、瓦、灰泥、木、竹简、席、灯、火、布、月、马、苇）。
 - **分组**：人物 `legs`（腿/脚）、`body`（袍/腰带/蔽膝/玉）、`armL`/`armR`（袖/袖口/手）、`head`（头/发/耳/眼/眉/鼻/口/须/冠）；场景 `ground` / `architecture` / `props` / `plants`。
-- **眼睛**：Minecraft 式「眼白 + 瞳孔」——`eye_l/eye_r` 为浅色眼白，`pupil_l/pupil_r` 为深色瞳孔；眨眼与表情收窄时两层一起缩放，不会只动眼白。
-- **表情**：`brow_l` / `brow_r` 是唯一为表情新增的几何；`journey3d.html` 通过转动眉毛、缩放眼睛与嘴、点头来演表情，六个面 UV 与图集不变。老子的眉毛用稍深的白色（`brow: 11`），避免和白眼球、白胡子糊在一起。
+- **眼睛**：Minecraft 式「眼白 + 瞳孔」——眼白约 1.55×1.2，瞳孔约 0.6×0.95，略靠鼻梁，形成自然的轻微「对眼」；眨眼与表情收窄时两层一起缩放，不会只动眼白。
+- **嘴**：嘴与嘴角都比初版小一圈（2.2 宽、0.6 高），说话时只小幅开合；`mouth_corner_l/r` 负责笑与沉脸。
+- **表情**：`brow_l` / `brow_r`、`mouth_corner_l` / `mouth_corner_r` 是可动的小块；`journey3d.html` 用它们做挑眉、皱眉、嘴角上扬/下垂，配合瞳孔游移、头部倾斜、点头、双眨与说话口型。六个面 UV 与图集不变；老子的眉毛用稍深的白色（`brow: 11`），避免和白眼球、白胡子糊在一起。
 - **可改**：颜色在 `build_models.py` 的 `PATCHES` / `PALETTES`；人物尺寸在 `make_character()`，场景在 `gate_cubes()` / `road_cubes()` / `archive_cubes()` / `court_cubes()` / `river_cubes()`。
 
 
@@ -101,11 +99,10 @@ python -m http.server 8000
 python -m http.server 8000
 # 三人模型：http://localhost:8000/code/blockbench/viewer.html
 # 五场 3D：http://localhost:8000/code/blockbench/journey3d.html
-# 守藏室（旧版）：http://localhost:8000/code/blockbench/scene.html
 ```
 
-`viewer.html` / `scene.html` / `journey3d.html` 用 `fetch` 读取 `.bbmodel`，所以必须走 http；直接双击会被浏览器拦截。
-`scene.html` 与 `journey3d.html` 都是第一人称：镜头在南宫敬叔的位置，画面里没有他。
+`viewer.html` / `journey3d.html` 用 `fetch` 读取 `.bbmodel`，所以必须走 http；直接双击会被浏览器拦截。
+`journey3d.html` 是第一人称：镜头在南宫敬叔的位置，画面里没有他。
 
 ## 边界
 
