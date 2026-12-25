@@ -1,5 +1,0 @@
-PaddleOCR 官方在线服务（PaddleOCR-VL-1.8，未登录游客额度）
-Task ID: t-15eca85511bf
-File: zhongguo_tiedaoshi_1940_p006.png
-Model: PaddleOCR-VL-1.8
-Task status: 5
