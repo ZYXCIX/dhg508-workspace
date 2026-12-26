@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>孔子适周问礼 · 3D自主Agent历史模拟 (Week 8)</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three.module.js",
+    "three/addons/": "/vendor/addons/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #12100e;
+    --panel: #1b1815;
+    --panel-2: #24201b;
+    --line: #3a3229;
+    --ink: #efe6d5;
+    --muted: #b3a58e;
+    --gold: #d8a953;
+    --evidenced: #3fae6a;
+    --inferred: #3e8fd0;
+    --invented: #d9822b;
+    --danger: #d9534f;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Serif SC", serif;
+  }
+  #app { display: flex; flex-direction: column; height: 100vh; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 14px; background: #191512; border-bottom: 1px solid var(--line);
+    flex-wrap: wrap; z-index: 10;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.5px; color: #f7e4bc; }
+  .brand .sub { font-size: 12px; color: var(--muted); }
+  .status-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+  .pill {
+    padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel-2); color: var(--ink); font-size: 12px;
+  }
+  .pill.ok { border-color: #2c7a4b; color: #8ce0ad; }
+  .pill.warn { border-color: #9c6a24; color: #f1c276; }
+  .pill.err { border-color: #8c3533; color: #f39b99; }
+  button {
+    cursor: pointer; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button:hover:not(:disabled) { background: #342c24; border-color: var(--gold); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.primary { background: #7a4f1c; border-color: #d8a953; color: #fff6e0; font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: #9a6525; }
+  button.active { background: #3b5d4a; border-color: #75d19a; color: #e8fff1; }
+  input, textarea, select {
+    background: #13110e; color: var(--ink); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 8px; font-size: 13px; font-family: inherit;
+  }
+  input:focus, textarea:focus, select:focus { outline: 1px solid var(--gold); }
+
+  .banner {
+    background: #2b1f14; border-bottom: 1px solid #6b4b21; padding: 7px 14px;
+    font-size: 12.5px; color: #f3d59c; display: none; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .banner.show { display: flex; }
+
+  #workspace { display: flex; flex: 1; min-height: 0; }
+
+  #viewport-wrap { position: relative; flex: 1.35; min-width: 0; background: #0d0c0b; }
+  #viewport { width: 100%; height: 100%; display: block; }
+
+  #camera-bar {
+    position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; max-width: 72%;
+    z-index: 5;
+  }
+  #camera-bar button { background: rgba(24, 20, 16, 0.86); backdrop-filter: blur(3px); }
+  #evidence-legend {
+    position: absolute; bottom: 10px; left: 10px; display: flex; gap: 10px; align-items: center;
+    background: rgba(20, 17, 14, 0.88); border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 10px; font-size: 11.5px; z-index: 5;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  .dot.evidenced { background: var(--evidenced); }
+  .dot.inferred { background: var(--inferred); }
+  .dot.invented { background: var(--invented); }
+
+  #place-hud {
+    position: absolute; bottom: 10px; right: 10px; background: rgba(20, 17, 14, 0.88);
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 11.5px;
+    line-height: 1.45; z-index: 5; max-width: 360px; text-align: left;
+  }
+
+  .label-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 3; }
+  #crosshair {
+    position: absolute; top: 50%; left: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+    border-radius: 50%; background: rgba(255, 246, 224, 0.85); box-shadow: 0 0 0 1px rgba(30,24,18,0.75);
+    pointer-events: none; z-index: 4;
+  }
+  #fp-hint {
+    position: absolute; top: 46px; left: 50%; transform: translateX(-50%);
+    background: rgba(20,17,14,0.86); border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 12px; font-size: 11.5px; color: #e9dcc4; white-space: nowrap; z-index: 5;
+    pointer-events: none; max-width: 94%; overflow: hidden; text-overflow: ellipsis;
+  }
+  .float-label {
+    position: absolute; transform: translate(-50%, -100%);
+    background: rgba(22, 18, 14, 0.82); border: 1px solid #7d6335; color: #f7e5c3;
+    padding: 2px 6px; border-radius: 6px; font-size: 11px; white-space: nowrap;
+    max-width: 220px; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    transition: opacity 0.15s;
+  }
+  .float-label .bubble {
+    display: block; white-space: normal; font-size: 11px; line-height: 1.3; color: #fff3db;
+    margin-top: 2px; max-width: 190px;
+  }
+
+  #side-panel {
+    flex: 1; min-width: 390px; max-width: 560px; display: flex; flex-direction: column;
+    background: var(--panel); border-left: 1px solid var(--line);
+  }
+  .tabs { display: flex; border-bottom: 1px solid var(--line); background: #171410; }
+  .tab-btn {
+    flex: 1; border: none; border-radius: 0; border-right: 1px solid var(--line);
+    padding: 10px 6px; background: transparent; color: var(--muted); font-size: 13px;
+  }
+  .tab-btn.active { color: #f7e4bc; background: var(--panel); border-bottom: 2px solid var(--gold); font-weight: 700; }
+  .tab-body { flex: 1; overflow-y: auto; padding: 12px; display: none; }
+  .tab-body.active { display: block; }
+
+  .section-title { font-size: 13px; color: var(--gold); margin: 10px 0 6px; font-weight: 700; letter-spacing: 0.4px; }
+  .card {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+    padding: 10px; margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px;
+    font-weight: 700; letter-spacing: 0.3px; vertical-align: middle;
+  }
+  .badge.evidenced { background: rgba(63,174,106,0.22); color: #8ee5b0; border: 1px solid #3fae6a; }
+  .badge.inferred { background: rgba(62,143,208,0.22); color: #9fd0fa; border: 1px solid #3e8fd0; }
+  .badge.invented { background: rgba(217,130,43,0.22); color: #ffc78a; border: 1px solid #d9822b; }
+
+  .action-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  #events-feed { display: flex; flex-direction: column; gap: 8px; max-height: 46vh; overflow-y: auto; }
+  .ev-item {
+    border-left: 3px solid var(--line); padding: 7px 9px; background: #1f1b16;
+    border-radius: 0 6px 6px 0; font-size: 13px; line-height: 1.55;
+  }
+  .ev-item.accepted { border-left-color: #8a6a32; }
+  .ev-item.rejected { border-left-color: var(--danger); background: #2a1817; color: #f6b2b0; }
+  .ev-item.speak { border-left-color: #c98f42; }
+  .ev-meta { font-size: 11px; color: var(--muted); margin-bottom: 3px; display: flex; justify-content: space-between; gap: 8px; }
+
+  .element-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 6px;
+    cursor: pointer; background: #1f1b16; font-size: 12.5px;
+  }
+  .element-row:hover, .element-row.selected { border-color: var(--gold); background: #2a241d; }
+  .quote-box {
+    font-size: 12px; color: #dfd3bd; line-height: 1.55; background: #14110e;
+    border-left: 2px solid var(--gold); padding: 7px 9px; margin-top: 6px; white-space: pre-wrap;
+  }
+  pre.json-box {
+    font-size: 11px; background: #0f0d0b; border: 1px solid var(--line); border-radius: 6px;
+    padding: 8px; overflow-x: auto; max-height: 220px; color: #cfc3ae; white-space: pre-wrap; word-break: break-word;
+  }
+  .muted { color: var(--muted); font-size: 12px; }
+  .small { font-size: 11.5px; }
+  a { color: #9fd0fa; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <h1>孔子适周问礼 · 3D 自主 Agent 模拟</h1>
+      <span class="sub">Blockbench (.bbmodel) + Three.js + Blender · 约公元前518年东周洛邑</span>
+    </div>
+    <div class="status-pills">
+      <span class="pill" id="pill-turn">回合 0</span>
+      <span class="pill" id="pill-place">所在：—</span>
+      <span class="pill" id="pill-llm">API：检测中…</span>
+      <button id="btn-statement">查看核心论述</button>
+      <button id="btn-reset">重置模拟</button>
+    </div>
+  </header>
+
+  <div class="banner" id="api-banner">
+    <span id="api-banner-text"></span>
+    <button id="btn-dismiss-banner" style="white-space:nowrap">知道了</button>
+  </div>
+
+  <div id="statement-drawer" style="display:none;padding:10px 14px;background:#201b15;border-bottom:1px solid var(--line);font-size:13px;line-height:1.65;">
+    <div id="statement-zh"></div>
+  </div>
+
+  <div id="workspace">
+    <div id="viewport-wrap">
+      <canvas id="viewport"></canvas>
+      <div class="label-layer" id="label-layer"></div>
+
+      <div id="camera-bar">
+        <button id="btn-fp-reset">回到初始视角</button>
+        <button data-locate="confucius" style="border-color:#6f9bd6;">朝孔子看去</button>
+        <button data-locate="laozi" style="border-color:#9cb6cf;">朝老聃看去</button>
+        <button id="btn-evidence-tint">证据着色：关</button>
+      </div>
+      <div id="crosshair"></div>
+      <div id="fp-hint">南宫敬叔第一人称视角 · WASD / 方向键 走动 · 按住鼠标拖动环顾四周 · 点击场景物体查证据</div>
+
+      <div id="evidence-legend">
+        <span><span class="dot evidenced"></span>evidenced 有据</span>
+        <span><span class="dot inferred"></span>inferred 推论</span>
+        <span><span class="dot invented"></span>invented 虚构</span>
+        <span class="muted">· 点击场景中任意建筑/器物/人物可查证据</span>
+      </div>
+
+      <div id="place-hud">点击左侧地名或下方按钮行动</div>
+    </div>
+
+    <aside id="side-panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="play">叙事与行动</button>
+        <button class="tab-btn" data-tab="evidence">证据透视 (21)</button>
+        <button class="tab-btn" data-tab="agents">Agent 感知与成本</button>
+      </div>
+
+      <!-- TAB 1: PLAY -->
+      <div class="tab-body active" id="tab-play">
+        <div class="card">
+          <div style="font-size:12.5px;line-height:1.6;">
+            你是 <b>南宫敬叔</b>（鲁国随行大夫），随孔子入东周洛邑问礼。选择动作或发言，交由世界引擎裁决；
+            也可点击「静观一步」让孔子与老聃两位自主 Agent 依据当前局部感知自行推演。
+          </div>
+          <div id="character-roster" class="small" style="margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);color:#d9ccb6;"></div>
+          <div style="margin-top:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;">
+            <label><input type="checkbox" id="chk-auto-agents" checked /> 玩家行动后自动驱动孔/老各走一步 (DeepSeek API)</label>
+            <span class="muted">模型 API：DeepSeek（由服务器 `.env` 配置）</span>
+          </div>
+        </div>
+
+        <div class="card" id="free-mode-card" style="border-color:#7a6334;background:#251d12;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:210px;">
+              <b style="color:#f7e4bc;font-size:13px;">自由演算 · 自动对话与行动</b>
+              <div class="muted small" style="margin-top:2px;line-height:1.5;">开启后孔子与老聃会轮流自主发言、走动、行礼、观物，不再需要玩家点击按钮或输入台词（每步真实 API 调用，自动记入成本账本）。</div>
+            </div>
+            <button id="btn-free-mode" class="primary" style="white-space:nowrap;">▶ 开启自由演算</button>
+          </div>
+          <div id="free-mode-status" class="small" style="margin-top:6px;color:#d9ccb6;"></div>
+        </div>
+
+        <div class="section-title">1. 行动（南宫敬叔）</div>
+        <div class="card">
+          <div class="muted small" style="margin-bottom:6px;">可步行前往的相邻地点：</div>
+          <div class="action-grid" id="move-buttons"></div>
+
+          <div class="muted small" style="margin-bottom:6px;">当前地点可观察的器物/人物：</div>
+          <div class="action-grid" id="inspect-buttons"></div>
+
+          <div class="action-grid" id="special-buttons"></div>
+
+          <div style="margin-top:8px;">
+            <div class="muted small" style="margin-bottom:4px;">向在场者发言（先秦口吻，世界会拦截后世词汇）：</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <select id="sel-speak-target" style="flex:1;min-width:140px;"></select>
+              <select id="sel-tone">
+                <option value="恭谨">恭谨</option>
+                <option value="请益">请益</option>
+                <option value="疑问">疑问</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <input id="inp-utterance" type="text" placeholder="例：夫子，老聃先生所言礼意，何者为要？" style="flex:1;" maxlength="120" />
+              <button class="primary" id="btn-speak">发言</button>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="btn-wait-observe" class="primary">静观一步：让孔/老自主推演 (调用真实API)</button>
+            <button id="btn-step-confucius">仅驱动孔子一步</button>
+            <button id="btn-step-laozi">仅驱动老聃一步</button>
+          </div>
+        </div>
+
+        <div class="section-title">2. 场景叙事流（由世界引擎裁决）</div>
+        <div id="events-feed"></div>
+      </div>
+
+      <!-- TAB 2: EVIDENCE -->
+      <div class="tab-body" id="tab-evidence">
+        <div class="card">
+          <div class="small" style="line-height:1.55;">
+            <b>要求 1 · Ground it in sources：</b>模拟中的每一处地点、器物、人物与世界规则，都在此标明
+            <span class="badge evidenced">evidenced</span>（有据）、
+            <span class="badge inferred">inferred</span>（推论）或
+            <span class="badge invented">invented</span>（虚构），并附原文与理由。
+          </div>
+        </div>
+        <div class="section-title">选中要素详情</div>
+        <div id="element-detail" class="card">
+          <div class="muted small">从下方列表或直接点击左侧 3D 场景中的任意建筑、器物或人物查看证据等级与文献依据。</div>
+        </div>
+        <div class="section-title">全要素清单（地点 / 人物 / 器物 / 规则）</div>
+        <div id="elements-list"></div>
+        <div class="section-title">核心文献原文与时代可感知标记</div>
+        <div id="passages-list"></div>
+        <div class="section-title">参考图像与史料来源</div>
+        <div id="sources-list"></div>
+      </div>
+
+      <!-- TAB 3: AGENTS & COST -->
+      <div class="tab-body" id="tab-agents">
+        <div class="card">
+          <div class="section-title" style="margin-top:0;">API 调用累计成本账本</div>
+          <div id="ledger-summary" class="small">调用 0 次 · 0 tokens · $0.00</div>
+          <div class="muted small" style="margin-top:4px;">完整 prompt / 感知输入 / 原始输出 / 成本逐次追加到 <code>artifacts/logs/api_calls.jsonl</code>。</div>
+        </div>
+
+        <div class="section-title">上一轮孔子 / 老聃收到的局部感知与动作</div>
+        <div id="telemetry-cards"></div>
+
+        <div class="section-title">历史 API 调用记录（含提示词与用量）</div>
+        <div id="logs-list"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from '/vendor/three.module.js';
+import { GLTFLoader } from '/vendor/addons/loaders/GLTFLoader.js';
+
+// ---------------------------------------------------------------------------
+// Global UI State (rendered from real server responses; no fake LLM responses)
+// ---------------------------------------------------------------------------
+const STATE = {
+  meta: null,
+  llm: null,
+  world: null,
+  evidence: null,
+  lastTelemetry: {},
+  ledger: null,
+  selectedElementId: null,
+  evidenceTint: false,
+  busy: false,
+  // Smooth 3D animation targets
+  targetPositions: {},      // charNodeName -> THREE.Vector3
+  targetYiqiAngle: 26.0,    // degrees
+  yiqiSplashTimer: 0.0,
+  currentEventFx: [],
+  highlightCharId: null,
+  highlightUntil: 0,
+  bubbleEventId: null,
+  bubbleCharId: null,
+  bubbleText: '',
+  bubbleUntil: 0,
+  // First-person player state (Nangong Jingshu — player avatar is hidden from view)
+  fp: {
+    placeId: null,
+    x: 0, y: 0, z: 0,
+    yaw: 0, pitch: 0,
+    targetYaw: null, targetPitch: null,
+    moving: false,
+    bobPhase: 0,
+    exitLock: 0,
+    walkPath: null,   // grounded waypoint path while transitioning between places
+    walkSeg: 0,
+  },
+  keys: new Set(),
+  lookDrag: null,
+  // Autonomous free-run mode: Confucius & Lao Dan alternate self-directed actions/dialogue
+  freeMode: {
+    active: false,
+    timer: null,
+    turnIndex: 0,
+    stepCount: 0,
+    nextAt: 0,
+  },
+};
+
+const CHAR_NODE_BY_ID = {
+  confucius: 'char_confucius',
+  laozi: 'char_laozi',
+  nangong: 'char_nangong',
+  servant: 'char_servant',
+};
+
+const FP_EYE_HEIGHT = 1.58;
+const FP_WALK_SPEED = 2.9; // m/s
+const FP_PITCH_LIMIT = 1.05;
+
+// Per-place first-person grounding: station (feet position), default look yaw/pitch, walkable bounds, exit thresholds
+// Camera yaw convention in Three.js: look direction = (-sin(yaw), 0, -cos(yaw)); yaw=0 looks north (-Z), +PI/2 looks west (-X), -PI/2 looks east (+X).
+const FP_PLACES = {
+  gate_carriage: {
+    station: [2.5, 0.0, 10.9],
+    yaw: 1.12,
+    pitch: -0.02,
+    bounds: { minX: -2.2, maxX: 4.4, minZ: 8.85, maxZ: 14.2 },
+    exits: [
+      { target: 'courtyard', test: (x, z) => z < 9.08 && x > -1.9 && x < 2.2 },
+    ],
+  },
+  courtyard: {
+    station: [0.0, 0.0, 1.5],
+    yaw: 0.0,
+    pitch: 0.0,
+    bounds: { minX: -5.2, maxX: 5.2, minZ: -4.1, maxZ: 6.1 },
+    exits: [
+      { target: 'archive_hall', test: (x, z) => z < -3.65 && Math.abs(x) < 2.3 },
+      { target: 'ancestral_yard', test: (x, z) => x > 4.65 && z > -0.8 && z < 3.4 },
+      { target: 'mingtang_wall', test: (x, z) => x < -4.65 && z > -0.8 && z < 3.4 },
+      { target: 'gate_carriage', test: (x, z) => z > 5.65 && Math.abs(x) < 2.3 },
+    ],
+  },
+  archive_hall: {
+    station: [0.85, 0.75, -6.35],
+    yaw: 0.34,
+    pitch: -0.05,
+    bounds: { minX: -3.9, maxX: 3.9, minZ: -7.2, maxZ: -5.25 },
+    exits: [
+      { target: 'courtyard', test: (x, z) => z > -5.42 && Math.abs(x) < 2.1 },
+    ],
+  },
+  ancestral_yard: {
+    station: [7.6, 0.5, 3.1],
+    yaw: -0.55,
+    pitch: 0.0,
+    bounds: { minX: 7.35, maxX: 10.3, minZ: -2.35, maxZ: 3.9 },
+    exits: [
+      { target: 'courtyard', test: (x, z) => x < 7.48 && z > -0.8 && z < 3.4 },
+    ],
+  },
+  mingtang_wall: {
+    station: [-8.6, 0.4, 0.85],
+    yaw: Math.PI / 2,
+    pitch: 0.02,
+    bounds: { minX: -11.4, maxX: -8.05, minZ: -3.3, maxZ: 4.2 },
+    exits: [
+      { target: 'courtyard', test: (x, z) => x > -8.2 && z > -0.8 && z < 3.4 },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Three.js Scene Setup
+// ---------------------------------------------------------------------------
+const canvas = document.getElementById('viewport');
+const wrap = document.getElementById('viewport-wrap');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xc9d6e3);
+scene.fog = new THREE.Fog(0xc9d6e3, 36, 78);
+
+const camera = new THREE.PerspectiveCamera(62, 1, 0.12, 180);
+camera.rotation.order = 'YXZ';
+camera.position.set(1.9, FP_EYE_HEIGHT, 10.3);
+
+// Lights: warm Eastern Zhou autumn afternoon
+const hemi = new THREE.HemisphereLight(0xdce9fa, 0x6b5a45, 1.05);
+scene.add(hemi);
+
+const sun = new THREE.DirectionalLight(0xffe9c4, 2.15);
+sun.position.set(-14, 22, 15);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -20;
+sun.shadow.camera.right = 20;
+sun.shadow.camera.top = 20;
+sun.shadow.camera.bottom = -20;
+sun.shadow.camera.near = 1;
+sun.shadow.camera.far = 60;
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+// Warm lantern glow near Archive Hall interior & Gate
+const archiveLight = new THREE.PointLight(0xffd28a, 5.5, 14, 1.6);
+archiveLight.position.set(0, 3.2, -8.0);
+scene.add(archiveLight);
+
+const templeLight = new THREE.PointLight(0xffe0a8, 3.2, 12, 1.6);
+templeLight.position.set(8.5, 3.2, 0.0);
+scene.add(templeLight);
+
+// ---------------------------------------------------------------------------
+// Load Blockbench-exported GLB scene (articulated characters + hierarchy)
+// ---------------------------------------------------------------------------
+const meshesByNodeName = new Map();
+let yiqiPivotNode = null;
+let sceneReady = false;
+const charRigs = new Map();
+const CHAR_LIMB_KEYS = ['legs', 'torso', 'head', 'arm_L', 'arm_R'];
+const CHAR_BASE_NAMES = ['char_confucius', 'char_laozi', 'char_nangong', 'char_servant'];
+
+function canonicalNodeName(rawName) {
+  const base = String(rawName || '').replace(/_geom$/, '');
+  for (const b of CHAR_BASE_NAMES) {
+    if (base === b || base.startsWith(b + '_')) return b;
+  }
+  return base;
+}
+
+function setupCharacterRigs(root) {
+  for (const id of ['confucius', 'laozi', 'nangong', 'servant']) {
+    const base = `char_${id}`;
+    const rootNode = root.getObjectByName(base);
+    if (!rootNode) continue;
+    const rig = {
+      id,
+      root: rootNode,
+      phase: Math.random() * Math.PI * 2,
+      walking: false,
+      torsoBaseY: 0,
+      legs: null, torso: null, head: null, arm_L: null, arm_R: null,
+    };
+    for (const key of CHAR_LIMB_KEYS) {
+      rig[key] = root.getObjectByName(`${base}_${key}`) || null;
+    }
+    if (rig.torso) rig.torsoBaseY = rig.torso.position.y;
+    if (id === 'nangong') {
+      // First-person player (Nangong Jingshu): never render the avatar in frame
+      rootNode.traverse((o) => {
+        o.visible = false;
+        o.raycast = () => {};
+      });
+      rootNode.visible = false;
+    }
+    charRigs.set(id, rig);
+  }
+}
+
+const gltfLoader = new GLTFLoader();
+gltfLoader.load(
+  '/assets/luoyi_scene.glb',
+  (gltf) => {
+    const root = gltf.scene;
+    scene.add(root);
+
+    root.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          if (m.map) {
+            m.map.magFilter = THREE.NearestFilter;
+            m.map.minFilter = THREE.NearestFilter;
+            m.map.generateMipmaps = false;
+            m.map.colorSpace = THREE.SRGBColorSpace;
+            m.map.needsUpdate = true;
+          }
+          m.metalness = 0.04;
+          m.roughness = 0.88;
+        }
+        // Map each mesh up to its canonical Blockbench node name (character limbs share one canonical name)
+        const seen = new Set();
+        let cursor = obj;
+        while (cursor && cursor !== root) {
+          if (cursor.name) {
+            const clean = canonicalNodeName(cursor.name);
+            if (!seen.has(clean)) {
+              seen.add(clean);
+              if (!meshesByNodeName.has(clean)) meshesByNodeName.set(clean, []);
+              meshesByNodeName.get(clean).push(obj);
+            }
+          }
+          cursor = cursor.parent;
+        }
+      }
+    });
+
+    setupCharacterRigs(root);
+    yiqiPivotNode = root.getObjectByName('yiqi_pivoting_body') || null;
+    sceneReady = true;
+    syncFirstPersonFromWorld(STATE.world, true);
+    applyWorldToScene(STATE.world, true);
+  },
+  undefined,
+  (err) => {
+    console.error('Failed to load /assets/luoyi_scene.glb:', err);
+    document.getElementById('place-hud').textContent = '3D GLB 加载失败，请确认由 Python 服务器运行。';
+  }
+);
+
+// ---------------------------------------------------------------------------
+// Raycast Helpers for Evidence Inspector
+// ---------------------------------------------------------------------------
+const raycaster = new THREE.Raycaster();
+const pointerNDC = new THREE.Vector2();
+
+function nodeNameToElementId(nodeName) {
+  const clean = canonicalNodeName(nodeName);
+  const map = {
+    place_courtyard: 'place:courtyard',
+    place_gate_carriage: 'place:gate_carriage',
+    place_archive_hall: 'place:archive_hall',
+    place_ancestral_yard: 'place:ancestral_yard',
+    place_mingtang_wall: 'place:mingtang_wall',
+    obj_courtyard_pine: 'object:courtyard_pine',
+    obj_lu_carriage: 'object:lu_carriage',
+    obj_bamboo_slips: 'object:bamboo_slips',
+    obj_writing_desk: 'object:writing_desk',
+    obj_golden_man: 'object:golden_man',
+    obj_yiqi_vessel: 'object:yiqi_vessel',
+    yiqi_pivoting_body: 'object:yiqi_vessel',
+    obj_mingtang_murals: 'object:mingtang_murals',
+    char_confucius: 'person:confucius',
+    char_laozi: 'person:laozi',
+    char_nangong: 'person:nangong',
+    char_servant: 'person:servant',
+  };
+  return map[clean] || null;
+}
+
+function findElementIdUp(obj) {
+  let cursor = obj;
+  while (cursor) {
+    if (cursor.name) {
+      const elId = nodeNameToElementId(cursor.name);
+      if (elId) return elId;
+    }
+    cursor = cursor.parent;
+  }
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// First-Person Controls: mouse-drag look + pointer click inspect + WASD walking
+// ---------------------------------------------------------------------------
+let pointerDownPos = { x: 0, y: 0 };
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  pointerDownPos = { x: e.clientX, y: e.clientY };
+  STATE.lookDrag = { lastX: e.clientX, lastY: e.clientY, moved: 0 };
+  try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  canvas.style.cursor = 'grabbing';
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (STATE.lookDrag) {
+    const dx = e.clientX - STATE.lookDrag.lastX;
+    const dy = e.clientY - STATE.lookDrag.lastY;
+    STATE.lookDrag.lastX = e.clientX;
+    STATE.lookDrag.lastY = e.clientY;
+    STATE.lookDrag.moved += Math.abs(dx) + Math.abs(dy);
+    STATE.fp.yaw -= dx * 0.0036;
+    STATE.fp.pitch = THREE.MathUtils.clamp(STATE.fp.pitch - dy * 0.0032, -FP_PITCH_LIMIT, FP_PITCH_LIMIT);
+    STATE.fp.targetYaw = null;
+    STATE.fp.targetPitch = null;
+    return;
+  }
+  const rect = canvas.getBoundingClientRect();
+  pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointerNDC, camera);
+  const hits = raycaster.intersectObjects(scene.children, true);
+  let found = false;
+  for (const h of hits) {
+    if (findElementIdUp(h.object)) { found = true; break; }
+  }
+  canvas.style.cursor = found ? 'pointer' : 'grab';
+});
+
+canvas.addEventListener('pointerup', (e) => {
+  const drag = STATE.lookDrag;
+  STATE.lookDrag = null;
+  try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+  canvas.style.cursor = 'grab';
+  if (!drag) return;
+  if (Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 5 || drag.moved > 10) return;
+
+  const rect = canvas.getBoundingClientRect();
+  pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointerNDC, camera);
+  const hits = raycaster.intersectObjects(scene.children, true);
+  for (const h of hits) {
+    const elId = findElementIdUp(h.object);
+    if (elId) {
+      selectElement(elId);
+      switchTab('evidence');
+      return;
+    }
+  }
+});
+
+function isTypingTarget(target) {
+  if (!target) return false;
+  const tag = target.tagName ? target.tagName.toLowerCase() : '';
+  if (tag === 'textarea' || tag === 'select' || target.isContentEditable) return true;
+  if (tag === 'input') {
+    const type = (target.type || 'text').toLowerCase();
+    return ['text', 'search', 'email', 'password', 'number', 'tel', 'url'].includes(type);
+  }
+  return false;
+}
+const FP_KEYS = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift']);
+window.addEventListener('keydown', (e) => {
+  if (isTypingTarget(e.target)) return;
+  const k = e.key.toLowerCase();
+  if (FP_KEYS.has(k)) {
+    STATE.keys.add(k);
+    if (k.startsWith('arrow')) e.preventDefault();
+  }
+});
+window.addEventListener('keyup', (e) => STATE.keys.delete(e.key.toLowerCase()));
+window.addEventListener('blur', () => STATE.keys.clear());
+
+// ---------------------------------------------------------------------------
+// World -> 3D Scene Synchronization
+// ---------------------------------------------------------------------------
+const PLACE_POSITION_BY_ID = {
+  gate_carriage: { charOffset: [0.0, 0.0, 10.2] },
+  courtyard:     { charOffset: [0.0, 0.0, 1.5] },
+  archive_hall:  { charOffset: [0.0, 0.75, -6.8] }, // archive terrace top is 0.75 m above courtyard
+  ancestral_yard:{ charOffset: [8.6, 0.5, 0.4] },   // low temple terrace top is 0.5 m
+  mingtang_wall: { charOffset: [-8.9, 0.4, 0.4] },  // gallery floor top is 0.4 m
+};
+
+const CHAR_SLOT_OFFSETS = {
+  confucius: [-0.75, 0, 0.0],
+  laozi: [-0.45, 0, -0.95],
+  nangong: [0.85, 0, 0.45],
+  servant: [-2.6, 0, 1.4],
+};
+
+// Explicit grounded positions matching the Blockbench/GLB asset for highlighted historical stations
+const CHAR_STATION_POSITIONS = {
+  gate_carriage: {
+    confucius: [-0.2, 0.0, 9.6],
+    nangong: [1.9, 0.0, 10.3],
+    servant: [-2.9, 0.0, 12.6],
+  },
+  archive_hall: {
+    // Lao Dan stands on the host mat (0.75 m terrace + 0.04375 m mat thickness = 0.79375 m)
+    laozi: [0.0, 0.79375, -8.75],
+  },
+};
+
+function getCharWorldPosition(charId, placeId) {
+  const station = CHAR_STATION_POSITIONS[placeId]?.[charId];
+  if (station) return new THREE.Vector3(...station);
+  const base = PLACE_POSITION_BY_ID[placeId] ? PLACE_POSITION_BY_ID[placeId].charOffset : [0, 0, 0];
+  const off = CHAR_SLOT_OFFSETS[charId] || [0, 0, 0];
+  return new THREE.Vector3(base[0] + off[0], base[1], base[2] + off[2]);
+}
+
+// Highlight ring around a located character
+const highlightRing = new THREE.Mesh(
+  new THREE.RingGeometry(0.55, 0.78, 40),
+  new THREE.MeshBasicMaterial({ color: 0xffd76a, side: THREE.DoubleSide, transparent: true, opacity: 0.92, depthWrite: false })
+);
+highlightRing.rotation.x = -Math.PI / 2;
+highlightRing.visible = false;
+scene.add(highlightRing);
+
+// ---------------------------------------------------------------------------
+// Grounded walking paths: feet stay on floor heights / stair ramps (no floating, no teleport)
+// ---------------------------------------------------------------------------
+const NAV = {
+  gate_door:        new THREE.Vector3(0.2, 0.0, 8.15),
+  courtyard_center: new THREE.Vector3(0.0, 0.0, 1.5),
+  archive_bottom:   new THREE.Vector3(0.0, 0.0, -4.35),
+  archive_step:     new THREE.Vector3(0.0, 0.38, -4.72),
+  archive_top:      new THREE.Vector3(0.0, 0.75, -5.08),
+  archive_inside:   new THREE.Vector3(0.0, 0.75, -5.9),
+  yard_bottom:      new THREE.Vector3(6.82, 0.0, 1.0),
+  yard_top:         new THREE.Vector3(7.36, 0.5, 1.0),
+  gallery_bottom:   new THREE.Vector3(-7.32, 0.0, 1.0),
+  gallery_top:      new THREE.Vector3(-7.86, 0.4, 1.0),
+};
+const NAV_EXIT_CHAIN = {
+  gate_carriage: [NAV.gate_door],
+  courtyard: [],
+  archive_hall: [NAV.archive_inside, NAV.archive_top, NAV.archive_step, NAV.archive_bottom],
+  ancestral_yard: [NAV.yard_top, NAV.yard_bottom],
+  mingtang_wall: [NAV.gallery_top, NAV.gallery_bottom],
+};
+const NAV_ENTER_CHAIN = {
+  gate_carriage: [NAV.gate_door],
+  courtyard: [],
+  archive_hall: [NAV.archive_bottom, NAV.archive_step, NAV.archive_top, NAV.archive_inside],
+  ancestral_yard: [NAV.yard_bottom, NAV.yard_top],
+  mingtang_wall: [NAV.gallery_bottom, NAV.gallery_top],
+};
+
+function buildWalkPath(fromPlace, toPlace, destVec3, startVec3) {
+  const pts = [];
+  if (startVec3) pts.push(startVec3.clone());
+  const push = (v) => {
+    const p = v.clone();
+    if (!pts.length) { pts.push(p); return; }
+    if (pts[pts.length - 1].distanceTo(p) > 0.05) pts.push(p);
+  };
+  if (fromPlace && fromPlace !== 'courtyard' && fromPlace !== toPlace) {
+    for (const wp of (NAV_EXIT_CHAIN[fromPlace] || [])) push(wp);
+    push(NAV.courtyard_center);
+  }
+  if (toPlace && toPlace !== 'courtyard' && toPlace !== fromPlace) {
+    for (const wp of (NAV_ENTER_CHAIN[toPlace] || [])) push(wp);
+  }
+  push(destVec3);
+  return pts;
+}
+
+function startCharacterWalk(node, fromPlace, toPlace, destVec3) {
+  if (!node) return;
+  const startPos = node.position.clone();
+  const path = buildWalkPath(fromPlace, toPlace, destVec3, startPos);
+  if (path.length < 2) {
+    node.position.copy(destVec3);
+    node.userData.walk = null;
+    node.userData.walking = false;
+    return;
+  }
+  const nxt = path[1];
+  node.userData.lastMoveYaw = Math.atan2(nxt.x - startPos.x, nxt.z - startPos.z);
+  node.userData.walk = { path, seg: 0, speed: 2.0 };
+  node.userData.walking = true;
+}
+
+function applyWorldToScene(world, instant = false) {
+  if (!world || !sceneReady) return;
+
+  // First-person player state tracks Nangong Jingshu's node place (grounded path transition)
+  syncFirstPersonFromWorld(world, instant);
+
+  // Characters positions & facing (articulated limbs + grounded waypoint walking; no teleport)
+  for (const ch of world.characters) {
+    const nodeName = CHAR_NODE_BY_ID[ch.id];
+    const node = scene.getObjectByName(nodeName);
+    if (!node) continue;
+    const targetPos = getCharWorldPosition(ch.id, ch.place_id);
+    const prevPlace = node.userData.placeId || null;
+
+    // Face toward the relevant person / exhibit when standing at a station
+    let yaw = 0;
+    if (ch.place_id === 'gate_carriage') {
+      if (ch.id === 'confucius') yaw = THREE.MathUtils.degToRad(30);
+      else if (ch.id === 'nangong') yaw = THREE.MathUtils.degToRad(-30);
+      else if (ch.id === 'servant') yaw = -Math.PI / 2;
+    } else if (ch.place_id === 'archive_hall') {
+      yaw = ch.id === 'laozi' ? 0.15 : Math.PI;
+    } else if (ch.place_id === 'ancestral_yard') {
+      yaw = Math.PI / 2; // face east toward the Golden Man and Yiqi vessel
+    } else if (ch.place_id === 'mingtang_wall') {
+      yaw = -Math.PI / 2; // face west toward the Mingtang murals
+    }
+    node.userData.stationYaw = yaw;
+    STATE.targetPositions[nodeName] = targetPos.clone();
+
+    if (ch.id === 'nangong') {
+      // Hidden first-person avatar — logical position only
+      node.position.copy(targetPos);
+      node.userData.placeId = ch.place_id;
+      node.userData.walk = null;
+      node.userData.walking = false;
+      continue;
+    }
+
+    if (instant) {
+      node.position.copy(targetPos);
+      node.rotation.y = yaw;
+      node.rotation.x = 0;
+      node.userData.lastMoveYaw = null;
+      node.userData.walk = null;
+      node.userData.walking = false;
+      node.userData.placeId = ch.place_id;
+    } else if (prevPlace && prevPlace !== ch.place_id) {
+      // Build grounded waypoint path from the current exact position; constant-speed walk in animate()
+      startCharacterWalk(node, prevPlace, ch.place_id, targetPos);
+      node.userData.placeId = ch.place_id;
+    } else if (!prevPlace) {
+      node.position.copy(targetPos);
+      node.rotation.y = yaw;
+      node.userData.placeId = ch.place_id;
+    }
+  }
+
+  // Yiqi vessel hydrostatic angle
+  if (world.yiqi) {
+    if (world.yiqi.state === 'half') {
+      STATE.targetYiqiAngle = 0.0;
+    } else if (world.yiqi.state === 'overturned') {
+      // brief dynamic overturn impulse
+      STATE.targetYiqiAngle = 26.0;
+      STATE.yiqiSplashTimer = 1.2;
+    } else {
+      STATE.targetYiqiAngle = 26.0;
+    }
+    if (instant && yiqiPivotNode) {
+      yiqiPivotNode.rotation.x = THREE.MathUtils.degToRad(STATE.targetYiqiAngle);
+    }
+  }
+
+  // Evidence tint materials
+  applyEvidenceTint();
+}
+
+function syncFirstPersonFromWorld(world, instant = false) {
+  if (!world) return;
+  const me = world.characters.find((c) => c.id === 'nangong');
+  if (!me) return;
+  const placeId = me.place_id;
+  if (STATE.fp.placeId === placeId) return;
+  const preset = FP_PLACES[placeId];
+  if (!preset) return;
+  const prevPlace = STATE.fp.placeId;
+  const destVec = new THREE.Vector3(preset.station[0], preset.station[1], preset.station[2]);
+
+  if (instant || !prevPlace) {
+    STATE.fp.placeId = placeId;
+    STATE.fp.x = destVec.x;
+    STATE.fp.y = destVec.y;
+    STATE.fp.z = destVec.z;
+    STATE.fp.yaw = preset.yaw;
+    STATE.fp.pitch = preset.pitch;
+    STATE.fp.targetYaw = null;
+    STATE.fp.targetPitch = null;
+    STATE.fp.walkPath = null;
+    STATE.fp.walkSeg = 0;
+  } else {
+    // Grounded first-person walk along waypoints (door → courtyard → stairs/ramp → new station), no flying/teleport
+    const startVec = new THREE.Vector3(STATE.fp.x, STATE.fp.y, STATE.fp.z);
+    STATE.fp.placeId = placeId;
+    STATE.fp.walkPath = buildWalkPath(prevPlace, placeId, destVec, startVec);
+    STATE.fp.walkSeg = 0;
+  }
+  STATE.keys.clear();
+  STATE.fp.moving = false;
+  STATE.fp.exitLock = performance.now() + 750;
+  if (sceneReady) updatePlaceHud();
+}
+
+function resetFirstPersonLook() {
+  const preset = FP_PLACES[STATE.fp.placeId];
+  if (!preset) return;
+  STATE.fp.targetYaw = preset.yaw;
+  STATE.fp.targetPitch = preset.pitch;
+}
+
+function updatePlaceHud() {
+  if (!STATE.world) return;
+  const preset = FP_PLACES[STATE.fp.placeId];
+  const placeTitle = STATE.world.places.find((p) => p.id === STATE.fp.placeId)?.name || '';
+  const exitHints = (preset?.exits || []).map((ex) => PLACE_SHORT_NAMES[ex.target] || ex.target);
+  const yiqiShort = { half: '中而正 (0°)', overturned: '满而覆→复欹 (+26°)', empty: '虚而欹 (+26°)' }[STATE.world.yiqi.state] || '';
+  document.getElementById('place-hud').innerHTML =
+    `<b>${escapeHtml(placeTitle)}</b> · 第一人称<br/>` +
+    `<span class="muted">出口：${escapeHtml(exitHints.join(' / ') || '—')} · 欹器：${escapeHtml(yiqiShort)}</span>`;
+}
+
+let placeHudHintTimer = null;
+function setPlaceHudHint(msg) {
+  const el = document.getElementById('place-hud');
+  if (!el) return;
+  el.innerHTML = `<span style="color:#f3d59c;">${escapeHtml(msg)}</span>`;
+  clearTimeout(placeHudHintTimer);
+  placeHudHintTimer = setTimeout(() => updatePlaceHud(), 3200);
+}
+
+function applyEvidenceTint() {
+  if (!STATE.evidence || !meshesByNodeName.size) return;
+  const statusById = new Map();
+  for (const el of STATE.evidence.elements) {
+    statusById.set(el.element_id, el.status);
+  }
+  const tintColors = {
+    evidenced: new THREE.Color(0x2f9e63),
+    inferred: new THREE.Color(0x2c78bd),
+    invented: new THREE.Color(0xc9741d),
+  };
+
+  for (const [nodeName, meshList] of meshesByNodeName.entries()) {
+    const elId = nodeNameToElementId(nodeName);
+    const status = elId ? statusById.get(elId) : null;
+    for (const mesh of meshList) {
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const m of mats) {
+        if (!m.userData.origEmissive) {
+          m.userData.origEmissive = m.emissive ? m.emissive.clone() : new THREE.Color(0x000000);
+        }
+        if (STATE.evidenceTint && status && tintColors[status]) {
+          m.emissive.copy(tintColors[status]).multiplyScalar(0.42);
+        } else if (m.emissive) {
+          m.emissive.copy(m.userData.origEmissive);
+        }
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Render Loop (first-person movement, articulated NPC walking & poses, yiqi swing)
+// ---------------------------------------------------------------------------
+const clock = new THREE.Clock();
+let renderTime = 0;
+
+function updateFirstPersonWalkPath(dt) {
+  const fp = STATE.fp;
+  if (!fp.walkPath || fp.walkSeg >= fp.walkPath.length - 1) return false;
+  const run = STATE.keys.has('shift') ? 1.45 : 1.0;
+  let remaining = 2.75 * run * dt;
+  while (remaining > 0 && fp.walkSeg < fp.walkPath.length - 1) {
+    const wp = fp.walkPath[fp.walkSeg + 1];
+    const dx = wp.x - fp.x;
+    const dy = wp.y - fp.y;
+    const dz = wp.z - fp.z;
+    const segLen = Math.hypot(dx, dy, dz);
+    if (segLen <= 0.0001) {
+      fp.walkSeg++;
+      continue;
+    }
+    if (Math.hypot(dx, dz) > 0.03) {
+      // Camera forward = (-sin yaw, -cos yaw): turn to face travel direction along the path
+      fp.targetYaw = Math.atan2(-dx, -dz);
+      fp.targetPitch = 0.0;
+    }
+    if (remaining >= segLen) {
+      fp.x = wp.x; fp.y = wp.y; fp.z = wp.z;
+      remaining -= segLen;
+      fp.walkSeg++;
+    } else {
+      const t = remaining / segLen;
+      fp.x += dx * t; fp.y += dy * t; fp.z += dz * t;
+      remaining = 0;
+    }
+  }
+  fp.moving = true;
+  fp.bobPhase += dt * (run > 1 ? 11.5 : 8.8);
+  if (fp.walkSeg >= fp.walkPath.length - 1) {
+    const preset = FP_PLACES[fp.placeId];
+    fp.walkPath = null;
+    fp.walkSeg = 0;
+    fp.moving = false;
+    fp.exitLock = performance.now() + 500;
+    if (preset) {
+      fp.targetYaw = preset.yaw;
+      fp.targetPitch = preset.pitch;
+    }
+    return false;
+  }
+  return true;
+}
+
+function updateFirstPersonMovement(dt) {
+  const fp = STATE.fp;
+  const preset = FP_PLACES[fp.placeId];
+  if (!preset) return;
+
+  // During a place-to-place transition follow the grounded waypoint path at walking pace (no teleport/flying)
+  if (fp.walkPath) {
+    updateFirstPersonWalkPath(dt);
+    return;
+  }
+
+  let fwd = 0;
+  let strafe = 0;
+  if (STATE.keys.has('w') || STATE.keys.has('arrowup')) fwd += 1;
+  if (STATE.keys.has('s') || STATE.keys.has('arrowdown')) fwd -= 1;
+  if (STATE.keys.has('d') || STATE.keys.has('arrowright')) strafe += 1;
+  if (STATE.keys.has('a') || STATE.keys.has('arrowleft')) strafe -= 1;
+
+  const movingInput = fwd !== 0 || strafe !== 0;
+  fp.moving = movingInput;
+  if (movingInput) {
+    const len = Math.hypot(fwd, strafe) || 1;
+    fwd /= len;
+    strafe /= len;
+    const run = STATE.keys.has('shift') ? 1.5 : 1.0;
+    const step = FP_WALK_SPEED * run * dt;
+    const sinY = Math.sin(fp.yaw);
+    const cosY = Math.cos(fp.yaw);
+    // Forward = (-sin yaw, -cos yaw); Right = (cos yaw, -sin yaw); y stays pinned to this place's floor height
+    const dx = (-sinY * fwd + cosY * strafe) * step;
+    const dz = (-cosY * fwd - sinY * strafe) * step;
+    fp.x = THREE.MathUtils.clamp(fp.x + dx, preset.bounds.minX, preset.bounds.maxX);
+    fp.z = THREE.MathUtils.clamp(fp.z + dz, preset.bounds.minZ, preset.bounds.maxZ);
+    fp.bobPhase += dt * (run > 1 ? 11.5 : 8.8);
+  } else {
+    fp.bobPhase += dt * 1.6;
+  }
+
+  // Crossing an exit threshold walks the player into the adjacent node via the world API
+  const now = performance.now();
+  if (movingInput && now > fp.exitLock && !STATE.busy) {
+    for (const ex of preset.exits) {
+      if (ex.test(fp.x, fp.z)) {
+        fp.exitLock = now + 1600;
+        sendPlayerAction({ action: 'move_to', target: ex.target, reason: '第一人称步行穿过院落通道' });
+        break;
+      }
+    }
+  }
+}
+
+function updateFirstPersonCamera(dt) {
+  const fp = STATE.fp;
+  // Smoothly turn toward target look (used by "朝孔子/老聃看去", path following and arrival facing)
+  const k = Math.min(1, dt * 6.5);
+  if (fp.targetYaw !== null) {
+    const diff = ((fp.targetYaw - fp.yaw + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+    fp.yaw += diff * k;
+    if (Math.abs(diff) < 0.004) {
+      fp.yaw = fp.targetYaw;
+      fp.targetYaw = null;
+    }
+  }
+  if (fp.targetPitch !== null) {
+    fp.pitch += (fp.targetPitch - fp.pitch) * k;
+    if (Math.abs(fp.targetPitch - fp.pitch) < 0.004) {
+      fp.pitch = fp.targetPitch;
+      fp.targetPitch = null;
+    }
+  }
+  fp.pitch = THREE.MathUtils.clamp(fp.pitch, -FP_PITCH_LIMIT, FP_PITCH_LIMIT);
+
+  // Grounded eye height = floor height (fp.y) + eye height + subtle walking head bob (never leaves the floor plane)
+  const bob = fp.moving ? Math.sin(fp.bobPhase) * 0.03 : Math.sin(fp.bobPhase) * 0.004;
+  camera.position.set(fp.x, fp.y + FP_EYE_HEIGHT + bob, fp.z);
+  camera.rotation.set(fp.pitch, fp.yaw, 0, 'YXZ');
+}
+
+function animateCharacterRigs(dt, time) {
+  if (!STATE.world) return;
+  const byId = Object.fromEntries(STATE.world.characters.map((c) => [c.id, c]));
+  const k = Math.min(1, dt * 6.5);
+  for (const [id, rig] of charRigs.entries()) {
+    if (id === 'nangong') continue;
+    const ch = byId[id];
+    const walking = Boolean(rig.root.userData.walking);
+    if (walking) rig.phase += dt * 8.4;
+    const phase = rig.phase;
+    const pose = ch?.pose || 'idle';
+
+    // Default standing / walking targets
+    let torsoX = walking ? 0.07 : Math.sin(time * 1.15 + (id === 'laozi' ? 1.7 : 0.4)) * 0.015;
+    let torsoY = walking ? Math.sin(phase) * 0.06 : 0;
+    let torsoZ = walking ? Math.sin(phase * 2) * 0.015 : 0;
+    let headX = 0;
+    let armLX = walking ? Math.sin(phase) * 0.55 : 0;
+    let armRX = walking ? -Math.sin(phase) * 0.55 : 0;
+    let armLZ = 0;
+    let armRZ = 0;
+    let legsX = walking ? Math.sin(phase) * 0.045 : 0;
+    let legsZ = walking ? Math.sin(phase) * 0.03 : 0;
+
+    if (walking) {
+      // Walking always overrides stale standing poses so limb swing plays throughout the path
+    } else if (pose === 'bowing') {
+      torsoX = 0.62; headX = 0.24;
+      armLX = -0.95; armRX = -0.95;
+      armLZ = -0.32; armRZ = 0.32;
+      torsoY = 0; torsoZ = 0; legsX = 0; legsZ = 0;
+    } else if (pose === 'pouring') {
+      torsoX = 0.18; headX = 0.12; armRX = -1.05; armLX = -0.65;
+    } else if (pose === 'inspecting') {
+      torsoX = 0.22; headX = 0.16; armLX = -0.25; armRX = -0.25;
+    } else if (pose === 'contemplating') {
+      torsoX = 0.04; headX = 0.14; armLX = -0.25; armRX = -0.25; armLZ = -0.18; armRZ = 0.18;
+    }
+
+    const smoothRot = (obj, axis, target) => {
+      if (obj) obj.rotation[axis] += (target - obj.rotation[axis]) * k;
+    };
+    smoothRot(rig.torso, 'x', torsoX);
+    smoothRot(rig.torso, 'y', torsoY);
+    smoothRot(rig.torso, 'z', torsoZ);
+    smoothRot(rig.head, 'x', headX);
+    smoothRot(rig.arm_L, 'x', armLX);
+    smoothRot(rig.arm_L, 'z', armLZ);
+    smoothRot(rig.arm_R, 'x', armRX);
+    smoothRot(rig.arm_R, 'z', armRZ);
+    smoothRot(rig.legs, 'x', legsX);
+    smoothRot(rig.legs, 'z', legsZ);
+
+    // Keep torso at its base height relative to the feet (no vertical bob that would separate torso/feet)
+    if (rig.torso) {
+      rig.torso.position.y += (rig.torsoBaseY - rig.torso.position.y) * k;
+    }
+  }
+}
+
+// Known positions of inspectable objects (used to turn toward what an NPC inspects/pours)
+const OBJECT_POSITIONS = {
+  lu_carriage: new THREE.Vector3(-4.2, 0.0, 11.5),
+  courtyard_pine: new THREE.Vector3(-3.4, 0.0, 3.6),
+  bamboo_slips: new THREE.Vector3(0.0, 0.75, -10.1),
+  writing_desk: new THREE.Vector3(0.0, 0.75, -8.0),
+  golden_man: new THREE.Vector3(9.4, 0.5, -1.5),
+  yiqi_vessel: new THREE.Vector3(9.2, 0.5, 2.0),
+  mingtang_murals: new THREE.Vector3(-12.0, 0.4, 0.5),
+};
+
+// Logical facing at rest: face the person you are speaking/bowing to, the object you inspect/pour,
+// your conversation partner in the same room (Confucius <-> Lao Dan), or the first-person visitor.
+function getNpcDesiredYaw(nodeName, node) {
+  const id = Object.keys(CHAR_NODE_BY_ID).find((k) => CHAR_NODE_BY_ID[k] === nodeName);
+  const world = STATE.world;
+  if (!id || !world) return node.userData.stationYaw ?? node.rotation.y;
+  const chars = world.characters;
+  const me = chars.find((c) => c.id === id);
+  if (!me) return node.userData.stationYaw ?? node.rotation.y;
+  const myPlace = me.place_id;
+
+  const facePoint = (tx, tz, minDist = 0.25) => {
+    const dx = tx - node.position.x;
+    const dz = tz - node.position.z;
+    if (Math.hypot(dx, dz) < minDist) return null;
+    return Math.atan2(dx, dz);
+  };
+  const charPos = (other) => {
+    if (other.id === 'nangong') {
+      if (STATE.fp.placeId !== other.place_id) return null;
+      return { x: STATE.fp.x, z: STATE.fp.z };
+    }
+    const onode = scene.getObjectByName(CHAR_NODE_BY_ID[other.id]);
+    if (!onode) return null;
+    return { x: onode.position.x, z: onode.position.z };
+  };
+
+  // 1) Explicit focus from the latest world action (speak target / bow target / inspected object / Yiqi vessel)
+  if (me.focus) {
+    if (CHAR_NODE_BY_ID[me.focus]) {
+      const other = chars.find((c) => c.id === me.focus && c.place_id === myPlace);
+      if (other) {
+        const p = charPos(other);
+        if (p) {
+          const yaw = facePoint(p.x, p.z, 0.12);
+          if (yaw !== null) return yaw;
+        }
+      }
+    } else if (OBJECT_POSITIONS[me.focus]) {
+      const op = OBJECT_POSITIONS[me.focus];
+      const yaw = facePoint(op.x, op.z, 0.12);
+      if (yaw !== null) return yaw;
+    }
+  }
+
+  // 2) Servant boy keeps facing the carriage unless explicitly addressed
+  if (id === 'servant') return node.userData.stationYaw ?? node.rotation.y;
+
+  // 3) Whenever Confucius and Lao Dan share a room they naturally face each other (never sideways/back turned)
+  const partnerId = id === 'confucius' ? 'laozi' : (id === 'laozi' ? 'confucius' : null);
+  if (partnerId) {
+    const partner = chars.find((c) => c.id === partnerId && c.place_id === myPlace);
+    if (partner) {
+      const p = charPos(partner);
+      if (p) {
+        const yaw = facePoint(p.x, p.z);
+        if (yaw !== null) return yaw;
+      }
+    }
+  }
+
+  // 4) Otherwise face the first-person visitor (Nangong Jingshu) when in the same room
+  const player = chars.find((c) => c.id === 'nangong' && c.place_id === myPlace);
+  if (player) {
+    const p = charPos(player);
+    if (p) {
+      const yaw = facePoint(p.x, p.z);
+      if (yaw !== null) return yaw;
+    }
+  }
+
+  // 5) Alone: keep the station's natural orientation (e.g. Lao Dan facing his desk/entrance)
+  return node.userData.stationYaw ?? node.rotation.y;
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, clock.getDelta());
+  renderTime += dt;
+
+  updateFirstPersonMovement(dt);
+  updateFirstPersonCamera(dt);
+
+  // Grounded constant-speed NPC walking along waypoint paths (feet on floor / stairs, no teleport, no sliding lerp).
+  // Character front face is +Z, so while walking the node turns to yaw = atan2(dx, dz) (facing travel direction).
+  for (const [nodeName, targetPos] of Object.entries(STATE.targetPositions)) {
+    const node = scene.getObjectByName(nodeName);
+    if (!node || nodeName === 'char_nangong') continue;
+    const walk = node.userData.walk;
+    if (walk && walk.path && walk.seg < walk.path.length - 1) {
+      let remaining = walk.speed * dt;
+      while (remaining > 0 && walk.seg < walk.path.length - 1) {
+        const wp = walk.path[walk.seg + 1];
+        const dx = wp.x - node.position.x;
+        const dy = wp.y - node.position.y;
+        const dz = wp.z - node.position.z;
+        const segLen = Math.hypot(dx, dy, dz);
+        if (segLen <= 0.0001) {
+          walk.seg++;
+          continue;
+        }
+        if (Math.hypot(dx, dz) > 0.03) {
+          node.userData.lastMoveYaw = Math.atan2(dx, dz);
+        }
+        if (remaining >= segLen) {
+          node.position.copy(wp);
+          remaining -= segLen;
+          walk.seg++;
+        } else {
+          const t = remaining / segLen;
+          node.position.x += dx * t;
+          node.position.y += dy * t;
+          node.position.z += dz * t;
+          remaining = 0;
+        }
+      }
+      if (walk.seg >= walk.path.length - 1) {
+        node.position.copy(walk.path[walk.path.length - 1]);
+        node.userData.walk = null;
+        node.userData.walking = false;
+        node.position.y = targetPos.y; // guarantee exact floor height at destination
+      }
+    }
+    const desiredYaw = node.userData.walking
+      ? (typeof node.userData.lastMoveYaw === 'number' ? node.userData.lastMoveYaw : (node.userData.stationYaw ?? node.rotation.y))
+      : getNpcDesiredYaw(nodeName, node);
+    const diff = ((desiredYaw - node.rotation.y + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
+    node.rotation.y += diff * Math.min(1, dt * 5.5);
+  }
+
+  animateCharacterRigs(dt, renderTime);
+
+  // Yiqi pivoting vessel animation
+  if (yiqiPivotNode) {
+    let desired = STATE.targetYiqiAngle;
+    if (STATE.yiqiSplashTimer > 0) {
+      STATE.yiqiSplashTimer -= dt;
+      // Full-overturn swing impulse (-110 deg) before settling back to tilted empty
+      const p = STATE.yiqiSplashTimer / 1.2;
+      desired = -110 * Math.sin(p * Math.PI);
+    }
+    const targetRad = THREE.MathUtils.degToRad(desired);
+    yiqiPivotNode.rotation.x += (targetRad - yiqiPivotNode.rotation.x) * Math.min(1, dt * 6.5);
+  }
+
+  // Highlight ring around a located NPC
+  if (STATE.highlightCharId && performance.now() < STATE.highlightUntil) {
+    const node = scene.getObjectByName(CHAR_NODE_BY_ID[STATE.highlightCharId]);
+    if (node) {
+      highlightRing.visible = true;
+      highlightRing.position.set(node.position.x, node.position.y + 0.05, node.position.z);
+      const pulse = 1 + 0.12 * Math.sin(renderTime * 6.5);
+      highlightRing.scale.set(pulse, pulse, 1);
+      highlightRing.material.opacity = 0.65 + 0.3 * Math.sin(renderTime * 6.5);
+    }
+  } else if (highlightRing.visible) {
+    highlightRing.visible = false;
+  }
+
+  updateFloatingLabels();
+  renderer.render(scene, camera);
+}
+
+// ---------------------------------------------------------------------------
+// Floating 3D nameplates for NPCs only (first-person player never has an avatar/label)
+// ---------------------------------------------------------------------------
+const labelLayer = document.getElementById('label-layer');
+const FLOATING_DEFS = [
+  { node: 'char_confucius', id: 'confucius', title: '孔子（孔丘）', color: '#f0d39a', lift: 2.9, order: 4 },
+  { node: 'char_laozi', id: 'laozi', title: '老聃（守藏室之史）', color: '#d7e2ef', lift: 2.55, order: 3 },
+  { node: 'char_servant', id: 'servant', title: '御车竖子', color: '#e2d1b3', lift: 2.15, order: 2 },
+];
+
+const floatEls = new Map();
+for (const def of FLOATING_DEFS) {
+  const el = document.createElement('div');
+  el.className = 'float-label';
+  el.style.borderColor = def.color;
+  el.style.zIndex = String(10 + def.order);
+  labelLayer.appendChild(el);
+  floatEls.set(def.node, { el, def });
+}
+
+const _projVec = new THREE.Vector3();
+function updateFloatingLabels() {
+  if (!STATE.world) return;
+  const rect = wrap.getBoundingClientRect();
+  const now = performance.now();
+
+  // Pass 1: project every character anchor to screen coordinates
+  const items = [];
+  for (const [nodeName, { el, def }] of floatEls.entries()) {
+    const node = scene.getObjectByName(nodeName);
+    if (!node) continue;
+    _projVec.set(node.position.x, node.position.y + def.lift, node.position.z);
+    _projVec.project(camera);
+    if (_projVec.z > 1 || Math.abs(_projVec.x) > 1.2 || Math.abs(_projVec.y) > 1.3) {
+      el.style.opacity = '0';
+      continue;
+    }
+    items.push({
+      el,
+      def,
+      sx: (_projVec.x * 0.5 + 0.5) * rect.width,
+      sy: (-_projVec.y * 0.5 + 0.5) * rect.height,
+      showBubble: STATE.bubbleCharId === def.id && now < STATE.bubbleUntil && Boolean(STATE.bubbleText),
+    });
+  }
+
+  // Pass 2: resolve overlapping nameplates by nudging the upper label upward
+  items.sort((a, b) => b.sy - a.sy); // lower on screen first
+  const placed = [];
+  for (const it of items) {
+    const h = it.showBubble ? 54 : 22;
+    for (let guard = 0; guard < 4; guard++) {
+      let moved = false;
+      for (const prev of placed) {
+        const prevH = prev.showBubble ? 54 : 22;
+        if (Math.abs(it.sx - prev.sx) < 98 && Math.abs(it.sy - prev.sy) < (h + prevH) / 2 + 4) {
+          it.sy = prev.sy - prevH - 6;
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+    it.sy = Math.max(92, it.sy);
+    placed.push(it);
+  }
+
+  // Pass 3: paint compact name tags + transient speech bubble for latest speaker only
+  for (const it of placed) {
+    const { el, def } = it;
+    el.style.left = `${it.sx}px`;
+    el.style.top = `${it.sy}px`;
+    el.style.opacity = '1';
+    if (it.showBubble) {
+      const shortUtt = STATE.bubbleText.length > 30 ? STATE.bubbleText.slice(0, 29) + '…' : STATE.bubbleText;
+      el.innerHTML = `<span style="color:${def.color};font-weight:700;">${def.title}</span>` +
+        `<span class="bubble">「${escapeHtml(shortUtt)}」</span>`;
+    } else {
+      el.innerHTML = `<span style="color:${def.color};font-weight:700;">${def.title}</span>`;
+    }
+  }
+}
+
+// First-person locator: turn the player's view toward a co-present NPC; if they are in another
+// place, report where they are so the player can walk there instead of peeking through walls.
+function focusCharacter(charId) {
+  const ch = STATE.world?.characters.find((c) => c.id === charId);
+  const node = scene.getObjectByName(CHAR_NODE_BY_ID[charId]);
+  if (!ch || !node) return;
+  if (ch.place_id !== STATE.fp.placeId) {
+    const name = CHAR_SHORT_NAMES[charId] || ch.short_name || charId;
+    const pname = PLACE_SHORT_NAMES[ch.place_id] || ch.place_id;
+    setPlaceHudHint(`${name}此刻在「${pname}」，请沿通道步行前往。`);
+    return;
+  }
+  const targetY = ch.id === 'servant' ? 1.1 : 1.5;
+  const dx = node.position.x - STATE.fp.x;
+  const dy = node.position.y + targetY - (STATE.fp.y + FP_EYE_HEIGHT);
+  const dz = node.position.z - STATE.fp.z;
+  STATE.fp.targetYaw = Math.atan2(-dx, -dz);
+  STATE.fp.targetPitch = THREE.MathUtils.clamp(Math.atan2(dy, Math.hypot(dx, dz)), -FP_PITCH_LIMIT, FP_PITCH_LIMIT);
+  STATE.highlightCharId = charId;
+  STATE.highlightUntil = performance.now() + 6500;
+}
+
+// ---------------------------------------------------------------------------
+// UI RENDERING: Play Tab
+// ---------------------------------------------------------------------------
+const PLACE_SHORT_NAMES = {
+  gate_carriage: '院门车马处',
+  courtyard: '中庭',
+  archive_hall: '周守藏室',
+  ancestral_yard: '后稷庙右阶前',
+  mingtang_wall: '明堂墉画廊',
+};
+const CHAR_SHORT_NAMES = {
+  confucius: '孔子',
+  laozi: '老聃',
+  nangong: '南宫敬叔（你）',
+  servant: '御车竖子',
+};
+
+function renderWorldUI(world) {
+  if (!world) return;
+  STATE.world = world;
+
+  // Track latest accepted speech event so only that speaker shows a transient bubble
+  const allEvents = world.events || [];
+  for (let i = allEvents.length - 1; i >= 0; i--) {
+    const ev = allEvents[i];
+    if (ev.accepted && ev.action === 'speak') {
+      const evKey = `${ev.event_id}:${ev.turn}:${ev.timestamp_utc}`;
+      if (STATE.bubbleEventId !== evKey) {
+        STATE.bubbleEventId = evKey;
+        STATE.bubbleCharId = ev.actor_id;
+        STATE.bubbleText = ev.detail?.utterance || '';
+        STATE.bubbleUntil = performance.now() + 6500;
+      }
+      break;
+    }
+  }
+
+  // Keep first-person state synchronized with world place transitions
+  syncFirstPersonFromWorld(world);
+
+  document.getElementById('pill-turn').textContent = `回合 ${world.turn}`;
+  const me = world.characters.find((c) => c.id === 'nangong');
+  const placeName = me ? PLACE_SHORT_NAMES[me.place_id] || me.place_id : '—';
+  document.getElementById('pill-place').textContent = `所在：${placeName}`;
+  updatePlaceHud();
+
+  // Character location roster (first-person player + NPC whereabouts)
+  const rosterEl = document.getElementById('character-roster');
+  if (rosterEl) {
+    const npcParts = world.characters
+      .filter((c) => c.id !== 'servant' && c.id !== 'nangong')
+      .map((c) => `<span style="margin-right:7px;"><b>${CHAR_SHORT_NAMES[c.id]}</b>：${PLACE_SHORT_NAMES[c.place_id] || c.place_id}</span>`);
+    const playerLine = `<span style="margin-right:7px;"><b>你（南宫敬叔·第一人称）</b>：${PLACE_SHORT_NAMES[me?.place_id] || '—'}</span>`;
+    rosterEl.innerHTML = playerLine + '· ' + npcParts.join('· ') +
+      '<div class="muted" style="margin-top:3px;">WASD / 方向键在院内走动（Shift 疾行），按住鼠标拖动环顾四周；走到出口可进入相邻地点，也可点下方「步行至…」。</div>';
+  }
+
+  // Movement buttons (only valid adjacent places shown; world still validates)
+  const avail = world.player_available_actions;
+  const moveBox = document.getElementById('move-buttons');
+  moveBox.innerHTML = '';
+  for (const nb of avail.move_to_targets) {
+    const b = document.createElement('button');
+    b.textContent = `步行至 ${nb.name}`;
+    b.disabled = STATE.busy;
+    b.onclick = () => sendPlayerAction({ action: 'move_to', target: nb.id });
+    moveBox.appendChild(b);
+  }
+
+  // Inspect objects + bow to co-present people
+  const inspBox = document.getElementById('inspect-buttons');
+  inspBox.innerHTML = '';
+  for (const obj of avail.inspect_targets) {
+    const b = document.createElement('button');
+    b.textContent = `观察 ${obj.name}`;
+    b.disabled = STATE.busy;
+    b.onclick = () => sendPlayerAction({ action: 'inspect', target: obj.id });
+    inspBox.appendChild(b);
+  }
+  for (const person of avail.co_present_people) {
+    const b = document.createElement('button');
+    b.textContent = `向 ${person.name.split('（')[0]} 行揖礼`;
+    b.disabled = STATE.busy;
+    b.onclick = () => sendPlayerAction({ action: 'bow', target: person.id });
+    inspBox.appendChild(b);
+  }
+
+  // Special Yiqi pouring actions
+  const specBox = document.getElementById('special-buttons');
+  specBox.innerHTML = '';
+  if (avail.can_pour_yiqi) {
+    for (const [amt, label] of [
+      ['half', '向宥坐欹器注水至适中（中则正）'],
+      ['full', '继续注水至盈满（满则覆）'],
+      ['empty', '倾出余水复空（虚则欹）'],
+    ]) {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.disabled = STATE.busy;
+      b.onclick = () => sendPlayerAction({ action: 'pour_water', target: 'yiqi_vessel', amount: amt, reason: '亲试宥坐之器' });
+      specBox.appendChild(b);
+    }
+  }
+
+  // Speak target dropdown
+  const sel = document.getElementById('sel-speak-target');
+  const prevVal = sel.value;
+  sel.innerHTML = '';
+  const optAll = document.createElement('option');
+  optAll.value = 'all';
+  optAll.textContent = '对在场众人';
+  sel.appendChild(optAll);
+  for (const person of avail.co_present_people) {
+    const opt = document.createElement('option');
+    opt.value = person.id;
+    opt.textContent = `${person.name}`;
+    sel.appendChild(opt);
+  }
+  if (prevVal && [...sel.options].some((o) => o.value === prevVal)) {
+    sel.value = prevVal;
+  }
+
+  // Events feed (newest first)
+  const feed = document.getElementById('events-feed');
+  feed.innerHTML = '';
+  const events = [...(world.events || [])].reverse();
+  for (const ev of events) {
+    const div = document.createElement('div');
+    div.className = `ev-item ${ev.accepted ? 'accepted' : 'rejected'} ${ev.action === 'speak' ? 'speak' : ''}`;
+    div.innerHTML =
+      `<div class="ev-meta"><span>第 ${ev.turn} 步 · ${ev.place_name}</span><span>${ev.timestamp_utc}</span></div>` +
+      `<div>${escapeHtml(ev.narrative)}</div>`;
+    feed.appendChild(div);
+  }
+}
+
+function escapeHtml(s) {
+  return String(s || '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+// ---------------------------------------------------------------------------
+// UI RENDERING: Evidence Tab
+// ---------------------------------------------------------------------------
+const CATEGORY_LABELS = { place: '地点', person: '人物', object: '器物', rule: '世界规则' };
+const STATUS_LABELS = { evidenced: 'evidenced 有据', inferred: 'inferred 推论', invented: 'invented 虚构' };
+
+function renderEvidenceUI(evData) {
+  STATE.evidence = evData;
+  const meta = evData.meta;
+  document.getElementById('statement-zh').innerHTML =
+    `<b style="color:#f7e4bc;">核心两三句话陈述：</b>${escapeHtml(meta.core_statement_zh || '')}`;
+
+  const list = document.getElementById('elements-list');
+  list.innerHTML = '';
+  const grouped = { place: [], person: [], object: [], rule: [] };
+  for (const el of evData.elements) {
+    (grouped[el.category] || []).push(el);
+  }
+  for (const cat of ['place', 'person', 'object', 'rule']) {
+    const h = document.createElement('div');
+    h.className = 'muted small';
+    h.style.margin = '8px 0 4px';
+    h.textContent = `— ${CATEGORY_LABELS[cat]} (${grouped[cat].length}) —`;
+    list.appendChild(h);
+    for (const el of grouped[cat]) {
+      const row = document.createElement('div');
+      row.className = 'element-row';
+      row.dataset.elId = el.element_id;
+      row.innerHTML = `<span>${escapeHtml(el.name)}</span><span class="badge ${el.status}">${el.status}</span>`;
+      row.onclick = () => selectElement(el.element_id);
+      list.appendChild(row);
+    }
+  }
+
+  // Passages
+  const pList = document.getElementById('passages-list');
+  pList.innerHTML = '';
+  for (const p of evData.passages) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const eraTag = p.era_accessible_to_agents
+      ? '<span class="badge evidenced">前518年可感知记忆</span>'
+      : '<span class="badge invented">后世层累 · 仅玩家对照（已屏蔽）</span>';
+    card.innerHTML =
+      `<div style="display:flex;justify-content:space-between;gap:6px;align-items:center;">` +
+      `<b>${escapeHtml(p.work)} · ${escapeHtml(p.topic)}</b>${eraTag}</div>` +
+      `<div class="muted small" style="margin-top:4px;">Agent 记忆摘要：${escapeHtml(p.agent_memory_summary)}</div>` +
+      `<div class="quote-box">${escapeHtml(p.quote)}</div>`;
+    pList.appendChild(card);
+  }
+
+  // Sources
+  const sList = document.getElementById('sources-list');
+  sList.innerHTML = '';
+  for (const s of evData.sources) {
+    const card = document.createElement('div');
+    card.className = 'card small';
+    const link = s.source_url
+      ? `<a href="${escapeHtml(s.source_url)}" target="_blank" rel="noopener">原出处</a>`
+      : '';
+    card.innerHTML =
+      `<div><b>${escapeHtml(s.source_id)}</b> · ${escapeHtml(s.title)} ${link}</div>` +
+      `<div class="muted" style="margin-top:3px;">${escapeHtml(s.author_or_credit)} ｜ ${escapeHtml(s.period_or_licence)} ｜ <code>${escapeHtml(s.local_path)}</code></div>`;
+    sList.appendChild(card);
+  }
+
+  applyEvidenceTint();
+  if (STATE.selectedElementId) selectElement(STATE.selectedElementId);
+}
+
+function selectElement(elementId) {
+  STATE.selectedElementId = elementId;
+  const el = STATE.evidence?.elements.find((e) => e.element_id === elementId);
+  if (!el) return;
+
+  document.querySelectorAll('.element-row').forEach((row) => {
+    row.classList.toggle('selected', row.dataset.elId === elementId);
+  });
+
+  const sourcesById = Object.fromEntries((STATE.evidence.sources || []).map((s) => [s.source_id, s]));
+  const srcChips = (el.source_id_list || []).map((sid) => {
+    const s = sourcesById[sid];
+    return `<span class="pill" style="margin-right:4px;display:inline-block;margin-top:4px;">${escapeHtml(s ? s.title : sid)}</span>`;
+  }).join('');
+
+  document.getElementById('element-detail').innerHTML =
+    `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">` +
+    `<b style="font-size:14px;">${escapeHtml(el.name)}</b>` +
+    `<span class="badge ${el.status}">${STATUS_LABELS[el.status]}</span></div>` +
+    `<div class="muted small" style="margin-top:3px;">${escapeHtml(el.english_name)} · ${escapeHtml(el.element_id)}</div>` +
+    (el.basis_quote ? `<div class="quote-box"><b>文献原文：</b>${escapeHtml(el.basis_quote)}</div>` : `<div class="quote-box muted">无直接传世原文，属模拟设计。</div>`) +
+    `<div style="margin-top:7px;font-size:12.5px;line-height:1.55;"><b>判断/设计理由：</b>${escapeHtml(el.reasoning)}</div>` +
+    (el.extra?.inscription_or_detail ? `<div style="margin-top:6px;font-size:12px;"><b>铭文/细节：</b>${escapeHtml(el.extra.inscription_or_detail)}</div>` : '') +
+    (el.extra?.rule_detail ? `<div style="margin-top:6px;font-size:12px;"><b>规则定义：</b><code>${escapeHtml(el.extra.rule_detail)}</code></div>` : '') +
+    (srcChips ? `<div style="margin-top:6px;">${srcChips}</div>` : '');
+}
+
+// ---------------------------------------------------------------------------
+// UI RENDERING: Agent Telemetry & Cost Ledger Tab
+// ---------------------------------------------------------------------------
+function renderTelemetryAndLedger(lastTelemetry, ledger) {
+  if (ledger) {
+    STATE.ledger = ledger;
+    document.getElementById('ledger-summary').innerHTML =
+      `累计调用 <b>${ledger.total_calls}</b> 次 · <b>${ledger.total_tokens}</b> tokens · 累计成本 <b>$${Number(ledger.total_cost_usd || 0).toFixed(6)}</b>` +
+      (ledger.log_file ? ` · <code>${escapeHtml(ledger.log_file)}</code>` : '');
+  }
+
+  const tBox = document.getElementById('telemetry-cards');
+  tBox.innerHTML = '';
+  const entries = Object.values(lastTelemetry || {});
+  if (!entries.length) {
+    tBox.innerHTML = `<div class="card muted small">本次服务器启动后尚未调用 Agent API（下方为历史调用日志）。配置 <code>DEEPSEEK_API_KEY</code> 后，点击「静观一步」或「仅驱动孔子/老聃一步」即可触发真实 DeepSeek 模型决策并在此查看本轮局部感知 JSON。</div>`;
+  } else {
+    for (const t of entries) {
+      const c = document.createElement('div');
+      c.className = 'card small';
+      const outcome = t.world_outcome || {};
+      c.innerHTML =
+        `<div style="display:flex;justify-content:space-between;align-items:center;">` +
+        `<b>${CHAR_SHORT_NAMES[t.agent_id] || t.agent_id}</b>` +
+        `<span class="pill ${outcome.accepted ? 'ok' : 'err'}">${outcome.accepted ? '世界裁决：通过' : '世界裁决：拒绝'}</span></div>` +
+        `<div class="muted" style="margin:3px 0 5px;">模型：${escapeHtml(t.provider)} / ${escapeHtml(t.model)} · 延迟 ${t.latency_ms} ms · ${t.usage?.total_tokens || 0} tokens · $${Number(t.cost_usd || 0).toFixed(6)}</div>` +
+        `<div><b>提议动作：</b><code>${escapeHtml(JSON.stringify(t.parsed_proposal))}</code></div>` +
+        `<div style="margin-top:4px;"><b>世界反馈：</b>${escapeHtml(outcome.narrative || '')}</div>` +
+        `<details style="margin-top:6px;"><summary style="cursor:pointer;color:var(--gold);">查看该角色收到的局部感知 JSON（只含所能见闻）</summary>` +
+        `<pre class="json-box">${escapeHtml(JSON.stringify(t.perception_sent, null, 2))}</pre></details>`;
+      tBox.appendChild(c);
+    }
+  }
+
+  const logsBox = document.getElementById('logs-list');
+  logsBox.innerHTML = '';
+  const calls = (ledger?.recent_calls || []).slice().reverse();
+  if (!calls.length) {
+    logsBox.innerHTML = `<div class="muted small">暂无历史调用日志。</div>`;
+    return;
+  }
+  for (const rec of calls.slice(0, 12)) {
+    const d = document.createElement('div');
+    d.className = 'card small';
+    d.innerHTML =
+      `<div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">` +
+      `<b>Turn ${rec.turn} · ${CHAR_SHORT_NAMES[rec.agent_id] || rec.agent_id}</b>` +
+      `<span class="muted">${escapeHtml(rec.timestamp_utc)} · ${escapeHtml(rec.provider)}/${escapeHtml(rec.model)}</span></div>` +
+      `<div class="muted" style="margin:3px 0;">tokens=${rec.usage?.total_tokens || 0} · cost=$${Number(rec.cost_usd || 0).toFixed(6)} · ${rec.latency_ms} ms · 检索条目 ${escapeHtml((rec.retrieved_passages || []).join(', '))}</div>` +
+      `<div><b>原始输出：</b><code>${escapeHtml(rec.raw_output || '')}</code></div>` +
+      `<details style="margin-top:5px;"><summary style="cursor:pointer;color:var(--gold);">完整提示词 messages 与感知输入</summary>` +
+      `<pre class="json-box">${escapeHtml(JSON.stringify(rec.messages_sent || [], null, 2))}</pre></details>`;
+    logsBox.appendChild(d);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Tab Switching & Buttons
+// ---------------------------------------------------------------------------
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-body').forEach((t) => t.classList.toggle('active', t.id === `tab-${name}`));
+}
+document.querySelectorAll('.tab-btn').forEach((b) => {
+  b.onclick = () => switchTab(b.dataset.tab);
+});
+
+document.getElementById('btn-fp-reset').onclick = () => resetFirstPersonLook();
+document.querySelectorAll('#camera-bar button[data-locate]').forEach((b) => {
+  b.onclick = () => focusCharacter(b.dataset.locate);
+});
+
+document.getElementById('btn-evidence-tint').onclick = (e) => {
+  STATE.evidenceTint = !STATE.evidenceTint;
+  e.target.textContent = `证据着色：${STATE.evidenceTint ? '开' : '关'}`;
+  e.target.classList.toggle('active', STATE.evidenceTint);
+  applyEvidenceTint();
+};
+
+document.getElementById('btn-statement').onclick = () => {
+  const d = document.getElementById('statement-drawer');
+  d.style.display = d.style.display === 'none' ? 'block' : 'none';
+};
+
+document.getElementById('btn-dismiss-banner').onclick = () => {
+  document.getElementById('api-banner').classList.remove('show');
+};
+
+document.getElementById('btn-reset').onclick = async () => {
+  stopFreeMode();
+  if (STATE.busy) return;
+  const res = await fetch('/api/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+  const data = await res.json();
+  STATE.lastTelemetry = {};
+  STATE.targetPositions = {};
+  STATE.targetYiqiAngle = 26.0;
+  STATE.highlightCharId = null;
+  STATE.highlightUntil = 0;
+  STATE.bubbleEventId = null;
+  STATE.bubbleCharId = null;
+  STATE.bubbleText = '';
+  STATE.bubbleUntil = 0;
+  STATE.fp.placeId = null;
+  STATE.fp.walkPath = null;
+  STATE.fp.walkSeg = 0;
+  STATE.fp.targetYaw = null;
+  STATE.fp.targetPitch = null;
+  STATE.fp.moving = false;
+  STATE.keys.clear();
+  renderWorldUI(data.world);
+  applyWorldToScene(data.world, true);
+  renderTelemetryAndLedger({}, STATE.ledger);
+};
+
+// ---------------------------------------------------------------------------
+// API Calls (Real Backend World Engine + Real DeepSeek API)
+// ---------------------------------------------------------------------------
+async function sendPlayerAction(proposal, forceAutoAgents = null) {
+  if (STATE.busy) return;
+  STATE.busy = true;
+  renderWorldUI(STATE.world);
+  try {
+    const autoAgents = forceAutoAgents !== null
+      ? forceAutoAgents
+      : (document.getElementById('chk-auto-agents').checked && Boolean(STATE.llm?.configured));
+    const res = await fetch('/api/player_action', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        proposal,
+        auto_agents: autoAgents,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      showApiError(data.message || data.error || '请求失败');
+      return;
+    }
+    renderWorldUI(data.world);
+    applyWorldToScene(data.world);
+    STATE.lastTelemetry = data.last_telemetry || STATE.lastTelemetry;
+    renderTelemetryAndLedger(STATE.lastTelemetry, data.ledger);
+    if (data.agent_error) {
+      showApiBanner(data.agent_error);
+    }
+  } catch (err) {
+    showApiBanner(`请求异常：${err}`);
+  } finally {
+    STATE.busy = false;
+    renderWorldUI(STATE.world);
+  }
+}
+
+async function stepAgents(agentsList, opts = {}) {
+  if (STATE.busy) return false;
+  if (!STATE.llm?.configured) {
+    showApiBanner('未配置 DEEPSEEK_API_KEY：请在项目根目录创建 .env（参考 .env.example）后重启服务器。本页面不会伪造模型回复。');
+    return false;
+  }
+  STATE.busy = true;
+  renderWorldUI(STATE.world);
+  try {
+    const res = await fetch('/api/agent_step', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        agents: agentsList,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      showApiError(data.message || data.error || 'Agent 调用失败');
+      return false;
+    }
+    renderWorldUI(data.world);
+    applyWorldToScene(data.world);
+    STATE.lastTelemetry = data.last_telemetry || STATE.lastTelemetry;
+    renderTelemetryAndLedger(STATE.lastTelemetry, data.ledger);
+    if (!opts.freeMode) switchTab('agents');
+    return true;
+  } catch (err) {
+    showApiBanner(`Agent 调用异常：${err}`);
+    return false;
+  } finally {
+    STATE.busy = false;
+    renderWorldUI(STATE.world);
+    if (STATE.freeMode?.active) updateFreeModeUI();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Free-run mode: Confucius & Lao Dan alternate autonomous dialogue/actions with no user clicks or typing
+// ---------------------------------------------------------------------------
+const FREE_MODE_INTERVAL_MS = 4200;
+const FREE_MODE_AGENTS = ['confucius', 'laozi'];
+
+let freeModeUiTimer = null;
+function updateFreeModeUI() {
+  const fm = STATE.freeMode;
+  const btn = document.getElementById('btn-free-mode');
+  const st = document.getElementById('free-mode-status');
+  if (!btn || !st || !fm) return;
+  if (!fm.active) {
+    btn.textContent = '▶ 开启自由演算';
+    btn.classList.remove('active');
+    st.textContent = fm.stepCount > 0
+      ? `已暂停 · 本轮自由演算已自动进行 ${fm.stepCount} 步（全部记入成本账本）`
+      : '已暂停 · 开启后孔子与老聃将自动轮流对话与行动（每步真实 API 调用，计入成本账本）';
+    return;
+  }
+  btn.textContent = '⏸ 暂停自由演算';
+  btn.classList.add('active');
+  const nextAgent = CHAR_SHORT_NAMES[FREE_MODE_AGENTS[fm.turnIndex % 2]] || FREE_MODE_AGENTS[fm.turnIndex % 2];
+  const remain = Math.max(0, Math.ceil((fm.nextAt - performance.now()) / 1000));
+  st.innerHTML = `<span style="color:#8ee5b0;">● 自由演算进行中</span> · 已自动行动 <b>${fm.stepCount}</b> 步 · 下一位：<b>${nextAgent}</b>（${STATE.busy ? '思考中…' : `约 ${remain}s 后`}）`;
+}
+
+function scheduleFreeModeTick(delayMs) {
+  const fm = STATE.freeMode;
+  if (fm.timer) clearTimeout(fm.timer);
+  fm.nextAt = performance.now() + delayMs;
+  fm.timer = setTimeout(runFreeModeTick, delayMs);
+}
+
+async function runFreeModeTick() {
+  const fm = STATE.freeMode;
+  fm.timer = null;
+  if (!fm.active) return;
+  if (!STATE.llm?.configured) {
+    stopFreeMode('未配置 API Key：自由演算已停止。');
+    return;
+  }
+  if (STATE.busy) {
+    scheduleFreeModeTick(900);
+    return;
+  }
+  const aid = FREE_MODE_AGENTS[fm.turnIndex % 2];
+  fm.turnIndex++;
+  fm.nextAt = performance.now() + 60000;
+  updateFreeModeUI();
+  const ok = await stepAgents([aid], { freeMode: true });
+  if (ok) fm.stepCount++;
+  if (!fm.active) return;
+  if (!ok) {
+    stopFreeMode('Agent 调用失败：自由演算已自动暂停。');
+    return;
+  }
+  scheduleFreeModeTick(FREE_MODE_INTERVAL_MS);
+  updateFreeModeUI();
+}
+
+function startFreeMode() {
+  const fm = STATE.freeMode;
+  if (!STATE.llm?.configured) {
+    showApiBanner('未配置 DEEPSEEK_API_KEY：请在项目根目录 .env 填入 DeepSeek Key 并重启服务器后再开启自由演算。');
+    return;
+  }
+  if (fm.active) return;
+  fm.active = true;
+  fm.turnIndex = 0;
+  fm.stepCount = 0;
+  scheduleFreeModeTick(350);
+  updateFreeModeUI();
+  if (freeModeUiTimer) clearInterval(freeModeUiTimer);
+  freeModeUiTimer = setInterval(updateFreeModeUI, 500);
+}
+
+function stopFreeMode(reason = '') {
+  const fm = STATE.freeMode;
+  if (!fm) return;
+  fm.active = false;
+  if (fm.timer) {
+    clearTimeout(fm.timer);
+    fm.timer = null;
+  }
+  if (freeModeUiTimer) {
+    clearInterval(freeModeUiTimer);
+    freeModeUiTimer = null;
+  }
+  updateFreeModeUI();
+  if (reason) showApiBanner(reason);
+}
+
+document.getElementById('btn-free-mode').onclick = () => {
+  if (STATE.freeMode.active) stopFreeMode();
+  else startFreeMode();
+};
+updateFreeModeUI();
+
+function showApiBanner(msg) {
+  const b = document.getElementById('api-banner');
+  document.getElementById('api-banner-text').textContent = msg;
+  b.classList.add('show');
+}
+function showApiError(msg) {
+  showApiBanner(msg);
+}
+
+document.getElementById('btn-speak').onclick = () => {
+  const utterance = document.getElementById('inp-utterance').value.trim();
+  if (!utterance) return;
+  const target = document.getElementById('sel-speak-target').value || 'all';
+  const tone = document.getElementById('sel-tone').value || '恭谨';
+  document.getElementById('inp-utterance').value = '';
+  sendPlayerAction({ action: 'speak', target, utterance, tone });
+};
+document.getElementById('inp-utterance').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('btn-speak').click();
+});
+
+document.getElementById('btn-wait-observe').onclick = () => stepAgents(['confucius', 'laozi']);
+document.getElementById('btn-step-confucius').onclick = () => stepAgents(['confucius']);
+document.getElementById('btn-step-laozi').onclick = () => stepAgents(['laozi']);
+
+// Quick scenario prompt helper button (optional tap-to-fill in speak input)
+const quickPrompt = document.createElement('button');
+quickPrompt.textContent = '填入示例问礼台词';
+quickPrompt.style.marginTop = '6px';
+quickPrompt.onclick = () => {
+  const mePlace = STATE.world?.characters.find((c) => c.id === 'nangong')?.place_id;
+  const target = document.getElementById('sel-speak-target').value;
+  const input = document.getElementById('inp-utterance');
+  if (mePlace === 'archive_hall' && target === 'laozi') {
+    input.value = '先生掌周室旧典，敢问送葬及堩遇日食，当止柩抑或疾行？';
+  } else if (mePlace === 'ancestral_yard') {
+    input.value = '这金人三缄其口，背铭何意？此欹器虚则欹、中则正、满则覆，何以为戒？';
+  } else if (mePlace === 'mingtang_wall') {
+    input.value = '观此明堂墉画，尧舜桀纣善恶并陈，其兴废之诫安在？';
+  } else {
+    input.value = '夫子，老聃先生博古知今，此番问礼当以何为先？';
+  }
+};
+document.querySelector('#sel-tone').parentElement.parentElement.appendChild(quickPrompt);
+
+// ---------------------------------------------------------------------------
+// Fit viewport & Boot
+// ---------------------------------------------------------------------------
+function resize() {
+  const w = wrap.clientWidth || 800;
+  const h = wrap.clientHeight || 600;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+animate();
+
+async function boot() {
+  try {
+    const [metaRes, evRes, logRes] = await Promise.all([
+      fetch('/api/meta').then((r) => r.json()),
+      fetch('/api/evidence').then((r) => r.json()),
+      fetch('/api/logs?limit=20').then((r) => r.json()),
+    ]);
+    STATE.meta = metaRes.meta;
+    STATE.llm = metaRes.llm;
+    STATE.lastTelemetry = metaRes.last_telemetry || {};
+    STATE.ledger = logRes;
+
+    const llmPill = document.getElementById('pill-llm');
+    if (STATE.llm?.configured) {
+      llmPill.textContent = `API 已配置：DeepSeek`;
+      llmPill.className = 'pill ok';
+    } else {
+      llmPill.textContent = 'API 未配置（仅世界漫游/证据透视可用）';
+      llmPill.className = 'pill warn';
+      showApiBanner('尚未检测到 DEEPSEEK_API_KEY：三维探索、世界规则裁决、证据透视均可离线体验；要让孔子与老聃通过真实 DeepSeek 模型自主行动，请在项目根目录复制 .env.example 为 .env 填入 DEEPSEEK_API_KEY 后重启服务器。');
+    }
+
+    document.getElementById('statement-zh').textContent = STATE.meta?.core_statement_zh || '';
+    renderEvidenceUI(evRes);
+    renderTelemetryAndLedger(STATE.lastTelemetry, STATE.ledger);
+    renderWorldUI(metaRes.world);
+    applyWorldToScene(metaRes.world, true);
+  } catch (err) {
+    showApiBanner(`初始化失败：${err}`);
+  }
+}
+boot();
+
+// Lightweight read-only debug handle for automated verification (does not expose API keys)
+window.__simDebug = {
+  getState: () => STATE,
+  getCamera: () => camera,
+  getRigs: () => charRigs,
+  getFreeMode: () => STATE.freeMode,
+  startFreeMode,
+  stopFreeMode,
+  debugWalkTo: (charId, placeId) => {
+    const node = scene.getObjectByName(CHAR_NODE_BY_ID[charId]);
+    if (!node) return null;
+    const prev = node.userData.placeId || 'courtyard';
+    const dest = getCharWorldPosition(charId, placeId);
+    STATE.targetPositions[node.name] = dest.clone();
+    startCharacterWalk(node, prev, placeId, dest);
+    node.userData.placeId = placeId;
+    return {
+      from: prev,
+      to: placeId,
+      path: (node.userData.walk?.path || []).map((v) => [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)]),
+    };
+  },
+};
+</script>
+</body>
+</html>
