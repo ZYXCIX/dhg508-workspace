@@ -92,13 +92,6 @@ python -X utf8 code/server.py
 
 ---
 
-## 成本与环境说明
-
-- **Blockbench 建模、GLB 导出、Three.js 渲染、Blender 5.4 Cycles 渲染、Playwright 验证**：全部本地完成，**$0.00**。
-- **真实大模型 API 调用**：用户在本地 `.env` 配置 DeepSeek Key 后，截至最近核对已累计记录 **248 次真实调用**（DeepSeek，实际响应模型 `deepseek-flash`），累计 864,170 tokens、$0.156744，逐笔完整日志见 `artifacts/logs/api_calls.jsonl`（约 3.2 MB，已由 `.gitignore` 忽略；单次约 $0.0003–$0.0006，每次只发送局部感知与最相关的 4 条时代可感知史料摘要）。实测孔子在院门叮嘱竖子守车马、与南宫敬叔对话、细观鲁君所赐车马与移步中庭、入守藏室谒老聃；老聃在守藏室引《礼记·曾子问》旧典论宗庙迁主与助葬日食变礼，在自由演算中亦会自主选择“默然不语、敛容静思”。每次调用的计费口径（DeepSeek `deepseek-chat` 输入 $0.27/M、缓存命中 $0.07/M、输出 $1.10/M；`deepseek-flash` 输入 $0.15/M、缓存命中 $0.04/M、输出 $0.60/M）与实测细节见 [`research/notes/generation_log.md`](research/notes/generation_log.md)。
-
----
-
 ## 目录结构
 
 ```text
