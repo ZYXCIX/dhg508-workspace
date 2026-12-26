@@ -1,0 +1,1932 @@
+{
+ "description": "人名/地名规范化对照：保留原始用字（original_form），并列规范名（normalized）与转换规则；每条附出处与底本行号。",
+ "converter": "zhconv zh-cn（繁体/异体转规范简体，仅用于定位原始用字）；人工规则用于史文省称、庙号、合称等。",
+ "entries": [
+  {
+   "kind": "person",
+   "normalized": "秦昭王",
+   "original_form": "秦昭王",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "宣太后",
+   "original_form": "宣太后",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "义渠戎王",
+   "original_form": "義渠戎王",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：義渠戎王 → 义渠戎王。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "赵武灵王",
+   "original_form": "趙武靈王",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：趙武靈王 → 赵武灵王。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "林胡",
+   "original_form": "林胡",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 13,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "楼烦",
+   "original_form": "樓煩",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：樓煩 → 楼烦。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 13,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "秦开",
+   "original_form": "秦開",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：秦開 → 秦开。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "东胡",
+   "original_form": "東胡",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：東胡 → 东胡。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 13,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "秦始皇",
+   "original_form": "秦始皇",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 3,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "蒙恬",
+   "original_form": "蒙恬",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 98,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "司马迁",
+   "original_form": "司馬遷",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：司馬遷 → 司马迁。",
+   "source_id": "shiji_088_mengtian",
+   "raw_line": 4,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "贾谊",
+   "original_form": "賈誼",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：賈誼 → 贾谊。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 266,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "汉文帝",
+   "original_form": "漢文帝",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：漢文帝 → 汉文帝。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 48,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "单于",
+   "original_form": "單于",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：單于 → 单于。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "汉武帝",
+   "original_form": "漢武帝",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：漢武帝 → 汉武帝。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 102,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "卫青",
+   "original_form": "衛青",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：衛青 → 卫青。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 73,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "徐自为",
+   "original_form": "徐自為",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：徐自為 → 徐自为。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 127,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "韩说",
+   "original_form": "韓說",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：韓說 → 韩说。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 127,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "卫伉",
+   "original_form": "衛伉",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：衛伉 → 卫伉。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 127,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "路博德",
+   "original_form": "路博德",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 127,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "匈奴",
+   "original_form": "匈奴",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 3,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "呼韩邪单于",
+   "original_form": "呼韓邪單于",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：呼韓邪單于 → 呼韩邪单于。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "侯应",
+   "original_form": "侯應",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：侯應 → 侯应。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 27,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "汉元帝",
+   "original_form": "元帝",
+   "normalization_rule": "史文作「元帝」，补朝代作「汉元帝」。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 22,
+   "notes": "《汉书·匈奴传下》叙事称「元帝」。"
+  },
+  {
+   "kind": "person",
+   "normalized": "匈奴单于",
+   "original_form": "匈奴單于",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：匈奴單于 → 匈奴单于。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 81,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "严尤",
+   "original_form": "嚴尤",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：嚴尤 → 严尤。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 93,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "霍去病",
+   "original_form": "霍去病",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "乌桓",
+   "original_form": "烏桓",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：烏桓 → 乌桓。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 3,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "郝旦",
+   "original_form": "郝旦",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 25,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "光武帝",
+   "original_form": "光武",
+   "normalization_rule": "史文省称「光武」，规范为庙号全称「光武帝」；证据行见《后汉书·乌桓鲜卑列传》光武初条。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 21,
+   "notes": "原文作「光武初，乌桓与匈奴连兵为寇」；本事实上下文以「帝」称。"
+  },
+  {
+   "kind": "person",
+   "normalized": "班彪",
+   "original_form": "班彪",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 27,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "鲜卑",
+   "original_form": "鮮卑",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：鮮卑 → 鲜卑。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 3,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "邓遵",
+   "original_form": "鄧遵",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：鄧遵 → 邓遵。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 49,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "马续",
+   "original_form": "馬續",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：馬續 → 马续。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 49,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "南单于",
+   "original_form": "南單于",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：南單于 → 南单于。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 41,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "蔡邕",
+   "original_form": "蔡邕",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 63,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "北魏明元帝",
+   "original_form": "帝",
+   "normalization_rule": "史文以「帝」称，据《魏书·太宗纪》系于北魏明元帝，规范为庙号全称。",
+   "source_id": "weishu_003_taizong",
+   "raw_line": 1,
+   "notes": "原文叙事用「帝」「车驾」，非全称。"
+  },
+  {
+   "kind": "person",
+   "normalized": "北魏太武帝",
+   "original_form": "帝",
+   "normalization_rule": "史文以「帝」称，据《魏书·世祖纪下》系于北魏太武帝，规范为庙号全称。",
+   "source_id": "weishu_004b_shizu",
+   "raw_line": 48,
+   "notes": "原文叙事用「帝」「车驾」，非全称。"
+  },
+  {
+   "kind": "person",
+   "normalized": "齐文宣帝",
+   "original_form": "齊文宣帝",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：齊文宣帝 → 齐文宣帝。",
+   "source_id": "suishu_001_gaozu",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "隋文帝",
+   "original_form": "上",
+   "normalization_rule": "《隋书·高祖纪上》以「上」称隋文帝，规范为「隋文帝」。",
+   "source_id": "suishu_001_gaozu",
+   "raw_line": 1,
+   "notes": "原文叙事用「上」，非全称。"
+  },
+  {
+   "kind": "person",
+   "normalized": "稽胡",
+   "original_form": "稽胡",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "suishu_001_gaozu",
+   "raw_line": 66,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "高宝宁",
+   "original_form": "高寶寧",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：高寶寧 → 高宝宁。",
+   "source_id": "suishu_001_gaozu",
+   "raw_line": 93,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "突厥",
+   "original_form": "突厥",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "suishu_001_gaozu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "隋炀帝",
+   "original_form": "上",
+   "normalization_rule": "《隋书·炀帝纪上》以「上」称隋炀帝，规范为「隋炀帝」。",
+   "source_id": "suishu_003_yangdi",
+   "raw_line": 1,
+   "notes": "原文叙事用「上」，非全称。"
+  },
+  {
+   "kind": "person",
+   "normalized": "完颜襄",
+   "original_form": "襄",
+   "normalization_rule": "史文省称「襄」，据传主名补全为「完颜襄」。",
+   "source_id": "jinshi_094_xiang",
+   "raw_line": 46,
+   "notes": "《金史·内族襄传》通篇省称「襄」。"
+  },
+  {
+   "kind": "person",
+   "normalized": "金章宗",
+   "original_form": "上",
+   "normalization_rule": "《金史》以「上」称金章宗，据上下文规范为「金章宗」。",
+   "source_id": "jinshi_094_xiang",
+   "raw_line": 46,
+   "notes": "原文作「上从之」「诏可」。"
+  },
+  {
+   "kind": "person",
+   "normalized": "完颜安国",
+   "original_form": "完顏安國",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：完顏安國 → 完颜安国。",
+   "source_id": "jinshi_094_xiang",
+   "raw_line": 7,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "徐达",
+   "original_form": "徐達",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：徐達 → 徐达。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "华云龙",
+   "original_form": "華雲龍",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：華雲龍 → 华云龙。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "明太祖",
+   "original_form": "太祖",
+   "normalization_rule": "史文称「太祖」，规范为「明太祖」。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 28,
+   "notes": "《明史·兵志三》叙事称「太祖」或省主语。"
+  },
+  {
+   "kind": "person",
+   "normalized": "冯胜",
+   "original_form": "馮勝",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：馮勝 → 冯胜。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "纳哈出",
+   "original_form": "納哈出",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：納哈出 → 纳哈出。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "朱权",
+   "original_form": "權",
+   "normalization_rule": "原文作「皇子权」「宁王权」，省姓氏规范化并繁体转简体为「朱权」。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": "原文作「封皇子权为宁王」。"
+  },
+  {
+   "kind": "person",
+   "normalized": "明成祖",
+   "original_form": "帝",
+   "normalization_rule": "史文称「帝」（即位后），据《明史·兵志三》上下文规范为庙号「明成祖」。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 13,
+   "notes": "原文作「及即位……然帝于边备甚谨」。"
+  },
+  {
+   "kind": "person",
+   "normalized": "郑亨",
+   "original_form": "鄭亨",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：鄭亨 → 郑亨。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 13,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "朱纯",
+   "original_form": "硃純",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：硃純 → 朱纯。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "谭广",
+   "original_form": "譚廣",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：譚廣 → 谭广。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "史昭",
+   "original_form": "史昭",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "朱勇",
+   "original_form": "硃勇",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：硃勇 → 朱勇。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "瓦剌",
+   "original_form": "瓦剌",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "余子俊",
+   "original_form": "餘子俊",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：餘子俊 → 余子俊。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 19,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "杨一清",
+   "original_form": "楊一清",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：楊一清 → 杨一清。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 24,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "刘瑾",
+   "original_form": "劉瑾",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：劉瑾 → 刘瑾。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 24,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "翁万达",
+   "original_form": "翁萬達",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：翁萬達 → 翁万达。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 36,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "杨博",
+   "original_form": "楊博",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：楊博 → 杨博。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 36,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "许宁",
+   "original_form": "許寧",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：許寧 → 许宁。",
+   "source_id": "mingshi_178_yuzijun",
+   "raw_line": 69,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "韦敬",
+   "original_form": "韋敬",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：韋敬 → 韦敬。",
+   "source_id": "mingshi_178_yuzijun",
+   "raw_line": 83,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "杜谦",
+   "original_form": "杜謙",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：杜謙 → 杜谦。",
+   "source_id": "mingshi_178_yuzijun",
+   "raw_line": 83,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "戚继光",
+   "original_form": "戚繼光",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：戚繼光 → 戚继光。",
+   "source_id": "mingshi_212_qijiguang",
+   "raw_line": 7,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "康熙帝",
+   "original_form": "上",
+   "normalization_rule": "《清圣祖实录》以「上」称康熙帝，规范为「康熙帝」。",
+   "source_id": "qingshilu_shengzu_150",
+   "raw_line": 152,
+   "notes": "原文作「上谕大学士等曰」；康熙三十年条。"
+  },
+  {
+   "kind": "person",
+   "normalized": "喀尔喀",
+   "original_form": "喀爾喀",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：喀爾喀 → 喀尔喀。",
+   "source_id": "qingshilu_shengzu_150",
+   "raw_line": 34,
+   "notes": null
+  },
+  {
+   "kind": "person",
+   "normalized": "蔡元",
+   "original_form": "蔡元",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "qingshilu_shengzu_150",
+   "raw_line": 6,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "甘泉",
+   "original_form": "甘泉",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "陇西",
+   "original_form": "隴西",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：隴西 → 陇西。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "北地",
+   "original_form": "北地",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "上郡",
+   "original_form": "上郡",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "代",
+   "original_form": "代",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "阴山",
+   "original_form": "陰山",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：陰山 → 阴山。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "高阙",
+   "original_form": "高闕",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：高闕 → 高阙。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "云中",
+   "original_form": "雲中",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：雲中 → 云中。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "雁门",
+   "original_form": "鴈門",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：鴈門 → 雁门。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "代郡",
+   "original_form": "代郡",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "造阳",
+   "original_form": "造陽",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：造陽 → 造阳。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "襄平",
+   "original_form": "襄平",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "上谷",
+   "original_form": "上谷",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "渔阳",
+   "original_form": "漁陽",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：漁陽 → 渔阳。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "右北平",
+   "original_form": "右北平",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "辽西",
+   "original_form": "遼西",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：遼西 → 辽西。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "辽东",
+   "original_form": "遼東",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：遼東 → 辽东。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "河南地",
+   "original_form": "河南地",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 98,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "榆中",
+   "original_form": "榆中",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 100,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "河",
+   "original_form": "河",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 12,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "阳山",
+   "original_form": "陽山",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：陽山 → 阳山。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 100,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "北假",
+   "original_form": "北假",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 100,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "南越",
+   "original_form": "南越",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 102,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "临洮",
+   "original_form": "臨洮",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：臨洮 → 临洮。",
+   "source_id": "shiji_088_mengtian",
+   "raw_line": 14,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "河南",
+   "original_form": "河南",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_088_mengtian",
+   "raw_line": 14,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "九原",
+   "original_form": "九原",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 106,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "云阳",
+   "original_form": "雲陽",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：雲陽 → 云阳。",
+   "source_id": "shiji_006_qinshihuang",
+   "raw_line": 36,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "北边",
+   "original_form": "北邊",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：北邊 → 北边。",
+   "source_id": "shiji_088_mengtian",
+   "raw_line": 34,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "直道",
+   "original_form": "直道",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "shiji_088_mengtian",
+   "raw_line": 34,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "长城以北",
+   "original_form": "長城以北",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：長城以北 → 长城以北。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 60,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "长城以内",
+   "original_form": "長城以內",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：長城以內 → 长城以内。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 60,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "长城下",
+   "original_form": "長城下",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：長城下 → 长城下。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 69,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "关市",
+   "original_form": "關市",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：關市 → 关市。",
+   "source_id": "shiji_110_xiongnu",
+   "raw_line": 67,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "朔方",
+   "original_form": "朔方",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "五原塞",
+   "original_form": "五原塞",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 127,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "卢朐",
+   "original_form": "盧朐",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：盧朐 → 卢朐。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 127,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "居延泽",
+   "original_form": "居延澤",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：居延澤 → 居延泽。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 127,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "定襄",
+   "original_form": "定襄",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 80,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "五原",
+   "original_form": "五原",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "hanshu_094a_xiongnu",
+   "raw_line": 127,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "光禄塞",
+   "original_form": "光祿塞",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：光祿塞 → 光禄塞。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 18,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "受降城",
+   "original_form": "受降城",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 18,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "敦煌",
+   "original_form": "敦煌",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 27,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "幕北",
+   "original_form": "幕北",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 27,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "长城以南",
+   "original_form": "長城以南",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：長城以南 → 长城以南。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 76,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "负海",
+   "original_form": "負海",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：負海 → 负海。",
+   "source_id": "hanshu_094b_xiongnu",
+   "raw_line": 93,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "塞外",
+   "original_form": "塞外",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 15,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "塞内",
+   "original_form": "塞內",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：塞內 → 塞内。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 27,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "缘边诸郡",
+   "original_form": "緣邊諸郡",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：緣邊諸郡 → 缘边诸郡。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 27,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "宁城",
+   "original_form": "甯城",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：甯城 → 宁城。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 27,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "居庸关",
+   "original_form": "居庸關",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：居庸關 → 居庸关。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 49,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "黎阳营",
+   "original_form": "黎陽營",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：黎陽營 → 黎阳营。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 49,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "马城塞",
+   "original_form": "馬城塞",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：馬城塞 → 马城塞。",
+   "source_id": "houhanshu_090_wuhuan",
+   "raw_line": 49,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "长城",
+   "original_form": "長城",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：長城 → 长城。",
+   "source_id": "weishu_003_taizong",
+   "raw_line": 61,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "长川",
+   "original_form": "長川",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：長川 → 长川。",
+   "source_id": "weishu_003_taizong",
+   "raw_line": 156,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "赤城",
+   "original_form": "赤城",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "weishu_003_taizong",
+   "raw_line": 112,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "司",
+   "original_form": "司",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "weishu_004b_shizu",
+   "raw_line": 60,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "幽",
+   "original_form": "幽",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "weishu_004b_shizu",
+   "raw_line": 150,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "定",
+   "original_form": "定",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "weishu_004b_shizu",
+   "raw_line": 98,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "冀",
+   "original_form": "冀",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "weishu_004b_shizu",
+   "raw_line": 98,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "定州",
+   "original_form": "定州",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "weishu_004b_shizu",
+   "raw_line": 113,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "黄栌岭",
+   "original_form": "黃櫨嶺",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：黃櫨嶺 → 黄栌岭。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 26,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "社于戌",
+   "original_form": "社于戌",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 26,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "达速岭",
+   "original_form": "達速嶺",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：達速嶺 → 达速岭。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 30,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "幽州",
+   "original_form": "幽州",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 32,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "夏口",
+   "original_form": "夏口",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 32,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "恒州",
+   "original_form": "恒州",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 30,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "西河",
+   "original_form": "西河",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 34,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "总秦戍",
+   "original_form": "總秦戍",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：總秦戍 → 总秦戍。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 34,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "海",
+   "original_form": "海",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 16,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "库洛拔",
+   "original_form": "庫洛拔",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：庫洛拔 → 库洛拔。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 36,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "坞纥戍",
+   "original_form": "塢紇戍",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：塢紇戍 → 坞纥戍。",
+   "source_id": "beishi_007_qi",
+   "raw_line": 36,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "平州",
+   "original_form": "平州",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "suishu_001_gaozu",
+   "raw_line": 93,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "榆林",
+   "original_form": "榆林",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "suishu_003_yangdi",
+   "raw_line": 104,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "紫河",
+   "original_form": "紫河",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "suishu_003_yangdi",
+   "raw_line": 106,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "榆谷",
+   "original_form": "榆谷",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "suishu_003_yangdi",
+   "raw_line": 121,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "临潢",
+   "original_form": "臨潢",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：臨潢 → 临潢。",
+   "source_id": "jinshi_094_xiang",
+   "raw_line": 18,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "北京路",
+   "original_form": "北京路",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "jinshi_094_xiang",
+   "raw_line": 46,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "西北路",
+   "original_form": "西北路",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "jinshi_094_xiang",
+   "raw_line": 12,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "西南路",
+   "original_form": "西南路",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "jinshi_094_xiang",
+   "raw_line": 14,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "鸭绿",
+   "original_form": "鴨綠",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：鴨綠 → 鸭绿。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "嘉峪",
+   "original_form": "嘉峪",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "宣府",
+   "original_form": "宣府",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "大同",
+   "original_form": "大同",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "延绥",
+   "original_form": "延綏",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：延綏 → 延绥。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "宁夏",
+   "original_form": "寧夏",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：寧夏 → 宁夏。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "甘肃",
+   "original_form": "甘肅",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：甘肅 → 甘肃。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "蓟州",
+   "original_form": "薊州",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：薊州 → 蓟州。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "偏头",
+   "original_form": "偏頭",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：偏頭 → 偏头。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "固原",
+   "original_form": "固原",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "山西",
+   "original_form": "山西",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "北平",
+   "original_form": "北平",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "永平",
+   "original_form": "永平",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "密云",
+   "original_form": "密雲",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：密雲 → 密云。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "紫荆关",
+   "original_form": "紫荊關",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：紫荊關 → 紫荆关。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "芦花岭",
+   "original_form": "蘆花嶺",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：蘆花嶺 → 芦花岭。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "雁门关",
+   "original_form": "雁門關",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：雁門關 → 雁门关。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "太和岭",
+   "original_form": "太和嶺",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：太和嶺 → 太和岭。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "武",
+   "original_form": "武",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "朔",
+   "original_form": "朔",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "燕山",
+   "original_form": "燕山",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "古北口",
+   "original_form": "古北口",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "喜峰口",
+   "original_form": "喜峯口",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：喜峯口 → 喜峰口。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "松亭关",
+   "original_form": "鬆亭關",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：鬆亭關 → 松亭关。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "大宁",
+   "original_form": "大寧",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：大寧 → 大宁。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "营州",
+   "original_form": "營州",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：營州 → 营州。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "辽阳",
+   "original_form": "遼陽",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：遼陽 → 辽阳。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "东胜",
+   "original_form": "東勝",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：東勝 → 东胜。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "河州",
+   "original_form": "河州",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "辽",
+   "original_form": "遼",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：遼 → 辽。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "龙门",
+   "original_form": "龍門",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：龍門 → 龙门。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "独石",
+   "original_form": "獨石",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：獨石 → 独石。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 11,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "黑峪口",
+   "original_form": "黑峪口",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "察罕脑儿",
+   "original_form": "察罕腦兒",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：察罕腦兒 → 察罕脑儿。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "绥德州",
+   "original_form": "綏德州",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：綏德州 → 绥德州。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "花马池",
+   "original_form": "花馬池",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：花馬池 → 花马池。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 17,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "黄甫川",
+   "original_form": "黃甫川",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：黃甫川 → 黄甫川。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 19,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "定边营",
+   "original_form": "定邊營",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：定邊營 → 定边营。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 19,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "套",
+   "original_form": "套",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 19,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "宁",
+   "original_form": "寧",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：寧 → 宁。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "固",
+   "original_form": "固",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "哈密",
+   "original_form": "哈密",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 22,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "土鲁番",
+   "original_form": "土魯番",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：土魯番 → 土鲁番。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 22,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "嘉峪关",
+   "original_form": "嘉峪關",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：嘉峪關 → 嘉峪关。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 22,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "河套",
+   "original_form": "河套",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 19,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "宣",
+   "original_form": "宣",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "大",
+   "original_form": "大",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 9,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "宣大边墙",
+   "original_form": "宣、大邊牆",
+   "normalization_rule": "原文作「宣、大边墙」，去顿号合并规范为「宣大边墙」。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 36,
+   "notes": "原文作「乃请修筑宣、大边墙千余里」。"
+  },
+  {
+   "kind": "place",
+   "normalized": "蓟镇",
+   "original_form": "薊鎮",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：薊鎮 → 蓟镇。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 36,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "渤海所",
+   "original_form": "渤海所",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 38,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "山陵",
+   "original_form": "山陵",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 38,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "苏家口",
+   "original_form": "蘇家口",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：蘇家口 → 苏家口。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 38,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "寨篱村",
+   "original_form": "寨籬村",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：寨籬村 → 寨篱村。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 38,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "大同右卫",
+   "original_form": "大同右衛",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：大同右衛 → 大同右卫。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 36,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "牛心",
+   "original_form": "牛心",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_091_bingzhi",
+   "raw_line": 36,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "延庆",
+   "original_form": "延慶",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：延慶 → 延庆。",
+   "source_id": "mingshi_178_yuzijun",
+   "raw_line": 69,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "旧界石",
+   "original_form": "舊界石",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：舊界石 → 旧界石。",
+   "source_id": "mingshi_178_yuzijun",
+   "raw_line": 69,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "陕西",
+   "original_form": "陜西",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：陜西 → 陕西。",
+   "source_id": "mingshi_178_yuzijun",
+   "raw_line": 7,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "清水营",
+   "original_form": "清水營",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：清水營 → 清水营。",
+   "source_id": "mingshi_178_yuzijun",
+   "raw_line": 73,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "四海冶",
+   "original_form": "四海冶",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_178_yuzijun",
+   "raw_line": 83,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "黄河",
+   "original_form": "黃河",
+   "normalization_rule": "繁体/异体转规范简体（zhconv zh-cn）：黃河 → 黄河。",
+   "source_id": "mingshi_178_yuzijun",
+   "raw_line": 83,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "浙",
+   "original_form": "浙",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "mingshi_212_qijiguang",
+   "raw_line": 24,
+   "notes": null
+  },
+  {
+   "kind": "place",
+   "normalized": "古北",
+   "original_form": "古北",
+   "normalization_rule": "原文用字与规范名相同，直接照录。",
+   "source_id": "qingshilu_shengzu_150",
+   "raw_line": 6,
+   "notes": null
+  }
+ ]
+}

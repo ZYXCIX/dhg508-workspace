@@ -1,0 +1,2700 @@
+{
+ "sources": {
+  "shiji_110_xiongnu": {
+   "citation": "《史记》卷一百一十《匈奴列传》",
+   "work": "史记",
+   "chapter": "卷一百一十·匈奴列传",
+   "author": "司马迁",
+   "period": "西汉",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "shiji_006_qinshihuang": {
+   "citation": "《史记》卷六《秦始皇本纪》",
+   "work": "史记",
+   "chapter": "卷六·秦始皇本纪",
+   "author": "司马迁",
+   "period": "西汉",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "shiji_088_mengtian": {
+   "citation": "《史记》卷八十八《蒙恬列传》",
+   "work": "史记",
+   "chapter": "卷八十八·蒙恬列传",
+   "author": "司马迁",
+   "period": "西汉",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "hanshu_094a_xiongnu": {
+   "citation": "《汉书》卷九十四上《匈奴传上》",
+   "work": "汉书",
+   "chapter": "卷九十四上·匈奴传上",
+   "author": "班固",
+   "period": "东汉",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "hanshu_094b_xiongnu": {
+   "citation": "《汉书》卷九十四下《匈奴传下》",
+   "work": "汉书",
+   "chapter": "卷九十四下·匈奴传下",
+   "author": "班固",
+   "period": "东汉",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "houhanshu_090_wuhuan": {
+   "citation": "《后汉书》卷九十《乌桓鲜卑列传》",
+   "work": "后汉书",
+   "chapter": "卷九十·乌桓鲜卑列传",
+   "author": "范晔、司马彪等",
+   "period": "南朝宋",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "weishu_003_taizong": {
+   "citation": "《魏书》卷三《太宗纪》",
+   "work": "魏书",
+   "chapter": "卷三·太宗纪",
+   "author": "魏收",
+   "period": "北齐",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "weishu_004b_shizu": {
+   "citation": "《魏书》卷四下《世祖纪下》",
+   "work": "魏书",
+   "chapter": "卷四下·世祖纪下",
+   "author": "魏收",
+   "period": "北齐",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "beishi_007_qi": {
+   "citation": "《北史》卷七《齐本纪中》",
+   "work": "北史",
+   "chapter": "卷七·齐本纪中",
+   "author": "李延寿",
+   "period": "唐",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "suishu_001_gaozu": {
+   "citation": "《隋书》卷一《高祖纪上》",
+   "work": "隋书",
+   "chapter": "卷一·高祖纪上",
+   "author": "魏征等",
+   "period": "唐",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "suishu_003_yangdi": {
+   "citation": "《隋书》卷三《炀帝纪上》",
+   "work": "隋书",
+   "chapter": "卷三·炀帝纪上",
+   "author": "魏征等",
+   "period": "唐",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "jinshi_094_xiang": {
+   "citation": "《金史》卷九十四《内族襄传》",
+   "work": "金史",
+   "chapter": "卷九十四·内族襄传",
+   "author": "脱脱等",
+   "period": "元",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "mingshi_091_bingzhi": {
+   "citation": "《明史》卷九十一《兵志三·边防》",
+   "work": "明史",
+   "chapter": "卷九十一·兵志三·边防",
+   "author": "张廷玉等",
+   "period": "清",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "mingshi_178_yuzijun": {
+   "citation": "《明史》卷一百七十八《余子俊传》",
+   "work": "明史",
+   "chapter": "卷一百七十八·余子俊传",
+   "author": "张廷玉等",
+   "period": "清",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "mingshi_212_qijiguang": {
+   "citation": "《明史》卷二百一十二《戚继光传》",
+   "work": "明史",
+   "chapter": "卷二百一十二·戚继光传",
+   "author": "张廷玉等",
+   "period": "清",
+   "language": "zh",
+   "license_note": "维基文库点校本（CC BY-SA 4.0）；原文为公有领域"
+  },
+  "qingshilu_shengzu_150": {
+   "citation": "《清圣祖实录》卷一五〇（康熙三十年四月）",
+   "work": "清圣祖实录",
+   "chapter": "卷一五〇",
+   "author": "清实录馆臣",
+   "period": "清",
+   "language": "zh",
+   "license_note": "维基文库录入本（CC BY-SA 4.0）；原文为公有领域"
+  }
+ },
+ "facts": [
+  {
+   "date_text": "秦昭王时（前306—前251在位）",
+   "year_start": -306,
+   "year_end": -251,
+   "date_precision": "reign",
+   "period": "战国·秦",
+   "summary": "秦昭王时灭义渠戎，据有陇西、北地、上郡，并筑长城以拒胡。",
+   "quote": "於是秦有隴西、北地、上郡，築長城以拒胡。",
+   "source_id": "shiji_110_xiongnu",
+   "locator": "卷一百一十《匈奴列传》",
+   "names": [
+    "秦昭王",
+    "宣太后",
+    "义渠戎王"
+   ],
+   "places": [
+    "甘泉",
+    "陇西",
+    "北地",
+    "上郡"
+   ],
+   "tags": [
+    "修筑",
+    "战国长城",
+    "秦"
+   ],
+   "id": "F001",
+   "date_original": "秦昭王时",
+   "date_rule": "在位/叙事系年范围：据原文「秦昭王时」取相关帝王在位或叙事上下限为范围（year_start=-306, year_end=-251）；仅作范围定位，非精确纪年。",
+   "notes": "纪年精度为 reign：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "赵武灵王时（前325—前299在位）",
+   "year_start": -325,
+   "year_end": -299,
+   "date_precision": "reign",
+   "period": "战国·赵",
+   "summary": "赵武灵王胡服骑射，北破林胡、楼烦，筑长城自代沿阴山下至高阙为塞，并置云中、雁门、代郡。",
+   "quote": "而趙武靈王亦變俗胡服，習騎射，北破林胡、樓煩。築長城，自代并陰山下，至高闕爲塞。而置雲中、鴈門、代郡。",
+   "source_id": "shiji_110_xiongnu",
+   "locator": "卷一百一十《匈奴列传》",
+   "names": [
+    "赵武灵王",
+    "林胡",
+    "楼烦"
+   ],
+   "places": [
+    "代",
+    "阴山",
+    "高阙",
+    "云中",
+    "雁门",
+    "代郡"
+   ],
+   "tags": [
+    "修筑",
+    "战国长城",
+    "赵"
+   ],
+   "id": "F002",
+   "date_original": "赵武灵王时",
+   "date_rule": "在位/叙事系年范围：据原文「赵武灵王时」取相关帝王在位或叙事上下限为范围（year_start=-325, year_end=-299）；仅作范围定位，非精确纪年。",
+   "notes": "纪年精度为 reign：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "战国时期（燕将秦开破东胡后）",
+   "year_start": null,
+   "year_end": null,
+   "date_precision": "undated",
+   "period": "战国·燕",
+   "summary": "燕将秦开袭破东胡后，燕国筑长城自造阳至襄平，并置上谷、渔阳、右北平、辽西、辽东五郡以拒胡。",
+   "quote": "燕亦築長城，自造陽至襄平。置上谷、漁陽、右北平、遼西、遼東郡以拒胡。",
+   "source_id": "shiji_110_xiongnu",
+   "locator": "卷一百一十《匈奴列传》",
+   "names": [
+    "秦开",
+    "东胡"
+   ],
+   "places": [
+    "造阳",
+    "襄平",
+    "上谷",
+    "渔阳",
+    "右北平",
+    "辽西",
+    "辽东"
+   ],
+   "tags": [
+    "修筑",
+    "战国长城",
+    "燕"
+   ],
+   "id": "F003",
+   "date_original": "战国时期",
+   "date_rule": "原文无明确纪年：据原文「战国时期」不作年份换算（year_start/year_end 为空）。",
+   "notes": "纪年精度为 undated：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "始皇三十二年（前215）",
+   "year_start": -215,
+   "year_end": -215,
+   "date_precision": "year",
+   "period": "秦",
+   "summary": "秦始皇遣将军蒙恬发兵三十万人北击匈奴，略取河南地。",
+   "quote": "始皇乃使將軍蒙恬發兵三十萬人北擊胡，略取河南地。",
+   "source_id": "shiji_006_qinshihuang",
+   "locator": "卷六《秦始皇本纪》",
+   "names": [
+    "秦始皇",
+    "蒙恬"
+   ],
+   "places": [
+    "河南地"
+   ],
+   "tags": [
+    "军事",
+    "秦",
+    "蒙恬"
+   ],
+   "id": "F004",
+   "date_original": "始皇三十二年",
+   "date_rule": "年号/帝王纪年换算：据原文「始皇三十二年」按通行历史纪年换算为公元前215年（year_start=-215, year_end=-215）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "始皇三十三年（前214）",
+   "year_start": -214,
+   "year_end": -214,
+   "date_precision": "year",
+   "period": "秦",
+   "summary": "秦自榆中沿河向东，直至阴山，设为三十四县，并在河上筑城为塞。",
+   "quote": "自榆中并河以東，屬之陰山，以為三十四縣，城河上為塞。",
+   "source_id": "shiji_006_qinshihuang",
+   "locator": "卷六《秦始皇本纪》",
+   "names": [
+    "秦始皇"
+   ],
+   "places": [
+    "榆中",
+    "河",
+    "阴山"
+   ],
+   "tags": [
+    "修筑",
+    "秦",
+    "行政区划"
+   ],
+   "id": "F005",
+   "date_original": "始皇三十三年",
+   "date_rule": "年号/帝王纪年换算：据原文「始皇三十三年」按通行历史纪年换算为公元前214年（year_start=-214, year_end=-214）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "始皇三十三年（前214）",
+   "year_start": -214,
+   "year_end": -214,
+   "date_precision": "year",
+   "period": "秦",
+   "summary": "秦始皇又使蒙恬渡河取高阙、阳山、北假中，筑亭障以驱逐戎人。",
+   "quote": "又使蒙恬渡河取高闕、陽山、北假中，筑亭障以逐戎人。",
+   "source_id": "shiji_006_qinshihuang",
+   "locator": "卷六《秦始皇本纪》",
+   "names": [
+    "秦始皇",
+    "蒙恬"
+   ],
+   "places": [
+    "河",
+    "高阙",
+    "阳山",
+    "北假"
+   ],
+   "tags": [
+    "修筑",
+    "秦",
+    "亭障"
+   ],
+   "id": "F006",
+   "date_original": "始皇三十三年",
+   "date_rule": "年号/帝王纪年换算：据原文「始皇三十三年」按通行历史纪年换算为公元前214年（year_start=-214, year_end=-214）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "始皇三十四年（前213）",
+   "year_start": -213,
+   "year_end": -213,
+   "date_precision": "year",
+   "period": "秦",
+   "summary": "秦始皇将审理案件不公的狱吏发配去筑长城及南越地。",
+   "quote": "三十四年，適治獄吏不直者，筑長城及南越地。",
+   "source_id": "shiji_006_qinshihuang",
+   "locator": "卷六《秦始皇本纪》",
+   "names": [
+    "秦始皇"
+   ],
+   "places": [
+    "南越"
+   ],
+   "tags": [
+    "徭役",
+    "刑罚",
+    "秦"
+   ],
+   "id": "F007",
+   "date_original": "始皇三十四年",
+   "date_rule": "年号/帝王纪年换算：据原文「始皇三十四年」按通行历史纪年换算为公元前213年（year_start=-213, year_end=-213）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "秦并天下后（秦始皇时）",
+   "year_start": -221,
+   "year_end": -210,
+   "date_precision": "reign",
+   "period": "秦",
+   "summary": "蒙恬受命筑长城，依地形制险塞，西起临洮、东至辽东，延袤万余里。",
+   "quote": "筑長城，因地形，用制險塞，起臨洮，至遼東，延袤萬餘里。",
+   "source_id": "shiji_088_mengtian",
+   "locator": "卷八十八《蒙恬列传》",
+   "names": [
+    "蒙恬",
+    "秦始皇"
+   ],
+   "places": [
+    "临洮",
+    "辽东"
+   ],
+   "tags": [
+    "修筑",
+    "秦",
+    "蒙恬"
+   ],
+   "id": "F008",
+   "date_original": "秦并天下后",
+   "date_rule": "在位/叙事系年范围：据原文「秦并天下后」取相关帝王在位或叙事上下限为范围（year_start=-221, year_end=-210）；仅作范围定位，非精确纪年。",
+   "notes": "纪年精度为 reign：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "秦并天下后（秦始皇时）",
+   "year_start": -221,
+   "year_end": -210,
+   "date_precision": "reign",
+   "period": "秦",
+   "summary": "秦使蒙恬率三十万大军北逐戎狄，收复河南地。",
+   "quote": "乃使蒙恬將三十萬眾北逐戎狄，收河南。",
+   "source_id": "shiji_088_mengtian",
+   "locator": "卷八十八《蒙恬列传》",
+   "names": [
+    "蒙恬"
+   ],
+   "places": [
+    "河南"
+   ],
+   "tags": [
+    "军事",
+    "秦",
+    "蒙恬"
+   ],
+   "id": "F009",
+   "date_original": "秦并天下后",
+   "date_rule": "在位/叙事系年范围：据原文「秦并天下后」取相关帝王在位或叙事上下限为范围（year_start=-221, year_end=-210）；仅作范围定位，非精确纪年。",
+   "notes": "纪年精度为 reign：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "秦（蒙恬北逐匈奴后）",
+   "year_start": -215,
+   "year_end": -210,
+   "date_precision": "reign",
+   "period": "秦",
+   "summary": "蒙恬统兵在外十余年，驻守上郡，威振匈奴。",
+   "quote": "暴師於外十餘年，居上郡。是時蒙恬威振匈奴。",
+   "source_id": "shiji_088_mengtian",
+   "locator": "卷八十八《蒙恬列传》",
+   "names": [
+    "蒙恬"
+   ],
+   "places": [
+    "上郡"
+   ],
+   "tags": [
+    "军事",
+    "秦",
+    "蒙恬"
+   ],
+   "id": "F010",
+   "date_original": "秦",
+   "date_rule": "在位/叙事系年范围：据原文「秦」取相关帝王在位或叙事上下限为范围（year_start=-215, year_end=-210）；仅作范围定位，非精确纪年。",
+   "notes": "纪年精度为 reign：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "始皇三十五年（前212）",
+   "year_start": -212,
+   "year_end": -212,
+   "date_precision": "year",
+   "period": "秦",
+   "summary": "秦始皇修筑直道，自九原直抵云阳，堑山堙谷，使之直通。",
+   "quote": "三十五年，除道，道九原抵雲陽，塹山堙谷，直通之。",
+   "source_id": "shiji_006_qinshihuang",
+   "locator": "卷六《秦始皇本纪》",
+   "names": [
+    "秦始皇"
+   ],
+   "places": [
+    "九原",
+    "云阳"
+   ],
+   "tags": [
+    "直道",
+    "交通",
+    "秦"
+   ],
+   "id": "F011",
+   "date_original": "始皇三十五年",
+   "date_rule": "年号/帝王纪年换算：据原文「始皇三十五年」按通行历史纪年换算为公元前212年（year_start=-212, year_end=-212）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "西汉武帝时（司马迁自述）",
+   "year_start": null,
+   "year_end": null,
+   "date_precision": "undated",
+   "period": "西汉",
+   "summary": "司马迁北游，自直道归，亲见蒙恬所筑长城亭障，堑山堙谷、通直道，遂批评其轻用民力。",
+   "quote": "吾適北邊，自直道歸，行觀蒙恬所為秦筑長城亭障，塹山堙谷，通直道，固輕百姓力矣。",
+   "source_id": "shiji_088_mengtian",
+   "locator": "卷八十八《蒙恬列传》太史公曰",
+   "names": [
+    "司马迁",
+    "蒙恬"
+   ],
+   "places": [
+    "北边",
+    "直道"
+   ],
+   "tags": [
+    "评价",
+    "直道",
+    "秦汉长城"
+   ],
+   "id": "F012",
+   "date_original": "西汉武帝时",
+   "date_rule": "原文无明确纪年：据原文「西汉武帝时」不作年份换算（year_start/year_end 为空）。",
+   "notes": "纪年精度为 undated：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "秦二世即位后（约前210—前209）",
+   "year_start": -210,
+   "year_end": -209,
+   "date_precision": "circa",
+   "period": "秦",
+   "summary": "蒙恬临死前自述：长城起临洮、连属辽东，城堑万余里，并归罪于绝地脉。",
+   "quote": "起臨洮屬之遼東，城塹萬餘里，此其中不能無絕地脈哉？",
+   "source_id": "shiji_088_mengtian",
+   "locator": "卷八十八《蒙恬列传》",
+   "notes": "《史记·蒙恬列传》叙于二世即位、始皇葬后；具体卒年有前210或前209异说，故用约数范围。",
+   "names": [
+    "蒙恬"
+   ],
+   "places": [
+    "临洮",
+    "辽东"
+   ],
+   "tags": [
+    "评价",
+    "秦",
+    "蒙恬"
+   ],
+   "id": "F013",
+   "date_original": "秦二世即位后",
+   "date_rule": "约数/前后文推定范围：据原文「秦二世即位后」取约数或前后文推定区间（year_start=-210, year_end=-209）；非精确年份。"
+  },
+  {
+   "date_text": "西汉（贾谊《过秦论》，引自《史记·秦始皇本纪》）",
+   "year_start": null,
+   "year_end": null,
+   "date_precision": "undated",
+   "period": "西汉",
+   "summary": "贾谊《过秦论》称蒙恬北筑长城以守藩篱，却匈奴七百余里，使胡人不敢南下牧马。",
+   "quote": "乃使蒙恬北筑長城而守藩籬，卻匈奴七百餘里，胡人不敢南下而牧馬，士不敢彎弓而報怨。",
+   "source_id": "shiji_006_qinshihuang",
+   "locator": "卷六《秦始皇本纪》附《过秦论》",
+   "names": [
+    "蒙恬",
+    "贾谊"
+   ],
+   "places": [],
+   "tags": [
+    "评价",
+    "秦汉长城",
+    "匈奴"
+   ],
+   "id": "F014",
+   "date_original": "西汉",
+   "date_rule": "原文无明确纪年：据原文「西汉」不作年份换算（year_start/year_end 为空）。",
+   "notes": "纪年精度为 undated：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "文帝后二年（前162）",
+   "year_start": -162,
+   "year_end": -162,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "汉文帝致匈奴书，重申旧制：长城以北引弓之国受命于单于，长城以内冠带之室由汉朝统辖。",
+   "quote": "先帝制：長城以北，引弓之國，受命單于；長城以內，冠帶之室，朕亦制之。",
+   "source_id": "shiji_110_xiongnu",
+   "locator": "卷一百一十《匈奴列传》",
+   "names": [
+    "汉文帝",
+    "单于"
+   ],
+   "places": [
+    "长城以北",
+    "长城以内"
+   ],
+   "tags": [
+    "和亲",
+    "边界",
+    "西汉"
+   ],
+   "id": "F015",
+   "date_original": "文帝后二年",
+   "date_rule": "年号/帝王纪年换算：据原文「文帝后二年」按通行历史纪年换算为公元前162年（year_start=-162, year_end=-162）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "武帝即位初（前141—前140）",
+   "year_start": -141,
+   "year_end": -140,
+   "date_precision": "reign",
+   "period": "西汉",
+   "summary": "汉武帝即位初年明和亲约束、厚遇关市，匈奴自单于以下皆亲汉，往来长城下。",
+   "quote": "今帝即位，明和親約束，厚遇，通關市，饒給之。匈奴自單于以下皆親漢，往來長城下。",
+   "source_id": "shiji_110_xiongnu",
+   "locator": "卷一百一十《匈奴列传》",
+   "names": [
+    "汉武帝",
+    "单于"
+   ],
+   "places": [
+    "长城下",
+    "关市"
+   ],
+   "tags": [
+    "和亲",
+    "互市",
+    "西汉"
+   ],
+   "id": "F016",
+   "date_original": "武帝即位初",
+   "date_rule": "在位/叙事系年范围：据原文「武帝即位初」取相关帝王在位或叙事上下限为范围（year_start=-141, year_end=-140）；仅作范围定位，非精确纪年。",
+   "notes": "纪年精度为 reign：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "元朔二年（前127）",
+   "year_start": -127,
+   "year_end": -127,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "汉取河南地、筑朔方，重新修缮秦时蒙恬所筑边塞，因河为固；同时放弃上谷造阳之地予匈奴。",
+   "quote": "於是漢遂取河南地，築朔方，復繕故秦時蒙恬所為塞，因河而為固。漢亦棄上谷之斗辟縣造陽地以予胡。是歲，元朔二年也。",
+   "source_id": "hanshu_094a_xiongnu",
+   "locator": "卷九十四上《匈奴传上》",
+   "names": [
+    "卫青",
+    "蒙恬"
+   ],
+   "places": [
+    "河南地",
+    "朔方",
+    "上谷",
+    "造阳"
+   ],
+   "tags": [
+    "修筑",
+    "西汉",
+    "匈奴"
+   ],
+   "id": "F017",
+   "date_original": "元朔二年",
+   "date_rule": "年号/帝王纪年换算：据原文「元朔二年」按通行历史纪年换算为公元前127年（year_start=-127, year_end=-127）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "太初三年（前102）",
+   "year_start": -102,
+   "year_end": -102,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "汉使光禄徐自为出五原塞数百里，远者千里，筑城障列亭至卢朐；韩说、卫伉领兵屯驻其旁。",
+   "quote": "漢使光祿徐自為出五原塞數百里，遠者千里，築城障列亭至盧朐，而使游擊將軍韓說、長平侯衛伉屯其旁",
+   "source_id": "hanshu_094a_xiongnu",
+   "locator": "卷九十四上《匈奴传上》",
+   "names": [
+    "徐自为",
+    "韩说",
+    "卫伉"
+   ],
+   "places": [
+    "五原塞",
+    "卢朐"
+   ],
+   "tags": [
+    "修筑",
+    "西汉",
+    "城障亭隧"
+   ],
+   "id": "F018",
+   "date_original": "太初三年",
+   "date_rule": "年号/帝王纪年换算：据原文「太初三年」按通行历史纪年换算为公元前102年（year_start=-102, year_end=-102）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "太初三年（前102）",
+   "year_start": -102,
+   "year_end": -102,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "强弩都尉路博德在居延泽上筑城。",
+   "quote": "使強弩都尉路博德築居延澤上。",
+   "source_id": "hanshu_094a_xiongnu",
+   "locator": "卷九十四上《匈奴传上》",
+   "names": [
+    "路博德"
+   ],
+   "places": [
+    "居延泽"
+   ],
+   "tags": [
+    "修筑",
+    "西汉",
+    "城障亭隧"
+   ],
+   "id": "F019",
+   "date_original": "太初三年",
+   "date_rule": "年号/帝王纪年换算：据原文「太初三年」按通行历史纪年换算为公元前102年（year_start=-102, year_end=-102）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "太初三年秋（前102）",
+   "year_start": -102,
+   "year_end": -102,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "匈奴大入云中、定襄、五原、朔方，破坏光禄徐自为所筑亭障。",
+   "quote": "其秋，匈奴大入雲中、定襄、五原、朔方，殺略數千人，敗數二千石而去，行壞光祿所築亭障。",
+   "source_id": "hanshu_094a_xiongnu",
+   "locator": "卷九十四上《匈奴传上》",
+   "names": [
+    "匈奴"
+   ],
+   "places": [
+    "云中",
+    "定襄",
+    "五原",
+    "朔方"
+   ],
+   "tags": [
+    "破坏",
+    "匈奴",
+    "西汉"
+   ],
+   "id": "F020",
+   "date_original": "太初三年秋",
+   "date_rule": "年号/帝王纪年换算：据原文「太初三年秋」按通行历史纪年换算为公元前102年（year_start=-102, year_end=-102）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "甘露二年（前52）",
+   "year_start": -52,
+   "year_end": -52,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "呼韩邪单于款五原塞，请求于甘露三年正月入朝。",
+   "quote": "明年，呼韓邪單于款五原塞，願朝三年正月。",
+   "source_id": "hanshu_094b_xiongnu",
+   "locator": "卷九十四下《匈奴传下》",
+   "names": [
+    "呼韩邪单于"
+   ],
+   "places": [
+    "五原塞"
+   ],
+   "tags": [
+    "和亲",
+    "边界",
+    "西汉"
+   ],
+   "id": "F021",
+   "date_original": "甘露二年",
+   "date_rule": "年号/帝王纪年换算：据原文「甘露二年」按通行历史纪年换算为公元前52年（year_start=-52, year_end=-52）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "甘露三年（前51）",
+   "year_start": -51,
+   "year_end": -51,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "呼韩邪单于自请愿留居光禄塞下，有紧急情况则保汉受降城。",
+   "quote": "單于自請願留居光祿塞下，有急保漢受降城。",
+   "source_id": "hanshu_094b_xiongnu",
+   "locator": "卷九十四下《匈奴传下》",
+   "names": [
+    "呼韩邪单于"
+   ],
+   "places": [
+    "光禄塞",
+    "受降城"
+   ],
+   "tags": [
+    "和亲",
+    "边界",
+    "西汉"
+   ],
+   "id": "F022",
+   "date_original": "甘露三年",
+   "date_rule": "年号/帝王纪年换算：据原文「甘露三年」按通行历史纪年换算为公元前51年（year_start=-51, year_end=-51）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "竟宁元年（前33）",
+   "year_start": -33,
+   "year_end": -33,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "呼韩邪单于上书愿保塞上谷以西至敦煌，请罢边备塞吏卒；郎中侯应熟悉边事，认为不可许。",
+   "quote": "單于驩喜，上書願保塞上谷以西至敦煌，傳之無窮，請罷邊備塞吏卒，以休天子人民。天子令下有司議，議者皆以為便。郎中侯應習邊事，以為不可許。",
+   "source_id": "hanshu_094b_xiongnu",
+   "locator": "卷九十四下《匈奴传下》",
+   "names": [
+    "呼韩邪单于",
+    "侯应",
+    "汉元帝"
+   ],
+   "places": [
+    "上谷",
+    "敦煌"
+   ],
+   "tags": [
+    "和亲",
+    "边界",
+    "西汉"
+   ],
+   "id": "F023",
+   "date_original": "竟宁元年",
+   "date_rule": "年号/帝王纪年换算：据原文「竟宁元年」按通行历史纪年换算为公元前33年（year_start=-33, year_end=-33）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "竟宁元年（前33，侯应上议）",
+   "year_start": -33,
+   "year_end": -33,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "侯应指出北边塞至辽东，外有阴山东西千余里；汉武帝出师夺取其地，建塞徼、起亭隧、筑外城、设屯戍以守之。",
+   "quote": "至孝武世，出師征伐，斥奪此地，攘之於幕北。建塞徼，起亭隧，築外城，設屯戍，以守之，然後邊境得用少安。",
+   "source_id": "hanshu_094b_xiongnu",
+   "locator": "卷九十四下《匈奴传下》",
+   "names": [
+    "侯应",
+    "汉武帝"
+   ],
+   "places": [
+    "辽东",
+    "阴山",
+    "幕北"
+   ],
+   "tags": [
+    "边界",
+    "塞徼",
+    "西汉"
+   ],
+   "id": "F024",
+   "date_original": "竟宁元年",
+   "date_rule": "年号/帝王纪年换算：据原文「竟宁元年」按通行历史纪年换算为公元前33年（year_start=-33, year_end=-33）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "竟宁元年（前33，侯应上议）",
+   "year_start": -33,
+   "year_end": -33,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "侯应追述边塞自设立百余年来并非全用土垣，而是因地制宜利用山岩、木柴、溪谷水门等，由士卒刑徒逐步修筑，功费久远。",
+   "quote": "起塞以來百有餘年，非皆以土垣也，或因山巖石，木柴僵落，谿谷水門，稍稍平之，卒徒築治，功費久遠，不可勝計。",
+   "source_id": "hanshu_094b_xiongnu",
+   "locator": "卷九十四下《匈奴传下》",
+   "names": [
+    "侯应"
+   ],
+   "places": [],
+   "tags": [
+    "修筑技术",
+    "边界",
+    "西汉"
+   ],
+   "id": "F025",
+   "date_original": "竟宁元年",
+   "date_rule": "年号/帝王纪年换算：据原文「竟宁元年」按通行历史纪年换算为公元前33年（year_start=-33, year_end=-33）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "竟宁元年（前33）",
+   "year_start": -33,
+   "year_end": -33,
+   "date_precision": "year",
+   "period": "西汉",
+   "summary": "侯应上奏后，汉元帝下诏不再讨论罢除边塞戍卒之事。",
+   "quote": "對奏，天子有詔：「勿議罷邊塞事。」",
+   "source_id": "hanshu_094b_xiongnu",
+   "locator": "卷九十四下《匈奴传下》",
+   "names": [
+    "侯应",
+    "汉元帝"
+   ],
+   "places": [],
+   "tags": [
+    "决策",
+    "边界",
+    "西汉"
+   ],
+   "id": "F026",
+   "date_original": "竟宁元年",
+   "date_rule": "年号/帝王纪年换算：据原文「竟宁元年」按通行历史纪年换算为公元前33年（year_start=-33, year_end=-33）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "王莽时期（匈奴单于重申旧约）",
+   "year_start": null,
+   "year_end": null,
+   "date_precision": "era",
+   "period": "西汉末·新",
+   "summary": "匈奴单于援引旧约称：自长城以南天子有之，长城以北单于有之。",
+   "quote": "自長城以南天子有之，長城以北單于有之。",
+   "source_id": "hanshu_094b_xiongnu",
+   "locator": "卷九十四下《匈奴传下》",
+   "names": [
+    "匈奴单于"
+   ],
+   "places": [
+    "长城以南",
+    "长城以北"
+   ],
+   "tags": [
+    "边界",
+    "和亲",
+    "新莽"
+   ],
+   "id": "F027",
+   "date_original": "王莽时期",
+   "date_rule": "时期/年号定位：据原文「王莽时期」仅定时代或年号时期，不换算具体年份（year_start/year_end 为空）。",
+   "notes": "纪年精度为 era：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "王莽时期（严尤谏伐匈奴）",
+   "year_start": null,
+   "year_end": null,
+   "date_precision": "era",
+   "period": "新",
+   "summary": "王莽将严尤谏伐匈奴，称秦始皇不忍小耻而轻民力，筑长城之固延袤万里，转输起于负海，疆境虽完而中国内竭，终以丧社稷，是为无策。",
+   "quote": "秦始皇不忍小恥而輕民力，築長城之固，延袤萬里，轉輸之行，起於負海，疆境既完，中國內竭，以喪社稷，是為無策。",
+   "source_id": "hanshu_094b_xiongnu",
+   "locator": "卷九十四下《匈奴传下》",
+   "names": [
+    "严尤",
+    "秦始皇"
+   ],
+   "places": [
+    "负海"
+   ],
+   "tags": [
+    "评价",
+    "秦",
+    "新莽"
+   ],
+   "id": "F028",
+   "date_original": "王莽时期",
+   "date_rule": "时期/年号定位：据原文「王莽时期」仅定时代或年号时期，不换算具体年份（year_start/year_end 为空）。",
+   "notes": "纪年精度为 era：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "汉武帝时（霍去病破匈奴左地后，约前119）",
+   "year_start": -119,
+   "year_end": -119,
+   "date_precision": "circa",
+   "period": "西汉",
+   "summary": "霍去病击破匈奴左地后，汉徙乌桓于上谷、渔阳、右北平、辽西、辽东五郡塞外，为汉侦察匈奴动静，并始置护乌桓校尉。",
+   "quote": "及武帝遣驃騎將軍霍去病擊破匈奴左地，因徙烏桓於上谷、漁陽、右北平、遼西、遼東五郡塞外，為漢偵察匈奴動靜。",
+   "source_id": "houhanshu_090_wuhuan",
+   "locator": "卷九十《乌桓鲜卑列传》",
+   "names": [
+    "汉武帝",
+    "霍去病",
+    "乌桓"
+   ],
+   "places": [
+    "上谷",
+    "渔阳",
+    "右北平",
+    "辽西",
+    "辽东",
+    "塞外"
+   ],
+   "tags": [
+    "民族",
+    "塞外",
+    "西汉"
+   ],
+   "id": "F029",
+   "date_original": "汉武帝时",
+   "date_rule": "约数/前后文推定范围：据原文「汉武帝时」取约数或前后文推定区间（year_start=-119, year_end=-119）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "建武二十五年（49）",
+   "year_start": 49,
+   "year_end": 49,
+   "date_precision": "year",
+   "period": "东汉",
+   "summary": "辽西乌桓大人郝旦等九百二十二人率众归附，诣阙朝贡，献奴婢牛马及弓、虎豹貂皮。",
+   "quote": "二十五年，遼西烏桓大人郝旦等九百二十二人率眾向化，詣闕朝貢，獻奴婢牛馬及弓虎豹貂皮。",
+   "source_id": "houhanshu_090_wuhuan",
+   "locator": "卷九十《乌桓鲜卑列传》",
+   "names": [
+    "郝旦",
+    "乌桓"
+   ],
+   "places": [
+    "辽西"
+   ],
+   "tags": [
+    "民族",
+    "朝贡",
+    "东汉"
+   ],
+   "id": "F030",
+   "date_original": "建武二十五年",
+   "date_rule": "年号/帝王纪年换算：据原文「建武二十五年」按通行历史纪年换算为公元49年（year_start=49, year_end=49）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "建武二十五年（49）",
+   "year_start": 49,
+   "year_end": 49,
+   "date_precision": "year",
+   "period": "东汉",
+   "summary": "东汉封乌桓渠帅为侯王君长者八十一人，皆居塞内，散布于缘边诸郡，为汉侦察、助击匈奴与鲜卑。",
+   "quote": "於是封其渠帥為侯王君長者八十一人，皆居塞內，布於緣邊諸郡，令招來種人，給其衣食，遂為漢偵候，助擊匈奴、鮮卑。",
+   "source_id": "houhanshu_090_wuhuan",
+   "locator": "卷九十《乌桓鲜卑列传》",
+   "names": [
+    "乌桓",
+    "光武帝"
+   ],
+   "places": [
+    "塞内",
+    "缘边诸郡"
+   ],
+   "tags": [
+    "民族",
+    "塞内",
+    "东汉"
+   ],
+   "id": "F031",
+   "date_original": "建武二十五年",
+   "date_rule": "年号/帝王纪年换算：据原文「建武二十五年」按通行历史纪年换算为公元49年（year_start=49, year_end=49）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "建武二十五年（49）",
+   "year_start": 49,
+   "year_end": 49,
+   "date_precision": "year",
+   "period": "东汉",
+   "summary": "汉光武帝从班彪之议，复置护乌桓校尉于上谷宁城，开营府，兼领鲜卑，赏赐质子并岁时互市。",
+   "quote": "於是始復置校尉於上谷甯城，開營府，并領鮮卑，賞賜質子，歲時互市焉。",
+   "source_id": "houhanshu_090_wuhuan",
+   "locator": "卷九十《乌桓鲜卑列传》",
+   "names": [
+    "班彪",
+    "光武帝"
+   ],
+   "places": [
+    "上谷",
+    "宁城"
+   ],
+   "tags": [
+    "制度",
+    "互市",
+    "东汉"
+   ],
+   "id": "F032",
+   "date_original": "建武二十五年",
+   "date_rule": "年号/帝王纪年换算：据原文「建武二十五年」按通行历史纪年换算为公元49年（year_start=49, year_end=49）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "元初五年（118）",
+   "year_start": 118,
+   "year_end": 118,
+   "date_precision": "year",
+   "period": "东汉",
+   "summary": "代郡鲜卑万余骑穿塞入寇，烧官寺杀长吏；汉发缘边甲卒、黎阳营兵屯上谷。冬鲜卑攻居庸关，又发二万人屯列冲要。",
+   "quote": "五年秋，代郡鮮卑萬餘騎遂穿塞入寇，分攻城邑，燒官寺，殺長吏而去。乃發緣邊甲卒、黎陽營兵，屯上谷以備之。冬，鮮卑入上谷，攻居庸關，復發緣邊諸郡、黎陽營兵、積射士步騎二萬人，屯列衝要。",
+   "source_id": "houhanshu_090_wuhuan",
+   "locator": "卷九十《乌桓鲜卑列传》",
+   "names": [
+    "鲜卑"
+   ],
+   "places": [
+    "代郡",
+    "上谷",
+    "居庸关",
+    "黎阳营"
+   ],
+   "tags": [
+    "军事",
+    "关隘",
+    "东汉"
+   ],
+   "id": "F033",
+   "date_original": "元初五年",
+   "date_rule": "年号/帝王纪年换算：据原文「元初五年」按通行历史纪年换算为公元118年（year_start=118, year_end=118）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "元初六年（119）",
+   "year_start": 119,
+   "year_end": 119,
+   "date_precision": "year",
+   "period": "东汉",
+   "summary": "鲜卑入马城塞，杀长吏。",
+   "quote": "六年秋，鮮卑入馬城塞，殺長吏",
+   "source_id": "houhanshu_090_wuhuan",
+   "locator": "卷九十《乌桓鲜卑列传》",
+   "names": [
+    "鲜卑"
+   ],
+   "places": [
+    "马城塞"
+   ],
+   "tags": [
+    "军事",
+    "塞",
+    "东汉"
+   ],
+   "id": "F034",
+   "date_original": "元初六年",
+   "date_rule": "年号/帝王纪年换算：据原文「元初六年」按通行历史纪年换算为公元119年（year_start=119, year_end=119）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "元初六年（119）",
+   "year_start": 119,
+   "year_end": 119,
+   "date_precision": "year",
+   "period": "东汉",
+   "summary": "度辽将军邓遵发积射士三千人，中郎将马续率南单于与辽西、右北平兵马会合，出塞追击鲜卑，大破之。",
+   "quote": "度遼將軍鄧遵發積射士三千人，及中郎將馬續率南單于，與遼西、右北平兵馬會，出塞追擊鮮卑，大破之",
+   "source_id": "houhanshu_090_wuhuan",
+   "locator": "卷九十《乌桓鲜卑列传》",
+   "names": [
+    "邓遵",
+    "马续",
+    "南单于",
+    "鲜卑"
+   ],
+   "places": [
+    "辽西",
+    "右北平"
+   ],
+   "tags": [
+    "军事",
+    "东汉"
+   ],
+   "id": "F035",
+   "date_original": "元初六年",
+   "date_rule": "年号/帝王纪年换算：据原文「元初六年」按通行历史纪年换算为公元119年（year_start=119, year_end=119）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "熹平六年（177）",
+   "year_start": 177,
+   "year_end": 177,
+   "date_precision": "year",
+   "period": "东汉",
+   "summary": "议郎蔡邕上议称：天设山河，秦筑长城，汉起塞垣，目的是别内外、异殊俗。",
+   "quote": "天設山河，秦築長城，漢起塞垣，所以別內外，異殊俗也。",
+   "source_id": "houhanshu_090_wuhuan",
+   "locator": "卷九十《乌桓鲜卑列传》",
+   "names": [
+    "蔡邕"
+   ],
+   "places": [],
+   "tags": [
+    "评价",
+    "边界",
+    "东汉"
+   ],
+   "id": "F036",
+   "date_original": "熹平六年",
+   "date_rule": "年号/帝王纪年换算：据原文「熹平六年」按通行历史纪年换算为公元177年（year_start=177, year_end=177）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "永兴四年十二月（412）",
+   "year_start": 412,
+   "year_end": 412,
+   "date_precision": "year",
+   "period": "北魏",
+   "summary": "十二月丁巳，北魏明元帝车驾北巡，至长城而还。",
+   "quote": "十有二月丁巳，車駕北巡，至長城而還。",
+   "source_id": "weishu_003_taizong",
+   "locator": "卷三《太宗纪》",
+   "names": [
+    "北魏明元帝"
+   ],
+   "places": [
+    "长城"
+   ],
+   "tags": [
+    "巡幸",
+    "北魏"
+   ],
+   "id": "F037",
+   "date_original": "永兴四年十二月",
+   "date_rule": "年号/帝王纪年换算：据原文「永兴四年十二月」按通行历史纪年换算为公元412年（year_start=412, year_end=412）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "泰常八年二月（423）",
+   "year_start": 423,
+   "year_end": 423,
+   "date_precision": "year",
+   "period": "北魏",
+   "summary": "北魏明元帝筑长城于长川之南，起自赤城，西至五原，延袤二千余里，并备置戍卫。",
+   "quote": "二月戊辰，築長城於長川之南，起自赤城，西至五原，延袤二千餘里，備置戍衞。",
+   "source_id": "weishu_003_taizong",
+   "locator": "卷三《太宗纪》",
+   "names": [
+    "北魏明元帝"
+   ],
+   "places": [
+    "长川",
+    "赤城",
+    "五原"
+   ],
+   "tags": [
+    "修筑",
+    "北魏",
+    "长城"
+   ],
+   "id": "F038",
+   "date_original": "泰常八年二月",
+   "date_rule": "年号/帝王纪年换算：据原文「泰常八年二月」按通行历史纪年换算为公元423年（year_start=423, year_end=423）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "太平真君七年六月（446）",
+   "year_start": 446,
+   "year_end": 446,
+   "date_precision": "year",
+   "period": "北魏",
+   "summary": "北魏太武帝发司、幽、定、冀四州十万人筑畿上塞围，起上谷、西至于河，广袤皆千里。",
+   "quote": "丙戌，發司、幽、定、冀四州十萬人築畿上塞圍，起上谷，西至于河，廣袤皆千里。",
+   "source_id": "weishu_004b_shizu",
+   "locator": "卷四下《世祖纪下》",
+   "names": [
+    "北魏太武帝"
+   ],
+   "places": [
+    "司",
+    "幽",
+    "定",
+    "冀",
+    "上谷",
+    "河"
+   ],
+   "tags": [
+    "修筑",
+    "北魏",
+    "塞围"
+   ],
+   "id": "F039",
+   "date_original": "太平真君七年六月",
+   "date_rule": "年号/帝王纪年换算：据原文「太平真君七年六月」按通行历史纪年换算为公元446年（year_start=446, year_end=446）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "太平真君九年二月（448）",
+   "year_start": 448,
+   "year_end": 448,
+   "date_precision": "year",
+   "period": "北魏",
+   "summary": "北魏太武帝下诏罢停塞围工程。",
+   "quote": "二月癸卯，行幸定州。山東民飢，啟倉賑之。罷塞圍作。",
+   "source_id": "weishu_004b_shizu",
+   "locator": "卷四下《世祖纪下》",
+   "names": [
+    "北魏太武帝"
+   ],
+   "places": [
+    "定州"
+   ],
+   "tags": [
+    "停役",
+    "北魏",
+    "塞围"
+   ],
+   "id": "F040",
+   "date_original": "太平真君九年二月",
+   "date_rule": "年号/帝王纪年换算：据原文「太平真君九年二月」按通行历史纪年换算为公元448年（year_start=448, year_end=448）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "天保三年十月（552）",
+   "year_start": 552,
+   "year_end": 552,
+   "date_precision": "year",
+   "period": "北齐",
+   "summary": "北齐文宣帝至黄栌岭，起长城北至社于戌四百余里，设三十六戍。",
+   "quote": "冬十月乙未，次黃櫨嶺。仍起長城，北至社于戌，四百餘里，立三十六戍。",
+   "source_id": "beishi_007_qi",
+   "locator": "卷七《齐本纪中》",
+   "names": [
+    "齐文宣帝"
+   ],
+   "places": [
+    "黄栌岭",
+    "社于戌"
+   ],
+   "tags": [
+    "修筑",
+    "北齐",
+    "长城"
+   ],
+   "id": "F041",
+   "date_original": "天保三年十月",
+   "date_rule": "年号/帝王纪年换算：据原文「天保三年十月」按通行历史纪年换算为公元552年（year_start=552, year_end=552）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "天保五年十二月（554）",
+   "year_start": 554,
+   "year_end": 554,
+   "date_precision": "year",
+   "period": "北齐",
+   "summary": "北齐文宣帝北巡至达速岭，亲览山川险要，准备起长城。",
+   "quote": "十二月庚申，車駕北巡，至達速嶺，親覽山川險要，將起長城。",
+   "source_id": "beishi_007_qi",
+   "locator": "卷七《齐本纪中》",
+   "names": [
+    "齐文宣帝"
+   ],
+   "places": [
+    "达速岭"
+   ],
+   "tags": [
+    "巡幸",
+    "北齐",
+    "长城"
+   ],
+   "id": "F042",
+   "date_original": "天保五年十二月",
+   "date_rule": "年号/帝王纪年换算：据原文「天保五年十二月」按通行历史纪年换算为公元554年（year_start=554, year_end=554）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "天保六年三月（555）",
+   "year_start": 555,
+   "year_end": 555,
+   "date_precision": "year",
+   "period": "北齐",
+   "summary": "北齐征发寡妇配给军士以修筑长城。",
+   "quote": "是月，發寡婦以配軍士築長城。",
+   "source_id": "beishi_007_qi",
+   "locator": "卷七《齐本纪中》",
+   "names": [
+    "齐文宣帝"
+   ],
+   "places": [],
+   "tags": [
+    "徭役",
+    "北齐",
+    "社会"
+   ],
+   "id": "F043",
+   "date_original": "天保六年三月",
+   "date_rule": "年号/帝王纪年换算：据原文「天保六年三月」按通行历史纪年换算为公元555年（year_start=555, year_end=555）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "天保六年（555）",
+   "year_start": 555,
+   "year_end": 555,
+   "date_precision": "year",
+   "period": "北齐",
+   "summary": "北齐诏发夫一百八十万人筑长城，自幽州北夏口西至恒州九百余里。",
+   "quote": "詔發夫一百八十萬人築長城，自幽州北夏口，西至恒州，九百餘里。",
+   "source_id": "beishi_007_qi",
+   "locator": "卷七《齐本纪中》",
+   "names": [
+    "齐文宣帝"
+   ],
+   "places": [
+    "幽州",
+    "夏口",
+    "恒州"
+   ],
+   "tags": [
+    "修筑",
+    "北齐",
+    "徭役"
+   ],
+   "id": "F044",
+   "date_original": "天保六年",
+   "date_rule": "年号/帝王纪年换算：据原文「天保六年」按通行历史纪年换算为公元555年（year_start=555, year_end=555）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "天保七年（556）",
+   "year_start": 556,
+   "year_end": 556,
+   "date_precision": "year",
+   "period": "北齐",
+   "summary": "自西河总秦戍筑长城东至海，前后所筑东西凡三千余里，每六十里设一戍，要害处置州镇二十五所。",
+   "quote": "先是，自西河總秦戍築長城東至海，前後所築，東西凡三千餘里，六十里一戍，其要害置州鎮凡二十五所。",
+   "source_id": "beishi_007_qi",
+   "locator": "卷七《齐本纪中》",
+   "names": [
+    "齐文宣帝"
+   ],
+   "places": [
+    "西河",
+    "总秦戍",
+    "海"
+   ],
+   "tags": [
+    "修筑",
+    "北齐",
+    "长城"
+   ],
+   "id": "F045",
+   "date_original": "天保七年",
+   "date_rule": "年号/帝王纪年换算：据原文「天保七年」按通行历史纪年换算为公元556年（year_start=556, year_end=556）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "天保八年（557）",
+   "year_start": 557,
+   "year_end": 557,
+   "date_precision": "year",
+   "period": "北齐",
+   "summary": "北齐初于长城内筑重城，自库洛拔向东至坞纥戍，凡四百余里。",
+   "quote": "初於長城內築重城，庫洛拔而東，至於塢紇戍，凡四百餘里。",
+   "source_id": "beishi_007_qi",
+   "locator": "卷七《齐本纪中》",
+   "names": [
+    "齐文宣帝"
+   ],
+   "places": [
+    "库洛拔",
+    "坞纥戍"
+   ],
+   "tags": [
+    "修筑",
+    "北齐",
+    "长城"
+   ],
+   "id": "F046",
+   "date_original": "天保八年",
+   "date_rule": "年号/帝王纪年换算：据原文「天保八年」按通行历史纪年换算为公元557年（year_start=557, year_end=557）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "天保年间（550—559，史臣总评）",
+   "year_start": 550,
+   "year_end": 559,
+   "date_precision": "reign",
+   "period": "北齐",
+   "summary": "史臣评论齐文宣帝：外筑长城、内营台殿，赏费过度，天下骚然，内外怨毒。",
+   "quote": "兼以外築長城，內營臺殿，賞費過度，天下騷然，內外憯憯，各懷怨毒。",
+   "source_id": "beishi_007_qi",
+   "locator": "卷七《齐本纪中》",
+   "names": [
+    "齐文宣帝"
+   ],
+   "places": [],
+   "tags": [
+    "评价",
+    "北齐",
+    "社会"
+   ],
+   "id": "F047",
+   "date_original": "天保年间",
+   "date_rule": "在位/叙事系年范围：据原文「天保年间」取相关帝王在位或叙事上下限为范围（year_start=550, year_end=559）；仅作范围定位，非精确纪年。",
+   "notes": "纪年精度为 reign：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "开皇元年四月（581）",
+   "year_start": 581,
+   "year_end": 581,
+   "date_precision": "year",
+   "period": "隋",
+   "summary": "隋文帝发稽胡修筑长城，二十日而罢。",
+   "quote": "是月，發稽胡修築長城，二旬而罷。",
+   "source_id": "suishu_001_gaozu",
+   "locator": "卷一《高祖纪上》",
+   "names": [
+    "隋文帝",
+    "稽胡"
+   ],
+   "places": [],
+   "tags": [
+    "修筑",
+    "隋",
+    "徭役"
+   ],
+   "id": "F048",
+   "date_original": "开皇元年四月",
+   "date_rule": "年号/帝王纪年换算：据原文「开皇元年四月」按通行历史纪年换算为公元581年（year_start=581, year_end=581）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "开皇二年五月（582）",
+   "year_start": 582,
+   "year_end": 582,
+   "date_precision": "year",
+   "period": "隋",
+   "summary": "高宝宁寇平州，突厥入长城。",
+   "quote": "己未，高寶寧寇平州，突厥入長城。",
+   "source_id": "suishu_001_gaozu",
+   "locator": "卷一《高祖纪上》",
+   "names": [
+    "高宝宁",
+    "突厥"
+   ],
+   "places": [
+    "平州",
+    "长城"
+   ],
+   "tags": [
+    "军事",
+    "隋",
+    "突厥"
+   ],
+   "id": "F049",
+   "date_original": "开皇二年五月",
+   "date_rule": "年号/帝王纪年换算：据原文「开皇二年五月」按通行历史纪年换算为公元582年（year_start=582, year_end=582）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "开皇六年二月（586）",
+   "year_start": 586,
+   "year_end": 586,
+   "date_precision": "year",
+   "period": "隋",
+   "summary": "隋文帝发丁男十一万修筑长城，二十日而罢。",
+   "quote": "丁亥，發丁男十一萬修築長城，二旬而罷。",
+   "source_id": "suishu_001_gaozu",
+   "locator": "卷一《高祖纪上》",
+   "names": [
+    "隋文帝"
+   ],
+   "places": [],
+   "tags": [
+    "修筑",
+    "隋",
+    "徭役"
+   ],
+   "id": "F050",
+   "date_original": "开皇六年二月",
+   "date_rule": "年号/帝王纪年换算：据原文「开皇六年二月」按通行历史纪年换算为公元586年（year_start=586, year_end=586）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "开皇七年二月（587）",
+   "year_start": 587,
+   "year_end": 587,
+   "date_precision": "year",
+   "period": "隋",
+   "summary": "隋文帝发丁男十万余修筑长城，二十日而罢。",
+   "quote": "是月，發丁男十萬餘修築長城，二旬而罷。",
+   "source_id": "suishu_001_gaozu",
+   "locator": "卷一《高祖纪上》",
+   "names": [
+    "隋文帝"
+   ],
+   "places": [],
+   "tags": [
+    "修筑",
+    "隋",
+    "徭役"
+   ],
+   "id": "F051",
+   "date_original": "开皇七年二月",
+   "date_rule": "年号/帝王纪年换算：据原文「开皇七年二月」按通行历史纪年换算为公元587年（year_start=587, year_end=587）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "大业三年七月（607）",
+   "year_start": 607,
+   "year_end": 607,
+   "date_precision": "year",
+   "period": "隋",
+   "summary": "隋炀帝发丁男百余万筑长城，西距榆林、东至紫河，一旬而罢，死者十五六。",
+   "quote": "發丁男百餘萬築長城，西距榆林，東至紫河，一旬而罷，死者十五六。",
+   "source_id": "suishu_003_yangdi",
+   "locator": "卷三《炀帝纪上》",
+   "names": [
+    "隋炀帝"
+   ],
+   "places": [
+    "榆林",
+    "紫河"
+   ],
+   "tags": [
+    "修筑",
+    "隋",
+    "死亡"
+   ],
+   "id": "F052",
+   "date_original": "大业三年七月",
+   "date_rule": "年号/帝王纪年换算：据原文「大业三年七月」按通行历史纪年换算为公元607年（year_start=607, year_end=607）；只精确到年，未复核朔闰与月日。",
+   "notes": "《隋书·炀帝纪上》作「一旬而罢」，同页维基文库校记引《北史·隋本纪下》作「二旬而罢」，两说互异；quote 不录校记，原文见 raw 第 106 行。死者十五六，即十之五六（参见 questions.md 第 11 条）。"
+  },
+  {
+   "date_text": "大业四年三月（608）",
+   "year_start": 608,
+   "year_end": 608,
+   "date_precision": "year",
+   "period": "隋",
+   "summary": "隋炀帝幸五原，出塞巡视长城。",
+   "quote": "乙丑，車駕幸五原，因出塞巡長城。",
+   "source_id": "suishu_003_yangdi",
+   "locator": "卷三《炀帝纪上》",
+   "names": [
+    "隋炀帝"
+   ],
+   "places": [
+    "五原"
+   ],
+   "tags": [
+    "巡幸",
+    "隋",
+    "长城"
+   ],
+   "id": "F053",
+   "date_original": "大业四年三月",
+   "date_rule": "年号/帝王纪年换算：据原文「大业四年三月」按通行历史纪年换算为公元608年（year_start=608, year_end=608）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "大业四年七月（608）",
+   "year_start": 608,
+   "year_end": 608,
+   "date_precision": "year",
+   "period": "隋",
+   "summary": "隋炀帝发丁男二十余万筑长城，自榆谷向东。",
+   "quote": "秋七月辛巳，發丁男二十餘萬築長城，自榆谷而東。",
+   "source_id": "suishu_003_yangdi",
+   "locator": "卷三《炀帝纪上》",
+   "names": [
+    "隋炀帝"
+   ],
+   "places": [
+    "榆谷"
+   ],
+   "tags": [
+    "修筑",
+    "隋",
+    "徭役"
+   ],
+   "id": "F054",
+   "date_original": "大业四年七月",
+   "date_rule": "年号/帝王纪年换算：据原文「大业四年七月」按通行历史纪年换算为公元608年（year_start=608, year_end=608）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "大业四年九月（608）",
+   "year_start": 608,
+   "year_end": 608,
+   "date_precision": "year",
+   "period": "隋",
+   "summary": "隋炀帝下诏免除长城服役者一年租赋。",
+   "quote": "辛巳，詔免長城役者一年租賦。",
+   "source_id": "suishu_003_yangdi",
+   "locator": "卷三《炀帝纪上》",
+   "names": [
+    "隋炀帝"
+   ],
+   "places": [],
+   "tags": [
+    "政策",
+    "隋",
+    "徭役"
+   ],
+   "id": "F055",
+   "date_original": "大业四年九月",
+   "date_rule": "年号/帝王纪年换算：据原文「大业四年九月」按通行历史纪年换算为公元608年（year_start=608, year_end=608）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "承安初（约1196—1197）",
+   "year_start": 1196,
+   "year_end": 1197,
+   "date_precision": "circa",
+   "period": "金",
+   "summary": "金章宗时完颜襄主持北边，请用步卒穿壕筑障，起临潢左界北京路以为阻塞。",
+   "quote": "因請就用步卒穿壕築障，起臨潢左界北京路以為阻塞。",
+   "source_id": "jinshi_094_xiang",
+   "locator": "卷九十四《内族襄传》",
+   "names": [
+    "完颜襄"
+   ],
+   "places": [
+    "临潢",
+    "北京路"
+   ],
+   "tags": [
+    "修筑",
+    "金",
+    "界壕"
+   ],
+   "id": "F056",
+   "date_original": "承安初",
+   "date_rule": "约数/前后文推定范围：据原文「承安初」取约数或前后文推定区间（year_start=1196, year_end=1197）；非精确年份。",
+   "notes": "「承安初（约1196—1197）」据《金史·内族襄传》叙事顺序及同卷《完颜安国传》「承安二年，以营边堡功」推定，非传文明载年月（见 questions.md 第 3 条）。原 summary 误作「以阻隔北阻珝」，原文但云「以为阻塞」，已改从原文。 纪年精度为 circa，年份区间为推定范围，非精确年份。"
+  },
+  {
+   "date_text": "承安初（约1196—1197）",
+   "year_start": 1196,
+   "year_end": 1197,
+   "date_precision": "circa",
+   "period": "金",
+   "summary": "完颜襄论筑障之利：虽费百万贯，功成则边防巩固、戍兵可减半，岁省三百万贯，并宽缓民力转输。",
+   "quote": "今茲之費雖百萬貫，然功一成則邊防固而戍兵可減半，歲省三百萬貫，且寬民轉輸之力，實為永利。",
+   "source_id": "jinshi_094_xiang",
+   "locator": "卷九十四《内族襄传》",
+   "names": [
+    "完颜襄"
+   ],
+   "places": [],
+   "tags": [
+    "评价",
+    "金",
+    "界壕"
+   ],
+   "id": "F057",
+   "date_original": "承安初",
+   "date_rule": "约数/前后文推定范围：据原文「承安初」取约数或前后文推定区间（year_start=1196, year_end=1197）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "承安初（约1196—1197）",
+   "year_start": 1196,
+   "year_end": 1197,
+   "date_precision": "circa",
+   "period": "金",
+   "summary": "完颜襄亲督工程，军民并役，又募饥民佣工，五十日而毕；西北路、西南路也依所请整治边塞。",
+   "quote": "襄親督視之，軍民並役，又募饑民以傭即事，五旬而畢。於是西北、西南路亦治塞如所請。",
+   "source_id": "jinshi_094_xiang",
+   "locator": "卷九十四《内族襄传》",
+   "names": [
+    "完颜襄"
+   ],
+   "places": [
+    "西北路",
+    "西南路"
+   ],
+   "tags": [
+    "修筑",
+    "金",
+    "界壕",
+    "徭役"
+   ],
+   "id": "F058",
+   "date_original": "承安初",
+   "date_rule": "约数/前后文推定范围：据原文「承安初」取约数或前后文推定区间（year_start=1196, year_end=1197）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "承安二年（约1197）",
+   "year_start": 1197,
+   "year_end": 1197,
+   "date_precision": "circa",
+   "period": "金",
+   "summary": "金章宗称枢密使完颜襄筑立边堡完固，欲特别授官褒奖。",
+   "quote": "樞密使襄築立邊堡完固。古來立一城一邑，尚有賞賚，即欲拜三公，三公非賞功官，如左丞相亦非賞功者，雖然可特授之。",
+   "source_id": "jinshi_094_xiang",
+   "locator": "卷九十四《内族襄传》",
+   "names": [
+    "完颜襄",
+    "金章宗"
+   ],
+   "places": [],
+   "tags": [
+    "评价",
+    "金",
+    "界壕"
+   ],
+   "id": "F059",
+   "date_original": "承安二年",
+   "date_rule": "约数/前后文推定范围：据原文「承安二年」取约数或前后文推定区间（year_start=1197, year_end=1197）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "承安二年（1197）",
+   "year_start": 1197,
+   "year_end": 1197,
+   "date_precision": "year",
+   "period": "金",
+   "summary": "完颜安国以营建边堡之功，被召签枢密院事。",
+   "quote": "承安二年，以營邊堡功，召簽樞密院事。",
+   "source_id": "jinshi_094_xiang",
+   "locator": "卷九十四《完颜安国传》",
+   "names": [
+    "完颜安国"
+   ],
+   "places": [],
+   "tags": [
+    "修筑",
+    "金",
+    "界壕"
+   ],
+   "id": "F060",
+   "date_original": "承安二年",
+   "date_rule": "年号/帝王纪年换算：据原文「承安二年」按通行历史纪年换算为公元1197年（year_start=1197, year_end=1197）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "元修《金史》时（史臣赞语）",
+   "year_start": null,
+   "year_end": null,
+   "date_precision": "undated",
+   "period": "金（史评）",
+   "summary": "《金史》史臣赞称：完颜襄开筑壕堑以自固，犹如北魏、北齐的长城，可见金朝国势已衰。",
+   "quote": "跡襄之開築壕塹以自固，其猶元魏、北齊之長城歟？金之勢可知矣。",
+   "source_id": "jinshi_094_xiang",
+   "locator": "卷九十四《内族襄传》赞曰",
+   "names": [
+    "完颜襄"
+   ],
+   "places": [],
+   "tags": [
+    "评价",
+    "金",
+    "界壕"
+   ],
+   "id": "F061",
+   "date_original": "元修《金史》时",
+   "date_rule": "原文无明确纪年：据原文「元修《金史》时」不作年份换算（year_start/year_end 为空）。",
+   "notes": "纪年精度为 undated：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "明代（九边体系形成后）",
+   "year_start": null,
+   "year_end": null,
+   "date_precision": "era",
+   "period": "明",
+   "summary": "明长城东起鸭绿、西抵嘉峪，绵亘万里，分地守御；先后设辽东、宣府、大同、延绥、宁夏、甘肃、蓟州等镇，并以太原总兵治偏头、三边制府驻固原，合称九边。",
+   "quote": "東起鴨綠，西抵嘉峪，綿亙萬里，分地守禦。初設遼東、宣府、大同、延綏四鎮，繼設寧夏、甘肅、薊州三鎮，而太原總兵治偏頭，三邊制府駐固原，亦稱二鎮，是為九邊。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [],
+   "places": [
+    "鸭绿",
+    "嘉峪",
+    "辽东",
+    "宣府",
+    "大同",
+    "延绥",
+    "宁夏",
+    "甘肃",
+    "蓟州",
+    "偏头",
+    "固原"
+   ],
+   "tags": [
+    "制度",
+    "明",
+    "九边"
+   ],
+   "id": "F062",
+   "date_original": "明代",
+   "date_rule": "时期/年号定位：据原文「明代」仅定时代或年号时期，不换算具体年份（year_start/year_end 为空）。",
+   "notes": "纪年精度为 era：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "洪武六年（1373）",
+   "year_start": 1373,
+   "year_end": 1373,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "明太祖命大将军徐达等备山西、北平边；从淮安侯华云龙言，自永平、蓟州、密云迤西二千余里，一百二十九处关隘皆置戍守，并在紫荆关及芦花岭设千户所。",
+   "quote": "洪武六年，命大將軍徐達等備山西、北平邊，諭令各上方略。從淮安侯華雲龍言，自永平、薊州、密雲迤西二千餘里，關隘百二十有九，皆置戍守。於紫荊關及蘆花嶺設千戶所守禦。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "徐达",
+    "华云龙",
+    "明太祖"
+   ],
+   "places": [
+    "山西",
+    "北平",
+    "永平",
+    "蓟州",
+    "密云",
+    "紫荆关",
+    "芦花岭"
+   ],
+   "tags": [
+    "制度",
+    "明",
+    "关隘"
+   ],
+   "id": "F063",
+   "date_original": "洪武六年",
+   "date_rule": "年号/帝王纪年换算：据原文「洪武六年」按通行历史纪年换算为公元1373年（year_start=1373, year_end=1373）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "洪武六年（1373）",
+   "year_start": 1373,
+   "year_end": 1373,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "明太祖又诏山西都卫于雁门关、太和岭及武、朔诸山谷间七十三处隘口俱设戍兵。",
+   "quote": "又詔山西都衛於雁門關、太和嶺並武、朔諸山谷間，凡七十三隘，俱設戍兵。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "明太祖"
+   ],
+   "places": [
+    "山西",
+    "雁门关",
+    "太和岭",
+    "武",
+    "朔"
+   ],
+   "tags": [
+    "制度",
+    "明",
+    "关隘"
+   ],
+   "id": "F064",
+   "date_original": "洪武六年",
+   "date_rule": "年号/帝王纪年换算：据原文「洪武六年」按通行历史纪年换算为公元1373年（year_start=1373, year_end=1373）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "洪武九年（1376）",
+   "year_start": 1376,
+   "year_end": 1376,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "明太祖敕燕山前、后等十一卫分兵守古北口、居庸关、喜峰口、松亭关等烽堠一百九十六处，参用南北军士。",
+   "quote": "九年，敕燕山前、後等十一衛，分兵守古北口、居庸關、喜峯口、鬆亭關烽堠百九十六處，參用南北軍士。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "明太祖"
+   ],
+   "places": [
+    "燕山",
+    "古北口",
+    "居庸关",
+    "喜峰口",
+    "松亭关"
+   ],
+   "tags": [
+    "制度",
+    "明",
+    "烽堠"
+   ],
+   "id": "F065",
+   "date_original": "洪武九年",
+   "date_rule": "年号/帝王纪年换算：据原文「洪武九年」按通行历史纪年换算为公元1376年（year_start=1376, year_end=1376）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "洪武十五年（1382）",
+   "year_start": 1382,
+   "year_end": 1382,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "明太祖于北平都司所辖二百处关隘以各卫卒守戍，并诏近塞诸王每年秋率兵巡边。",
+   "quote": "十五年，又於北平都司所轄關隘二百，以各衛卒守戍。詔諸王近塞者，每歲秋勒兵巡邊。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "明太祖"
+   ],
+   "places": [
+    "北平"
+   ],
+   "tags": [
+    "制度",
+    "明",
+    "关隘"
+   ],
+   "id": "F066",
+   "date_original": "洪武十五年",
+   "date_rule": "年号/帝王纪年换算：据原文「洪武十五年」按通行历史纪年换算为公元1382年（year_start=1382, year_end=1382）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "洪武二十年（1387）",
+   "year_start": 1387,
+   "year_end": 1387,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "冯胜破纳哈出还师后筑大宁城，置北平行都司及营州五屯卫，封皇子朱权为宁王，调各卫兵往守。",
+   "quote": "馮勝之破納哈出，還師，城之，因置都司及營州五屯衛，而封皇子權為寧王，調各衛兵往守。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "冯胜",
+    "纳哈出",
+    "朱权"
+   ],
+   "places": [
+    "大宁",
+    "营州",
+    "喜峰口",
+    "辽西",
+    "大同",
+    "辽阳",
+    "北平"
+   ],
+   "tags": [
+    "制度",
+    "明",
+    "卫所"
+   ],
+   "id": "F067",
+   "date_original": "洪武二十年",
+   "date_rule": "年号/帝王纪年换算：据原文「洪武二十年」按通行历史纪年换算为公元1387年（year_start=1387, year_end=1387）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "洪武二十五年（1392）",
+   "year_start": 1392,
+   "year_end": 1392,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "筑东胜城于河州东受降城之东，设十六卫，与大同相望；自辽以西数千里声势联络。",
+   "quote": "二十五年，又築東勝城於河州東受降城之東，設十六衛，與大同相望。自遼以西，數千里聲勢聯絡。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "明太祖"
+   ],
+   "places": [
+    "东胜",
+    "河州",
+    "受降城",
+    "大同",
+    "辽"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "卫所"
+   ],
+   "id": "F068",
+   "date_original": "洪武二十五年",
+   "date_rule": "年号/帝王纪年换算：据原文「洪武二十五年」按通行历史纪年换算为公元1392年（year_start=1392, year_end=1392）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "明成祖即位后（永乐初，约1403）",
+   "year_start": 1402,
+   "year_end": 1405,
+   "date_precision": "circa",
+   "period": "明",
+   "summary": "明成祖于边备甚谨：自宣府迤西至山西，缘边皆峻垣深濠、烽堠相接；通车骑的隘口由百户守御，通樵牧的隘口由甲士十人守御。",
+   "quote": "自宣府迤西迄山西，緣邊皆峻垣深濠，烽堠相接。隘口通車騎者百戶守之，通樵牧者甲士十人守之。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "明成祖",
+    "郑亨"
+   ],
+   "places": [
+    "宣府",
+    "山西"
+   ],
+   "tags": [
+    "制度",
+    "明",
+    "边墙"
+   ],
+   "id": "F069",
+   "date_original": "明成祖即位后",
+   "date_rule": "约数/前后文推定范围：据原文「明成祖即位后」取约数或前后文推定区间（year_start=1402, year_end=1405）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "正统元年（1436）",
+   "year_start": 1436,
+   "year_end": 1436,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "给事中朱纯请修塞垣；总兵官谭广称龙门至独石及黑峪口五百五十余里施工甚难，不若增墩台，于是增赤城等堡烟墩二十二座。",
+   "quote": "正統元年，給事中硃純請修塞垣。總兵官譚廣言：「自龍門至獨石及黑峪口五百五十餘里，工作甚難，不若益墩臺□□守。」乃增赤城等堡煙墩二十二。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "朱纯",
+    "谭广"
+   ],
+   "places": [
+    "龙门",
+    "独石",
+    "黑峪口",
+    "赤城"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "墩台"
+   ],
+   "id": "F070",
+   "date_original": "正统元年",
+   "date_rule": "年号/帝王纪年换算：据原文「正统元年」按通行历史纪年换算为公元1436年（year_start=1436, year_end=1436）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "正统元年（1436）",
+   "year_start": 1436,
+   "year_end": 1436,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "宁夏总兵官史昭称所辖屯堡在河外、沙漠旷远并无守备，请于花马池筑哨马营。",
+   "quote": "寧夏總兵官史昭言：「所轄屯堡，俱在河外，自河迤東至察罕腦兒，抵綏德州，沙漠曠遠，並無守備。請於花馬池築哨馬營。」",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "史昭"
+   ],
+   "places": [
+    "宁夏",
+    "河",
+    "察罕脑儿",
+    "绥德州",
+    "花马池"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "营堡"
+   ],
+   "id": "F071",
+   "date_original": "正统元年",
+   "date_rule": "年号/帝王纪年换算：据原文「正统元年」按通行历史纪年换算为公元1436年（year_start=1436, year_end=1436）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "正统四年（1439）",
+   "year_start": 1439,
+   "year_end": 1439,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "因瓦剌渐强，从成国公朱勇之请，诏塞紫荆关诸隘口并增守备军。",
+   "quote": "後三年，詔塞紫荊關諸隘口，增守備軍。時瓦剌漸強，從成國公硃勇請也。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "朱勇",
+    "瓦剌"
+   ],
+   "places": [
+    "紫荆关"
+   ],
+   "tags": [
+    "关隘",
+    "明",
+    "瓦剌"
+   ],
+   "id": "F072",
+   "date_original": "正统四年",
+   "date_rule": "年号/帝王纪年换算：据原文「正统四年」按通行历史纪年换算为公元1439年（year_start=1439, year_end=1439）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "成化七年（1471）",
+   "year_start": 1471,
+   "year_end": 1471,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "延绥巡抚余子俊大筑边城、徙治榆林；由黄甫川西至定边营一千二百余里，墩堡相望，横截套口，内复堑山堙谷称夹道，东抵偏头、西终宁固，北人呼为橐驼城。",
+   "quote": "由黃甫川西至定邊營千二百餘里，墩堡相望，橫截套口，內復塹山堙谷，曰夾道，東抵偏頭，西終寧、固，風土勁悍，將勇士力，北人呼為橐駝城。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "notes": "《明史·兵志三》记成化七年大筑边城、千二百余里；《明史·余子俊传》记兴役在成化九年、延袤千七百七十里，两处互异，参见 questions.md。",
+   "names": [
+    "余子俊"
+   ],
+   "places": [
+    "延绥",
+    "榆林",
+    "黄甫川",
+    "定边营",
+    "套",
+    "偏头",
+    "宁",
+    "固"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "延绥边墙"
+   ],
+   "id": "F073",
+   "date_original": "成化七年",
+   "date_rule": "年号/帝王纪年换算：据原文「成化七年」按通行历史纪年换算为公元1471年（year_start=1471, year_end=1471）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "弘治十四年（1501）",
+   "year_start": 1501,
+   "year_end": 1501,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "弘治十四年设固原镇；因哈密屡受土鲁番侵扰，敕修嘉峪关。",
+   "quote": "是時陝邊惟甘肅稍安，而哈密屢為土魯番所擾，乃敕修嘉峪關。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [],
+   "places": [
+    "固原",
+    "甘肃",
+    "哈密",
+    "土鲁番",
+    "嘉峪关"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "关隘"
+   ],
+   "id": "F074",
+   "date_original": "弘治十四年",
+   "date_rule": "年号/帝王纪年换算：据原文「弘治十四年」按通行历史纪年换算为公元1501年（year_start=1501, year_end=1501）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "正德元年（1506）",
+   "year_start": 1506,
+   "year_end": 1506,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "总制三边都御史杨一清请复守东胜，因河为固，东接大同、西属宁夏；因上修筑定边营等六事。后忤刘瑾罢官，所筑塞垣仅四十余里。",
+   "quote": "正德元年春，總制三邊都御史楊一清請復守東勝：「因河為固，東接大同，西屬寧夏，使河套千里沃壤，歸我耕牧，則陝右猶可息肩」。因上修築定邊營等六事。帝可其奏。旋以忤中官劉瑾罷，所築塞垣僅四十餘里而已。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "杨一清",
+    "刘瑾"
+   ],
+   "places": [
+    "东胜",
+    "大同",
+    "宁夏",
+    "河套",
+    "定边营"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "塞垣"
+   ],
+   "id": "F075",
+   "date_original": "正德元年",
+   "date_rule": "年号/帝王纪年换算：据原文「正德元年」按通行历史纪年换算为公元1506年（year_start=1506, year_end=1506）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "嘉靖年间（翁万达总督宣大时）",
+   "year_start": null,
+   "year_end": null,
+   "date_precision": "era",
+   "period": "明",
+   "summary": "翁万达总督宣大时请修筑宣、大边墙千余里及烽堠三百六十三所；后因通市不再防守，边墙半为敌毁；兵部请敕边将修补，科臣并请于垣上筑高台、建庐以栖火器，获准。",
+   "quote": "乃請修築宣、大邊牆千餘里，烽堠三百六十三所。後以通市故，不復防，遂半為敵毀。至是，兵部請敕邊將修補。科臣又言，垣上宜築高臺，建廬以棲火器。從之。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "翁万达"
+   ],
+   "places": [
+    "宣",
+    "大",
+    "宣大边墙"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "边墙"
+   ],
+   "id": "F076",
+   "date_original": "嘉靖年间",
+   "date_rule": "时期/年号定位：据原文「嘉靖年间」仅定时代或年号时期，不换算具体年份（year_start/year_end 为空）。",
+   "notes": "纪年精度为 era：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "嘉靖二十七年（1548）",
+   "year_start": 1548,
+   "year_end": 1548,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "蓟镇之称始于嘉靖二十七年；兵部以渤海所南、山陵东的苏家口至寨篱村七十里地形平漫，建议筑墙建台、设兵防守，与京军相夹制，获准。",
+   "quote": "渤海所南，山陵東，有蘇家口，至寨籬村七十里，地形平漫，宜築牆建臺，設兵守，與京軍相夾制。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [],
+   "places": [
+    "蓟镇",
+    "渤海所",
+    "山陵",
+    "苏家口",
+    "寨篱村"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "蓟镇"
+   ],
+   "id": "F077",
+   "date_original": "嘉靖二十七年",
+   "date_rule": "年号/帝王纪年换算：据原文「嘉靖二十七年」按通行历史纪年换算为公元1548年（year_start=1548, year_end=1548）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "嘉靖三十四年（1555）",
+   "year_start": 1555,
+   "year_end": 1555,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "总督军务兵部尚书杨博解大同右卫之围后，筑牛心诸堡，修烽堠二千八百余所。",
+   "quote": "三十四年，總督軍務兵部尚書楊博，既解大同右衛圍，因築牛心諸堡，修烽堠二千八百有奇。",
+   "source_id": "mingshi_091_bingzhi",
+   "locator": "卷九十一《兵志三·边防》",
+   "names": [
+    "杨博"
+   ],
+   "places": [
+    "大同右卫",
+    "牛心"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "烽堠"
+   ],
+   "id": "F078",
+   "date_original": "嘉靖三十四年",
+   "date_rule": "年号/帝王纪年换算：据原文「嘉靖三十四年」按通行历史纪年换算为公元1555年（year_start=1555, year_end=1555）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "成化六年—七年（1470—1471）",
+   "year_start": 1470,
+   "year_end": 1471,
+   "date_precision": "circa",
+   "period": "明",
+   "summary": "余子俊上疏主张沿边筑墙置堡，依山形、随地势，或铲削、或垒筑、或挑堑，绵引相接以成边墙。",
+   "quote": "急宜於沿邊築墻置堡。況今舊界石所在，多高山陡厓。依山形，隨地勢，或鏟削，或壘築，或挑塹，綿引相接，以成邊墻，於計為便。",
+   "source_id": "mingshi_178_yuzijun",
+   "locator": "卷一百七十八《余子俊传》",
+   "names": [
+    "余子俊"
+   ],
+   "places": [
+    "延庆",
+    "河套",
+    "旧界石"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "延绥边墙"
+   ],
+   "id": "F079",
+   "date_original": "成化六年—七年",
+   "date_rule": "约数/前后文推定范围：据原文「成化六年—七年」取约数或前后文推定区间（year_start=1470, year_end=1471）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "成化八年秋（1472）",
+   "year_start": 1472,
+   "year_end": 1472,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "余子俊复言征套士马耗费巨大，请于次年春夏役使陕西运粮民五万人，给食兴工，两个月内完工。",
+   "quote": "請於明年春夏寇馬疲乏時，役陜西運糧民五萬，給食興工，期兩月畢事。",
+   "source_id": "mingshi_178_yuzijun",
+   "locator": "卷一百七十八《余子俊传》",
+   "names": [
+    "余子俊"
+   ],
+   "places": [
+    "延绥",
+    "陕西"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "徭役"
+   ],
+   "id": "F080",
+   "date_original": "成化八年秋",
+   "date_rule": "年号/帝王纪年换算：据原文「成化八年秋」按通行历史纪年换算为公元1472年（year_start=1472, year_end=1472）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "成化九年—十年（1473—1474）",
+   "year_start": 1473,
+   "year_end": 1474,
+   "date_precision": "circa",
+   "period": "明",
+   "summary": "余子俊兴役修筑延绥边墙：东起清水营，西抵花马池，延袤一千七百七十里，凿崖筑墙、掘堑其下，连比不绝。",
+   "quote": "東起清水營，西抵花馬池，延袤千七百七十里，鑿崖築墻，掘塹其下，連比不絕。",
+   "source_id": "mingshi_178_yuzijun",
+   "locator": "卷一百七十八《余子俊传》",
+   "names": [
+    "余子俊"
+   ],
+   "places": [
+    "清水营",
+    "花马池"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "延绥边墙"
+   ],
+   "id": "F081",
+   "date_original": "成化九年—十年",
+   "date_rule": "约数/前后文推定范围：据原文「成化九年—十年」取约数或前后文推定区间（year_start=1473, year_end=1474）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "成化九年—十年（1473—1474）",
+   "year_start": 1473,
+   "year_end": 1474,
+   "date_precision": "circa",
+   "period": "明",
+   "summary": "延绥边墙每二三里设置敌台、崖寨以备巡警；又在崖寨空处筑短墙，横一斜二如箕状，用以瞭望敌人、避箭。",
+   "quote": "每二三里置敵臺崖寨備巡警。又於崖寨空處築短墻，橫一斜二如箕狀，以瞭敵避射。",
+   "source_id": "mingshi_178_yuzijun",
+   "locator": "卷一百七十八《余子俊传》",
+   "names": [
+    "余子俊"
+   ],
+   "places": [],
+   "tags": [
+    "修筑",
+    "明",
+    "敌台"
+   ],
+   "id": "F082",
+   "date_original": "成化九年—十年",
+   "date_rule": "约数/前后文推定范围：据原文「成化九年—十年」取约数或前后文推定区间（year_start=1473, year_end=1474）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "成化十年闰六月（1474）",
+   "year_start": 1474,
+   "year_end": 1474,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "延绥边墙工程共筑城堡十一座、边墩十五座、小墩七十八座、崖寨八百一十九处，役军四万人，不到三月而成；墙内土地分屯垦，岁得粮六万余石。",
+   "quote": "凡築城堡十一，邊墩十五，小墩七十八，崖寨八百十九，役軍四萬人，不三月而成。墻內之地悉分屯墾，歲得糧六萬石有奇。十年閏六月，子俊具上其事",
+   "source_id": "mingshi_178_yuzijun",
+   "locator": "卷一百七十八《余子俊传》",
+   "names": [
+    "余子俊"
+   ],
+   "places": [],
+   "tags": [
+    "修筑",
+    "明",
+    "延绥边墙",
+    "屯垦"
+   ],
+   "id": "F083",
+   "date_original": "成化十年闰六月",
+   "date_rule": "年号/帝王纪年换算：据原文「成化十年闰六月」按通行历史纪年换算为公元1474年（year_start=1474, year_end=1474）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "成化十八年（1482）",
+   "year_start": 1482,
+   "year_end": 1482,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "成化十八年寇入犯，许宁等追击；寇被边墙壕堑阻挡，散漫不得出，大败，边人更加思念余子俊之功。",
+   "quote": "至十八年，寇入犯，許寧等逐之。寇扼於墻塹，散漫不得出，遂大衄，邊人益思子俊功。",
+   "source_id": "mingshi_178_yuzijun",
+   "locator": "卷一百七十八《余子俊传》",
+   "names": [
+    "余子俊",
+    "许宁"
+   ],
+   "places": [],
+   "tags": [
+    "战事",
+    "明",
+    "延绥边墙"
+   ],
+   "id": "F084",
+   "date_original": "成化十八年",
+   "date_rule": "年号/帝王纪年换算：据原文「成化十八年」按通行历史纪年换算为公元1482年（year_start=1482, year_end=1482）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "成化二十年—二十一年（1484—1485）",
+   "year_start": 1484,
+   "year_end": 1485,
+   "date_precision": "circa",
+   "period": "明",
+   "summary": "余子俊欲将延绥边墙法推行于宣大，议东起四海冶、西抵黄河，延袤一千三百余里，旧墩一百七十座应增筑四百四十座，墩高广皆三丈，计役夫八万六千，数月可成，诏次年四月开工。",
+   "quote": "言東起四海冶，西抵黃河，延袤千三百餘里，舊有墩百七十，應增築四百四十，墩高廣皆三丈，計役夫八萬六千，數月可成。詔明年四月即工。",
+   "source_id": "mingshi_178_yuzijun",
+   "locator": "卷一百七十八《余子俊传》",
+   "names": [
+    "余子俊"
+   ],
+   "places": [
+    "宣",
+    "大",
+    "延绥",
+    "四海冶",
+    "黄河"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "宣大边墙"
+   ],
+   "id": "F085",
+   "date_original": "成化二十年—二十一年",
+   "date_rule": "约数/前后文推定范围：据原文「成化二十年—二十一年」取约数或前后文推定区间（year_start=1484, year_end=1485）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "成化二十二年二月（1486）",
+   "year_start": 1486,
+   "year_end": 1486,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "余子俊修边遭谗被劾，工部侍郎杜谦等往勘后奏所费无私；但工程用银一百五十万两、米菽二百三十万，耗财烦民，余子俊遂落太子太保致仕。",
+   "quote": "然為銀百五十萬，米菽二百三十萬，耗財煩民，不得無罪。遂落太子太保，致仕去，時二十二年二月也。",
+   "source_id": "mingshi_178_yuzijun",
+   "locator": "卷一百七十八《余子俊传》",
+   "names": [
+    "余子俊",
+    "韦敬",
+    "杜谦"
+   ],
+   "places": [
+    "大同"
+   ],
+   "tags": [
+    "评价",
+    "明",
+    "宣大边墙",
+    "财政"
+   ],
+   "id": "F086",
+   "date_original": "成化二十二年二月",
+   "date_rule": "年号/帝王纪年换算：据原文「成化二十二年二月」按通行历史纪年换算为公元1486年（year_start=1486, year_end=1486）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "隆庆初（戚继光巡行蓟镇塞上，约1568）",
+   "year_start": 1568,
+   "year_end": 1568,
+   "date_precision": "circa",
+   "period": "明",
+   "summary": "自嘉靖以来边墙虽修而墩台未建；戚继光巡行塞上议建敌台，指出蓟镇边垣延袤二千里，一处有瑕则百坚皆瑕，历年岁修岁圮徒费无益。",
+   "quote": "自嘉靖以來，邊牆雖修，墩台未建。繼光巡行塞上，議建敵台。略言：「薊鎮邊垣，延袤二千里，一瑕則百堅皆瑕。比來歲修歲圮，徒費無益。",
+   "source_id": "mingshi_212_qijiguang",
+   "locator": "卷二百一十二《戚继光传》",
+   "names": [
+    "戚继光"
+   ],
+   "places": [
+    "蓟镇"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "敌台"
+   ],
+   "id": "F087",
+   "date_original": "隆庆初",
+   "date_rule": "约数/前后文推定范围：据原文「隆庆初」取约数或前后文推定区间（year_start=1568, year_end=1568）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "隆庆初（约1568）",
+   "year_start": 1568,
+   "year_end": 1568,
+   "date_precision": "circa",
+   "period": "明",
+   "summary": "戚继光建议跨墙为台，台高五丈、中空三层，可宿百人并储铠仗糗粮；令戍卒画地受工，先建一千二百座，并请募浙人一军以倡勇敢。",
+   "quote": "請跨牆為台，睥睨四達。台高五丈，虛中為三層，台宿百人，鎧仗糗糧具備。令戍卒畫地受工，先建千二百座。然邊卒木強，律以軍法將不堪，請募浙人為一軍，用倡勇敢。",
+   "source_id": "mingshi_212_qijiguang",
+   "locator": "卷二百一十二《戚继光传》",
+   "names": [
+    "戚继光"
+   ],
+   "places": [
+    "蓟镇",
+    "浙"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "敌台"
+   ],
+   "id": "F088",
+   "date_original": "隆庆初",
+   "date_rule": "约数/前后文推定范围：据原文「隆庆初」取约数或前后文推定区间（year_start=1568, year_end=1568）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "隆庆初（约1568）",
+   "year_start": 1568,
+   "year_end": 1568,
+   "date_precision": "circa",
+   "period": "明",
+   "summary": "浙兵三千抵达，列阵郊外；天大雨，自早晨至日西斜植立不动，边军大骇，自此始知军令。",
+   "quote": "浙兵三千至，陳郊外。天大雨，自朝至日昃，植立不動。邊軍大駭，自是始知軍令。",
+   "source_id": "mingshi_212_qijiguang",
+   "locator": "卷二百一十二《戚继光传》",
+   "names": [
+    "戚继光"
+   ],
+   "places": [
+    "蓟镇"
+   ],
+   "tags": [
+    "军事",
+    "明",
+    "戚继光"
+   ],
+   "id": "F089",
+   "date_original": "隆庆初",
+   "date_rule": "约数/前后文推定范围：据原文「隆庆初」取约数或前后文推定区间（year_start=1568, year_end=1568）；非精确年份。",
+   "notes": "纪年精度为 circa：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "隆庆五年秋（1571）",
+   "year_start": 1571,
+   "year_end": 1571,
+   "date_precision": "year",
+   "period": "明",
+   "summary": "隆庆五年秋敌台工程告成，精坚雄壮，二千里声势联接；朝廷诏予世荫并赏银币。",
+   "quote": "五年秋，台功成。精堅雄壯，二千里聲勢聯接。詔予世廕，賚銀幣。",
+   "source_id": "mingshi_212_qijiguang",
+   "locator": "卷二百一十二《戚继光传》",
+   "names": [
+    "戚继光"
+   ],
+   "places": [
+    "蓟镇"
+   ],
+   "tags": [
+    "修筑",
+    "明",
+    "敌台"
+   ],
+   "id": "F090",
+   "date_original": "隆庆五年秋",
+   "date_rule": "年号/帝王纪年换算：据原文「隆庆五年秋」按通行历史纪年换算为公元1571年（year_start=1571, year_end=1571）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "隆庆五年后（万历初）",
+   "year_start": 1571,
+   "year_end": 1582,
+   "date_precision": "reign",
+   "period": "明",
+   "summary": "戚继光以守边劳绩进左都督，后又增建敌台，分所部十二区为三协，每协置副将一人分练士马。",
+   "quote": "尋以守邊勞，進左都督。已，增建敵台，分所部十二區為三協，協置副將一人，分練士馬。",
+   "source_id": "mingshi_212_qijiguang",
+   "locator": "卷二百一十二《戚继光传》",
+   "names": [
+    "戚继光"
+   ],
+   "places": [],
+   "tags": [
+    "制度",
+    "明",
+    "敌台"
+   ],
+   "id": "F091",
+   "date_original": "隆庆五年后",
+   "date_rule": "在位/叙事系年范围：据原文「隆庆五年后」取相关帝王在位或叙事上下限为范围（year_start=1571, year_end=1582）；仅作范围定位，非精确纪年。",
+   "notes": "纪年精度为 reign：日期为范围/约数/时代定位，非精确年份；详见 date_rule。"
+  },
+  {
+   "date_text": "康熙三十年四月（1691）",
+   "year_start": 1691,
+   "year_end": 1691,
+   "date_precision": "year",
+   "period": "清",
+   "summary": "康熙帝谕扈从诸臣：昔日秦兴土石之工修筑长城，我朝施恩于喀尔喀，使之防备朔方，较长城更为坚固。",
+   "quote": "諭扈從諸臣曰、昔秦興土石之工、修築長城，我朝施恩於喀爾喀、使之防備朔方、較長城更為堅固。",
+   "source_id": "qingshilu_shengzu_150",
+   "locator": "卷一五〇（康熙三十年四月）",
+   "names": [
+    "康熙帝",
+    "喀尔喀"
+   ],
+   "places": [
+    "朔方"
+   ],
+   "tags": [
+    "评价",
+    "清",
+    "康熙"
+   ],
+   "id": "F092",
+   "date_original": "康熙三十年四月",
+   "date_rule": "年号/帝王纪年换算：据原文「康熙三十年四月」按通行历史纪年换算为公元1691年（year_start=1691, year_end=1691）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "康熙三十年四月（1691）",
+   "year_start": 1691,
+   "year_end": 1691,
+   "date_precision": "year",
+   "period": "清",
+   "summary": "工部等衙门议覆古北口总兵官蔡元疏言：古北口一带边墙倾塌甚多，请行修筑，应如所请。",
+   "quote": "工部等衙門議覆、古北口總兵官蔡元疏言、古北口一帶邊牆傾塌甚多、請行修築、應如所請。",
+   "source_id": "qingshilu_shengzu_150",
+   "locator": "卷一五〇（康熙三十年四月）",
+   "names": [
+    "蔡元",
+    "康熙帝"
+   ],
+   "places": [
+    "古北口"
+   ],
+   "tags": [
+    "决策",
+    "清",
+    "边墙"
+   ],
+   "id": "F093",
+   "date_original": "康熙三十年四月",
+   "date_rule": "年号/帝王纪年换算：据原文「康熙三十年四月」按通行历史纪年换算为公元1691年（year_start=1691, year_end=1691）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "康熙三十年四月（1691）",
+   "year_start": 1691,
+   "year_end": 1691,
+   "date_precision": "year",
+   "period": "清",
+   "summary": "康熙帝称帝王治天下自有本原，不专恃险阻；秦筑长城以来汉、唐、宋亦常修理，其时岂无边患；守国之道惟在修德安民，民心悦则邦本得、边境自固，所谓众志成城。",
+   "quote": "帝王治天下、自有本原、不專恃險阻、秦築長城以來、漢、唐、宋、亦常修理、其時豈無邊患。明末我太祖統大兵、長驅直入、諸路瓦解、皆莫敢當、可見守國之道惟在修德安民、民心悅則邦本得、而邊境自固、所謂眾志成城者是也。",
+   "source_id": "qingshilu_shengzu_150",
+   "locator": "卷一五〇（康熙三十年四月）",
+   "names": [
+    "康熙帝"
+   ],
+   "places": [
+    "长城"
+   ],
+   "tags": [
+    "评价",
+    "清",
+    "康熙"
+   ],
+   "id": "F094",
+   "date_original": "康熙三十年四月",
+   "date_rule": "年号/帝王纪年换算：据原文「康熙三十年四月」按通行历史纪年换算为公元1691年（year_start=1691, year_end=1691）；只精确到年，未复核朔闰与月日。"
+  },
+  {
+   "date_text": "康熙三十年四月（1691）",
+   "year_start": 1691,
+   "year_end": 1691,
+   "date_precision": "year",
+   "period": "清",
+   "summary": "康熙帝称古北、喜峰口一带边墙多已损坏，若修之则兴工劳役有害百姓；长城延袤数千里，养兵几何方能分守，蔡元所言甚属无益。",
+   "quote": "如古北喜峰口一帶、朕皆巡閱、概多損壞、今欲修之、興工勞役、豈能無害百姓、且長城延袤數千里、養兵幾何方能分守、蔡元見未及此、其言甚屬無益。",
+   "source_id": "qingshilu_shengzu_150",
+   "locator": "卷一五〇（康熙三十年四月）",
+   "names": [
+    "康熙帝",
+    "蔡元"
+   ],
+   "places": [
+    "古北",
+    "喜峰口"
+   ],
+   "tags": [
+    "评价",
+    "清",
+    "康熙"
+   ],
+   "id": "F095",
+   "date_original": "康熙三十年四月",
+   "date_rule": "年号/帝王纪年换算：据原文「康熙三十年四月」按通行历史纪年换算为公元1691年（year_start=1691, year_end=1691）；只精确到年，未复核朔闰与月日。"
+  }
+ ]
+}

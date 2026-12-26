@@ -1,0 +1,28 @@
+# Large generated or local-only artifacts (never commit the live database)
+artifacts/**
+!artifacts/
+!artifacts/README.md
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+*.db.tmp
+*.duckdb
+
+# Secrets / API keys
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# Python/Notebook noise
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS/editor noise
+.DS_Store
+.vscode/
+.idea/

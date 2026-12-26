@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长城档案 · Great Wall Archive</title>
+<style>
+  :root {
+    --ink: #1f2630;
+    --muted: #667085;
+    --paper: #f6f2e8;
+    --card: #fffdf8;
+    --line: #ddd4c3;
+    --brick: #9a3f2c;
+    --brick-dark: #7c2f20;
+    --brick-soft: #f5e6e0;
+    --gold: #b68a3c;
+    --ok: #2e7d5b;
+    --warn: #a15c12;
+    --err: #b3261e;
+    --shadow: 0 8px 28px rgba(50, 35, 15, .08);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 0%, #efe5d2 0, transparent 40%),
+      radial-gradient(circle at 95% 8%, #f2ded6 0, transparent 34%),
+      var(--paper);
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", Georgia, "Microsoft YaHei", serif;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+  button, input, select, textarea { font: inherit; }
+  button { cursor: pointer; }
+  .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+  header.site {
+    padding: 34px 0 20px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 253, 248, .55);
+    backdrop-filter: blur(8px);
+  }
+  .brand { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .seal {
+    width: 54px; height: 54px; flex: 0 0 54px;
+    display: grid; place-items: center;
+    background: var(--brick);
+    color: #fff7ec;
+    border-radius: 10px 10px 12px 12px;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    writing-mode: vertical-rl;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.28), 0 4px 12px rgba(122, 47, 32, .25);
+  }
+  .brand h1 { margin: 0; font-size: clamp(24px, 3.4vw, 34px); letter-spacing: 1px; }
+  .brand .sub { margin: 2px 0 0; color: var(--muted); font-size: 14px; letter-spacing: .4px; }
+
+  .status-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-family: "Microsoft YaHei", system-ui, sans-serif;
+    color: #4b5563;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #9ca3af; }
+  .pill.ok .dot { background: var(--ok); }
+  .pill.warn .dot { background: var(--warn); }
+
+  nav.tabs {
+    display: flex; gap: 6px; margin-top: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tab {
+    border: none; background: transparent; padding: 10px 18px;
+    color: var(--muted); font-size: 16px; border-radius: 10px 10px 0 0;
+    border-bottom: 3px solid transparent; margin-bottom: -1px;
+  }
+  .tab:hover { color: var(--brick); }
+  .tab.active { color: var(--brick-dark); border-bottom-color: var(--brick); font-weight: 700; background: rgba(255,253,248,.7); }
+
+  main { padding: 26px 0 48px; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade .18s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  .intro { margin: 0 0 16px; color: #4b5563; font-size: 15px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+  .ask-box { padding: 20px; }
+  .ask-box label { display: block; font-weight: 700; margin-bottom: 8px; }
+  textarea#question {
+    width: 100%; min-height: 88px; resize: vertical;
+    border: 1px solid #cfc4b0; border-radius: 12px;
+    background: #fff; padding: 12px 14px; color: var(--ink);
+    font-family: "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6;
+    outline: none;
+  }
+  textarea#question:focus { border-color: var(--brick); box-shadow: 0 0 0 3px rgba(154, 63, 44, .12); }
+  .ask-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .hint { color: var(--muted); font-size: 13px; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+  .btn {
+    border: 1px solid var(--brick); background: var(--brick); color: #fffaf2;
+    border-radius: 10px; padding: 9px 22px; font-size: 15px;
+    transition: background .15s, transform .05s;
+  }
+  .btn:hover { background: var(--brick-dark); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--brick-dark); }
+  .btn.ghost:hover { background: var(--brick-soft); }
+  .btn.small { padding: 5px 12px; font-size: 13px; border-radius: 8px; }
+
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .sample {
+    border: 1px dashed #c9bca6; background: #fbf7ee; color: #59493a;
+    border-radius: 999px; padding: 5px 13px; font-size: 13px;
+    font-family: "Microsoft YaHei", system-ui, sans-serif;
+  }
+  .sample:hover { border-color: var(--brick); color: var(--brick-dark); background: var(--brick-soft); }
+
+  .result { margin-top: 22px; display: none; }
+  .result.show { display: block; }
+  .retrieval {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Microsoft YaHei", monospace;
+    font-size: 13px; color: #5d4a36;
+    background: #efe7d8; border-left: 3px solid var(--gold);
+    padding: 8px 12px; border-radius: 6px; margin-bottom: 14px;
+    word-break: break-word;
+  }
+  .answer-card { padding: 22px 24px; }
+  .answer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .answer-head h2 { margin: 0; font-size: 18px; }
+  .badge {
+    display: inline-block; padding: 1px 8px; border-radius: 6px;
+    background: var(--brick-soft); color: var(--brick-dark);
+    font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; font-weight: 700;
+    vertical-align: 1px;
+  }
+  .answer-body { font-size: 16.5px; }
+  .answer-body p { margin: .55em 0; }
+  .cite {
+    color: var(--brick-dark); background: #f7ebe5;
+    border-radius: 5px; padding: 0 4px;
+    font-size: .9em; white-space: nowrap;
+    font-family: "Microsoft YaHei", ui-monospace, monospace;
+  }
+  .warn-box, .error-box, .info-box {
+    border-radius: 10px; padding: 12px 14px; margin: 12px 0;
+    font-family: "Microsoft YaHei", system-ui, sans-serif; font-size: 14px;
+  }
+  .warn-box { background: #fdf3dd; border: 1px solid #ead19c; color: #71460a; }
+  .error-box { background: #fdecea; border: 1px solid #f0b8b4; color: #8c1d18; }
+  .info-box { background: #eef5f2; border: 1px solid #bcd8cc; color: #235c45; }
+  .error-box code, .info-box code {
+    background: rgba(0,0,0,.06); border-radius: 4px; padding: 1px 5px;
+    font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; word-break: break-all;
+  }
+  .sources { margin-top: 18px; }
+  .sources h3 { margin: 0 0 10px; font-size: 16px; }
+  details.source-card, details.fact-card {
+    border: 1px solid var(--line); border-radius: 12px; background: #fffdf8;
+    margin-bottom: 10px; overflow: hidden;
+  }
+  details.source-card > summary, details.fact-card > summary {
+    cursor: pointer; padding: 11px 14px; list-style: none;
+    display: flex; gap: 9px; align-items: baseline; flex-wrap: wrap;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after {
+    content: "展开 ▾"; margin-left: auto; color: var(--muted); font-size: 12px;
+    font-family: "Microsoft YaHei", system-ui, sans-serif; white-space: nowrap;
+  }
+  details[open] > summary::after { content: "收起 ▴"; }
+  .src-title { font-size: 15px; }
+  .src-date { color: var(--muted); font-size: 13px; }
+  .src-body, .fact-body { padding: 0 14px 14px; border-top: 1px dashed var(--line); }
+  blockquote.quote {
+    margin: 12px 0; padding: 10px 14px;
+    background: #f8f2e6; border-left: 3px solid var(--brick);
+    border-radius: 4px; font-size: 15.5px; color: #3e2f23;
+  }
+  .kv { display: grid; grid-template-columns: 120px 1fr; gap: 4px 12px; font-size: 13.5px; margin: 8px 0; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; word-break: break-word; }
+  .kv a { color: var(--brick-dark); }
+  .notes { font-size: 13.5px; color: #5b4635; background: #fbf4e8; border-radius: 8px; padding: 8px 11px; margin-top: 8px; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+  .usage { color: var(--muted); font-size: 12px; margin-top: 10px; font-family: ui-monospace, Consolas, monospace; }
+
+  .browse-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; padding: 16px 18px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.grow { flex: 1 1 280px; }
+  .field label { font-size: 13px; color: var(--muted); font-family: "Microsoft YaHei", system-ui, sans-serif; }
+  .field input, .field select {
+    border: 1px solid #cfc4b0; border-radius: 10px; padding: 8px 11px;
+    background: #fff; color: var(--ink); outline: none;
+    font-family: "Microsoft YaHei", system-ui, sans-serif; font-size: 15px;
+  }
+  .field input:focus, .field select:focus { border-color: var(--brick); box-shadow: 0 0 0 3px rgba(154,63,44,.1); }
+  .browse-meta { margin: 14px 0 10px; color: var(--muted); font-size: 13.5px; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+  .fact-card > summary { align-items: center; }
+  .fact-summary { flex: 1 1 360px; font-size: 15px; }
+  .fact-citation { color: var(--muted); font-size: 12.5px; width: 100%; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+  .fact-actions { padding: 0 14px 12px; display: flex; justify-content: flex-end; }
+  .empty { padding: 28px; text-align: center; color: var(--muted); }
+
+  dialog#factDialog {
+    width: min(760px, calc(100% - 28px));
+    max-height: min(86vh, 820px);
+    border: 1px solid var(--line); border-radius: 16px;
+    background: var(--card); color: var(--ink);
+    box-shadow: 0 24px 70px rgba(30, 20, 8, .3);
+    padding: 0; overflow: hidden;
+  }
+  dialog#factDialog::backdrop { background: rgba(31, 26, 20, .45); backdrop-filter: blur(2px); }
+  .dialog-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
+    background: #fbf4e8; position: sticky; top: 0; z-index: 1;
+  }
+  .dialog-head h2 { margin: 0; font-size: 17px; flex: 1 1 auto; }
+  .dialog-body { padding: 16px 20px 22px; overflow: auto; max-height: calc(86vh - 60px); }
+  .dialog-body h3 { font-size: 15px; margin: 18px 0 6px; color: var(--brick-dark); }
+  .name-list { list-style: none; padding: 0; margin: 6px 0; font-size: 13.5px; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+  .name-list li { padding: 5px 0; border-bottom: 1px dashed #e6ddcc; }
+  .name-list li:last-child { border-bottom: none; }
+  .name-list .rule { color: var(--muted); font-size: 12.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { background: #eee7d9; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+
+  footer.site {
+    border-top: 1px solid var(--line); padding: 18px 0 30px;
+    color: var(--muted); font-size: 12.5px; font-family: "Microsoft YaHei", system-ui, sans-serif;
+  }
+  footer.site p { margin: 4px 0; }
+  .loading::after { content: "…"; animation: dots 1.2s steps(3, end) infinite; }
+  @keyframes dots { 0% { content: "·"; } 33% { content: "··"; } 66% { content: "···"; } }
+  @media (max-width: 640px) {
+    header.site { padding-top: 24px; }
+    .answer-card { padding: 16px; }
+    .kv { grid-template-columns: 92px 1fr; }
+    .tab { padding: 9px 12px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">长城</div>
+      <div>
+        <h1>长城档案</h1>
+        <p class="sub">Great Wall Historical Database · 只依据本地史料库作答</p>
+      </div>
+    </div>
+    <div class="status-row" id="statusRow" aria-live="polite">
+      <span class="pill" id="statFacts">数据库读取中…</span>
+      <span class="pill warn" id="statDeepseek"><span class="dot"></span>DeepSeek 状态检查中</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="主要功能">
+      <button class="tab active" id="tabAsk" role="tab" aria-selected="true" aria-controls="panelAsk" data-panel="panelAsk">问档案</button>
+      <button class="tab" id="tabBrowse" role="tab" aria-selected="false" aria-controls="panelBrowse" data-panel="panelBrowse">浏览数据库</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel active" id="panelAsk" role="tabpanel" aria-labelledby="tabAsk">
+    <p class="intro">提出问题，服务器先从 SQLite 数据库检索相关史实，再把检索结果交给 DeepSeek（<code>deepseek-flash</code>）组织答案。答案中的每条陈述应带 <span class="cite">[F### · 出处]</span> 引用，查不到时会明确说明。</p>
+    <div class="card ask-box">
+      <form id="askForm">
+        <label for="question">你的长城史事问题</label>
+        <textarea id="question" placeholder="例如：余子俊修延绥边墙到底哪一年完成？" maxlength="1000" autocomplete="off"></textarea>
+        <div class="ask-actions">
+          <span class="hint">Ctrl / ⌘ + Enter 提交 · 不联网补答，库里没有就说没有</span>
+          <button class="btn" id="askBtn" type="submit">问档案</button>
+        </div>
+      </form>
+      <div class="samples" id="samples" aria-label="示例问题">
+        <button class="sample" type="button">秦昭王是哪一年开始修筑长城的？</button>
+        <button class="sample" type="button">余子俊修延绥边墙到底哪一年完成？</button>
+        <button class="sample" type="button">蒙恬是在秦昭王时修筑长城的吗？</button>
+        <button class="sample" type="button">《金史·内族襄传》里的“襄”是谁？他主持修筑了什么？</button>
+        <button class="sample" type="button">今天的长城总长度是多少公里？</button>
+      </div>
+    </div>
+    <div id="askError" class="error-box" hidden></div>
+    <section class="result" id="askResult" aria-live="polite">
+      <div class="retrieval" id="retrievalLine"></div>
+      <div class="card answer-card">
+        <div class="answer-head">
+          <h2>档案员回答</h2>
+          <span class="pill" id="modelPill"></span>
+        </div>
+        <div class="answer-body" id="answerBody"></div>
+        <div id="citationWarning" class="warn-box" hidden></div>
+        <div class="usage" id="usageLine"></div>
+      </div>
+      <div class="sources" id="askSources"></div>
+    </section>
+  </section>
+
+  <section class="panel" id="panelBrowse" role="tabpanel" aria-labelledby="tabBrowse">
+    <p class="intro">直接检索本地数据库的 95 条史实：可按摘要、原文、人名、地名、标签匹配，也可按时期筛选。点击「原文与规范化」查看引文、底本行号与名字原文用字。</p>
+    <div class="card browse-controls">
+      <div class="field grow">
+        <label for="browseQ">关键词 / 人名 / 地名 / 标签 / 事实 id</label>
+        <input id="browseQ" type="search" placeholder="例如：蒙恬、居庸关、延绥边墙、F008" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="browsePeriod">时期</label>
+        <select id="browsePeriod"><option value="">全部时期</option></select>
+      </div>
+      <button class="btn" id="browseBtn" type="submit">检索</button>
+    </div>
+    <div class="browse-meta" id="browseMeta"></div>
+    <div id="browseError" class="error-box" hidden></div>
+    <div id="browseList"></div>
+  </section>
+</main>
+
+<dialog id="factDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-head">
+    <h2 id="dialogTitle">事实详情</h2>
+    <button class="btn ghost small" id="dialogClose" type="button">关闭</button>
+  </div>
+  <div class="dialog-body" id="dialogBody">加载中…</div>
+</dialog>
+
+<footer class="site">
+  <div class="wrap">
+    <p>数据来源：`artifacts/great_wall.db`（SQLite，schema v2；本地生成，不入 Git）。95 条事实 · 16 种史料 · 72 个人名/族名 · 142 个地名 · 66 个标签。</p>
+    <p>问答由服务器端调用 DeepSeek 官方 API 生成，API key 只保存在服务器环境变量 / 被忽略的 `.env` 中，不会发送到浏览器。回答有疑问时请以档案卡片中的原文、出处与底本行号为准。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  const state = { meta: null, dialogLoading: false };
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(url) {
+    return typeof url === "string" && /^https?:\/\//i.test(url) ? url : null;
+  }
+
+  async function api(path, options) {
+    let response;
+    try {
+      response = await fetch(path, options);
+    } catch (networkError) {
+      const err = new Error("无法连接本地服务器，请确认 server.py 仍在运行。");
+      err.data = { error: "network_error" };
+      throw err;
+    }
+    let data = null;
+    try { data = await response.json(); } catch (_) { data = null; }
+    if (!response.ok) {
+      const err = new Error((data && data.message) || ("请求失败：HTTP " + response.status));
+      err.status = response.status;
+      err.data = data || {};
+      throw err;
+    }
+    if (data == null) {
+      const err = new Error("服务器返回了无法解析的响应。");
+      err.data = { error: "invalid_response" };
+      throw err;
+    }
+    return data;
+  }
+
+  /* ------------------------------ tabs ------------------------------ */
+  function activateTab(panelId) {
+    $$(".tab").forEach((tab) => {
+      const active = tab.dataset.panel === panelId;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    $$(".panel").forEach((panel) => panel.classList.toggle("active", panel.id === panelId));
+  }
+  $$(".tab").forEach((tab) => tab.addEventListener("click", () => activateTab(tab.dataset.panel)));
+
+  /* ------------------------------ meta ------------------------------ */
+  async function loadMeta() {
+    try {
+      const meta = await api("/api/meta");
+      state.meta = meta;
+      const c = meta.counts || {};
+      $("#statFacts").textContent =
+        `${c.facts || 0} 条事实 · ${c.sources || 0} 种史料 · ${c.people || 0} 人 · ${c.places || 0} 地 · ${c.tags || 0} 标签`;
+      const ds = meta.deepseek || {};
+      const pill = $("#statDeepseek");
+      if (ds.configured) {
+        pill.className = "pill ok";
+        pill.innerHTML = `<span class="dot"></span>DeepSeek 已配置（${escapeHtml(ds.model || "deepseek-flash")}）`;
+      } else {
+        pill.className = "pill warn";
+        pill.innerHTML = `<span class="dot"></span>未配置 DEEPSEEK_API_KEY（可浏览，问答不可用）`;
+      }
+      const select = $("#browsePeriod");
+      (meta.periods || []).forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item.period;
+        opt.textContent = `${item.period}（${item.count}）`;
+        select.appendChild(opt);
+      });
+    } catch (err) {
+      $("#statFacts").textContent = "数据库不可用";
+      $("#statFacts").className = "pill warn";
+      const banner = document.createElement("div");
+      banner.className = "error-box";
+      banner.textContent = err.message;
+      const main = $("main");
+      main.parentNode.insertBefore(banner, main);
+    }
+  }
+
+  /* ------------------------------ answer rendering ------------------------------ */
+  function renderAnswer(text) {
+    let html = escapeHtml(text || "");
+    html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    html = html.replace(/\[(F\d{3})([^\]]*)\]/g, '<span class="cite">[$1$2]</span>');
+    html = html.replace(/\r?\n/g, "<br>");
+    return html;
+  }
+
+  function renderSourceCards(sources) {
+    if (!sources || !sources.length) {
+      return '<div class="info-box">本次检索未命中任何档案条目，回答只能说明数据库未收录。</div>';
+    }
+    const parts = ['<h3>本次检索到的档案（可展开核对原文）</h3>'];
+    sources.forEach((f) => {
+      const url = safeUrl(f.url);
+      const link = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">底本链接 ↗</a>` : "—";
+      parts.push(`
+        <details class="source-card">
+          <summary>
+            <span class="badge">${escapeHtml(f.id)}</span>
+            <span class="src-date">${escapeHtml(f.date_text || "")}</span>
+            <span class="src-title">${escapeHtml(f.citation || "")}</span>
+          </summary>
+          <div class="src-body">
+            <p>${escapeHtml(f.summary || "")}</p>
+            <blockquote class="quote">${escapeHtml(f.quote || "")}</blockquote>
+            <dl class="kv">
+              <dt>出处</dt><dd>${escapeHtml(f.citation || "—")} · ${escapeHtml(f.locator || "—")}</dd>
+              <dt>底本行号</dt><dd>${escapeHtml(f.raw_file || "—")}:${escapeHtml(f.raw_line == null ? "—" : f.raw_line)}</dd>
+              <dt>日期精度</dt><dd>${escapeHtml(f.date_precision || "—")}（原词：${escapeHtml(f.date_original || "—")}）</dd>
+              <dt>人物 / 地名</dt><dd>${escapeHtml(f.names || "—")} / ${escapeHtml(f.places || "—")}</dd>
+              <dt>标签</dt><dd>${escapeHtml(f.tags || "—")}</dd>
+              <dt>备注</dt><dd>${escapeHtml(f.notes || "—")}</dd>
+              <dt>底本</dt><dd>${link}</dd>
+            </dl>
+          </div>
+        </details>`);
+    });
+    return parts.join("");
+  }
+
+  function showAskError(err) {
+    const box = $("#askError");
+    box.hidden = false;
+    box.innerHTML = "";
+    const p = document.createElement("div");
+    p.textContent = "请求失败：" + err.message;
+    box.appendChild(p);
+    if (err.data && err.data.error === "missing_api_key") {
+      const hint = document.createElement("div");
+      hint.style.marginTop = "8px";
+      hint.innerHTML =
+        "配置方法（任选其一）：在 PowerShell 设置 <code>$env:DEEPSEEK_API_KEY = \"你的key\"</code> 后重启服务器；" +
+        "或在项目根目录创建 <code>.env</code>，写入 <code>DEEPSEEK_API_KEY=你的key</code>（该文件已被 .gitignore 忽略）。" +
+        "DeepSeek key 可在 <a href=\"https://platform.deepseek.com/api_keys\" target=\"_blank\" rel=\"noopener noreferrer\">platform.deepseek.com</a> 申请。";
+      box.appendChild(hint);
+    }
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  async function askQuestion(rawQuestion) {
+    const question = rawQuestion.trim();
+    if (!question) { $("#question").focus(); return; }
+    const btn = $("#askBtn");
+    const errorBox = $("#askError");
+    const result = $("#askResult");
+    errorBox.hidden = true;
+    result.classList.remove("show");
+    btn.disabled = true;
+    btn.textContent = "档案员思考中";
+    btn.classList.add("loading");
+    try {
+      const data = await api("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question })
+      });
+      $("#retrievalLine").textContent = (data.retrieval && data.retrieval.line) || "";
+      $("#answerBody").innerHTML = renderAnswer(data.answer || "");
+      $("#modelPill").textContent = data.model || "deepseek-flash";
+      const warning = $("#citationWarning");
+      const unknown = data.unknown_cited_ids || [];
+      if (unknown.length) {
+        warning.hidden = false;
+        warning.textContent = "提示：模型引用了本次检索未提供的条目 " + unknown.join("、") + "，请以下方档案卡片核对，不要直接采信。";
+      } else {
+        warning.hidden = true;
+      }
+      const usage = data.usage || {};
+      const bits = [];
+      if (usage.prompt_tokens != null) bits.push("prompt " + usage.prompt_tokens + " tokens");
+      if (usage.completion_tokens != null) bits.push("completion " + usage.completion_tokens + " tokens");
+      if (usage.total_tokens != null) bits.push("total " + usage.total_tokens + " tokens");
+      $("#usageLine").textContent = bits.length ? "DeepSeek 用量：" + bits.join(" · ") : "";
+      $("#askSources").innerHTML = renderSourceCards(data.sources || []);
+      result.classList.add("show");
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (err) {
+      showAskError(err);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "问档案";
+      btn.classList.remove("loading");
+    }
+  }
+
+  $("#askForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    askQuestion($("#question").value);
+  });
+  $("#question").addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      askQuestion($("#question").value);
+    }
+  });
+  $$(".sample").forEach((chip) => chip.addEventListener("click", () => {
+    $("#question").value = chip.textContent;
+    askQuestion(chip.textContent);
+  }));
+
+  /* ------------------------------ browse ------------------------------ */
+  let browseTimer = null;
+
+  function factCardHtml(f) {
+    return `
+      <details class="fact-card" data-id="${escapeHtml(f.id)}">
+        <summary>
+          <span class="badge">${escapeHtml(f.id)}</span>
+          <span class="src-date">${escapeHtml(f.date_text || "")}</span>
+          <span class="chip">${escapeHtml(f.period || "")}</span>
+          <span class="fact-summary">${escapeHtml(f.summary || "")}</span>
+          <span class="fact-citation">${escapeHtml(f.citation || "")} · 底本 ${escapeHtml(f.raw_file || "")}:${escapeHtml(f.raw_line == null ? "—" : f.raw_line)}</span>
+        </summary>
+        <div class="fact-body">
+          <blockquote class="quote">${escapeHtml(f.quote || "")}</blockquote>
+          <dl class="kv">
+            <dt>日期原词</dt><dd>${escapeHtml(f.date_original || "—")}（精度：${escapeHtml(f.date_precision || "—")}）</dd>
+            <dt>人物 / 地名</dt><dd>${escapeHtml(f.names || "—")} / ${escapeHtml(f.places || "—")}</dd>
+            <dt>标签</dt><dd>${escapeHtml(f.tags || "—")}</dd>
+            <dt>备注</dt><dd>${escapeHtml(f.notes || "—")}</dd>
+          </dl>
+        </div>
+        <div class="fact-actions">
+          <button class="btn ghost small detail-btn" type="button" data-id="${escapeHtml(f.id)}">原文与规范化</button>
+        </div>
+      </details>`;
+  }
+
+  async function loadBrowse() {
+    const q = $("#browseQ").value.trim();
+    const period = $("#browsePeriod").value;
+    const list = $("#browseList");
+    const errorBox = $("#browseError");
+    errorBox.hidden = true;
+    list.innerHTML = '<div class="card empty loading">检索中</div>';
+    const params = new URLSearchParams({ q, period, limit: "100" });
+    try {
+      const data = await api("/api/search?" + params.toString());
+      $("#browseMeta").textContent =
+        `共 ${data.count} 条${q || period ? "匹配" : ""}，显示 ${data.results.length} 条` +
+        (q ? ` · 关键词「${q}」` : "") + (period ? ` · 时期「${period}」` : "");
+      if (!data.results.length) {
+        list.innerHTML = '<div class="card empty">没有命中任何条目。可换个关键词，或清空筛选查看全部。</div>';
+        return;
+      }
+      const html = data.results.map(factCardHtml).join("");
+      list.innerHTML = html;
+      $$(".detail-btn", list).forEach((btn) => btn.addEventListener("click", () => openFact(btn.dataset.id)));
+    } catch (err) {
+      list.innerHTML = "";
+      errorBox.hidden = false;
+      errorBox.textContent = "检索失败：" + err.message;
+    }
+  }
+
+  $("#browseBtn").addEventListener("click", loadBrowse);
+  $("#browsePeriod").addEventListener("change", loadBrowse);
+  $("#browseQ").addEventListener("input", () => {
+    clearTimeout(browseTimer);
+    browseTimer = setTimeout(loadBrowse, 320);
+  });
+  $("#browseQ").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") { event.preventDefault(); clearTimeout(browseTimer); loadBrowse(); }
+  });
+
+  /* ------------------------------ fact dialog ------------------------------ */
+  const dialog = $("#factDialog");
+
+  function nameListHtml(items, emptyText) {
+    if (!items || !items.length) return `<div class="hint">${escapeHtml(emptyText)}</div>`;
+    return '<ul class="name-list">' + items.map((item) => `
+      <li>
+        <strong>${escapeHtml(item.name)}</strong>
+        <span class="rule">原文「${escapeHtml(item.original_form || "—")}」 · ${escapeHtml(item.normalization_rule || "—")} · 证据 ${escapeHtml(item.source_id || "")}:${escapeHtml(item.raw_line == null ? "—" : item.raw_line)}</span>
+      </li>`).join("") + "</ul>";
+  }
+
+  function renderFactDetail(detail) {
+    const f = detail.fact || {};
+    const url = safeUrl(f.url);
+    const link = url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a>` : "—";
+    const years = (f.year_start == null && f.year_end == null)
+      ? "—"
+      : `${f.year_start == null ? "?" : f.year_start} – ${f.year_end == null ? "?" : f.year_end}`;
+    const tags = (detail.tags || []).map((t) => `<span class="chip" title="${escapeHtml(t.notes || "")}">${escapeHtml(t.tag)}</span>`).join("") || '<span class="hint">—</span>';
+    return `
+      <blockquote class="quote">${escapeHtml(f.quote || "")}</blockquote>
+      <div class="kv">
+        <dt>摘要</dt><dd>${escapeHtml(f.summary || "")}</dd>
+        <dt>日期</dt><dd>${escapeHtml(f.date_text || "—")}（原词：${escapeHtml(f.date_original || "—")}；精度：${escapeHtml(f.date_precision || "—")}；规范年：${escapeHtml(years)}）</dd>
+        <dt>日期规则</dt><dd>${escapeHtml(f.date_rule || "—")}</dd>
+        <dt>出处</dt><dd>${escapeHtml(f.citation || "—")} · ${escapeHtml(f.locator || "—")}</dd>
+        <dt>底本行号</dt><dd>${escapeHtml(f.raw_file || "—")}:${escapeHtml(f.raw_line == null ? "—" : f.raw_line)}</dd>
+        <dt>底本链接</dt><dd>${link}</dd>
+        <dt>备注</dt><dd>${escapeHtml(f.notes || "—")}</dd>
+        <dt>标签</dt><dd><div class="chips">${tags}</div></dd>
+      </div>
+      <h3>人名规范化（规范名 ← 原文用字）</h3>
+      ${nameListHtml(detail.people, "本条无关联人名")}
+      <h3>地名规范化（规范名 ← 原文用字）</h3>
+      ${nameListHtml(detail.places, "本条无关联地名")}`;
+  }
+
+  async function openFact(id) {
+    const body = $("#dialogBody");
+    $("#dialogTitle").textContent = id + " · 事实详情";
+    body.innerHTML = '<div class="loading">加载中</div>';
+    if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+    try {
+      const detail = await api("/api/facts/" + encodeURIComponent(id));
+      const f = detail.fact || {};
+      $("#dialogTitle").innerHTML = `<span class="badge">${escapeHtml(f.id)}</span> ${escapeHtml(f.date_text || "")} · ${escapeHtml(f.citation || "")}`;
+      body.innerHTML = renderFactDetail(detail);
+    } catch (err) {
+      body.innerHTML = `<div class="error-box">加载失败：${escapeHtml(err.message)}</div>`;
+    }
+  }
+
+  function closeDialog() {
+    if (typeof dialog.close === "function") dialog.close(); else dialog.removeAttribute("open");
+  }
+  $("#dialogClose").addEventListener("click", closeDialog);
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+
+  /* ------------------------------ boot ------------------------------ */
+  loadMeta();
+  loadBrowse();
+})();
+</script>
+</body>
+</html>
