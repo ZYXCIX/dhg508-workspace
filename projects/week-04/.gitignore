@@ -1,14 +1,15 @@
-# Large generated or local-only artifacts (never commit the live database)
+# Large generated or local-only artifacts
 artifacts/**
 !artifacts/
 !artifacts/README.md
 
-# Local databases
+# Local databases: ignore all except the curated Great Wall database at project root
 *.sqlite
 *.sqlite3
 *.db
 *.db.tmp
 *.duckdb
+!great_wall.db
 
 # Secrets / API keys
 .env

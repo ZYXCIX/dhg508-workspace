@@ -10,7 +10,7 @@ artifacts/**
 *.duckdb
 
 # Explicitly allow the curated Great Wall database into Git
-!artifacts/great_wall.db
+!great_wall.db
 
 # Python/Notebook noise
 __pycache__/

@@ -2,7 +2,7 @@
 
 ## 数据库概览
 
-- **数据库**：`artifacts/great_wall.db`（SQLite 3，schema v2；由源数据本地重建，**不入 Git**）
+- **数据库**：`great_wall.db`（项目根目录，SQLite 3，schema v2；由源数据本地重建，**已纳入 Git 跟踪**）
 - **规模**：95 条事实、16 种史料、72 个人名/族名、142 个地名、66 个标签；业务表合计 **1030 行**；**14 个外键**（≥3 表、≥2 外键、≥200 行）
 - **时间跨度**：战国（秦、赵、燕）→ 秦 → 西汉/新 → 东汉 → 北魏 → 北齐 → 隋 → 金 → 明 → 清（康熙三十年）
 - **主题**：历代长城/边墙/塞围/界壕的修筑、修缮与停罢；役夫、费用、驻守、烽堠、敌台、关隘、九边制度；和亲、边界、互市与罢塞争议；史臣与帝王评价
@@ -20,7 +20,8 @@ projects/week-04/
 ├── README.md
 ├── improvement-log.md                        # 因回答不好而改技能/数据的 7 条记录
 ├── questions.md                              # 未决问题
-├── .gitignore                                # 忽略数据库/密钥/缓存/大文件
+├── great_wall.db                             # SQLite 数据库（已纳入 Git 跟踪）
+├── .gitignore                                # 忽略密钥/缓存/artifacts 产物（显式放行 great_wall.db）
 ├── skills/
 │   ├── SKILL.md                              # 问答短入口：是什么/何时用/引用/无答案/按需文件指针
 │   └── database-curator/SKILL.md             # 新增/修订数据技能（交回 great-wall-archivist）
@@ -40,8 +41,7 @@ projects/week-04/
 │   ├── test_questions.md                     # 13 道测试题
 │   └── test_results.md                       # 逐题评分与改进前后对照
 ├── artifacts/
-│   ├── README.md
-│   └── great_wall.db                         # 生成数据库（.gitignore 忽略）
+│   └── README.md                             # 其他生成产物目录（默认被 Git 忽略）
 ├── code/
 │   ├── README.md
 │   ├── build_db.py                           # 稳定 id + 原子重建 + 引文校验
@@ -61,9 +61,10 @@ python -X utf8 code/verify_db.py
 python -X utf8 code/verify_db.py --sample 20 --seed 20261226 --out research/outputs/sample_check_auto.txt
 ```
 
-- `build_db.py` 先核对全部引文、日期规则、非精确纪年备注、id 唯一性与旧 id 保留，然后在临时库建表并通过完整性与外键检查后原子替换 `artifacts/great_wall.db`；失败不会破坏旧库。
+- `build_db.py` 先核对全部引文、日期规则、非精确纪年备注、id 唯一性与旧 id 保留，然后在临时库建表并通过完整性与外键检查后原子替换根目录 `great_wall.db`；失败不会破坏旧库。
 - 新增事实：编辑 `great_wall_facts.json`（下一个 id 为 `F096`，不得重编号旧行）→ 新名字同步 `name_normalizations.json` → 重跑上述命令。完整步骤见 [`research/notes/pipeline.md`](research/notes/pipeline.md)。
 - 当前构建结果：95/95 引文匹配底本行；214/214 原文用字匹配证据行；`integrity_check=ok`；外键错误 0；业务行 1030。
+- 若重建了数据库，请把更新后的根目录 `great_wall.db` 一并提交，避免仓库版本与源数据/脚本不一致。
 
 ## 怎么用（问答）
 
@@ -72,7 +73,7 @@ python -X utf8 code/verify_db.py --sample 20 --seed 20261226 --out research/outp
 ```python
 import sqlite3
 
-conn = sqlite3.connect("artifacts/great_wall.db")
+conn = sqlite3.connect("great_wall.db")
 conn.row_factory = sqlite3.Row
 for r in conn.execute(
     """SELECT id, date_text, summary, citation, raw_line

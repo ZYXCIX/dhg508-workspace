@@ -9,7 +9,7 @@ description: 基于本地 SQLite 长城史料数据库（95 条事实、16 种�
 
 ## 1. 强制流程：先查库，后作答
 
-项目根目录为 `projects/week-03`，数据库为 `artifacts/great_wall.db`。当前 `code/` 中只有构建脚本 `code/build_db.py`，没有专用查询脚本；请在项目根目录用 Python 标准库 `sqlite3` 查询（必要时在临时目录写短查询脚本，或用 `python -X utf8 -c`）。
+项目根目录为 `projects/week-03`，数据库为根目录下的 `great_wall.db`。当前 `code/` 中只有构建脚本 `code/build_db.py`，没有专用查询脚本；请在项目根目录用 Python 标准库 `sqlite3` 查询（必要时在临时目录写短查询脚本，或用 `python -X utf8 -c`）。
 
 1. **任何关于长城的提问，先查库**。常用查询：
    - 概览：
@@ -45,7 +45,7 @@ description: 基于本地 SQLite 长城史料数据库（95 条事实、16 种�
      ORDER BY CASE WHEN year_start IS NULL THEN 1 ELSE 0 END, year_start, id
      LIMIT 10;
      ```
-2. 如果 `artifacts/great_wall.db` 不存在，先在项目根目录运行 `python -X utf8 code/build_db.py`，再查询。
+2. 如果 `great_wall.db` 不存在，先在项目根目录运行 `python -X utf8 code/build_db.py`，再查询。
 3. **只根据查询返回的行作答**。不得凭模型先验知识补充事实、年代、人物、地点、数字或因果解释。
 4. 关键词查询默认取 5 条；需要更多时调整 `LIMIT` 或去掉 `LIMIT` 取全部匹配。
 5. 每次作答前先用一行说明检索动作与命中数量，例如：
@@ -121,7 +121,7 @@ F008
 
 ## 7. 维护边界
 
-- 新增/修订事实：修改 `sources/processed/great_wall_facts.json` → 运行 `python -X utf8 code/build_db.py`（构建时会自动核对引文，并重写 `artifacts/great_wall.db`）。
+- 新增/修订事实：修改 `sources/processed/great_wall_facts.json` → 运行 `python -X utf8 code/build_db.py`（构建时会自动核对引文，并重写根目录的 `great_wall.db`）。
 - 新增事实的 `quote` 必须能在 `sources/raw/<对应文件>` 中逐字找到，否则构建会失败。
 - 未决问题统一记录在 `questions.md`，不要在回答中把它们当作已定结论。
-- 不泄露任何 API key；`artifacts/great_wall.db` 已明确允许进入 Git，`artifacts/` 中其他生成产物仍不提交。
+- 不泄露任何 API key；根目录 `great_wall.db` 已明确允许进入 Git，`artifacts/` 中的其他生成产物仍不提交。

@@ -6,7 +6,7 @@ Reads:
   sources/raw/*.txt                         original source texts
 
 Writes:
-  artifacts/great_wall.db                   the live database (gitignored)
+  great_wall.db                             the live database (tracked in Git)
 
 Run from the project root:
     python -X utf8 code/build_db.py
@@ -23,8 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FACTS_PATH = ROOT / "sources" / "processed" / "great_wall_facts.json"
 MANIFEST_PATH = ROOT / "sources" / "raw" / "manifest.json"
 RAW_DIR = ROOT / "sources" / "raw"
-ARTIFACTS = ROOT / "artifacts"
-DB_PATH = ARTIFACTS / "great_wall.db"
+DB_PATH = ROOT / "great_wall.db"
 
 REF_RE = re.compile(r"<ref[^>]*>.*?</ref>|<ref[^>]*/>", re.S)
 
@@ -185,7 +184,6 @@ def main() -> None:
     source_meta = data["sources"]
     facts = data["facts"]
 
-    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     if DB_PATH.exists():
         DB_PATH.unlink()
 

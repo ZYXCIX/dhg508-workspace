@@ -9,9 +9,9 @@
 | `sources/raw/*.txt`、`sources/raw/manifest.json` | 原始底本与清单（URL、修订号、SHA-256）；原始文本只读 | 新增文件/追加清单，不改旧文件 |
 | `sources/processed/great_wall_facts.json` | 唯一事实底稿（含固定 `id`、日期原词、换算规则、`notes`） | 是 |
 | `sources/processed/name_normalizations.json` | 人名/地名原文用字、规范名、转换规则、证据行 | 是（新名字必须加） |
-| `code/build_db.py` | 原子重建 `artifacts/great_wall.db`（写临时库→校验→替换） | 否（除非改结构） |
+| `code/build_db.py` | 原子重建 `great_wall.db`（写临时库→校验→替换） | 否（除非改结构） |
 | `code/verify_db.py` | 结构/外键/来源/原文用字/引文/备注检查 + 抽样输出 | 否 |
-| `artifacts/great_wall.db` | 生成数据库（`.gitignore` 忽略，不入 Git） | 否（重建生成） |
+| `great_wall.db` | 生成数据库（`.gitignore` 显式放行，已纳入 Git；重建后需同步提交） | 否（重建生成） |
 | `skills/SKILL.md`、`research/references/*.md`、`skills/database-curator/SKILL.md` | 问答/参考/维护技能 | 结构或计数变化时同步 |
 | `test/`、`research/outputs/` | 评测题/评分/结果与抽样回查记录 | 每次评测或抽检后更新 |
 
@@ -36,7 +36,7 @@
    ```powershell
    python -X utf8 code/build_db.py
    ```
-   脚本会先验证全部引文、日期规则、非精确纪年备注、id 唯一性、旧 id 是否全部保留，然后在 `artifacts/great_wall.db.tmp` 建库并检查完整性与外键，全部通过才替换正式库；任何失败旧库保持不变，不会出现半成品。
+   脚本会先验证全部引文、日期规则、非精确纪年备注、id 唯一性、旧 id 是否全部保留，然后在 `great_wall.db.tmp` 建库并检查完整性与外键，全部通过才替换正式库；任何失败旧库保持不变，不会出现半成品。
 5. **校验**：
    ```powershell
    python -X utf8 code/verify_db.py
@@ -66,7 +66,7 @@
 - [ ] 抽样 20 条回查并记录
 - [ ] `skills/SKILL.md` / `research/references/` 的计数与说明如受影响已同步
 - [ ] `test/` 中的题目/评分与 `improvement-log.md` 如受影响已更新
-- [ ] 数据库、API key 等未加入 Git
+- [ ] 重建后的 `great_wall.db` 已随源数据/脚本/文档一并提交；API key 等未加入 Git
 
 ## 当前构建快照
 

@@ -50,7 +50,7 @@ week-03 已建成 95 条事实、16 种史料的小型 SQLite 库，引文可回
 
 ## Expected Outputs
 
-- `artifacts/great_wall.db`（schema v2，本地生成，Git 忽略）
+- `great_wall.db`（schema v2，本地生成，已显式放行并纳入 Git 跟踪；重建后同步提交）
 - `sources/processed/great_wall_facts.json`、`sources/processed/name_normalizations.json`
 - `code/build_db.py`、`code/verify_db.py`
 - `skills/SKILL.md` + `research/references/*` + `skills/database-curator/SKILL.md`
@@ -81,4 +81,4 @@ week-03 已建成 95 条事实、16 种史料的小型 SQLite 库，引文可回
 - [x] 渐进式 `skills/SKILL.md` + 3 个 `research/references/` 文件 + 维护技能
 - [x] 评分表、13 道测试题、逐题评分
 - [x] improvement-log.md（≥3 条）
-- [x] `.gitignore` 排除数据库/密钥/大文件；questions.md 更新
+- [x] `.gitignore` 排除密钥/缓存/其他大文件，并显式放行 `great_wall.db` 纳入 Git；questions.md 更新

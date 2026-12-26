@@ -1,6 +1,6 @@
 # 数据库结构（schema v2）
 
-数据库文件：`artifacts/great_wall.db`（由 `code/build_db.py` 从 `sources/processed/` 与 `sources/raw/` 生成；已加入 `.gitignore`，不入 Git）。
+数据库文件：`great_wall.db`（由 `code/build_db.py` 从 `sources/processed/` 与 `sources/raw/` 生成；已在 `.gitignore` 中显式放行并纳入 Git，重建后需同步提交）。
 
 ## 核心表（行数为当前构建值，以 `db_meta` 为准）
 

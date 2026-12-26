@@ -23,6 +23,6 @@ description: 维护 projects/week-04 的长城史料 SQLite 数据库：新增�
    python -X utf8 code/verify_db.py --sample 20 --seed 20261226 --out research/outputs/sample_check_auto.txt
    ```
    构建是原子的：失败不动旧库；`build_db.py` 拒绝丢弃或重编号旧 id（除非显式 `--allow-drop`）。完整步骤与检查项见 `research/notes/pipeline.md`；技能参考文件在 `research/references/`，测试与评分在 `test/`。
-7. **交付边界**：API key、`.env`、大文件/生成数据库不入 Git；只提交源 JSON、脚本、文档；抽样回查与改进记录分别更新 `research/outputs/verification_log.md`、`improvement-log.md`。
+7. **交付边界**：API key、`.env` 与其他大文件不入 Git；`great_wall.db` 已明确放行并纳入 Git，重建后需与新源数据/脚本/文档一并提交；抽样回查与改进记录分别更新 `research/outputs/verification_log.md`、`improvement-log.md`。
 
 完成后简要汇报：新增/修改的 id、名字条目数、构建与校验输出、是否新增未决问题。

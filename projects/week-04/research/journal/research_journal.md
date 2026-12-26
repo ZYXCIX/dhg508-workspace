@@ -13,5 +13,6 @@
 - 将问答技能压缩为渐进式入口 `skills/SKILL.md`（是什么/何时用/引用与无答案规则/按需文件指针），细节拆到 `research/references/schema.md`、`research/references/queries.md`、`research/references/date-name-rules.md`；维护流程拆到 `skills/database-curator/SKILL.md`，并指向 `research/notes/pipeline.md`。
 - 建立评分表 `test/rubric.md`（六维 0–2 分）与 13 道测试题 `test/test_questions.md`（含离题、无答案、错误前提、要求联网、编造引文、日期/名字陷阱）；完成初版与改进后两轮评分（`test/test_results.md`），改进条目写入 `improvement-log.md`。
 - 按最终目录结构同步全部文档路径与相对链接：问答入口 `skills/SKILL.md`，参考文件 `research/references/`，pipeline `research/notes/pipeline.md`，测试 `test/`。
-- 更新 `.gitignore`：数据库、缓存、密钥/环境文件不入 Git；重建命令与产物说明写入 README/artifacts/README/code/README；同步 `questions.md` 中已过时的交付说明。
+- 数据库移至项目根目录 `great_wall.db`：`code/build_db.py` 改为原子重建根目录库，`.gitignore` 显式放行根目录 `great_wall.db`（不再放行 `artifacts/` 下的库），README/技能/参考/测试/pipeline/回查记录等全部路径同步，并重新构建校验（0 错误）。
+- 更新 `.gitignore`：缓存、密钥/环境文件与其他生成产物不入 Git；后按用户要求显式放行 `great_wall.db` 并将其纳入 Git 跟踪，重建后需同步提交；重建命令与产物说明写入 README/artifacts/README/code/README；同步 `questions.md` 中已过时的交付说明。
 - 复现命令：`python -X utf8 code/build_db.py` → `python -X utf8 code/verify_db.py`（0 错误）。
