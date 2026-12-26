@@ -92,15 +92,6 @@ python -X utf8 code/server.py
 
 ---
 
-## 四大模块如何拼装（对应要求 ②）
-
-1. **Agent + Skill（Weeks 3–5）**：`skills/confucius/SKILL.md`、`skills/laozi/SKILL.md` 定义身份、内在目标、前 518 年认知边界与 JSON 动作契约；`servant` 为固定留守院门的脚本 NPC，玩家扮演历史见证者**南宫敬叔**。
-2. **循环与工具调用（Week 4）**：每一轮严格按 `局部感知 → 真实 API 提议 JSON → 世界裁判接受/拒绝并回报 → 写入短期记忆与事件流` 闭环执行；角色可选 `remain_silent`，不会被强制作答。
-3. **知识库与史料证据（Weeks 3–4）**：`web/ask_rites.db` 保存 **19 条来源、28 段原文**（其中 27 段对前 518 年 Agent 可感知，1 段《庄子·天运》后世层累标记为不可感知已屏蔽）与 21 个三态证据要素；检索时按地点、对话与器物情境加权取最相关的 4 条注入角色记忆。
-4. **真实模型 API（Week 5）**：`code/agents.py` 仅使用 DeepSeek 官方 Chat Completions API，Key 仅存于服务器端 `.env`/环境变量 `DEEPSEEK_API_KEY`。
-
----
-
 ## 成本与环境说明
 
 - **Blockbench 建模、GLB 导出、Three.js 渲染、Blender 5.4 Cycles 渲染、Playwright 验证**：全部本地完成，**$0.00**。
