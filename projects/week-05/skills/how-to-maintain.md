@@ -13,7 +13,7 @@
    python -X utf8 code/verify_db.py --sample 20 --seed 20261226 --out research/outputs/sample_check_auto.txt
    ```
    人工回查 20 条（引文、行号、摘要、日期、名字、备注），结果写入 `research/outputs/verification_log.md`。
-6. **收尾**：新未决问题追加到 [`../questions.md`](../questions.md)；因回答不好而改规则记 [`../improvement-log.md`](../improvement-log.md)；同步受影响的计数、文档与测试（`README.md`、`research/references/*.md`、`test/`）。
+6. **收尾**：新未决问题追加到 [`../questions.md`](../questions.md)；因回答不好而改规则或数据时，在 [`../test/test_results.md`](../test/test_results.md) 记录改进前后对照；同步受影响的计数、文档与测试（`README.md`、`research/references/*.md`、`test/`）。
 
 ## 修订已有事实
 

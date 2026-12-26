@@ -1,6 +1,6 @@
 # 数据增补与重建步骤（Pipeline）
 
-本文档说明如何向长城数据库追加新史料/事实，同时不改动旧 id、不破坏旧行。所有命令在项目根目录 `projects/week-06` 运行。短步骤与规则见 [`skills/how-to-maintain.md`](../../skills/how-to-maintain.md) 和 [`skills/principles.md`](../../skills/principles.md)，本文档保留完整字段说明与检查清单。
+本文档说明如何向长城数据库追加新史料/事实，同时不改动旧 id、不破坏旧行。所有命令在项目根目录 `projects/week-05` 运行。短步骤与规则见 [`skills/how-to-maintain.md`](../../skills/how-to-maintain.md) 和 [`skills/principles.md`](../../skills/principles.md)，本文档保留完整字段说明与检查清单。
 
 ## 目录与唯一底稿
 
@@ -12,6 +12,7 @@
 | `code/build_db.py` | 原子重建 `artifacts/great_wall.db`（写临时库→校验→替换） | 否（除非改结构） |
 | `code/verify_db.py` | 结构/外键/来源/原文用字/引文/备注检查 + 抽样输出 | 否 |
 | `artifacts/great_wall.db` | 生成数据库（`.gitignore` 忽略，不入 Git） | 否（重建生成） |
+| `web/index.html` | 单页 Web 应用（问档案 + 浏览数据库），由 `code/server.py` 提供 | 否（除非改前端） |
 | `skills/SKILL.md`（索引）、`what-it-does.md`、`how-to-maintain.md`、`principles.md` 与 `research/references/*.md` | 问答/参考/维护技能 | 结构或计数变化时同步 |
 | `test/`、`research/outputs/` | 评测题/评分/结果与抽样回查记录 | 每次评测或抽检后更新 |
 
@@ -51,7 +52,7 @@
 ## 修订已有事实
 
 - 只改有问题的字段（如摘要、引文、日期规则、备注），保留 `id` 不变。
-- 任何“因回答/核对发现的错误”都要在 `research/outputs/verification_log.md`（数据错误）或根目录 `improvement-log.md`（回答质量改进）追加记录：问题/原答案、错在哪、改了什么、改后答案/校验结果。
+- 任何“因回答/核对发现的错误”都要在 `research/outputs/verification_log.md`（数据错误）或 `test/test_results.md`（回答质量改进前后对照）追加记录：问题/原答案、错在哪、改了什么、改后答案/校验结果。
 - 新出现的未决问题追加到 `questions.md`，回答中不得当作定论。
 
 ## 增补检查清单
@@ -65,7 +66,7 @@
 - [ ] `python -X utf8 code/verify_db.py` 零错误
 - [ ] 抽样 20 条回查并记录
 - [ ] `skills/` 索引与三类文档、`research/references/` 的计数与说明如受影响已同步
-- [ ] `test/` 中的题目/评分与 `improvement-log.md` 如受影响已更新
+- [ ] `test/` 中的题目、评分与改进前后对照如受影响已更新
 - [ ] 数据库、API key 等未加入 Git
 
 ## 当前构建快照

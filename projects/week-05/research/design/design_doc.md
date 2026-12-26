@@ -11,12 +11,11 @@
 - [20 条抽样回查记录](../outputs/verification_log.md)
 - [技能索引](../../skills/SKILL.md) / [如何回答](../../skills/what-it-does.md) / [如何增补](../../skills/how-to-maintain.md) / [原则](../../skills/principles.md)
 - [测试评分表与测试结果](../../test/test_results.md)
-- [改进日志](../../improvement-log.md)
 - [未决问题](../../questions.md)
 
 ## Background and Context
 
-week-03 已建成 95 条事实、16 种史料的小型 SQLite 库，引文可回查底本。week-04 要求把它升级为“真正的数据库”：至少 3 表、2 个外键、总行数 ≥200；每行有来源（文献+页/行）与不确定备注；日期/名字规范化保留原词并记录转换方式；增加材料可重复步骤且不破坏旧行；完成 20 条随机回查、渐进式技能（`skills/SKILL.md` + `research/references/` 按需参考文件 + 维护交接技能，week-06 重构为短索引 + 三类文档）、评分表与至少 10 道测试题，并记录至少 3 条改进。
+week-03 已建成 95 条事实、16 种史料的小型 SQLite 库，引文可回查底本。week-04 要求把它升级为“真正的数据库”：至少 3 表、2 个外键、总行数 ≥200；每行有来源（文献+页/行）与不确定备注；日期/名字规范化保留原词并记录转换方式；增加材料可重复步骤且不破坏旧行；完成 20 条随机回查、渐进式技能（`skills/SKILL.md` + `research/references/` 按需参考文件 + 维护交接技能，week-05 重构为短索引 + 三类文档）、评分表与至少 10 道测试题，并记录至少 3 条改进。
 
 ## Research Questions
 
@@ -40,9 +39,9 @@ week-03 已建成 95 条事实、16 种史料的小型 SQLite 库，引文可回
 - **名字**：`people`/`places` 并列 `name`（规范简体）、`original_form`（底本原文用字，须出现在该行）、`normalization_rule`、证据 `source_id`+`raw_line`、`notes`；完整对照另存 `sources/processed/name_normalizations.json`（214 条）。
 - **增长机制**：事实 JSON 内保存永久 `id`（F001–F095）；`build_db.py` 从 JSON 重建但拒绝丢弃/重编号旧 id（除非 `--allow-drop`）；先建临时库、通过 `PRAGMA foreign_key_check`/`integrity_check` 与引文验证后原子替换；校验失败旧库保持不动。增补步骤见 `research/notes/pipeline.md`。
 - **校验**：`verify_db.py` 检查结构、行数、外键、`quote` 与 `raw_line`、非精确日期备注、`original_form` 在证据行逐字出现、标签来源与备注、关联表来源与事实一致；可输出固定种子 20 条随机样本。
-- **技能分层**：week-06 将技能重构为短索引 `skills/SKILL.md` + 三类文档：`skills/what-it-does.md`（如何用数据库回答）、`skills/how-to-maintain.md`（如何增补/修订）、`skills/principles.md`（始终成立的原则）；表结构、SQL 与日期/名字规则仍在 `research/references/` 按需查阅。
+- **技能分层**：week-05 将技能重构为短索引 `skills/SKILL.md` + 三类文档：`skills/what-it-does.md`（如何用数据库回答）、`skills/how-to-maintain.md`（如何增补/修订）、`skills/principles.md`（始终成立的原则）；表结构、SQL 与日期/名字规则仍在 `research/references/` 按需查阅。
 - **评测**：`test/rubric.md` 六维 0–2 分；`test/test_questions.md` 13 道题包含离题、库内无答案、错误前提、要求联网、要求编造引文、日期陷阱、名字/身份陷阱、术语口径、统计、出处追问等；`test/test_results.md` 逐题给分并记录改进前后。
-- **改进记录**：根 `improvement-log.md` 记录因回答不佳而改技能/数据的条目（问题与原答、错因、改动、改后答与分数）。
+- **改进记录**：在 `test/test_results.md` 记录因回答不佳而改技能/数据的改进前后对照（问题与原答、错因、改动、改后答与分数）。
 
 ## Sources
 
@@ -54,10 +53,10 @@ week-03 已建成 95 条事实、16 种史料的小型 SQLite 库，引文可回
 - `sources/processed/great_wall_facts.json`、`sources/processed/name_normalizations.json`
 - `code/build_db.py`、`code/verify_db.py`
 - `skills/SKILL.md` + `skills/what-it-does.md` + `skills/how-to-maintain.md` + `skills/principles.md` + `research/references/*`
-- week-06 Web 应用：`code/server.py` + `code/web/index.html` + `artifacts/great_wall.db`（只读）+ 真实 DeepSeek Chat Completions 调用（key 仅存服务器端环境 / 被忽略的 `.env`）
+- Web 应用：`code/server.py` + `web/index.html` + `artifacts/great_wall.db`（只读）+ 真实 DeepSeek Chat Completions 调用（key 仅存服务器端环境 / 被忽略的 `.env`）
 - `research/notes/pipeline.md`、`research/outputs/verification_log.md`、`research/outputs/sample_check_auto.txt`
 - `test/rubric.md`、`test/test_questions.md`、`test/test_results.md`
-- `improvement-log.md`、更新后的 `questions.md`、`README.md`
+- 更新后的 `questions.md`、`README.md`、`test/test_results.md`
 
 ## Working Hypotheses
 
@@ -81,5 +80,5 @@ week-03 已建成 95 条事实、16 种史料的小型 SQLite 库，引文可回
 - [x] 20 条随机回查与 4 类错误修复记录
 - [x] 渐进式 `skills/SKILL.md` + 3 个 `research/references/` 文件 + 维护技能
 - [x] 评分表、13 道测试题、逐题评分
-- [x] improvement-log.md（≥3 条）
+- [x] 改进前后对照记录（见 `test/test_results.md`）
 - [x] `.gitignore` 排除数据库/密钥/大文件；questions.md 更新

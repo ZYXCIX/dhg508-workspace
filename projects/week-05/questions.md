@@ -39,7 +39,7 @@
 11. **“死者十五六”等数量表述的解释**
     - F052 引《隋书·炀帝纪》“死者十五六”，一般理解为十之五六，数据库 `notes` 已加提示；回答时宜保留原文表述，不作绝对化解释。
 
-12. **交付与复现（week-06 现状）**
+12. **交付与复现（week-05 现状）**
     - `artifacts/great_wall.db` 为本地生成产物，已列入 `.gitignore`，不入 Git；仍可由 `sources/processed/great_wall_facts.json` + `sources/processed/name_normalizations.json` + `sources/raw/*.txt` + `code/build_db.py` 在本地原子重建。
     - 构建/校验命令：`python -X utf8 code/build_db.py`、`python -X utf8 code/verify_db.py`；20 条随机抽样回查记录见 `research/outputs/verification_log.md` 与 `research/outputs/sample_check_auto.txt`，增补步骤见 `research/notes/pipeline.md`。
 
@@ -50,7 +50,7 @@
 14. **人名/地名列表的上下文来源标记**
     - 部分条目的人名/地名取自同段上下文而非 `quote` 逐字（例如 F067 的“朱权”原文作“皇子权”，F002 的“赵武灵王”在引文内；姓名规范化证据行在 `v_name_normalizations` 给出）。目前未在关联表里区分“引文内直见”与“同段上下文推得”，后续可加 `evidence_scope` 字段（quote/context）并在回答中提示。
 
-15. **Web 应用与 DeepSeek 真实调用的未验证项（week-06）**
+15. **Web 应用与 DeepSeek 真实调用的未验证项（week-05）**
     - `code/server.py` 已按官方 DeepSeek API 文档（2026-12-26 查阅：`https://api-docs.deepseek.com/`、`/api/create-chat-completion/`、`/guides/thinking_mode/`、`/quick_start/error_codes/`）实现 `POST https://api.deepseek.com/chat/completions`，默认模型 `deepseek-flash`、关闭思考模式。**本机环境未提供 `DEEPSEEK_API_KEY`**，因此仅验证了缺 key 时的 503 提示、检索与页面接口，以及用本地桩服务器验证请求形状；真实账号的线上端到端调用尚未实测。拿到 key 后应设置 `DEEPSEEK_API_KEY` 启动服务器，用 `test/test_questions.md` 中若干题跑一遍并记录结果。
     - 模型名按官方文档取 `deepseek-flash`（文档注明由 DeepSeek-V4.1-Flash-1214 提供）；若账号可用模型不同，用 `DEEPSEEK_MODEL` 覆盖。回答质量依赖检索到的前 8 条事实；当前检索是字符 n-gram + 实体/时期加权（`zhconv` 仅作可选繁简匹配），不是语义向量检索，长问句、否定问法或泛称可能召回不准，需要在真实调用后继续评测（可参考 `test/rubric.md`）。
     - 应用为单轮问答、无流式输出、不保存会话；服务器将模型回答中的 `[F###]` 与检索上下文比对并提示未知引用，但不修改模型原文，引用准确性仍需人工以档案卡片核对。API key 只在服务器端环境变量 / 被忽略的 `.env` 中读取，不入 Git、不发往浏览器。

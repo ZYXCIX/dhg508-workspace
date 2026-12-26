@@ -10,17 +10,16 @@
 - **名字规范化**：`sources/processed/name_normalizations.json`（214 条：原文用字 + 规范名 + 转换规则 + 证据行）
 - **原始史料**：`sources/raw/*.txt` 与 `sources/raw/manifest.json`（只读）
 - **脚本**：`code/build_db.py`（原子建库与引文校验）、`code/verify_db.py`（全量校验 + 20 条随机抽样）、`code/server.py`（Web 服务器 + 真实 DeepSeek 调用）
-- **Web 应用**：`code/server.py` + `code/web/index.html`（单页 HTML/CSS/JS），数据库在 SQLite 后面，问答走真实 DeepSeek Chat Completions API
+- **Web 应用**：`code/server.py` + `web/index.html`（单页 HTML/CSS/JS），数据库在 SQLite 后面，问答走真实 DeepSeek Chat Completions API
 - **Agent 技能**：`skills/SKILL.md`（短索引）→ `skills/what-it-does.md`（如何答题）、`skills/how-to-maintain.md`（如何增补）、`skills/principles.md`（始终成立的原则）；细节参考在 `research/references/`
-- **过程文档**：`research/notes/pipeline.md`（增补步骤）、`research/outputs/verification_log.md`（20 条回查）、`test/`（rubric 与测试）、`improvement-log.md`、`questions.md`
+- **过程文档**：`research/notes/pipeline.md`（增补步骤）、`research/outputs/verification_log.md`（20 条回查）、`test/`（rubric、测试题与改进前后对照）、`questions.md`
 
 ## 结构
 
 ```text
-projects/week-06/
+projects/week-05/
 ├── README.md
-├── improvement-log.md                        # 因回答不好而改技能/数据的 7 条记录
-├── questions.md                              # 未决问题（含 week-06 应用未决项）
+├── questions.md                              # 未决问题（含 Web 应用未决项）
 ├── .gitignore                                # 忽略数据库/密钥/缓存/大文件
 ├── skills/
 │   ├── SKILL.md                              # 短索引：哪个任务读哪份文件
@@ -49,8 +48,9 @@ projects/week-06/
 │   ├── README.md
 │   ├── build_db.py                           # 稳定 id + 原子重建 + 引文校验
 │   ├── verify_db.py                          # 结构/来源/原字/备注校验 + 抽样
-│   ├── server.py                             # Python 服务器 + 检索 + DeepSeek 调用
-│   └── web/index.html                        # 单页应用（问档案 + 浏览数据库）
+│   └── server.py                             # Python 服务器 + 检索 + DeepSeek 调用
+├── web/
+│   └── index.html                            # 单页应用（问档案 + 浏览数据库）
 └── sources/
     ├── raw/                                  # 16 种原始史料 + manifest.json
     └── processed/{great_wall_facts.json,name_normalizations.json}
@@ -72,7 +72,7 @@ python -X utf8 code/verify_db.py --sample 20 --seed 20261226 --out research/outp
 
 ## 小型应用（Web）
 
-应用由 **Python 服务器** `code/server.py`（标准库 `http.server` + `sqlite3`，数据库只读打开）和 **一个网页** `code/web/index.html`（纯 HTML/CSS/JS，无外部依赖）组成。
+应用由 **Python 服务器** `code/server.py`（标准库 `http.server` + `sqlite3`，数据库只读打开）和 **一个网页** `web/index.html`（纯 HTML/CSS/JS，无外部依赖）组成。
 
 功能：
 

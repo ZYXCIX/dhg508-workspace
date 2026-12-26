@@ -3,7 +3,7 @@
 """Great Wall Archive — Python server + one HTML page (standard library only).
 
 Serves:
-  GET  /                    single-page app (code/web/index.html)
+  GET  /                    single-page app (web/index.html)
   GET  /api/meta            database counts, periods, DeepSeek configuration status
   GET  /api/search          read-only search/browse over the SQLite database
   GET  /api/facts/<id>      one fact with raw quote, source and name normalization
@@ -37,7 +37,7 @@ except Exception:  # noqa: BLE001
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DB = ROOT / "artifacts" / "great_wall.db"
-WEB_PAGE = Path(__file__).resolve().parent / "web" / "index.html"
+WEB_PAGE = ROOT / "web" / "index.html"
 QUESTIONS_FILE = ROOT / "questions.md"
 ENV_FILE = ROOT / ".env"
 
@@ -151,7 +151,7 @@ def get_meta(conn: sqlite3.Connection) -> dict:
     ]
     cfg = deepseek_config()
     return {
-        "project": "DHG508 week-06 Great Wall Archive",
+        "project": "DHG508 week-05 Great Wall Archive",
         "schema_version": meta.get("schema_version"),
         "built_at_utc": meta.get("built_at_utc"),
         "counts": {
@@ -688,7 +688,7 @@ class Handler(BaseHTTPRequestHandler):
             path = parsed.path
             if path in ("/", "/index.html"):
                 if not WEB_PAGE.is_file():
-                    self._error(500, "missing_web_page", "缺少 code/web/index.html")
+                    self._error(500, "missing_web_page", "缺少 web/index.html")
                     return
                 self._html(200, WEB_PAGE.read_text(encoding="utf-8"))
                 return

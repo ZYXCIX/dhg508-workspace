@@ -475,7 +475,7 @@ def main() -> None:
             "tag_count": str(count("tags")),
             "total_data_rows": str(total_rows),
             "quote_verification": "all quotes matched raw source text and raw_line",
-            "project": "DHG508 week-04 Great Wall mini database",
+            "project": "DHG508 week-05 Great Wall mini database",
         }
         conn.executemany("INSERT INTO db_meta (key, value) VALUES (?,?)", meta.items())
 

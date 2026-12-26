@@ -1,6 +1,6 @@
 # 查询示例
 
-在项目根目录 `projects/week-06` 运行。所有查询只用 Python 标准库 `sqlite3`；默认只读数据库，不执行 `INSERT/UPDATE/DELETE`。答题步骤见 [`../../skills/what-it-does.md`](../../skills/what-it-does.md)，规则见 [`../../skills/principles.md`](../../skills/principles.md)。完整用法：
+在项目根目录 `projects/week-05` 运行。所有查询只用 Python 标准库 `sqlite3`；默认只读数据库，不执行 `INSERT/UPDATE/DELETE`。答题步骤见 [`../../skills/what-it-does.md`](../../skills/what-it-does.md)，规则见 [`../../skills/principles.md`](../../skills/principles.md)。完整用法：
 
 ```python
 import sqlite3
