@@ -5,7 +5,7 @@ description: 回答中国历代长城史事问题（战国至清康熙）时使�
 
 # 长城档案员 · 索引
 
-项目根目录：`projects/week-05`。数据库：`artifacts/great_wall.db`（SQLite，本地按需重建，不入 Git）。
+项目根目录：`projects/week-05`。数据库：`artifacts/great_wall.db`（SQLite，本地按需重建，已提交到 Git）。
 
 ## 按任务读文件
 

@@ -7,7 +7,7 @@ Reads:
   sources/raw/*.txt                            original source texts
 
 Writes:
-  artifacts/great_wall.db                      the live database (ignored by git)
+  artifacts/great_wall.db                      the live database (tracked by git)
 
 The build is atomic: it writes a temporary database, verifies it, and only
 then replaces artifacts/great_wall.db. Existing fact ids are never dropped

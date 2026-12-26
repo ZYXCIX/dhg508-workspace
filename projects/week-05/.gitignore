@@ -1,4 +1,4 @@
-# Large generated or local-only artifacts (never commit the live database)
+# Large generated or local-only artifacts (keep the built database tracked)
 artifacts/**
 !artifacts/
 !artifacts/README.md
@@ -7,6 +7,7 @@ artifacts/**
 *.sqlite
 *.sqlite3
 *.db
+!artifacts/great_wall.db
 *.db.tmp
 *.duckdb
 

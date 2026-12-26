@@ -11,7 +11,7 @@
 | `sources/processed/name_normalizations.json` | 人名/地名原文用字、规范名、转换规则、证据行 | 是（新名字必须加） |
 | `code/build_db.py` | 原子重建 `artifacts/great_wall.db`（写临时库→校验→替换） | 否（除非改结构） |
 | `code/verify_db.py` | 结构/外键/来源/原文用字/引文/备注检查 + 抽样输出 | 否 |
-| `artifacts/great_wall.db` | 生成数据库（`.gitignore` 忽略，不入 Git） | 否（重建生成） |
+| `artifacts/great_wall.db` | 生成数据库（已提交到 Git，可重建） | 否（重建生成） |
 | `web/index.html` | 单页 Web 应用（问档案 + 浏览数据库），由 `code/server.py` 提供 | 否（除非改前端） |
 | `skills/SKILL.md`（索引）、`what-it-does.md`、`how-to-maintain.md`、`principles.md` 与 `research/references/*.md` | 问答/参考/维护技能 | 结构或计数变化时同步 |
 | `test/`、`research/outputs/` | 评测题/评分/结果与抽样回查记录 | 每次评测或抽检后更新 |

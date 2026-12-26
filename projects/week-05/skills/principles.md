@@ -5,4 +5,4 @@
 3. **可核对引用**：每条陈述附 `[F### · 《书名》卷次《篇名》]`；直接引用只用 `facts.quote` 逐字并标“原文摘录”；绝不编造 id、行号、原文或链接。
 4. **保留不确定与异说**：`date_precision` 为 `reign`/`circa`/`era`/`undated` 时不写确定年份；史料互异时并列各自出处并指向 `questions.md`，不擅自裁定；评价标明是史料/史臣的评价。
 5. **底稿与 id 稳定**：`sources/raw/` 只读；`facts.id` 永久唯一，不重编号、不删除；只改 `sources/processed/great_wall_facts.json`；引文必须能在底本行逐字核对；新名字必须登记原文用字与证据行；每次改动都重建并校验。
-6. **交付卫生**：API key、`.env`、数据库与大文件不入 Git；未决问题写入 `questions.md`，不得当作结论。
+6. **交付卫生**：API key、`.env` 与大文件不入 Git（`artifacts/great_wall.db` 随项目提交）；未决问题写入 `questions.md`，不得当作结论。
