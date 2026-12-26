@@ -124,6 +124,7 @@ week-08/
 ├── research/
 │   ├── design/design_doc.md          完整设计文档
 │   ├── journal/research_journal.md   2026-12-26 构建与调试日志
+│   ├── drafts/                       草稿目录（保留模板结构）
 │   ├── notes/evidence_matrix.md      21 项要素 + 28 段史料三态证据总表
 │   ├── notes/generation_log.md       提示词模板、API 计费口径、Blockbench/Blender 生成参数
 │   ├── outputs/3d/
