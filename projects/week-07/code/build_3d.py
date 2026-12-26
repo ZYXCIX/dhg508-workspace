@@ -1,27 +1,36 @@
 """Build procedural 3D models of Ming Fengtian Hall (1420) and Qing Taihedian (1695).
 
-This is the "agent builds the model in code" route: Blender could not be
-downloaded/running on this machine, and no image-to-3D API key was available,
-so the halls are constructed parametrically and exported as GLB (glTF binary),
-which can be opened in any 3D viewer (including the bundled three.js viewer).
+The geometry is generated parametrically in Python/trimesh and exported as GLB
+(glTF binary).  It can be opened in any 3D viewer (the bundled three.js viewer)
+and imported into Blender (see code/blender_scene.py for the .blend + Cycles
+preview route).
 
 Run from the project root:
 
-    python code/build_3d.py
+    python code/build_3d.py [--copy-small]
 
 Outputs (artifacts/3d/, git-ignored because they are generated):
     comparison_scene.glb      both halls side by side at the same scale
     fengtian_1420.glb         Ming Fengtian Hall alone
     taihedian_1695.glb        Qing Taihedian alone
     model_metadata.json       dimensions, assumptions, triangle counts
-    textures/plaque_*.png     plaque textures baked into the GLBs
+    textures/plaque_*.png     plaque textures baked into the GLBs:
+                              - Ming: traditional Kai script 奉天殿, 回纹 border
+                              - Qing: 满汉合璧如意云纹斗匾 (viewer-left Chinese,
+                                viewer-right vertical Manchu amba hūwaliyambure deyen)
+    textures/door_leaf.png, textures/door_transom.png
+                              four-leaf 隔扇门 + 横披窗 textures (lattice, medallion)
+    textures/manchu_taihedian_vertical.png
+                              transparent Manchu column rendered with headless
+                              Edge/Chromium + Mongolian Baiti (Pillow here has
+                              no Raqm/HarfBuzz shaping)
 
-Small copies for the git-tracked viewer are written to research/outputs/3d/
-by code/export_viewer_assets.py or by passing --copy-small (below).
+The Manchu column needs Playwright + Microsoft Edge (or a cached PNG); all
+other text is drawn with Pillow using Windows fonts (STKAITI for the plaques).
 
 Coordinate convention while building: x = east-west (width), y = south-north
 (depth; front facade at negative y), z = up, units = metres.  The glTF exporter
-converts to Y-up.
+converts to Y-up via Rx(-90°).
 """
 
 from __future__ import annotations
@@ -33,7 +42,7 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from trimesh.visual.material import PBRMaterial
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +60,8 @@ MATERIALS = {
     "roof_gold_dark": dict(color=[0.55, 0.30, 0.03, 1.0], metallic=0.30, roughness=0.42, doubleSided=True),
     "wall_red": dict(color=[0.52, 0.06, 0.04, 1.0], metallic=0.0, roughness=0.78),
     "column_red": dict(color=[0.62, 0.06, 0.04, 1.0], metallic=0.0, roughness=0.52),
-    "door_red": dict(color=[0.35, 0.035, 0.03, 1.0], metallic=0.0, roughness=0.62),
+    "door_red": dict(color=[0.42, 0.055, 0.04, 1.0], metallic=0.0, roughness=0.58),
+    "plaque_red": dict(color=[0.55, 0.07, 0.045, 1.0], metallic=0.0, roughness=0.55),
     "gold": dict(color=[0.92, 0.70, 0.18, 1.0], metallic=0.65, roughness=0.30),
     "paint_blue": dict(color=[0.04, 0.18, 0.33, 1.0], metallic=0.0, roughness=0.72),
     "paint_green": dict(color=[0.05, 0.30, 0.24, 1.0], metallic=0.0, roughness=0.72),
@@ -309,45 +319,375 @@ def add_skirt_roof(b: "HallBuilder", cx, cy, z0, W1, D1, W2, D2, rise):
 
 
 # ---------------------------------------------------------------------------
-# Plaque texture
+# Manchu inscription (rendered by Chromium/Edge with Mongolian Baiti shaping)
 # ---------------------------------------------------------------------------
-def make_plaque_texture(text: str, filename: str, width=256, height=360) -> Image.Image:
-    img = Image.new("RGB", (width, height), (16, 42, 112))
-    d = ImageDraw.Draw(img)
-    # subtle gradient
-    for y in range(height):
-        k = y / height
-        d.line([(0, y), (width, y)], fill=(int(16 + 8 * k), int(42 + 14 * k), int(112 + 28 * k)))
-    gold = (232, 184, 62)
-    dark_gold = (150, 105, 25)
-    d.rectangle([6, 6, width - 7, height - 7], outline=dark_gold, width=9)
-    d.rectangle([17, 17, width - 18, height - 18], outline=gold, width=3)
-    # corner ornaments
-    for cx, cy in [(23, 23), (width - 24, 23), (23, height - 24), (width - 24, height - 24)]:
-        d.ellipse([cx - 6, cy - 6, cx + 6, cy + 6], fill=gold)
-    font_path = None
-    for candidate in ("C:/Windows/Fonts/simhei.ttf", "C:/Windows/Fonts/msyhbd.ttc", "C:/Windows/Fonts/simsun.ttc"):
-        if Path(candidate).exists():
-            font_path = candidate
-            break
-    font_size = 84 if len(text) >= 3 else 96
-    font = ImageFont.truetype(font_path, font_size) if font_path else ImageFont.load_default()
-    # vertical layout: one character per line
-    n = len(text)
-    total = n * font_size
-    top = (height - total) / 2 - 4
-    for i, ch in enumerate(text):
-        bbox = d.textbbox((0, 0), ch, font=font)
-        cw = bbox[2] - bbox[0]
-        ch_h = bbox[3] - bbox[1]
-        x = (width - cw) / 2 - bbox[0]
-        y = top + i * font_size + (font_size - ch_h) / 2 - bbox[1]
-        # shadow + fill
-        d.text((x + 3, y + 3), ch, font=font, fill=(60, 35, 5))
-        d.text((x, y), ch, font=font, fill=gold)
+# Manchu name of 太和殿 after the Qianlong re-standardisation:
+# "amba hvwaliyambure deyen" (The Paper 2020, citing 程缙 2008; also Möllendorff
+# "amba hūwaliyambure deyen" on the English Wikipedia / Brill).
+# Unicode: ᠠᠮᠪᠠ ᡥᡡᠸᠠᠯᡳᠶᠠᠮᠪᡠᡵᡝ ᡩᡝᠶᡝᠨ
+MANCHU_TEXT = "\u1820\u182E\u182A\u1820 \u1865\u1861\u1838\u1820\u182F\u1873\u1836\u1820\u182E\u182A\u1860\u1837\u185D \u1869\u185D\u1836\u185D\u1828"
+MANCHU_PNG = TEX_DIR / "manchu_taihedian_vertical.png"
+_MANCHU_IMG = None
+_EDGE_CANDIDATES = [
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+]
+
+
+def ensure_manchu_png():
+    """Render the vertical Manchu column to a transparent PNG using Chromium (Edge).
+
+    Pillow on this machine has no Raqm/HarfBuzz, so it cannot shape Manchu.
+    Headless Edge (Playwright) shapes it correctly with the Windows font
+    'Mongolian Baiti' (monbaiti.ttf) using CSS writing-mode: vertical-lr.
+    """
+    global _MANCHU_IMG
+    if _MANCHU_IMG is not None:
+        return _MANCHU_IMG
     TEX_DIR.mkdir(parents=True, exist_ok=True)
+    html = f"""<html><head><style>
+html,body{{margin:0;background:transparent}}
+#m{{font-family:'Mongolian Baiti','Noto Sans Mongolian',monospace;font-size:150px;
+    color:#e8bd4a;writing-mode:vertical-lr;display:inline-block;line-height:1.0;
+    padding:8px;white-space:nowrap;}}
+</style></head><body><div id="m">{MANCHU_TEXT}</div></body></html>"""
+    try:
+        from playwright.sync_api import sync_playwright
+
+        edge = next((p for p in _EDGE_CANDIDATES if Path(p).exists()), None)
+        with sync_playwright() as pw:
+            launch_kwargs = {"headless": True}
+            if edge:
+                launch_kwargs["executable_path"] = edge
+            browser = pw.chromium.launch(**launch_kwargs)
+            page = browser.new_page(viewport={"width": 520, "height": 1800}, device_scale_factor=2)
+            page.set_content(html)
+            page.wait_for_timeout(400)
+            page.locator("#m").screenshot(path=str(MANCHU_PNG), omit_background=True)
+            browser.close()
+        img = Image.open(MANCHU_PNG).convert("RGBA")
+        bbox = img.getchannel("A").getbbox()
+        if bbox:
+            img = img.crop(bbox)
+        # trim a little of the transparent margin
+        img.save(MANCHU_PNG)
+    except Exception as exc:  # pragma: no cover - fallback to cached asset
+        if MANCHU_PNG.exists():
+            img = Image.open(MANCHU_PNG).convert("RGBA")
+        else:
+            raise RuntimeError(
+                "Could not render the Manchu column with Edge/Playwright and no cached "
+                f"asset at {MANCHU_PNG}: {exc}"
+            ) from exc
+    _MANCHU_IMG = img
+    return img
+
+
+# ---------------------------------------------------------------------------
+# Traditional ornament / plaque / door textures (Pillow)
+# ---------------------------------------------------------------------------
+GOLD = (232, 188, 78)
+GOLD_LIGHT = (248, 218, 128)
+GOLD_DARK = (158, 111, 34)
+BLUE_DARK = (13, 34, 92)
+BLUE_MID = (22, 55, 132)
+TEXT_SHADOW = (54, 30, 6)
+# Door palette is brighter than the plaque gold so the fine lattice still reads
+# at full-building viewing distance (the doors sit in the shadow under the eaves).
+FRAME_RED = (162, 46, 34)
+FRAME_RED_DARK = (104, 26, 18)
+PANEL_RED = (138, 36, 25)
+BACK_DARK = (64, 19, 14)
+
+
+def _find_font():
+    for candidate in (
+        "C:/Windows/Fonts/STKAITI.TTF",  # 华文楷体 — brush-style regular script
+        "C:/Windows/Fonts/simkai.ttf",
+        "C:/Windows/Fonts/STZHONGS.TTF",
+        "C:/Windows/Fonts/simsun.ttc",
+    ):
+        if Path(candidate).exists():
+            return candidate
+    return None
+
+
+def _draw_chinese_char(d, ch, cx, cy, font, gold=GOLD_LIGHT, shadow=TEXT_SHADOW):
+    bbox = d.textbbox((0, 0), ch, font=font)
+    cw, ch_h = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    x = cx - cw / 2 - bbox[0]
+    y = cy - ch_h / 2 - bbox[1]
+    d.text((x + 4, y + 4), ch, font=font, fill=shadow)
+    d.text((x, y), ch, font=font, fill=gold, stroke_width=1, stroke_fill=GOLD_DARK)
+
+
+def _draw_meander(d, x0, y0, length, band, color, width, vertical=False):
+    u = band * 1.25
+    n = max(1, int(length / u))
+    pts = [(0.10, 0.86), (0.10, 0.14), (0.90, 0.14), (0.90, 0.68),
+           (0.36, 0.68), (0.36, 0.40), (0.66, 0.40)]
+    for i in range(n):
+        o = i * u
+        if not vertical:
+            coords = [(x0 + o + px * u, y0 + py * band) for px, py in pts]
+        else:
+            coords = [(x0 + px * band, y0 + o + py * u) for px, py in pts]
+        d.line(coords, fill=color, width=width, joint="curve")
+
+
+def _draw_ruyi(d, cx, cy, s, color=GOLD, width=3):
+    """Stylised 如意云头 / cloud-scroll motif drawn from arcs."""
+    d.arc([cx - 1.15 * s, cy - 0.55 * s, cx - 0.05 * s, cy + 0.45 * s], 110, 330, fill=color, width=width)
+    d.arc([cx + 0.05 * s, cy - 0.55 * s, cx + 1.15 * s, cy + 0.45 * s], 210, 70, fill=color, width=width)
+    d.arc([cx - 0.48 * s, cy - 1.05 * s, cx + 0.48 * s, cy - 0.05 * s], 180, 360, fill=color, width=width)
+    d.arc([cx - 0.34 * s, cy - 0.02 * s, cx + 0.34 * s, cy + 0.78 * s], 0, 360, fill=color, width=width)
+    d.arc([cx - 0.92 * s, cy + 0.05 * s, cx - 0.42 * s, cy + 0.55 * s], 0, 300, fill=color, width=width)
+    d.arc([cx + 0.42 * s, cy + 0.05 * s, cx + 0.92 * s, cy + 0.55 * s], 240, 180, fill=color, width=width)
+
+
+def _make_plaque_border(img, band=22, inset=8, meander=True):
+    """Draw a traditional gold 回纹 / cloud border on a blue plaque panel."""
+    W, H = img.size
+    d = ImageDraw.Draw(img)
+    # outer dark bevel and double gold line
+    d.rectangle([inset, inset, W - 1 - inset, H - 1 - inset], outline=GOLD_DARK, width=9)
+    d.rectangle([inset + 6, inset + 6, W - 7 - inset, H - 7 - inset], outline=GOLD, width=3)
+    if meander:
+        bx = inset + 12
+        by = inset + 12
+        bandw = band - 4
+        # four runs of key-fret (回纹)
+        _draw_meander(d, bx + bandw, by, W - 2 * (bx + bandw), bandw, GOLD, 3, vertical=False)
+        _draw_meander(d, bx + bandw, H - by - bandw, W - 2 * (bx + bandw), bandw, GOLD, 3, vertical=False)
+        _draw_meander(d, bx, by + bandw, H - 2 * (by + bandw), bandw, GOLD, 3, vertical=True)
+        _draw_meander(d, W - bx - bandw, by + bandw, H - 2 * (by + bandw), bandw, GOLD, 3, vertical=True)
+        # corner ruyi motifs
+        for cx, cy in ((bx + bandw * 0.6, by + bandw * 0.6),
+                       (W - bx - bandw * 0.6, by + bandw * 0.6),
+                       (bx + bandw * 0.6, H - by - bandw * 0.6),
+                       (W - bx - bandw * 0.6, H - by - bandw * 0.6)):
+            d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=GOLD)
+    inner = inset + 12 + band + 4
+    d.rectangle([inner, inner, W - 1 - inner, H - 1 - inner], outline=GOLD, width=3)
+    d.rectangle([inner + 5, inner + 5, W - 6 - inner, H - 6 - inner], outline=GOLD_DARK, width=2)
+    # inner corner cloud curls
+    m = inner + 20
+    for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+        cx = m if sx > 0 else W - m
+        cy = m if sy > 0 else H - m
+        _draw_ruyi(d, cx, cy, 13, color=GOLD, width=2)
+    return inner + 12
+
+
+def _blue_gradient(W, H):
+    img = Image.new("RGB", (W, H), BLUE_DARK)
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        k = y / max(1, H - 1)
+        d.line([(0, y), (W, y)],
+               fill=(int(BLUE_DARK[0] + (BLUE_MID[0] - BLUE_DARK[0]) * k),
+                     int(BLUE_DARK[1] + (BLUE_MID[1] - BLUE_DARK[1]) * k),
+                     int(BLUE_DARK[2] + (BLUE_MID[2] - BLUE_DARK[2]) * k)))
+    # subtle vertical silk-like streaks
+    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    for x in range(0, W, 7):
+        od.line([(x, 0), (x, H)], fill=(255, 255, 255, 6), width=1)
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def make_plaque_texture(text: str, filename: str, style: str = "ming") -> Image.Image:
+    """Draw a traditional vertical plaque texture.
+
+    style == 'ming' : single column of Chinese characters in traditional/Kai
+                      calligraphy (奉天殿; glyph forms are identical in simplified
+                      and traditional scripts, so the difference is calligraphic
+                      style rather than character shape).
+    style == 'qing' : Qing 满汉合璧 panel — Chinese on the viewer's left, Manchu
+                      on the viewer's right (The Paper 2020: 匾上左满右汉，从匾额
+                      自身角度；观者视角即左汉右满).
+    """
+    TEX_DIR.mkdir(parents=True, exist_ok=True)
+    font_path = _find_font()
+    if style == "qing":
+        W, H = 420, 512
+        img = _blue_gradient(W, H)
+        find = _make_plaque_border(img, band=18, inset=6, meander=True)
+        d = ImageDraw.Draw(img)
+        # Chinese column on the viewer's left
+        cn_font = ImageFont.truetype(font_path, 124) if font_path else ImageFont.load_default()
+        spacing = 132
+        top = (H - spacing * len(text)) / 2 + spacing / 2
+        cx_cn = W * 0.355
+        for i, ch in enumerate(text):
+            _draw_chinese_char(d, ch, cx_cn, top + i * spacing, cn_font)
+        # Manchu column on the viewer's right
+        mpng = ensure_manchu_png()
+        target_h = int(H * 0.775)
+        target_w = max(1, int(mpng.width * target_h / mpng.height))
+        mpng_r = mpng.resize((target_w, target_h), Image.LANCZOS)
+        # soft dark shadow then gold glyphs
+        sh = Image.new("RGBA", mpng_r.size, (40, 22, 4, 0))
+        sh.putalpha(mpng_r.getchannel("A").point(lambda a: int(a * 0.65)))
+        cx_m = int(W * 0.715)
+        y_m = (H - target_h) // 2
+        x_m = cx_m - target_w // 2
+        img.paste(sh, (x_m + 3, y_m + 3), sh)
+        img.paste(mpng_r, (x_m, y_m), mpng_r)
+    else:
+        W, H = 384, 540
+        img = _blue_gradient(W, H)
+        find = _make_plaque_border(img, band=22, inset=8, meander=True)
+        d = ImageDraw.Draw(img)
+        cn_font = ImageFont.truetype(font_path, 130) if font_path else ImageFont.load_default()
+        spacing = 136
+        top = (H - spacing * len(text)) / 2 + spacing / 2
+        for i, ch in enumerate(text):
+            _draw_chinese_char(d, ch, W / 2, top + i * spacing, cn_font)
     img.save(TEX_DIR / filename)
     return img
+
+
+# ---------------------------------------------------------------------------
+# Door textures: 隔扇门 (lattice doors) and 横披窗 (transom lattice)
+# ---------------------------------------------------------------------------
+DOOR_PALETTE = dict(
+    frame=FRAME_RED,
+    frame_dark=FRAME_RED_DARK,
+    panel=PANEL_RED,
+    back=BACK_DARK,
+    gold=GOLD,
+    gold_light=GOLD_LIGHT,
+    gold_dark=GOLD_DARK,
+)
+
+
+def _lattice_layer(W, H, spacing, line_w=4, rosettes=True):
+    """Generate an RGBA layer of 三交六椀菱花-style lattice + rosettes."""
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    S = spacing
+    gold = GOLD + (255,)
+    dim = (188, 138, 52, 255)
+    # primary diamond lattice
+    for c in range(-H - W, W + H, S):
+        d.line([(c, 0), (c + H, H)], fill=gold, width=line_w)
+        d.line([(c, H), (c + H, 0)], fill=gold, width=line_w)
+    # finer secondary lattice (offset)
+    S2 = S / 2
+    for c in range(-H - W, W + H, int(S2)):
+        d.line([(c + S2 / 2, 0), (c + S2 / 2 + H, H)], fill=dim, width=max(2, line_w // 2 - 1))
+        d.line([(c + S2 / 2, H), (c + S2 / 2 + H, 0)], fill=dim, width=max(2, line_w // 2 - 1))
+    if rosettes:
+        # intersections of the primary diagonals: x = k*S/2, y = l*S/2 (same parity)
+        r_pet = max(3.2, S * 0.095)
+        r_ring = S * 0.20
+        for k in range(-int((H + W) / S2) - 2, int((W + H) / S2) + 2):
+            for l in range(-int(2 * H / S2) - 2, int(2 * H / S2) + 2):
+                if (k + l) % 2:
+                    continue
+                px = k * S2
+                py = l * S2
+                if not (-S <= px <= W + S and -S <= py <= H + S):
+                    continue
+                if abs(px - W / 2) > W and abs(py - H / 2) > H:
+                    continue
+                # six-petal rosette (六椀菱花意象)
+                for a in range(0, 360, 60):
+                    ang = math.radians(a)
+                    ex = px + math.cos(ang) * r_ring * 0.55
+                    ey = py + math.sin(ang) * r_ring * 0.55
+                    d.ellipse([ex - r_pet, ey - r_pet, ex + r_pet, ey + r_pet],
+                              outline=gold, width=2)
+                d.ellipse([px - r_ring, py - r_ring, px + r_ring, py + r_ring],
+                          outline=gold, width=3)
+                d.ellipse([px - 3.0, py - 3.0, px + 3.0, py + 3.0], fill=gold)
+    return layer
+
+
+def _draw_dragon_medallion(d, cx, cy, r, color=GOLD, width=4):
+    """Stylised coiled-dragon / cloud roundel for the lower door panel (裙板)."""
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=color, width=width + 1)
+    d.ellipse([cx - r + 13, cy - r + 13, cx + r - 13, cy + r - 13], outline=GOLD_DARK, width=2)
+    # spiral body
+    pts = []
+    turns = 2.6
+    for i in range(90):
+        t = i / 89
+        ang = t * turns * 2 * math.pi
+        rad = r * (0.16 + 0.56 * t)
+        pts.append((cx + math.cos(ang) * rad, cy + math.sin(ang) * rad))
+    d.line(pts, fill=color, width=width, joint="curve")
+    # head
+    hx, hy = pts[-1]
+    d.ellipse([hx - 7, hy - 7, hx + 7, hy + 7], outline=color, width=3)
+    d.ellipse([hx - 2, hy - 2, hx + 2, hy + 2], fill=color)
+    # small cloud curls around the inside
+    for k in range(6):
+        ang = k * 60 + 20
+        rx = cx + math.cos(math.radians(ang)) * r * 0.66
+        ry = cy + math.sin(math.radians(ang)) * r * 0.66
+        _draw_ruyi(d, rx, ry, r * 0.10, color=color, width=2)
+
+
+def make_door_textures():
+    """Create the leaf and transom textures; save PNGs and return PIL images."""
+    TEX_DIR.mkdir(parents=True, exist_ok=True)
+    pal = DOOR_PALETTE
+    # ---------------- door leaf (隔扇) ----------------
+    W, H = 320, 1280
+    img = Image.new("RGB", (W, H), pal["frame"])
+    d = ImageDraw.Draw(img)
+    # outer bevel / frame
+    d.rectangle([0, 0, W - 1, H - 1], outline=pal["frame_dark"], width=6)
+    d.rectangle([8, 8, W - 9, H - 9], outline=pal["gold_dark"], width=2)
+    d.rectangle([14, 14, W - 15, H - 15], outline=pal["frame"], width=4)
+    # upper lattice (格心)
+    x0, x1 = 24, W - 24
+    y0, y1 = 32, int(H * 0.575)
+    d.rectangle([x0 - 7, y0 - 7, x1 + 7, y1 + 7], fill=pal["frame"], outline=pal["gold_dark"], width=3)
+    d.rectangle([x0 - 2, y0 - 2, x1 + 2, y1 + 2], fill=pal["back"], outline=pal["gold"], width=3)
+    lat = _lattice_layer(W, H, spacing=40, line_w=5, rosettes=True)
+    crop = lat.crop((x0, y0, x1, y1))
+    img.paste(crop, (x0, y0), crop)
+    d.rectangle([x0, y0, x1, y1], outline=pal["gold"], width=3)
+    # middle 绦环板
+    ym0 = y1 + 16
+    ym1 = ym0 + 100
+    d.rectangle([x0 - 4, ym0, x1 + 4, ym1], fill=pal["panel"], outline=pal["gold"], width=4)
+    d.rectangle([x0 + 4, ym0 + 6, x1 - 4, ym1 - 6], outline=pal["gold_dark"], width=2)
+    _draw_ruyi(d, W / 2, (ym0 + ym1) / 2 - 4, 25, color=pal["gold"], width=3)
+    for sx in (-1, 1):
+        _draw_ruyi(d, W / 2 + sx * 86, (ym0 + ym1) / 2, 12, color=pal["gold_dark"], width=2)
+    # lower 裙板
+    yl0 = ym1 + 18
+    yl1 = H - 26
+    d.rectangle([x0 - 4, yl0, x1 + 4, yl1], fill=pal["panel"], outline=pal["gold"], width=5)
+    d.rectangle([x0 + 6, yl0 + 8, x1 - 6, yl1 - 8], outline=pal["gold_dark"], width=2)
+    # corner ruyi clouds
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cx = W / 2 + sx * (x1 - x0 - 34)
+            cy = (yl0 + yl1) / 2 + sy * (yl1 - yl0 - 38) / 2
+            _draw_ruyi(d, cx, cy, 18, color=pal["gold_dark"], width=2)
+    _draw_dragon_medallion(d, W / 2, (yl0 + yl1) / 2, 104, color=pal["gold"], width=4)
+    # gold edge lines on the stiles
+    d.line([(18, 24), (18, H - 24)], fill=pal["gold_dark"], width=1)
+    d.line([(W - 19, 24), (W - 19, H - 24)], fill=pal["gold_dark"], width=1)
+    img.save(TEX_DIR / "door_leaf.png")
+
+    # ---------------- transom lattice (横披窗) ----------------
+    TW, TH = 760, 190
+    timg = Image.new("RGB", (TW, TH), pal["frame"])
+    td = ImageDraw.Draw(timg)
+    td.rectangle([0, 0, TW - 1, TH - 1], outline=pal["frame_dark"], width=6)
+    td.rectangle([14, 14, TW - 15, TH - 15], fill=pal["back"], outline=pal["gold"], width=4)
+    lat2 = _lattice_layer(TW, TH, spacing=34, line_w=4, rosettes=True)
+    tcrop = lat2.crop((20, 20, TW - 20, TH - 20))
+    timg.paste(tcrop, (20, 20), tcrop)
+    td.rectangle([14, 14, TW - 15, TH - 15], outline=pal["gold"], width=4)
+    timg.save(TEX_DIR / "door_transom.png")
+    return {"door_leaf": img, "door_transom": timg}
 
 
 # ---------------------------------------------------------------------------
@@ -369,6 +709,9 @@ HALL_SPECS = {
         "side": "corridors",  # Ming layout: 斜廊 + side pavilions
         "plaque_text": "奉天殿",
         "plaque_size": (3.4, 4.8),
+        "plaque_style": "ming",
+        "plaque_note": "竖匾，蓝底金字，楷体繁体字形（“奉天殿”三字繁简同形，改用传统楷书而非黑体）；明代原匾颜色无存，蓝底金字参考清宫竖匾。",
+        "doors_note": "每间四扇隔扇门（格心三交六椀菱花意象 + 绦环板 + 裙板团龙纹），上带横披窗、门簪、铺首衔环、面叶、抱框、门槛。",
         "height_note": "assumption: 26.92 m × (47.55 / 37.2) = 34.41 m because the 1420 hall's height is not recorded",
     },
     "qing": {
@@ -385,7 +728,10 @@ HALL_SPECS = {
         "col_radius": 0.52,
         "side": "firewalls",  # Qing layout: 防火墙 replacing 斜廊
         "plaque_text": "太和殿",
-        "plaque_size": (2.9, 4.1),
+        "plaque_size": (3.2, 3.9),
+        "plaque_style": "qing",
+        "plaque_note": "清式如意云纹满汉合璧斗匾：观者左为汉文楷书“太和殿”，右为满文 amba hūwaliyambure deyen（ᠠᠮᠪᠠ ᡥᡡᠸᠠᠯᡳᠶᠠᠮᠪᡠᡵᡝ ᡩᡝᠶᡝᠨ）；据澎湃新闻（李琮 2020）与程缙《紫禁城》2008.1 复原图。1913 年袁世凯去满文后才是今天纯汉文匾。",
+        "doors_note": "每间四扇隔扇门（格心三交六椀菱花意象 + 绦环板 + 裙板团龙纹），上带横披窗、门簪、铺首衔环、面叶、抱框、门槛。",
         "height_note": "documented: 故宫博物院, 殿高26.92m, 通高35.05m",
     },
 }
@@ -397,9 +743,20 @@ class HallBuilder:
         self.parts: dict[str, list[trimesh.Trimesh]] = {}
         self.plaque_mesh = None
         self.plaque_material = None
+        self.textured_parts: dict[str, list[trimesh.Trimesh]] = {}
+        self.textured_images: dict[str, Image.Image] = {}
+        self.textured_uvs: dict[str, list[np.ndarray]] = {}
         self.cx = 0.0
         self.cy = 0.0
         self.gaps: list[tuple] = []  # for annotations / metadata
+
+    def add_textured(self, suffix: str, mesh, image: Image.Image, uv=None):
+        if mesh is None:
+            return
+        self.textured_parts.setdefault(suffix, []).append(mesh)
+        self.textured_images[suffix] = image
+        if uv is not None:
+            self.textured_uvs.setdefault(suffix, []).append(np.asarray(uv, dtype=float))
 
     def add(self, mat: str, mesh):
         if mesh is None:
@@ -545,22 +902,9 @@ class HallBuilder:
         core_W, core_D = W - 2.4, D - 2.4
         self.add("wall_red", box([core_W, core_D, col_h], [cx, cy, z_terr + col_h / 2]))
 
-        # Front doors / lattice panels in each bay
-        door_h = col_h * 0.68
-        door_bottom = z_terr + 0.55
-        # The core wall's front face is at y = -(D-2.4)/2 = -D/2 + 1.2.
-        # Keep the door panels 0.04 m in front of it to avoid coplanar faces.
-        y_door = cy - D / 2 + 1.08
-        for i, (w_bay, x_edge) in enumerate(zip(xw, xe[:-1])):
-            xc = cx + x_edge + w_bay / 2
-            dw = w_bay * 0.72
-            self.add("door_red", box([dw, 0.16, door_h], [xc, y_door, door_bottom + door_h / 2]))
-            # gold frame strips + lattice bars
-            for zz in (door_bottom + door_h * 0.55, door_bottom + door_h * 0.72, door_bottom + door_h * 0.90):
-                self.add("gold", box([dw * 0.9, 0.08, 0.10], [xc, y_door - 0.10, zz]))
-            self.add("gold", box([0.10, 0.08, door_h * 0.86], [xc, y_door - 0.10, door_bottom + door_h * 0.55]))
-            # threshold
-            self.add("marble", box([w_bay * 0.86, 0.55, 0.30], [xc, cy - D / 2 + 0.6, z_terr + 0.15]))
+        # Front doors: detailed 隔扇门 (lattice doors) + 横披窗 (transom)
+        door_textures = make_door_textures()
+        self._add_doors(cx, cy, W, D, z_terr, xw, xe, col_h, door_textures)
 
         # Lower bracket band (斗栱 + 彩画), blue base with gold blocks
         band_h = 1.2
@@ -588,8 +932,12 @@ class HallBuilder:
         # Plaque (textured plane facing the front, under the upper eave)
         pw, ph = p["plaque_size"]
         pxc = cx
-        pyc = cy - d["D_u"] / 2 - 1.55  # in front of the lower roof's top edge
-        pzc = d["z_band_top"] - 0.35 - ph / 2  # hang below the upper eave, over the upper band
+        # Hang the plaque just in front of the upper roof eave (which is itself
+        # slightly inset from the lower roof's outer eave), like a real 斗匾.
+        pyc = cy - d["D2"] / 2 - 0.65
+        style = p.get("plaque_style", "ming")
+        frame_ext = 0.62 if style == "qing" else 0.12
+        pzc = d["z_band_top"] + 0.15 - frame_ext - ph / 2  # top of frame just above upper eave base
         verts = [
             [pxc - pw / 2, pyc, pzc - ph / 2],
             [pxc + pw / 2, pyc, pzc - ph / 2],
@@ -599,7 +947,7 @@ class HallBuilder:
         faces = [[0, 1, 2], [0, 2, 3]]
         plaque = trimesh.Trimesh(vertices=np.asarray(verts), faces=np.asarray(faces), process=False)
         tex_name = "plaque_fengtian.png" if p["key"].startswith("Ming") else "plaque_taihedian.png"
-        img = make_plaque_texture(p["plaque_text"], tex_name)
+        img = make_plaque_texture(p["plaque_text"], tex_name, style=style)
         mat = PBRMaterial(
             name="plaque_" + p["key"],
             baseColorTexture=img,
@@ -612,11 +960,21 @@ class HallBuilder:
         )
         self.plaque_mesh = plaque
         self.plaque_material = mat
-        # thin gold plaque frame
-        for sx in (-1, 1):
-            self.add("gold", box([0.18, 0.18, ph + 0.3], [pxc + sx * (pw / 2 + 0.05), pyc + 0.08, pzc]))
-        for sz in (-1, 1):
-            self.add("gold", box([pw + 0.3, 0.18, 0.18], [pxc, pyc + 0.08, pzc + sz * (ph / 2 + 0.06)]))
+        if style == "qing":
+            self._add_qing_plaque_frame(pxc, pyc, pzc, pw, ph)
+        else:
+            # Ming-style rectangular gold frame around the vertical plaque
+            # (a thin red backing board, slightly in front of the wall)
+            bd = 0.26
+            yb = pyc + 0.10
+            self.add("plaque_red", box([pw + 2 * bd, 0.16, ph + 2 * bd], [pxc, yb, pzc]))
+            for sx in (-1, 1):
+                self.add("gold", box([0.18, 0.18, ph + 0.3], [pxc + sx * (pw / 2 + 0.05), pyc - 0.02, pzc]))
+            for sz in (-1, 1):
+                self.add("gold", box([pw + 0.3, 0.18, 0.18], [pxc, pyc - 0.02, pzc + sz * (ph / 2 + 0.06)]))
+            for sx in (-1, 1):
+                for sz in (-1, 1):
+                    self.add("gold", cylinder(0.11, 0.20, [pxc + sx * (pw / 2 + 0.05), pyc - 0.04, pzc + sz * (ph / 2 + 0.06)], axis="y", sections=10))
 
         # ---------------- Side arrangement: Ming 斜廊 vs Qing 防火墙 ----------------
         if p["side"] == "corridors":
@@ -626,6 +984,143 @@ class HallBuilder:
 
         # ---------------- Courtyard figures & path (per hall) ----------------
         self._add_forecourt(cx, cy, d["tiers"][-1][1], stair_w, stair_run)
+
+    def _add_qing_plaque_frame(self, pxc, pyc, pzc, pw, ph):
+        """Qing-style 如意云纹斗匾 frame: red cloud-lobed border with gold rims and curls."""
+        bw = 0.34
+        depth = 0.28
+        y_f = pyc - 0.06  # front face of red frame, in front of the blue panel
+        yc = y_f + depth / 2
+        # rectangular red frame bars
+        for sz in (-1, 1):
+            self.add("plaque_red", box([pw + 2 * bw, depth, bw], [pxc, yc, pzc + sz * (ph / 2 + bw / 2)]))
+        for sx in (-1, 1):
+            self.add("plaque_red", box([bw, depth, ph], [pxc + sx * (pw / 2 + bw / 2), yc, pzc]))
+        # gold inner trim on the frame, just outside the blue field
+        yt = y_f - 0.02
+        for sz in (-1, 1):
+            self.add("gold", box([pw + 2 * bw + 0.08, 0.06, 0.09], [pxc, yt, pzc + sz * (ph / 2 + 0.01)]))
+        for sx in (-1, 1):
+            self.add("gold", box([0.09, 0.06, ph + 0.1], [pxc + sx * (pw / 2 + 0.01), yt, pzc]))
+        # cloud lobes: gold backing disc + red lobe in front (gold rim shows around each lobe)
+        lobes = []
+        for sz in (-1, 1):
+            lobes += [
+                (pxc - pw / 2 + 0.12, pzc + sz * (ph / 2 + bw * 0.52), 0.29, 0.16),
+                (pxc - pw * 0.23, pzc + sz * (ph / 2 + bw * 0.95), 0.33, 0.22),
+                (pxc, pzc + sz * (ph / 2 + bw * 1.20), 0.39, 0.46),
+                (pxc + pw * 0.23, pzc + sz * (ph / 2 + bw * 0.95), 0.33, 0.22),
+                (pxc + pw / 2 - 0.12, pzc + sz * (ph / 2 + bw * 0.52), 0.29, 0.16),
+            ]
+        for sx in (-1, 1):
+            for f, lr in ((-0.30, 0.27), (0.0, 0.33), (0.30, 0.27)):
+                lobes.append((pxc + sx * (pw / 2 + bw * 0.72), pzc + f * ph, lr, 0.10))
+        for (lx, lz, lr, _) in lobes:
+            self.add("gold", cylinder(lr + 0.055, 0.16, [lx, y_f + 0.06, lz], axis="y", sections=20))
+            self.add("plaque_red", cylinder(lr, 0.20, [lx, y_f + 0.01, lz], axis="y", sections=20))
+        # gold ruyi-scroll curls (torus rings) on the cloud frame
+        ring_positions = [
+            (pxc - pw * 0.31, pzc + ph / 2 + bw * 0.55, 0.165),
+            (pxc + pw * 0.31, pzc + ph / 2 + bw * 0.55, 0.165),
+            (pxc - pw * 0.31, pzc - ph / 2 - bw * 0.55, 0.165),
+            (pxc + pw * 0.31, pzc - ph / 2 - bw * 0.55, 0.165),
+            (pxc - pw / 2 - bw * 0.42, pzc + ph * 0.24, 0.12),
+            (pxc - pw / 2 - bw * 0.42, pzc - ph * 0.24, 0.12),
+            (pxc + pw / 2 + bw * 0.42, pzc + ph * 0.24, 0.12),
+            (pxc + pw / 2 + bw * 0.42, pzc - ph * 0.24, 0.12),
+        ]
+        rot_x = trimesh.transformations.rotation_matrix(math.pi / 2, [1, 0, 0])
+        for (tx, tz, tr) in ring_positions:
+            tor = trimesh.creation.torus(major_radius=tr, minor_radius=tr * 0.24, major_sections=16, minor_sections=6)
+            tor.apply_transform(rot_x)
+            tor.apply_translation([tx, y_f - 0.075, tz])
+            self.add("gold", tor)
+        # small gold bosses at the four corners
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                self.add("gold", cylinder(0.12, 0.10, [pxc + sx * (pw / 2 + bw * 0.30), y_f - 0.085, pzc + sz * (ph / 2 + bw * 0.30)], axis="y", sections=12))
+
+    def _add_doors(self, cx, cy, W, D, z_terr, xw, xe, col_h, door_textures):
+        """Detailed 隔扇门 (four lattice leaves per bay) + 横披窗 transom + gilded hardware."""
+        leaf_img = door_textures["door_leaf"]
+        trans_img = door_textures["door_transom"]
+        leaf_bottom = z_terr + 0.46
+        leaf_h = col_h * 0.68
+        leaf_top = leaf_bottom + leaf_h
+        transom_bottom = leaf_top + 0.15
+        transom_h = col_h * 0.15
+        transom_top = transom_bottom + transom_h
+        lintel_h = 0.34
+        y_leaf = cy - D / 2 + 1.04  # 0.16 m in front of the core wall face (-D/2 + 1.2)
+
+        def plane(x0, x1, y, z0, z1):
+            return trimesh.Trimesh(
+                vertices=np.array([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], dtype=float),
+                faces=np.array([[0, 1, 2], [0, 2, 3]]),
+                process=False,
+            )
+
+        plane_uv = np.array([[0, 0], [1, 0], [1, 1], [0, 1]], dtype=float)
+        for w_bay, x_edge in zip(xw, xe[:-1]):
+            xc = cx + x_edge + w_bay / 2
+            frame_w = w_bay * 0.86
+            xL, xR = xc - frame_w / 2, xc + frame_w / 2
+            jamb_w = 0.30
+            # 抱框 (jambs) and 门楣 (lintel)
+            jamb_h = transom_top - (z_terr + 0.30)
+            for xj in (xL + jamb_w / 2, xR - jamb_w / 2):
+                self.add("door_red", box([jamb_w, 0.28, jamb_h], [xj, y_leaf, (transom_top + z_terr + 0.30) / 2]))
+            self.add("door_red", box([frame_w + 0.22, 0.28, lintel_h], [xc, y_leaf, transom_top + lintel_h / 2]))
+            # 门槛 (threshold / sill) on a marble step
+            self.add("door_red", box([frame_w + 0.14, 0.48, 0.46], [xc, y_leaf + 0.02, z_terr + 0.23]))
+            self.add("marble", box([w_bay * 0.90, 0.68, 0.16], [xc, y_leaf + 0.08, z_terr + 0.08]))
+
+            clear_x0 = xL + jamb_w
+            clear_x1 = xR - jamb_w
+            clear_w = clear_x1 - clear_x0
+            n_leaves = 4
+            gap = 0.035
+            slot_w = clear_w / n_leaves
+            leaf_w = slot_w - gap
+
+            for k in range(n_leaves):
+                xlv0 = clear_x0 + k * slot_w + gap / 2
+                xlv1 = xlv0 + leaf_w
+                self.add_textured("door_leaf", plane(xlv0, xlv1, y_leaf, leaf_bottom, leaf_top), leaf_img, plane_uv)
+                # gilded 面叶 (hinge plates) at top/bottom of both stiles
+                for hz in (leaf_bottom + 0.42, leaf_top - 0.42):
+                    for hx in (xlv0 + 0.075, xlv1 - 0.075):
+                        self.add("gold", box([0.10, 0.045, 0.36], [hx, y_leaf - 0.045, hz]))
+                # slim red fillets over the leaf edges (3D depth)
+                for xf in (xlv0, xlv1):
+                    self.add("door_red", box([0.035, 0.05, leaf_h], [xf, y_leaf - 0.02, (leaf_bottom + leaf_top) / 2]))
+            # 3D mullions between leaves
+            for k in range(1, n_leaves):
+                xm = clear_x0 + k * slot_w
+                self.add("door_red", box([0.075, 0.18, leaf_h], [xm, y_leaf - 0.01, (leaf_bottom + leaf_top) / 2]))
+            # gold bottom trim line
+            self.add("gold", box([clear_w, 0.05, 0.07], [xc, y_leaf - 0.075, leaf_bottom - 0.05]))
+            # transom lattice plane + rails + mullions
+            self.add_textured("door_transom", plane(clear_x0, clear_x1, y_leaf, transom_bottom, transom_top), trans_img, plane_uv)
+            self.add("door_red", box([clear_w, 0.22, 0.14], [xc, y_leaf, leaf_top + 0.075]))
+            self.add("door_red", box([clear_w, 0.22, 0.10], [xc, y_leaf, transom_top + 0.05]))
+            for k in range(1, n_leaves):
+                xm = clear_x0 + k * slot_w
+                self.add("door_red", box([0.055, 0.16, transom_h], [xm, y_leaf - 0.01, (transom_bottom + transom_top) / 2]))
+            # 门簪: four gilded studs on the lintel
+            for frac in (-0.30, -0.10, 0.10, 0.30):
+                xs = xc + frac * frame_w * 0.86
+                self.add("gold", cylinder(0.105, 0.12, [xs, y_leaf - 0.17, transom_top + lintel_h * 0.52], axis="y", sections=12))
+            # 铺首衔环: gilded knocker plates and rings on the two central leaves
+            hx_center = clear_x0 + 2 * slot_w
+            for sx in (-1, 1):
+                hx = hx_center + sx * 0.17
+                hz = leaf_bottom + leaf_h * 0.47
+                self.add("gold", cylinder(0.105, 0.06, [hx, y_leaf - 0.045, hz], axis="y", sections=14))
+                tor = trimesh.creation.torus(major_radius=0.085, minor_radius=0.020, major_sections=14, minor_sections=5)
+                tor.apply_transform(trimesh.transformations.rotation_matrix(math.pi / 2, [1, 0, 0]))
+                tor.apply_translation([hx, y_leaf - 0.075, hz - 0.13])
+                self.add("gold", tor)
 
     def _add_balustrade(self, cx, cy, Wt, Dt, ztop, gap_half):
         # front/back rails along x
@@ -773,6 +1268,29 @@ def collect_hall_geometries(b: HallBuilder):
         merged.apply_transform(T_GLTF)
         merged.visual = trimesh.visual.TextureVisuals(material=pbr_material(mat))
         out.append((f"{b.spec['key']}__{mat}", merged))
+    for suffix, meshes in b.textured_parts.items():
+        if not meshes:
+            continue
+        merged = trimesh.util.concatenate(meshes) if len(meshes) > 1 else meshes[0].copy()
+        merged.apply_transform(T_GLTF)
+        img = b.textured_images[suffix]
+        mat = PBRMaterial(
+            name=f"{b.spec['key']}_{suffix}",
+            baseColorTexture=img,
+            metallicFactor=0.05,
+            roughnessFactor=0.58,
+            doubleSided=True,
+        )
+        uv_list = b.textured_uvs.get(suffix)
+        if uv_list and len(uv_list) == len(meshes):
+            uv = np.vstack(uv_list)
+            if len(uv) == len(merged.vertices):
+                merged.visual = trimesh.visual.TextureVisuals(uv=uv, material=mat)
+            else:
+                raise RuntimeError(f"UV/vertex mismatch for {suffix}: {len(uv)} vs {len(merged.vertices)}")
+        else:
+            merged.visual = trimesh.visual.TextureVisuals(material=mat)
+        out.append((f"{b.spec['key']}__{suffix}", merged))
     if b.plaque_mesh is not None:
         plaque = b.plaque_mesh.copy()
         plaque.apply_transform(T_GLTF)

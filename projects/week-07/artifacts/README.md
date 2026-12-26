@@ -19,7 +19,9 @@ python code/render_viewer.py           # screenshots + turntable_frames/*.png + 
 | `fengtian_1420.glb` | Ming Fengtian Hall alone (1.07 MB) | `code/build_3d.py` |
 | `taihedian_1695.glb` | Qing Taihedian alone (0.61 MB) | `code/build_3d.py` |
 | `model_metadata.json` | Dimensions, assumptions, triangle counts, node/material notes | `code/build_3d.py` |
-| `textures/plaque_fengtian.png`, `textures/plaque_taihedian.png` | Plaque textures (drawn with Pillow; also embedded in the GLBs) | `code/build_3d.py` |
+| `textures/plaque_fengtian.png`, `textures/plaque_taihedian.png` | Plaque textures (Pillow: traditional Kai script / Qing 满汉合璧如意云纹斗匾; embedded in the GLBs) | `code/build_3d.py` |
+| `textures/manchu_taihedian_vertical.png` | Transparent vertical Manchu column `amba hūwaliyambure deyen`, rendered by headless Edge/Chromium with `Mongolian Baiti` (Pillow has no HarfBuzz/Raqm) | `ensure_manchu_png()` in `code/build_3d.py` |
+| `textures/door_leaf.png`, `textures/door_transom.png` | 隔扇门扇与横披窗贴图：槅心菱花格/六瓣团花、绦环板如意云纹、裙板团龙团花 | `make_door_textures()` in `code/build_3d.py` |
 | `turntable_frames/frame_000.png … frame_047.png` | 48 full-size 960×540 PNG frames rendered from the three.js viewer | `code/render_viewer.py` |
 
 White-listed small copies (≤ ~2 MB each) are tracked in

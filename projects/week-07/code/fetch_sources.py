@@ -142,6 +142,15 @@ WEB_PAGES = [
         "title": "明十三陵内的三座著名陵寝",
         "used_for": "祾恩殿建于1427年，三层汉白玉台基，面阔九间、进深五间，面积1956㎡，60根金丝楠木柱",
     },
+    {
+        "id": "DOC-THEPAPER-01",
+        "url": "https://www.thepaper.cn/newsDetail_forward_9707659",
+        "file": "texts/thepaper_taihedian_plaques_2020.html",
+        "text_file": "texts/thepaper_taihedian_plaques_2020.txt",
+        "publisher": "澎湃新闻·私家历史（李琮，2020-10-29）",
+        "title": "宫苑杂谈｜民国初年故宫太和殿的三次“换匾”",
+        "used_for": "清代太和殿原装如意云纹满汉合璧斗匾：匾上左满右汉（从匾额自身角度，即观者左汉右满）纵向书写；满文名 amba hvwaliyambure deyen；1913 年袁世凯去满文",
+    },
 ]
 
 # Wikisource pages kept as plain-text excerpts with stable URLs and revisions.

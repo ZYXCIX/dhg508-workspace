@@ -298,11 +298,47 @@ def make_3d_plate():
     print("wrote", out, out.stat().st_size)
 
 
+def make_closeup_plate():
+    """2 x 2 plate of plaque and lattice-door close-ups."""
+    items = [
+        ("closeup_ming_plaque.png", "明·奉天殿 竖匾", "楷体繁体字形“奉天殿”；蓝底金字、回纹与如意云头金边（传统楷书，非现代黑体）。", RED),
+        ("closeup_qing_plaque.png", "清·太和殿 满汉合璧如意云纹斗匾", "观者左为汉文楷书“太和殿”，右为竖排满文 amba hūwaliyambure deyen；红地金云纹斗匾，据澎湃新闻 2020 复原图。", GOLD),
+        ("closeup_ming_doors.png", "明·奉天殿 隔扇门与横披窗", "每间四扇：槅心菱花格 + 绦环板 + 裙板团龙纹，配门簪、铺首衔环、面叶、抱框与门槛。", RED),
+        ("closeup_qing_doors.png", "清·太和殿 隔扇门与横披窗", "与明代同等级隔扇做法；朱漆门框、金色格心与门钉/铺首，光线更接近现存太和殿旧照。", GOLD),
+    ]
+    W = 2400
+    margin, gap = 50, 30
+    cell_w = (W - 2 * margin - gap) // 2
+    shot_h = 900
+    img_h = int(cell_w * 9 / 16)
+    cap_h = 92
+    header_h = 120
+    H = header_h + 2 * (img_h + cap_h + 20) + 20
+    canvas = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(canvas)
+    d.text((margin, 30), "匾额与隔扇门细部（3D 模型截图）", font=f(46, True), fill=INK)
+    d.text((margin + 2, 90), "传统楷书匾额、清代满汉合璧斗匾、三交六椀菱花意象格心与门簪/铺首/面叶等细部。", font=f(23), fill=MUTED)
+    for i, (fn, title, body, color) in enumerate(items):
+        col, row = i % 2, i // 2
+        x = margin + col * (cell_w + gap)
+        y = header_h + row * (img_h + cap_h + 20)
+        im = Image.open(SHOTS / fn).convert("RGB")
+        im = fit_cover(im, cell_w, img_h)
+        canvas.paste(im, (x, y))
+        d.rectangle([x, y, x + cell_w, y + img_h], outline=LINE, width=2)
+        d.text((x, y + img_h + 8), title, font=f(26, True), fill=color)
+        draw_text_block(d, x, y + img_h + 44, body, f(20), INK, cell_w, 28)
+    out = OUT_3D / "plaque_door_closeups.png"
+    canvas.save(out)
+    print("wrote", out, out.stat().st_size)
+
+
 def main():
     OUT_IMG.mkdir(parents=True, exist_ok=True)
     make_comparison()
     make_sources_figure()
     make_3d_plate()
+    make_closeup_plate()
 
 
 if __name__ == "__main__":

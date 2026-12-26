@@ -55,3 +55,15 @@
   - 修复 2：台基檐口从整块板改为四边细条（`rim_h=0.24`，顶面比台基顶低 0.02m），防火墙瓦帽抬高 0.02m 避免共面。
 - 重新运行 `build_3d.py --copy-small`、`render_viewer.py`、`make_figures.py`、`blender_scene.py`；three.js 截图、GIF、3D 图版与 Blender 渲染全部更新。Blender 预览的 `.blend` 与 4 张 PNG 复制到 `research/outputs/3d/blender/` 随 Git 跟踪（`.blend` 1.48 MB，小于“几 MB”阈值），源 PNG 渲染留在 `artifacts/blender/renders`（git 忽略）。
 - 更正 README 的“怎么打开 3D 模型”：现在可直接用 Blender 打开 `research/outputs/3d/blender/fengtian_taihedian.blend` 并 `F12` 渲染。
+
+
+## 2026-12-26 补充二（匾额字体/满文、隔扇门细部修订）
+
+- 用户反馈：匾额字体应改（当时用繁体字；清太和殿应有满文），门要更精细。
+- 新增来源：澎湃新闻·私家历史（李琮，2020-10-29）〈民国初年故宫太和殿的三次“换匾”〉，加入 `fetch_sources.py` 的 `DOC-THEPAPER-01` 并重新抓取。关键证据：清太和殿原装**如意云纹满汉合璧斗匾**，匾上左满右汉（匾额自身角度 → 观者左汉右满）纵向书写；满文名 **amba hvwaliyambure deyen**（Möllendorff: amba hūwaliyambure deyen）；1913 年袁世凯才去满文、把汉文移到中央。文中附程缙《紫禁城》2008.1 复原图（仅作参考，未复制进仓库）。
+- 匾额重做（`build_3d.py`）：
+  - 明·奉天殿：字形改传统楷书（华文楷体 STKAITI.TTF；奉天殿三字繁简同形，改的是书体/传统字形而非简繁转换），蓝底金边，金边改为回纹带 + 四角如意云头；3D 加红地背板与金色边框。
+  - 清·太和殿：面板改为双列——观者左为楷书“太和殿”，右为竖排满文 `amba hūwaliyambure deyen`；3D 加红地金云纹斗匾边框（圆瓣云头 + 金环如意卷 + 金色内边线）。满文由 Playwright 驱动 Edge 以 CSS `writing-mode: vertical-lr` + `Mongolian Baiti` 渲染为透明 PNG（Pillow 本机无 Raqm/HarfBuzz，无法连写满文字母），再合成进贴图 `plaque_taihedian.png`；`manchu_taihedian_vertical.png` 缓存于 artifacts/3d/textures/。
+- 隔扇门重做（`build_3d.py`）：每间四扇隔扇门；生成 `door_leaf.png`（320×1280）与 `door_transom.png`（760×190）：上部槅心为三交六椀菱花意象（菱形/次菱形格 + 六瓣团花）、中部绦环板如意云纹、下部裙板团龙团花 + 四角云头；每扇加 3D 红色边梃压条、上下金色面叶、中缝 3D 竖梃、每间横披窗与 4 枚门簪、两扇中缝铺首衔牌与门环、抱框、门楣、门槛与石台阶。
+- 调试：修了三处问题——①门扇平面忘了写 UV（TextureVisuals 没传 uv），GLB 有贴图但没有 TEXCOORD_0，three.js 只显示暗红纯色；改为 `add_textured` 记录每扇 UV、合并时 `np.vstack` 并校验顶点数；②正面相机 elevation 改成近人眼平视（viewer dir.y=-0.03，Blender elev -2~-3°），匾额移到上檐外沿前（`cy - D2/2 - 0.65`）避免被下层屋檐遮住下半截；③ `plaque_door_closeups.png` 图注中的满文 Unicode 在微软雅黑下成豆腐块，改为拉丁转写；图像中的满文用 Mongolian Baiti 正常显示。
+- 重新生成 GLB（comparison_scene 2.2 MB）、three.js 截图（新增 4 张 closeup）、GIF、Blender `.blend` 与 Cycles 预览、`comparison_3d_plate.png`、新增 `plaque_door_closeups.png`。更新 sources/source_extracts/references/report/design_doc/README/code README/artifacts README/questions。

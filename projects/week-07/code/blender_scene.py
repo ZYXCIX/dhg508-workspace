@@ -34,10 +34,12 @@ OUT_COPY = ROOT / "research" / "outputs" / "3d" / "blender"
 
 VIEWS = [
     # name, target (x,y,z), azimuth from -Y towards +X (deg), elevation (deg), frame width (m)
-    ("blender_overview_front", (-8.0, 0.0, 12.0), 0.0, 9.5, 300.0),
-    ("blender_overview_threequarter", (-8.0, 0.0, 12.0), 32.0, 17.0, 300.0),
-    ("blender_ming_front", (-66.0, 0.0, 20.0), 0.0, 10.0, 200.0),
-    ("blender_qing_front", (66.0, 0.0, 14.0), 0.0, 10.0, 125.0),
+    # Negative elevation = camera below target (eye-level / looking slightly up),
+    # which keeps the plaque and doors from being hidden under the deep eaves.
+    ("blender_overview_front", (-8.0, 0.0, 13.0), 0.0, -2.2, 300.0),
+    ("blender_overview_threequarter", (-8.0, 0.0, 12.0), 32.0, 13.0, 300.0),
+    ("blender_ming_front", (-66.0, 0.0, 16.0), 0.0, -3.0, 200.0),
+    ("blender_qing_front", (66.0, 0.0, 12.0), 0.0, -2.8, 125.0),
 ]
 
 

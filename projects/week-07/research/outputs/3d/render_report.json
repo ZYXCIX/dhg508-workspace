@@ -77,11 +77,35 @@
       "mode": "qing",
       "view": "threequarter",
       "hud": false
+    },
+    {
+      "file": "research/outputs/3d/screenshots/closeup_ming_plaque.png",
+      "mode": "ming",
+      "view": "closeup",
+      "hud": false
+    },
+    {
+      "file": "research/outputs/3d/screenshots/closeup_qing_plaque.png",
+      "mode": "qing",
+      "view": "closeup",
+      "hud": false
+    },
+    {
+      "file": "research/outputs/3d/screenshots/closeup_ming_doors.png",
+      "mode": "ming",
+      "view": "closeup",
+      "hud": false
+    },
+    {
+      "file": "research/outputs/3d/screenshots/closeup_qing_doors.png",
+      "mode": "qing",
+      "view": "closeup",
+      "hud": false
     }
   ],
   "gif": {
     "file": "research/outputs/3d/turntable.gif",
     "frames": 48,
-    "bytes": 2053504
+    "bytes": 2062687
   }
 }

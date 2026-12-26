@@ -20,7 +20,8 @@ All raw files and their hashes/URLs are recorded in
 | Current Taihedian terrace | 三层汉白玉台基，高8.13 m；重檐庑殿顶；大吻高3.40 m、重约4300 kg；檐角10走兽 | 故宫博物院「太和殿」 | High |
 | 11 bays vs. 9 bays | Qing changed to 11 bays (attributed to 康熙八年 in 光明网 article; current form dated 1695 by 故宫博物院) | 光明网 2008；故宫博物院 | Low-Medium on *when/why*; high that current is 11 and Ming was 9 |
 | Qing replaced side corridors | 康熙三十四年重建，拆除大殿两侧斜廊，改为防火墙 | 中新社/中国日报 2020 | Medium-High |
-| Plaque form | Ming had a vertical plaque; the name was changed in 1562 because of a debate over the vertical/horizontal plaque | 光明网《文摘报》2012 | Medium — colourful secondary account |
+| Ming plaque form | Vertical plaque; the name was changed in 1562 after a debate over vertical/horizontal plaque | 光明网《文摘报》2012 | Medium — colourful secondary account; Ming plaque colours/border not recorded |
+| Qing plaque form | **满汉合璧如意云纹斗匾** (red cloud-scroll frame, blue field, gold characters); viewer left = Chinese "太和殿", viewer right = Manchu **amba hūwaliyambure deyen**; Manchu removed only in 1913 | 澎湃新闻·私家历史（李琮）2020-10-29，引程缙《紫禁城》2008.1 复原图 | High for the Qing form (article reproduces the reconstruction); note it was *not* the modern pure-Chinese plaque |
 | Ming analog standing today | 长陵祾恩殿 (1427): 面阔九间、进深五间，重檐庑殿顶，三层汉白玉台基，60根金丝楠木柱 | 故宫博物院「长陵」；中国文化研究院 | High for typology; dimensions in secondary sources conflict (see questions.md) |
 | Stone/photo evidence of 奉天殿 | No photographs or measured drawings of the 1420 hall survive. Sources are texts + the shared Ming/Qing architectural grammar + standing Ming halls (祾恩殿) + the Qing rebuilding (太和殿). | — | This is the core uncertainty of the project |
 
@@ -53,6 +54,7 @@ All raw files and their hashes/URLs are recorded in
 | DOC-GMW-02 | 光明网 2008-03-01《紫禁城：无处不住的数字准则》 | “明代奉天殿，面阔九间，进深五间，二者之比为9∶5”；清代太和殿面宽十一间；解释九间→十一间的木材/等级说法。 |
 | DOC-DPM-02 | 故宫博物院官网「长陵」 | 长陵祾恩殿为明代帝陵中唯一保存至今的陵殿；面阔9间、进深5间；60根整材楠木大柱。 |
 | DOC-CHICULTURE-01 | 中国文化研究院「明十三陵内的三座著名陵寝」 | 祾恩殿建于1427年，三层汉白玉台基，面阔九间、进深五间，面积1,956㎡，60根金丝楠木明柱。 |
+| DOC-THEPAPER-01 | 澎湃新闻·私家历史（李琮，2020-10-29）〈宫苑杂谈｜民国初年故宫太和殿的三次“换匾”〉 | 太和殿清代原装**如意云纹满汉合璧斗匾**：匾上左满右汉（从匾额自身角度，即观者左汉右满）纵向书写；满文名 **amba hvwaliyambure deyen**；1913 年袁世凯去满文，汉文重新题写置于中央。 |
 
 ### 外链但未下载全文
 

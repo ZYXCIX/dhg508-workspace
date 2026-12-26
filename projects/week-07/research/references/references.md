@@ -9,6 +9,7 @@ Accessed 2026-12-26 unless noted.
 5. 「紫禁城：无处不住的数字准则」，摘自《紫禁城：无处不住的数字准则》，光明网，2008-03-01。<https://www.gmw.cn/02sz/2008-03/01/content_785795.htm>
 6. 故宫博物院，「长陵」。<https://www.dpm.org.cn/court/system/236400.html>
 7. 中国文化研究院，「明十三陵内的三座著名陵寝」，「灿烂的中国文明」。<https://chiculture.org.hk/sc/china-five-thousand-years/3379>
+7a. 李琮，「宫苑杂谈｜民国初年故宫太和殿的三次“换匾”」，澎湃新闻·私家历史，2020-10-29。文中复原图采自程缙，「太和充满——紫禁城构建中的“和谐”思想」，《紫禁城》2008年第1期。<https://www.thepaper.cn/newsDetail_forward_9707659>
 
 ## Images (Wikimedia Commons)
 

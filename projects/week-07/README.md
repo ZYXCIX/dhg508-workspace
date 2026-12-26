@@ -12,7 +12,7 @@
 | 来源 → 画面的对应 | [`research/outputs/images/sources_to_image.png`](research/outputs/images/sources_to_image.png) |
 | **2) 3D 模型** | [`research/outputs/3d/comparison_scene.glb`](research/outputs/3d/comparison_scene.glb)（1.66 MB，两殿同尺度）；分模型 `fengtian_1420.glb`、`taihedian_1695.glb`；**Blender 场景** [`research/outputs/3d/blender/fengtian_taihedian.blend`](research/outputs/3d/blender/fengtian_taihedian.blend) |
 | 3D 截图与工具 | three.js：[`research/outputs/3d/screenshots/`](research/outputs/3d/screenshots/)（7 张带 UI + 6 张 clean）；Blender Cycles 渲染：[`research/outputs/3d/blender/`](research/outputs/3d/blender/)（4 张） |
-| **3) 拿到模型后** | 交互查看器 [`viewer.html`](research/outputs/3d/viewer.html)、转盘 GIF [`turntable.gif`](research/outputs/3d/turntable.gif)、同尺度图版 [`comparison_3d_plate.png`](research/outputs/3d/comparison_3d_plate.png) |
+| **3) 拿到模型后** | 交互查看器 [`viewer.html`](research/outputs/3d/viewer.html)、转盘 GIF [`turntable.gif`](research/outputs/3d/turntable.gif)、同尺度图版 [`comparison_3d_plate.png`](research/outputs/3d/comparison_3d_plate.png)、匾额与隔扇门细部 [`plaque_door_closeups.png`](research/outputs/3d/plaque_door_closeups.png) |
 | 全部提示词 / 输入 / 输出 / 成本 | [`research/notes/generation_log.md`](research/notes/generation_log.md)、[`generation_log.json`](research/notes/generation_log.json) |
 | 来源与出处 | [`sources/raw/manifest.json`](sources/raw/manifest.json)、[`research/notes/sources.md`](research/notes/sources.md)、[`sources/processed/source_extracts.md`](sources/processed/source_extracts.md) |
 | 完整回答与困难说明 | [`research/outputs/report.md`](research/outputs/report.md) |
@@ -25,6 +25,7 @@
 - **哪些来源起了作用：** 《明世宗实录》卷470 的 95.1×47.55 m（经中新社 2020 引）→ 体量/台基占比；光明网 2008“九间五间”→ 开间提示；中新社 2020“拆除斜廊改防火墙”→ 侧翼；长陵祾恩殿照片 → 明代屋顶/朱柱/槅扇；太和殿照片 → 只借台基/黄瓦/彩画/竖匾形式；《明史》卷68 + 《文摘报》→ 殿名与竖匾。
 - **生成器仍发明了什么：** 两张图的斗栱/彩画/脊兽/门窗细节/人物/光影都是套路补全；A 图**仍被画成 11 开间（12 根柱）而不是文献九间**——模型先验压过了提示词；B 图基本是“现存清太和殿 + 奉天殿匾”的 3/4 俯视旅游照，匾额文字碰巧大致正确，但形制与 95 m 级体量都无依据。
 - **3D 的补救：** 程序化建模把九间/十一间、95.1×47.55 m/63.96×37.2 m、斜廊/防火墙显式写进几何；同尺度并置。明殿高度无文献，用进深比推定为 34.41 m（通高 42.54 m），已在 `model_metadata.json` 与 `questions.md` 标为假设。
+- **匾额与门（修订后）：** 明代竖匾“奉天殿”改用传统楷书/繁体字形（华文楷体，回纹金边；三字繁简同形，区别在书体而非字形）；清代太和殿改用**满汉合璧如意云纹斗匾**——观者左为汉文“太和殿”，右为满文 `amba hūwaliyambure deyen`（据澎湃新闻 2020 复原图；1913 年袁世凯去满文后才是今天纯汉文匾）。隔扇门改为每间四扇：槅心菱花格（三交六椀意象）+ 绦环板 + 裙板团龙纹，并加横披窗、门簪、铺首衔环、面叶、抱框、门槛等 3D 构件。细部见 [`plaque_door_closeups.png`](research/outputs/3d/plaque_door_closeups.png)。
 
 ## 真实困难
 
@@ -86,7 +87,7 @@ week-07/
 │   ├── notes/generation_log.{md,json}  提示词/输入/输出/成本
 │   ├── outputs/report.md     完整报告（步骤 1–4、困难、工具分工）
 │   ├── outputs/images/       生成原图 + 对比图 + 来源图
-│   ├── outputs/3d/           GLB（小）、viewer、截图、GIF、图版、metadata、vendor three.js
+│   ├── outputs/3d/           GLB（小）、viewer、截图、GIF、对比图版、匾额/门细部图、metadata、vendor three.js
 │   │   └── blender/          fengtian_taihedian.blend + 4 张 Cycles 渲染预览
 │   └── references/references.md
 ├── sources/

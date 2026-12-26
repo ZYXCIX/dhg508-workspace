@@ -66,7 +66,7 @@
     <span><b>明·奉天殿（永乐十八年，1420）</b>：广三十丈 × 深十五丈 ≈ 95.1 × 47.55 m（《明世宗实录》卷470）；面阔九间、进深五间；重檐庑殿顶，三层汉白玉台基。</span>
   </div>
   <div class="row" style="margin-top:4px">
-    <span><b>清·太和殿（康熙三十四年重建，1695）</b>：63.96 × 37.2 m，面阔十一间、进深五间；殿高 26.92 m，通高 35.05 m（故宫博物院）；十脊兽、大吻高 3.4 m。</span>
+    <span><b>清·太和殿（康熙三十四年重建，1695）</b>：63.96 × 37.2 m，面阔十一间、进深五间；殿高 26.92 m，通高 35.05 m（故宫博物院）；十脊兽、大吻高 3.4 m；竖匾为满汉合璧如意云纹斗匾（观者左汉右满）。</span>
   </div>
   <div class="row muted" style="margin-top:6px">
     <span><span class="sw" style="background:#c0504d"></span>红墙柱</span>
@@ -176,9 +176,9 @@ function applyCamera(animate = false) {
   target.set(cx, cy, cz);
   const dist = fitWidth(width) * 1.06;
   let dir;
-  if (viewPreset === 'front') dir = new THREE.Vector3(0, 0.14, 1).normalize();
+  if (viewPreset === 'front') dir = new THREE.Vector3(0, -0.03, 1).normalize();
   else if (viewPreset === 'top') dir = new THREE.Vector3(0.02, 1.25, 0.55).normalize();
-  else dir = new THREE.Vector3(0.62, 0.34, 1).normalize();
+  else dir = new THREE.Vector3(0.62, 0.26, 1).normalize();
   // for top view rotate whole scene? keep camera relative to south; use dir z positive
   currentDist = dist;
   camera.position.copy(target).add(dir.multiplyScalar(dist));

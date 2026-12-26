@@ -20,6 +20,9 @@
         3.4,
         4.8
       ],
+      "plaque_style": "ming",
+      "plaque_note": "竖匾，蓝底金字，楷体繁体字形（“奉天殿”三字繁简同形，改用传统楷书而非黑体）；明代原匾颜色无存，蓝底金字参考清宫竖匾。",
+      "doors_note": "每间四扇隔扇门（格心三交六椀菱花意象 + 绦环板 + 裙板团龙纹），上带横披窗、门簪、铺首衔环、面叶、抱框、门槛。",
       "height_note": "assumption: 26.92 m × (47.55 / 37.2) = 34.41 m because the 1420 hall's height is not recorded",
       "built_width_m": 95.1,
       "built_depth_m": 47.55,
@@ -49,8 +52,8 @@
         ]
       ],
       "glb": "fengtian_1420.glb",
-      "triangles": 53422,
-      "glb_bytes": 1070744
+      "triangles": 62396,
+      "glb_bytes": 1291964
     },
     "qing": {
       "label_zh": "清·太和殿（康熙三十四年重建，1695）",
@@ -66,9 +69,12 @@
       "side": "firewalls",
       "plaque_text": "太和殿",
       "plaque_size": [
-        2.9,
-        4.1
+        3.2,
+        3.9
       ],
+      "plaque_style": "qing",
+      "plaque_note": "清式如意云纹满汉合璧斗匾：观者左为汉文楷书“太和殿”，右为满文 amba hūwaliyambure deyen（ᠠᠮᠪᠠ ᡥᡡᠸᠠᠯᡳᠶᠠᠮᠪᡠᡵᡝ ᡩᡝᠶᡝᠨ）；据澎湃新闻（李琮 2020）与程缙《紫禁城》2008.1 复原图。1913 年袁世凯去满文后才是今天纯汉文匾。",
+      "doors_note": "每间四扇隔扇门（格心三交六椀菱花意象 + 绦环板 + 裙板团龙纹），上带横披窗、门簪、铺首衔环、面叶、抱框、门槛。",
       "height_note": "documented: 故宫博物院, 殿高26.92m, 通高35.05m",
       "built_width_m": 63.96,
       "built_depth_m": 37.2,
@@ -98,13 +104,13 @@
         ]
       ],
       "glb": "taihedian_1695.glb",
-      "triangles": 29870,
-      "glb_bytes": 610668
+      "triangles": 44964,
+      "glb_bytes": 965904
     }
   },
   "comparison_scene": {
     "glb": "comparison_scene.glb",
-    "glb_bytes": 1669252,
+    "glb_bytes": 2223032,
     "positions_x_m": {
       "Ming_Fengtian": -66.0,
       "Qing_Taihedian": 66.0

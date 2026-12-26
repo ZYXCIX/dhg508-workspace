@@ -101,6 +101,31 @@ def main():
             page.screenshot(path=str(path))
             report["screenshots"].append({"file": str(path.relative_to(ROOT)).replace("\\", "/"), "mode": mode, "view": view, "hud": False})
             print("shot", path.name)
+
+        # close-ups of the plaques (traditional Chinese / Manchu) and the lattice doors
+        closeups = [
+            ("closeup_ming_plaque", "ming", (-66.0, 28.4, 38.0), (-66.0, 28.1, 28.7)),
+            ("closeup_qing_plaque", "qing", (66.0, 23.5, 33.4), (66.0, 23.1, 23.5)),
+            ("closeup_ming_doors", "ming", (-66.0, 12.9, 42.0), (-66.0, 12.7, 26.9)),
+            ("closeup_qing_doors", "qing", (66.0, 12.0, 35.8), (66.0, 12.0, 21.8)),
+        ]
+        for name, mode, cam, tgt in closeups:
+            page.evaluate(
+                """([m, c, t]) => {
+                  window.__viewer.setMode(m);
+                  const b = window.__viewer.bench;
+                  b.camera.position.set(c[0], c[1], c[2]);
+                  b.controls.target.set(t[0], t[1], t[2]);
+                  b.camera.near = 0.1; b.camera.far = 2500; b.camera.updateProjectionMatrix();
+                  b.controls.update();
+                }""",
+                [mode, cam, tgt],
+            )
+            page.wait_for_timeout(400)
+            path = SHOTS / f"{name}.png"
+            page.screenshot(path=str(path))
+            report["screenshots"].append({"file": str(path.relative_to(ROOT)).replace("\\", "/"), "mode": mode, "view": "closeup", "hud": False})
+            print("shot", path.name)
         page.close()
 
         # --- turntable frames at 960 x 540, clean (no HUD) ---

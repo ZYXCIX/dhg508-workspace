@@ -239,6 +239,21 @@
       "retrieved": "2026-12-26"
     },
     {
+      "id": "DOC-THEPAPER-01",
+      "url": "https://www.thepaper.cn/newsDetail_forward_9707659",
+      "file": "texts/thepaper_taihedian_plaques_2020.html",
+      "text_file": "texts/thepaper_taihedian_plaques_2020.txt",
+      "publisher": "澎湃新闻·私家历史（李琮，2020-10-29）",
+      "title": "宫苑杂谈｜民国初年故宫太和殿的三次“换匾”",
+      "used_for": "清代太和殿原装如意云纹满汉合璧斗匾：匾上左满右汉（从匾额自身角度，即观者左汉右满）纵向书写；满文名 amba hvwaliyambure deyen；1913 年袁世凯去满文",
+      "path": "texts/thepaper_taihedian_plaques_2020.html",
+      "text_path": "texts/thepaper_taihedian_plaques_2020.txt",
+      "bytes": 58530,
+      "sha256": "8751facab4060b6416d407d1fb62c7d306122eeb10643e8acfa74648b4d1e8e6",
+      "text_chars": 5319,
+      "retrieved": "2026-12-26"
+    },
+    {
       "id": "DOC-MINGSHI-68",
       "path": "texts/mingshi_juan68_gongshi.txt",
       "url": "https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2_(%E7%B6%AD%E5%9F%BA%E6%96%87%E5%BA%AB%E9%BB%9E%E6%A0%A1%E6%9C%AC)/%E5%8D%B768",

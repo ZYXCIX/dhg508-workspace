@@ -42,6 +42,7 @@
    - 光明网《文摘报》2012《太和殿：四遭火焚》：1421/1557/1597/1679 四次火灾；奉天殿竖匾及“天不出头”改名争论。
 3. **实物类比**
    - 故宫博物院「长陵」/ 中国文化研究院：长陵祾恩殿（1427）是现存明代九间、进深五间、重檐庑殿顶、三层汉白玉台基、60 根金丝楠木柱的大殿——永乐朝同一套宫殿语法下最接近奉天殿等级且仍站立的实物，但**不是**奉天殿本身。
+   - 澎湃新闻·私家历史（李琮，2020-10-29，引程缙《紫禁城》2008.1 复原图）：清代太和殿原装**如意云纹满汉合璧斗匾**，匾上左满右汉（从匾额自身角度，即观者**左汉右满**），满文名 **amba hvwaliyambure deyen**；1913 年袁世凯才去掉满文、把汉文移到中央。这直接纠正了 3D 模型初版把清代匾额做成纯汉文矩形匾的错误。
 4. **视觉参考（Wikimedia Commons）**
    - 太和殿正立面/全景、近景斗栱、竖匾（CC BY-SA 4.0 / CC0 / 公有领域）；
    - 明长陵祾恩殿正面/全景（CC BY-SA 4.0）。
@@ -52,7 +53,7 @@
 
 ## 2. 图像生成：有来源的复原 vs. 仅凭一句话
 
-两图使用**同一个模型**（`openrouter/sourceful/riverflow-v2.7-pro`，OpenCode `generate_image` 的默认模型）、同样的 `16:9` 和 `2K` 设置。完整提示词、输入图片、job ID 与成本记录见 [`research/notes/generation_log.md`](../notes/generation_log.md)。
+两图使用**同一个模型**（`openrouter/sourceful/riverflow-v2.7-pro`，OpenCode `generate_image` 的默认模型）、同样的 `16:9` 和 `2K` 设置。完整提示词、输入图片、job ID 与成本记录见 [`research/notes/generation_log.md`](../notes/generation_log.md)。**说明：** A/B 两张图是 2026-12-26 的原始生成输出，保持原样不改；后来针对“传统字体/满文/隔扇门”的修订只作用于 3D 模型、Blender 场景与图版（见第 3 节）。
 
 - **A（有来源约束）：** 4 张参考图（两张祾恩殿、两张太和殿/匾额）+ 约 300 词英文提示词，写入 95.1×47.55 m、九间五进、三层汉白玉台基、重檐庑殿顶、匾额“奉天殿”、两侧低矮斜廊而不是防火墙；并明确说明太和殿照片只借台基/瓦/彩画语法，不要借其 11 间、清匾与防火墙。
 - **B（仅凭文字）：** 无参考图，一句 25 词的普通人描述：
@@ -82,6 +83,7 @@
 | 光明网 2008：明代奉天殿“面阔九间，进深五间” | 明确写入“nine bays across the front (面阔九间)… nine bays of red lattice doors” | **未完全成功**：A 仍生成 11 间；这是提示词约束的边界，3D 模型按九间建模并在图版中注明 |
 | 中新社 2020：康熙三十四年“拆除两侧斜廊，改为防火墙” | 写入“Low covered side corridors (斜廊)… toward side pavilions, as in the Ming layout before 1695; no tall solid red fire walls” | A 两侧出现低矮廊屋/配殿与歇山小殿；B 保留太和殿式高红墙与院墙 |
 | 《明史》卷 68 与《文摘报》：1420 年名“奉天殿”，嘉靖四十一年改“皇极殿” | 指定匾额文字自上而下为“奉天殿（not 太和殿）”，参考太和殿竖匾实物但替换题名 | A、B 都大致写出“奉天殿”；A 字形更清楚，B 的边框更花哨 |
+| 澎湃新闻 2020（引《紫禁城》2008.1 复原图）：清太和殿原装**满汉合璧如意云纹斗匾**，观者左汉右满；满文 `amba hūwaliyambure deyen`；1913 年才去满文 | 用于**修订后的 3D 模型**：清匾改为红地金云纹斗匾 + 观者左汉（楷书“太和殿”）右满（竖排满文）；明匾改传统楷体繁体字形与回纹金边 | 3D 截图/close-up 图版（`plaque_door_closeups.png`）可直接看到左汉右满与云纹斗匾；注意：A/B 图像是修订前生成的，仍保持原样，生成记录未改 |
 | 长陵祾恩殿照片（IMG-LED-01/02） | 作为参考图输入，并指定为“Ming nine-bay double-eave hip roof, red columns, lattice doors and Ming painted brackets”的范本 | A 的朱柱、槅扇、斗栱与彩画更接近祾恩殿的明代实物；弥补了没有奉天殿照片的空缺 |
 | 清太和殿照片（IMG-THD-01/02/04） | 作为参考图输入，但提示词限定“only for the three-tier marble terrace and stairway, yellow glazed tiles, bracket detail and overall imperial architectural grammar — NOT for its eleven-bay width, Qing plaque, or solid fire walls” | A 得到正确的三层汉白玉台基、御路、黄瓦和斗栱层；但模型仍把清式的密集斗栱和 11 间带进来了（见下） |
 
@@ -128,7 +130,8 @@
 | 通高 | 42.54 m（推定，含台基） | 35.05 m | 同上 |
 | 屋顶 | 重檐庑殿顶、黄琉璃瓦、正吻、走兽、翼角 | 同左 | 明《明史》+ 长陵祾恩殿类比；清为故宫博物院数据 |
 | 两侧翼 | 低矮**斜廊** + 小配殿 | 高 **防火墙**（红墙黄瓦帽） | 中新社 2020 |
-| 匾额 | 竖匾“奉天殿” | 竖匾“太和殿” | 《文摘报》2012；Commons 照片 |
+| 匾额 | 竖匾“奉天殿”：传统楷体（华文楷体）繁体字形、蓝底金字、回纹/如意云头金边、红地背板；**“奉天殿”三字繁简同形，区别在书体** | **清式如意云纹满汉合璧斗匾**：红地金云纹边框 + 蓝底金字；观者左为汉文楷书“太和殿”，右为竖排满文 `amba hūwaliyambure deyen` | 明：《文摘报》2012 +传统书体（原匾颜色无存，蓝底金参考清制）；清：澎湃新闻 2020 / 程缙 2008.1 复原图；Commons 匾额照片 |
+| 隔扇门 | 每间 4 扇隔扇门：上部槅心为三交六椀菱花意象的密集菱格+六瓣团花，中部绦环板如意云纹，下部裙板团龙团花；上设横披窗；3D 门簪 4 枚、铺首衔环、面叶、抱框、门槛、抱框与门槛石 | 同左（清式朱漆与金色格心） | 门窗做法参照太和殿/长陵祾恩殿照片的**意象化程序建模**，非实测纹样；见 `plaque_door_closeups.png` |
 | 台基前陈设与人物 | 仅放示意人物与石路（比例参照）；**不把清代月台陈设当作明代事实** | 铜龟/铜鹤/香炉等为简化示意图 | 文物图片来源仅为清太和殿 |
 
 **明确的建模假设（均写入 `model_metadata.json` 与 `questions.md`）：**
@@ -145,9 +148,11 @@
   # 浏览器打开 http://127.0.0.1:8765/viewer.html
   ```
 - 查看器功能：总览 / 明殿 / 清殿切换；正面 / 斜侧 / 俯视视角；自动旋转；标注开关；拖拽旋转/缩放/平移。
-- 静态截图：`research/outputs/3d/screenshots/01_…07_…`（带 UI 与标注）与 `clean_…`（无 UI，供图版使用）。
+- 静态截图：`research/outputs/3d/screenshots/01_…07_…`（带 UI 与标注）、`clean_…`（无 UI，供图版使用）以及 4 张细部特写 `closeup_ming_plaque.png`、`closeup_qing_plaque.png`、`closeup_ming_doors.png`、`closeup_qing_doors.png`。
 - 转盘 GIF：`research/outputs/3d/turntable.gif`（48 帧，约 2 MB）。
 - 同尺度对比图版：`research/outputs/3d/comparison_3d_plate.png`。
+- 匾额与隔扇门细部图版：`research/outputs/3d/plaque_door_closeups.png`（明/清匾额 + 明/清隔扇门 2×2 拼图）。
+- 视角修订：正面视角改为近人眼平视（微仰），不再是从高处俯视——既符合“从庭院看正殿”的观看方式，也避免深檐把匾额下缘和门扇上部遮住（3D 初版的匾额曾被下层屋面挡住下半截）。
 - 所有 three.js 渲染均由 `code/render_viewer.py` 用 Playwright 驱动本机 Microsoft Edge（headless + software WebGL）生成；three.js r160 已复制到 `research/outputs/3d/vendor/`，离线可用。
 - **Blender 场景与渲染：** 桌面上的 Blender 5.4 Alpha 通过 `code/blender_scene.py` 导入 GLB，保存为 [`research/outputs/3d/blender/fengtian_taihedian.blend`](3d/blender/fengtian_taihedian.blend)（1.48 MB，含两殿、灯光、相机），并用 Cycles CPU（24 samples + denoise，1280×720）输出 4 张预览：`blender_overview_front.png`、`blender_overview_threequarter.png`、`blender_ming_front.png`、`blender_qing_front.png`。`artifacts/blender/` 保存 `.blend` 与更高分辨率的渲染源文件。
 
@@ -169,7 +174,7 @@
 |---|---|---|---|
 | `generate_image`（riverflow-v2.7-pro） | 生成 A/B 两张图 | 写提示词、选择 4 张参考图、发起两次（含一次失败重试） | 逐张查看；裁切放大匾额和立面；数 A 图正面柱数（12 柱=11 间），确认它违反“九间”提示；确认 B 图匾额大致为“奉天殿”而不是错名 |
 | 网络与下载脚本 (`fetch_sources.py`) | 下载 Commons 缩略图、官方页面与维基文库文本 | 选择来源、写公开 API 抓取、记录许可/作者/URL/SHA-256 | 逐页检查文本摘录是否与引用一致；在微信、SSL/403 失败时换用可访问的官方/转载页 |
-| 程序化 3D (`build_3d.py`) | 生成两殿 GLB、纹理、metadata | 编写参数化几何（台基、栏杆、柱网、槅扇、斗栱条带、重檐屋面、正吻、翼角、斜廊/防火墙、匾额贴图） | 用 Python 检查三角形数和包围盒；在浏览器中逐视角检查；发现并修复三处 bug（见第 6 节）；之后又修复两处共面重叠（见第 6 节第 4 条）；核对 GLB 材质与节点命名 |
+| 程序化 3D (`build_3d.py`) | 生成两殿 GLB、纹理、metadata | 编写参数化几何（台基、栏杆、柱网、四扇隔扇门/横披窗/门簪/铺首/面叶、斗栱条带、重檐屋面、正吻、翼角、斜廊/防火墙）；绘制传统楷体匾额、满汉合璧云纹斗匾、槅心菱花格与裙板团龙纹贴图；用 Edge/Playwright + Mongolian Baiti 渲染竖排满文（Pillow 无 HarfBuzz） | 用 Python 检查三角形数和包围盒；在浏览器中逐视角检查并裁切特写核对匾额文字/门格心；发现并修复三处 bug（见第 6 节）、两处共面重叠（第 4 条）以及一处 **UV 缺失**（门扇贴图因未写 TEXCOORD 只显示纯色，修复后槅心菱花与团龙纹才显示）；核对 GLB 材质、纹理、TEXCOORD 与节点命名 |
 | three.js 查看器与渲染 (`viewer.html`, `render_viewer.py`) | 交互预览、截图、转盘 GIF | 编写场景、相机预设、灯光、标签与 UI；Playwright 自动化渲染 | 检查每张截图；确认同尺度、标注锚点、匾额可读；检查 GIF 帧数与大小 |
 | Blender (`blender_scene.py`, Blender 5.4 Alpha) | 导入 GLB、保存 .blend、Cycles 渲染 4 张预览 | 编写无头 Blender 脚本：导入 GLB、建灯光/相机、设置渲染参数并保存 | 检查 4 张 Cycles 渲染；发现黑色面并定位到共面重叠/门板被墙遮住，回到 `build_3d.py` 修复后重渲染确认 |
 | 合成图版 (`make_figures.py`) | 图 1、图 2、图 3 | 排版、文字说明、调色 | 逐图检查文字是否溢出、图注是否与实际画面一致（例如把“11 间式立面”从对 B 的描述中删去，因为 B 的开间数无法从透视图可靠计数） |
@@ -186,6 +191,11 @@
    - 匾额一开始被上层屋檐挡住且上下颠倒：把匾额移到下层屋顶上缘之外、下调到上檐以下，并修正 UV 的 v 方向后显示正确。
 4. **Blender 其实就在桌面，但一开始没找到；用它渲染后又发现共面重叠 bug。** 最初只查了 PATH 和 `Program Files`，以为没有 Blender，便携包下载到 76% 还失败了；经用户提醒在桌面找到 `blender.exe`（5.4 Alpha）。用它导入 GLB 后，Cycles 渲染里门板和台基立面出现黑块——排查发现两处几何错误：①门板中心放在 `-D/2+1.28`，而核心墙前表面在 `-D/2+1.2`，门板被墙挡住且与墙面共面；②台基的 `marble_dark` 檐口其实是一整块 0.22 m 厚、盖住整个台面的板，与台基顶面共面。在 three.js 里因 DoubleSide/绘制顺序看不出来，在 Blender 中变成自相交阴影。修复：把门板前移到 `-D/2+1.08`（留 0.04 m 间隙）、把檐口改为只沿四边的一圈细条并下沉 0.02 m（同时把防火墙瓦帽抬高 0.02 m）；重新生成 GLB 与全部渲染后 Blender 预览干净。环境也没有 Tripo 等 image-to-3D 服务的 key。
 5. **一手文献没有直接看到。** 《明世宗实录》卷 470 的原句“原旧广三十丈，深十五丈云”是从中新社/中国日报稿转引的；维基文库上的《明世宗实录》是另一部四卷节本，不含卷 470。长陵祾恩殿的面积为 1956 ㎡（中国文化研究院）与 1138 ㎡（故宫页面）冲突。这些都在 `questions.md` 中标为未决。
+6. **匾额字体/满文/门细节修订中遇到的三个具体问题：**
+   - **满文竖排不能用 Pillow 直接画**：本机 Pillow 报 Raqm 不可用（无 HarfBuzz），`Mongolian Baiti` 的基本布局无法让满文字母连写；改用 Playwright 驱动 Edge 以 CSS `writing-mode: vertical-lr` 渲染满文为透明 PNG（Chromium 自带 HarfBuzz），再合成进匾额贴图。满文名取 `amba hūwaliyambure deyen`（澎湃新闻 2020），竖排效果与文中复原图对照确认。
+   - **门扇贴图不显示**：初版给门扇平面只赋了材质贴图，忘记给合并后的网格写 UV（`TextureVisuals` 没有 `uv=`）；GLB 里 `door_leaf` 材质有图片却无 `TEXCOORD_0`，three.js 只能采样到角落的暗红纯色——门看起来仍是平板。Blender 导入时用生成坐标“碰巧”显示了纹理，掩盖了问题。在 `add_textured` 中记录每扇门的 UV 并在合并时 `np.vstack`、断言 UV 数=顶点数后修复。
+   - **匾额被屋檐挡住 + 满文在说明文字中变豆腐块**：正面相机初版是 8–10° 俯视，匾额下缘被下层屋面遮挡；改为近人眼平视（视点高度约 2–15 m）并前移匾额到上檐外沿之前；`plaque_door_closeups.png` 图注中的满文 Unicode 在微软雅黑下缺字（□□□），已改为拉丁转写，图像中的满文由蒙古文白体（Mongolian Baiti）正常渲染。
+7. **门/匾的纹样是程序化意象，不是实测数据。** 槅心“三交六椀菱花”用菱形网格 + 六瓣团花近似；裙板团龙用螺旋+云头近似；云纹斗匾用红色圆瓣 + 金环拼出云头轮廓。它们提高了细部可读性，但不能当作建筑测绘或纹样复原图使用（见 `questions.md`）。
 
 ---
 
@@ -204,4 +214,4 @@
 
 - 图像生成：记录为 **$0.00**（模型目录标价 input $0 / output $0；工具未返回账单回执，实际计费未验证）；一次因并发额度限制失败、未产生输出。
 - 3D 建模、three.js 渲染、Blender 导入/Cycles 渲染、合成：本地运行，**$0**。
-- 大文件：`artifacts/3d/` 保存了重建工件（GLB、纹理、metadata、48 帧 PNG），`artifacts/blender/` 保存 `.blend` 与高分辨率渲染源文件；`artifacts/README.md` 记录重建命令。Git 跟踪的 `research/outputs/3d/` 只保留小模型/图版/截图/GIF 与 1.48 MB 的 `.blend` 及 4 张 Blender 预览（均低于课程“几 MB”阈值）。
+- 大文件：`artifacts/3d/` 保存了重建工件（GLB、纹理、metadata、48 帧 PNG），`artifacts/blender/` 保存 `.blend` 与 Cycles 渲染源文件；`artifacts/README.md` 记录重建命令。Git 跟踪的 `research/outputs/3d/` 只保留小模型/图版/截图（含 4 张细部特写与 `plaque_door_closeups.png`）/GIF 与约 2 MB 的 `.blend` 及 4 张 Blender 预览（均低于课程“几 MB”阈值）。

@@ -45,6 +45,22 @@ Source: `sources/raw/texts/gmw_taihedian_fires_2012.txt`.
 
 > 原来[奉天殿匾额]是竖匾，匾上“奉天殿”三个字，“奉”字在上，“天”字被“奉”字盖住，“天”不出头……嘉靖帝……改“奉天殿”名为“皇极殿”，殿的匾额，“直匾顺书如故”。
 
+## DOC-THEPAPER-01 — 澎湃新闻·私家历史（李琮，2020-10-29）〈宫苑杂谈｜民国初年故宫太和殿的三次“换匾”〉
+
+Source: <https://www.thepaper.cn/newsDetail_forward_9707659>; text: `sources/raw/texts/thepaper_taihedian_plaques_2020.txt`.
+
+> 从文献、档案可知，“太和殿”三字的满文转写为 **amba hvwaliyambure deyen**（图1）。其建筑两层檐间悬**如意云纹斗匾**，匾上**左满右汉**（所谓左、右，是从匾额自身的角度而言，并非从观者角度而言）纵向书写“太和殿”文字。
+
+> 太和殿满汉合璧斗匾复原图（采自程缙：《太和充满——紫禁城构建中的“和谐”思想》，《紫禁城》2008.1）
+
+> 1913 年……袁世凯……下令将上述区域内建筑……的匾额由满汉合璧改为汉文……这块匾额其实就是当年清朝时的如意云纹满汉文“太和殿”斗匾，只不过其上的满文被撤下，汉文则又重新进行了题写，并被置于匾额中央的位置。
+
+What it establishes (with an illustration of the reconstruction):
+- Qing 太和殿 plaque was a **如意云纹斗匾**, red cloud-scroll border, blue field, gold characters, **满汉合璧**.
+- From the plaque's own (heraldic) left/right it is "左满右汉", which from the **viewer's** side is **左汉右满** — this matches the reconstruction image (Chinese 太和殿 on the viewer's left, Manchu on the right).
+- The Qianlong-era Manchu name is **amba hvwaliyambure deyen** (Möllendorff: amba hūwaliyambure deyen); the bilingual plaque was stripped of Manchu only in 1913 under Yuan Shikai.
+- The modern pure-Chinese plaque seen today is therefore **not** the Qing-period form.
+
 ## DOC-GMW-02 — 光明网 2008-03-01《紫禁城：无处不住的数字准则》
 
 Source: `sources/raw/texts/gmw_digital_rules_2008.txt`.
