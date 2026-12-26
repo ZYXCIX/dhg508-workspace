@@ -110,11 +110,11 @@
 
 ## 3. 3D 模型：把文献数字固定进几何
 
-### 3.1 路线选择（以及为什么不是 Blender / image-to-3D）
+### 3.1 路线选择（混合：Python 参数化建模 + Blender 装配/渲染 + three.js 互操作）
 
-- 本机没有安装 Blender；尝试下载 Blender 4.5.1 便携版（381 MB）到 76% 时连接重置失败，未继续重试；
+- 起初 `Get-Command blender` 和 `Program Files` 都没有找到 Blender；下载 Blender 4.5.1 便携版（381 MB）到 76% 时连接重置失败，于是先用 Python/trimesh 做参数化建模。**后来发现本机桌面已装有 Blender 5.4 Alpha**（`%USERPROFILE%\Desktop\blender-5.4.0-alpha+main.fbe82a461016-windows.amd64-release\blender.exe`），因此补做了 Blender 路线：用 `code/blender_scene.py` 以无头模式导入 `comparison_scene.glb`，设置灯光/相机与世界，保存 `.blend` 并渲染 4 张 Cycles 预览（`research/outputs/3d/blender/`）。
 - 环境中没有 Tripo / Hunyuan3D / Meshy / Rodin 的 API key 或积分，因此没有调用 image-to-3D 服务；
-- 按课程“any route from last class”的允许范围，这里采用 **“agent 用 Python 程序化建模 → 导出 GLB → three.js 渲染”** 的路线：全部代码在 [`code/build_3d.py`](../../code/build_3d.py)，参数、假设、三角形数和构建细节写入 `model_metadata.json`，可完全复现。
+- 最终路线是：**agent 用 Python/trimesh 程序化生成几何 → 导出 GLB → (a) three.js 交互查看器/截图/GIF；(b) 导入 Blender 保存 .blend + Cycles 渲染**。全部代码在 [`code/build_3d.py`](../../code/build_3d.py) 与 [`code/blender_scene.py`](../../code/blender_scene.py)，参数、假设、三角形数写入 `model_metadata.json`，可完全复现。
 - 3D 模型是本项目里**唯一能精确执行“面阔九间、95.1×47.55 m”**的成果——它纠正了图像模型的两处失败（A 图的 11 间、B 图的清式默认）。
 
 ### 3.2 两个殿的建模参数（同一比例尺）
@@ -148,7 +148,8 @@
 - 静态截图：`research/outputs/3d/screenshots/01_…07_…`（带 UI 与标注）与 `clean_…`（无 UI，供图版使用）。
 - 转盘 GIF：`research/outputs/3d/turntable.gif`（48 帧，约 2 MB）。
 - 同尺度对比图版：`research/outputs/3d/comparison_3d_plate.png`。
-- 所有渲染均由 `code/render_viewer.py` 用 Playwright 驱动本机 Microsoft Edge（headless + software WebGL）生成；three.js r160 已复制到 `research/outputs/3d/vendor/`，离线可用。
+- 所有 three.js 渲染均由 `code/render_viewer.py` 用 Playwright 驱动本机 Microsoft Edge（headless + software WebGL）生成；three.js r160 已复制到 `research/outputs/3d/vendor/`，离线可用。
+- **Blender 场景与渲染：** 桌面上的 Blender 5.4 Alpha 通过 `code/blender_scene.py` 导入 GLB，保存为 [`research/outputs/3d/blender/fengtian_taihedian.blend`](3d/blender/fengtian_taihedian.blend)（1.48 MB，含两殿、灯光、相机），并用 Cycles CPU（24 samples + denoise，1280×720）输出 4 张预览：`blender_overview_front.png`、`blender_overview_threequarter.png`、`blender_ming_front.png`、`blender_qing_front.png`。`artifacts/blender/` 保存 `.blend` 与更高分辨率的渲染源文件。
 
 ---
 
@@ -156,8 +157,9 @@
 
 1. **同尺度并置对比场景**（`comparison_scene.glb`）：把两殿放在同一地面、同一相机下，直接看到 95.1 m vs 63.96 m 的差异，以及九间 vs 十一间、斜廊 vs 防火墙的差别。
 2. **交互式网页查看器**：可作为课堂演示或继续扩展为“明清宫殿演变”小展览的入口。
-3. **转盘 GIF + 图版**：用作课堂展示的视频/图片材料。
-4. 单独的 `fengtian_1420.glb` / `taihedian_1695.glb` 可用于后续放入游戏/展览场景或与照片合成。
+3. **Blender 场景（.blend）**：可直接在 Blender 中打开继续改模型、换材质、做动画或渲染更高分辨率图；已附带相机与灯光，按 `F12` 即可复现预览。
+4. **转盘 GIF + 图版**：用作课堂展示的视频/图片材料。
+5. 单独的 `fengtian_1420.glb` / `taihedian_1695.glb` 可用于后续放入游戏/展览场景或与照片合成。
 
 ---
 
@@ -167,8 +169,9 @@
 |---|---|---|---|
 | `generate_image`（riverflow-v2.7-pro） | 生成 A/B 两张图 | 写提示词、选择 4 张参考图、发起两次（含一次失败重试） | 逐张查看；裁切放大匾额和立面；数 A 图正面柱数（12 柱=11 间），确认它违反“九间”提示；确认 B 图匾额大致为“奉天殿”而不是错名 |
 | 网络与下载脚本 (`fetch_sources.py`) | 下载 Commons 缩略图、官方页面与维基文库文本 | 选择来源、写公开 API 抓取、记录许可/作者/URL/SHA-256 | 逐页检查文本摘录是否与引用一致；在微信、SSL/403 失败时换用可访问的官方/转载页 |
-| 程序化 3D (`build_3d.py`) | 生成两殿 GLB、纹理、metadata | 编写参数化几何（台基、栏杆、柱网、槅扇、斗栱条带、重檐屋面、正吻、翼角、斜廊/防火墙、匾额贴图） | 用 Python 检查三角形数和包围盒；在浏览器中逐视角检查；发现并修复三处 bug（见第 6 节）；核对 GLB 材质与节点命名 |
+| 程序化 3D (`build_3d.py`) | 生成两殿 GLB、纹理、metadata | 编写参数化几何（台基、栏杆、柱网、槅扇、斗栱条带、重檐屋面、正吻、翼角、斜廊/防火墙、匾额贴图） | 用 Python 检查三角形数和包围盒；在浏览器中逐视角检查；发现并修复三处 bug（见第 6 节）；之后又修复两处共面重叠（见第 6 节第 4 条）；核对 GLB 材质与节点命名 |
 | three.js 查看器与渲染 (`viewer.html`, `render_viewer.py`) | 交互预览、截图、转盘 GIF | 编写场景、相机预设、灯光、标签与 UI；Playwright 自动化渲染 | 检查每张截图；确认同尺度、标注锚点、匾额可读；检查 GIF 帧数与大小 |
+| Blender (`blender_scene.py`, Blender 5.4 Alpha) | 导入 GLB、保存 .blend、Cycles 渲染 4 张预览 | 编写无头 Blender 脚本：导入 GLB、建灯光/相机、设置渲染参数并保存 | 检查 4 张 Cycles 渲染；发现黑色面并定位到共面重叠/门板被墙遮住，回到 `build_3d.py` 修复后重渲染确认 |
 | 合成图版 (`make_figures.py`) | 图 1、图 2、图 3 | 排版、文字说明、调色 | 逐图检查文字是否溢出、图注是否与实际画面一致（例如把“11 间式立面”从对 B 的描述中删去，因为 B 的开间数无法从透视图可靠计数） |
 
 ---
@@ -181,7 +184,7 @@
    - 第一次渲染整个场景“翻倒”、地面竖起来：trimesh 保持内部 Z-up，而 glTF/three.js 是 Y-up；加入 `Rx(-90°)` 变换 `(x,y,z)→(x,z,−y)` 后解决；
    - 第二次屋顶只有右半边：网格参数 u 用了 0…1 而坐标按 −1…1 使用，屋顶只剩半幅；改为 `u = 2*j/cols − 1` 后完整；
    - 匾额一开始被上层屋檐挡住且上下颠倒：把匾额移到下层屋顶上缘之外、下调到上檐以下，并修正 UV 的 v 方向后显示正确。
-4. **Blender 下载失败 + 没有 image-to-3D 额度。** Blender 便携包 381 MB 下载到 76% 连接重置；环境也没有 Tripo 等服务的 key。于是改用 Python/trimesh 程序化建模，并用 three.js + 本机 Edge 无头渲染；这条路的好处是每次构建都可复现（`python code/build_3d.py --copy-small`），代价是模型是“示意级”而非构件级测绘模型。
+4. **Blender 其实就在桌面，但一开始没找到；用它渲染后又发现共面重叠 bug。** 最初只查了 PATH 和 `Program Files`，以为没有 Blender，便携包下载到 76% 还失败了；经用户提醒在桌面找到 `blender.exe`（5.4 Alpha）。用它导入 GLB 后，Cycles 渲染里门板和台基立面出现黑块——排查发现两处几何错误：①门板中心放在 `-D/2+1.28`，而核心墙前表面在 `-D/2+1.2`，门板被墙挡住且与墙面共面；②台基的 `marble_dark` 檐口其实是一整块 0.22 m 厚、盖住整个台面的板，与台基顶面共面。在 three.js 里因 DoubleSide/绘制顺序看不出来，在 Blender 中变成自相交阴影。修复：把门板前移到 `-D/2+1.08`（留 0.04 m 间隙）、把檐口改为只沿四边的一圈细条并下沉 0.02 m（同时把防火墙瓦帽抬高 0.02 m）；重新生成 GLB 与全部渲染后 Blender 预览干净。环境也没有 Tripo 等 image-to-3D 服务的 key。
 5. **一手文献没有直接看到。** 《明世宗实录》卷 470 的原句“原旧广三十丈，深十五丈云”是从中新社/中国日报稿转引的；维基文库上的《明世宗实录》是另一部四卷节本，不含卷 470。长陵祾恩殿的面积为 1956 ㎡（中国文化研究院）与 1138 ㎡（故宫页面）冲突。这些都在 `questions.md` 中标为未决。
 
 ---
@@ -200,5 +203,5 @@
 ## 8. 成本与文件
 
 - 图像生成：记录为 **$0.00**（模型目录标价 input $0 / output $0；工具未返回账单回执，实际计费未验证）；一次因并发额度限制失败、未产生输出。
-- 3D 建模、渲染、合成：本地运行，**$0**。
-- 大文件：Blender 未使用；`artifacts/3d/` 保存了重建工件（GLB、纹理、metadata、48 帧 PNG、`artifacts/README.md` 记录重建命令）；Git 跟踪的 `research/outputs/3d/` 仅保留不超过约 2 MB 的模型/图版/截图/GIF。
+- 3D 建模、three.js 渲染、Blender 导入/Cycles 渲染、合成：本地运行，**$0**。
+- 大文件：`artifacts/3d/` 保存了重建工件（GLB、纹理、metadata、48 帧 PNG），`artifacts/blender/` 保存 `.blend` 与高分辨率渲染源文件；`artifacts/README.md` 记录重建命令。Git 跟踪的 `research/outputs/3d/` 只保留小模型/图版/截图/GIF 与 1.48 MB 的 `.blend` 及 4 张 Blender 预览（均低于课程“几 MB”阈值）。

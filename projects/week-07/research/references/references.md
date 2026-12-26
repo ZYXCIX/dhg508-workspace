@@ -22,5 +22,5 @@ Accessed 2026-12-26 unless noted.
 ## Tools and software
 
 - Image generation: `openrouter/sourceful/riverflow-v2.7-pro` via OpenCode `generate_image` (2026-12-26).
-- 3D: Python 3.14, `trimesh` 5.2.6, NumPy, Pillow; three.js r160 (vendored in `research/outputs/3d/vendor/`); Microsoft Edge headless via Playwright 1.66 for rendering screenshots.
+- 3D: Python 3.14, `trimesh` 5.2.6, NumPy, Pillow; three.js r160 (vendored in `research/outputs/3d/vendor/`); Microsoft Edge headless via Playwright 1.66 for rendering screenshots; Blender 5.4.0 Alpha (Desktop install, `blender.exe --background --python code/blender_scene.py`) for the `.blend` scene and Cycles previews.
 - Text: Python 3.14, requests, Pillow.

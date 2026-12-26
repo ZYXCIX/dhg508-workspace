@@ -31,9 +31,22 @@ White-listed small copies (≤ ~2 MB each) are tracked in
 The heavy `turntable_frames/` PNGs are not committed; the assembled GIF
 (compressed to 800×450, ~2 MB) is tracked in `research/outputs/3d/turntable.gif`.
 
+## `artifacts/blender/`
+
+| Path | What it is | Source / how rebuilt |
+|---|---|---|
+| `fengtian_taihedian.blend` | Blender 5.4 scene: imported comparison GLB + sky world, sun, area fill, camera (saved at the three-quarter overview view) | `blender.exe --background --python code/blender_scene.py` (Blender 5.4 Alpha on the Desktop) |
+| `renders/blender_overview_front.png`, `blender_overview_threequarter.png`, `blender_ming_front.png`, `blender_qing_front.png` | Cycles CPU previews, 1280×720, 24 samples + denoise | same script |
+
+Small copies of the `.blend` (1.48 MB) and the four previews are tracked in
+`research/outputs/3d/blender/`; the ignores above only keep the large rebuild
+sources out of Git.
+
 ## External / not downloaded
 
-- Blender 4.5.1 portable zip (381 MB) download failed at ~76%; no Blender
-  binary is stored here. The 3D route is procedural Python/trimesh instead.
+- Blender 4.5.1 portable zip (381 MB) download failed at ~76% and was
+  abandoned; a local Blender 5.4 Alpha installed on the Desktop was used
+  instead (path recorded in `research/journal/research_journal.md`). No
+  Blender binary is stored here.
 - No image-to-3D service output (Tripo/Hunyuan/Meshy/Rodin) was used; no API
   keys are stored.

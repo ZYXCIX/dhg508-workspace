@@ -49,8 +49,8 @@
         ]
       ],
       "glb": "fengtian_1420.glb",
-      "triangles": 53314,
-      "glb_bytes": 1067868
+      "triangles": 53422,
+      "glb_bytes": 1070744
     },
     "qing": {
       "label_zh": "清·太和殿（康熙三十四年重建，1695）",
@@ -98,13 +98,13 @@
         ]
       ],
       "glb": "taihedian_1695.glb",
-      "triangles": 29762,
-      "glb_bytes": 608516
+      "triangles": 29870,
+      "glb_bytes": 610668
     }
   },
   "comparison_scene": {
     "glb": "comparison_scene.glb",
-    "glb_bytes": 1663220,
+    "glb_bytes": 1669252,
     "positions_x_m": {
       "Ming_Fengtian": -66.0,
       "Qing_Taihedian": 66.0

@@ -55,4 +55,4 @@ A photorealistic front view of Fengtian Hall (奉天殿), the main hall of the F
 ## Earlier/failed experiments (kept for the record)
 
 - No earlier image calls were made for this project.
-- No image-to-3D service was called (no Tripo/Hunyuan/Meshy/Rodin API key or credits available in this environment). No Blender binary was installed; a portable Blender 4.5.1 download was attempted and failed at ~76% with a connection reset, so the 3D route switched to Python/trimesh → GLB. See `research/outputs/report.md` “Tools and difficulties”.
+- No image-to-3D service was called (no Tripo/Hunyuan/Meshy/Rodin API key or credits available in this environment). A portable Blender 4.5.1 download was attempted and failed at ~76% with a connection reset; the geometry was therefore generated with Python/trimesh → GLB. Later a pre-installed **Blender 5.4 Alpha on the Desktop** was found and used via `code/blender_scene.py` to import the GLB, save `artifacts/blender/fengtian_taihedian.blend` and render four Cycles previews; see `research/outputs/report.md` “Tools and difficulties”.

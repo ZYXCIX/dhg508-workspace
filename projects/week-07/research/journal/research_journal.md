@@ -44,3 +44,14 @@
 - 写 `research/notes/sources.md`、`research/references/references.md`、`research/outputs/report.md`、`research/design/design_doc.md`、`questions.md`、`README.md`、`code/README.md`、`artifacts/README.md`、`sources/processed/source_extracts.md`。
 - 未决问题集中放 `questions.md`；大文件与渲染帧不提交 Git。
 - 下一步（如继续）：查《明世宗实录》卷470 原卷核对引文；查《太和殿纪事》/建筑史论文确认九间→十一间的时间与“面阔九间”的算法；用 image edit 修 A 图开间或换模型复验。
+
+
+## 2026-12-26 补充（发现桌面上的 Blender 后）
+
+- 用户指出桌面其实装有 Blender：`C:\Users\37391\Desktop\blender-5.4.0-alpha+main.fbe82a461016-windows.amd64-release\blender.exe`（5.4.0 Alpha，2026-10-21 build）。此前只用 `Get-Command blender` 与 `Program Files` 查找，又因便携版下载失败而误判为“没有 Blender”，已在 README、report、design_doc 中更正。
+- 新增 `code/blender_scene.py`：`blender.exe --background --python code/blender_scene.py` 以无头方式导入 `artifacts/3d/comparison_scene.glb`，设置天空世界、太阳光+面光补光、4 个相机视角（总览正面/斜侧、明殿正面、清殿正面），保存 `artifacts/blender/fengtian_taihedian.blend`（1.48 MB），并用 Cycles CPU（24 samples + denoise，1280×720）渲染 4 张预览到 `research/outputs/3d/blender/`（每张约 4–7 秒）。
+- Blender 首次渲染发现黑色面：门板与核心墙前表面共面/被墙挡住（门板 y=-D/2+1.28，墙前表面 y=-D/2+1.2），台基 `marble_dark` 檐口是一整块 0.22m 厚的盖板与台基顶面共面。Cycles 对共面重叠产生自相交黑块，而 three.js 因 DoubleSide 看不出来。
+  - 修复 1：门板前移到 `y_door = -D/2 + 1.08`（与墙留 0.04m 间隙），金条相应前移；
+  - 修复 2：台基檐口从整块板改为四边细条（`rim_h=0.24`，顶面比台基顶低 0.02m），防火墙瓦帽抬高 0.02m 避免共面。
+- 重新运行 `build_3d.py --copy-small`、`render_viewer.py`、`make_figures.py`、`blender_scene.py`；three.js 截图、GIF、3D 图版与 Blender 渲染全部更新。Blender 预览的 `.blend` 与 4 张 PNG 复制到 `research/outputs/3d/blender/` 随 Git 跟踪（`.blend` 1.48 MB，小于“几 MB”阈值），源 PNG 渲染留在 `artifacts/blender/renders`（git 忽略）。
+- 更正 README 的“怎么打开 3D 模型”：现在可直接用 Blender 打开 `research/outputs/3d/blender/fengtian_taihedian.blend` 并 `F12` 渲染。

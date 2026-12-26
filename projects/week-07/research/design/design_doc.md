@@ -27,7 +27,7 @@
 ## Scope
 
 - **对象：** 1420 年明永乐奉天殿（复原）与 1695 年清康熙太和殿（现存形制）。
-- **包含：** 6 份文本来源（含维基文库《明史》卷68 节选与 5 篇网页/官方页面）、6 张 Wikimedia Commons 图片、2 次图像生成（1 次失败+重试）、2 个程序化 3D 模型 + 1 个对比场景、three.js 交互查看器、截图与转盘 GIF、对比图版。
+- **包含：** 6 份文本来源（含维基文库《明史》卷68 节选与 5 篇网页/官方页面）、6 张 Wikimedia Commons 图片、2 次图像生成（1 次失败+重试）、2 个程序化 3D 模型 + 1 个对比场景、Blender `.blend` 场景与 4 张 Cycles 渲染、three.js 交互查看器、截图与转盘 GIF、对比图版。
 - **不包含：** 嘉靖/天启重建的皇极殿单独建模；构件级（斗栱、梁架）测绘精度；真实材质扫描；任何付费 image-to-3D 或视频生成；对未获取到的《明世宗实录》原卷的核对。
 
 ## Methodology
@@ -37,7 +37,8 @@
 3. **图像核对：** 查看原图、裁切放大匾额与立面、数 A 图前檐柱（12 柱=11 间，违反提示词的 9 间）、检查 B 图匾额实际也大致写作“奉天殿”。
 4. **3D 建模：** `code/build_3d.py` 用 Python/trimesh 按参数建两殿（台基、栏杆、踏道、柱网/槅扇、彩画条带、重檐屋顶、脊饰、翼角、斜廊/防火墙、匾额贴图）→ 导出 GLB；同尺度并置于 `comparison_scene.glb`。`model_metadata.json` 记录全部尺寸、假设、三角形数。
 5. **渲染与交互：** three.js r160 查看器 `research/outputs/3d/viewer.html`（模式/视角/自动旋转/标签）；`code/render_viewer.py` 用 Playwright 驱动 Edge 无头截图（7 张带 UI + 6 张无 UI）并生成 48 帧转盘 GIF。
-6. **图版合成：** `code/make_figures.py` 生成并排对比图、来源→图像图和 3D 对比图版。
+6. **Blender 装配与 Cycles 渲染：** 桌面上的 Blender 5.4 Alpha 用 `code/blender_scene.py` 无头导入 `comparison_scene.glb`、设置灯光/相机、保存 `.blend` 并渲染 4 张预览（`research/outputs/3d/blender/`）。Blender 渲染中发现的黑色面定位到门板/墙面与台基檐口两处共面重叠，回到 `build_3d.py` 修复后重新生成与渲染。
+7. **图版合成：** `code/make_figures.py` 生成并排对比图、来源→图像图和 3D 对比图版。
 
 ## Sources
 
@@ -55,6 +56,7 @@
 - [x] 来源→图像说明图：`research/outputs/images/sources_to_image.png`
 - [x] 两张生成原图：`fengtian_1420_informed.webp`、`fengtian_naive.webp`
 - [x] 可复现的 3D GLB（单殿×2 + 对比场景）与参数 JSON
+- [x] Blender `.blend` 场景与 4 张 Cycles 渲染预览
 - [x] three.js 交互查看器、截图与转盘 GIF、3D 对比图版
 - [x] 报告、日志、来源清单、未决问题
 - [x] Git 提交，且大工件留在 `artifacts/`（已忽略）
@@ -64,7 +66,7 @@
 - H1：给出具体数字、开间、侧翼和匾额的提示词，应能生成比一句描述更接近文献的“正面、宽体量、斜廊、奉天殿”图像。→ **部分成立**：视角、体量、斜廊、匾额成立；但“九间”失败（生成 11 间）。
 - H2：参考图会同时带来目标特征和不需要的先验（清代斗栱/立面）。→ **成立**：A 仍需在提示词中明确排除清式特征，且清式细节仍部分残留。
 - H3：同尺度 3D 模型可以弥补生成图像无法精确执行的数字约束。→ **成立**：3D 中九间/十一间、95.1×47.55 m/63.96×37.2 m、斜廊/防火墙均为显式参数。
-- H4：没有 Blender 也能用 Python/trimesh + three.js 完成可复现的 3D 与展示。→ **成立**（示意级精度）。
+- H4：Python/trimesh 生成的 GLB 可以同时在 three.js 与桌面 Blender 5.4 中打开、渲染并可复现。→ **成立**（网格为示意级精度；Blender 需要关闭 backface culling，且共面重叠会在 Cycles 中产生黑色自阴影，需在几何中避免）。
 
 ## Risks and Open Questions
 
@@ -81,6 +83,7 @@
 - [x] 写并记录两个图像提示词和输入，处理失败重试
 - [x] 核对生成图像与来源的异同（含 A 图 11 间错误）
 - [x] 程序化建 3D（明奉天殿 + 清太和殿 + 对比场景）、修 GLB 坐标/屋顶/匾额 bug
+- [x] 用桌面 Blender 5.4 导入 GLB、保存 `.blend`、Cycles 渲染 4 张；修复共面重叠导致的黑面
 - [x] 做交互查看器、截图、GIF、3D 图版
 - [x] 写报告、来源笔记、日志、questions.md、README
 - [x] 提交 Git（大文件留在 artifacts）

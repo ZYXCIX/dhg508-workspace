@@ -465,8 +465,13 @@ class HallBuilder:
         for i, (Wt, Dt) in enumerate(d["tiers"]):
             z0 = i * tier_h
             self.add("marble", box([Wt, Dt, tier_h], [cx, cy, z0 + tier_h / 2]))
-            # slightly projecting cornice line
-            self.add("marble_dark", box([Wt + 0.5, Dt + 0.5, 0.22], [cx, cy, z0 + tier_h - 0.11]))
+            # thin projecting rim on the four edges (not a full coplanar slab)
+            rim_h = 0.24
+            rim_z = z0 + tier_h - rim_h / 2 - 0.02
+            for sy in (-1, 1):
+                self.add("marble_dark", box([Wt + 0.5, 0.3, rim_h], [cx, cy + sy * Dt / 2, rim_z]))
+            for sx in (-1, 1):
+                self.add("marble_dark", box([0.3, Dt + 0.5, rim_h], [cx + sx * Wt / 2, cy, rim_z]))
         # Balustrades for each tier
         for i, (Wt, Dt) in enumerate(d["tiers"]):
             ztop = (i + 1) * tier_h
@@ -543,7 +548,9 @@ class HallBuilder:
         # Front doors / lattice panels in each bay
         door_h = col_h * 0.68
         door_bottom = z_terr + 0.55
-        y_door = cy - D / 2 + 1.28
+        # The core wall's front face is at y = -(D-2.4)/2 = -D/2 + 1.2.
+        # Keep the door panels 0.04 m in front of it to avoid coplanar faces.
+        y_door = cy - D / 2 + 1.08
         for i, (w_bay, x_edge) in enumerate(zip(xw, xe[:-1])):
             xc = cx + x_edge + w_bay / 2
             dw = w_bay * 0.72
@@ -715,8 +722,8 @@ class HallBuilder:
             xc = x0 + sx * (wall_len / 2)
             self.add("wall_red", box([wall_len, wall_t, wall_h], [xc, y_wall, z_terr + wall_h / 2]))
             # yellow glazed tile cap (slight double slope suggested by two thin boxes)
-            self.add("roof_gold_dark", box([wall_len + 0.8, wall_t + 1.2, 0.42], [xc, y_wall, z_terr + wall_h + 0.21]))
-            self.add("roof_gold", box([wall_len + 0.4, wall_t + 0.7, 0.30], [xc, y_wall, z_terr + wall_h + 0.55]))
+            self.add("roof_gold_dark", box([wall_len + 0.8, wall_t + 1.2, 0.42], [xc, y_wall, z_terr + wall_h + 0.23]))
+            self.add("roof_gold", box([wall_len + 0.4, wall_t + 0.7, 0.30], [xc, y_wall, z_terr + wall_h + 0.57]))
             # base plinth
             self.add("marble_dark", box([wall_len + 0.4, wall_t + 0.5, 0.5], [xc, y_wall, z_terr + 0.25]))
 
