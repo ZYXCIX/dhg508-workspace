@@ -1,7 +1,14 @@
 # Artifacts
 
-Other generated outputs that are not part of the web app go here.
+Large generated outputs and local rebuild products go here.
 
-The live SQLite database now lives in [`../web/great_wall.db`](../web/great_wall.db) (schema v2, tracked in Git); it is rebuilt by `code/build_db.py`.
+Examples:
 
-Other generated outputs (OCR dumps, indexes, caches, embedding stores) belong here and are ignored by Git; document how to rebuild them here.
+- OCR page-level JSON dumps
+- search indexes and embeddings
+- cache directories
+- live SQLite, DuckDB, or other database files
+- bulk converted assets
+
+This directory is ignored by git except for this README. Record what each
+artifact is, where it came from, and how to rebuild it.
