@@ -36,7 +36,7 @@ except Exception:  # noqa: BLE001
     _zh_convert = None
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DB = ROOT / "artifacts" / "great_wall.db"
+DEFAULT_DB = ROOT / "web" / "great_wall.db"
 WEB_PAGE = ROOT / "web" / "index.html"
 QUESTIONS_FILE = ROOT / "questions.md"
 ENV_FILE = ROOT / ".env"
@@ -100,7 +100,7 @@ def connect_db() -> sqlite3.Connection:
     path = db_path()
     if not path.is_file():
         raise DatabaseUnavailable(
-            "数据库不存在：请先在项目根目录运行 `python -X utf8 code/build_db.py` 生成 artifacts/great_wall.db。"
+            "数据库不存在：请先在项目根目录运行 `python -X utf8 code/build_db.py` 生成 web/great_wall.db。"
         )
     uri = path.resolve().as_uri() + "?mode=ro"
     try:

@@ -1,7 +1,7 @@
 # 抽样回查记录（20 条随机事实）
 
 - 回查日期：2026-12-26
-- 数据库：`artifacts/great_wall.db`（schema v2，构建后）
+- 数据库：`web/great_wall.db`（schema v2，构建后）
 - 抽样命令：`python -X utf8 code/verify_db.py --sample 20 --seed 20261226 --out research/outputs/sample_check_auto.txt`
 - 抽样种子：`20261226`；总体 95 条，随机不重复抽 20 条
 - 样本 id：`F002, F006, F010, F013, F015, F021, F027, F039, F049, F052, F053, F056, F057, F060, F067, F077, F078, F083, F084, F091`

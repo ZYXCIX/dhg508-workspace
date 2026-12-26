@@ -49,11 +49,11 @@ week-03 已建成 95 条事实、16 种史料的小型 SQLite 库，引文可回
 
 ## Expected Outputs
 
-- `artifacts/great_wall.db`（schema v2，已提交到 Git）
+- `web/great_wall.db`（schema v2，已提交到 Git）
 - `sources/processed/great_wall_facts.json`、`sources/processed/name_normalizations.json`
 - `code/build_db.py`、`code/verify_db.py`
 - `skills/SKILL.md` + `skills/what-it-does.md` + `skills/how-to-maintain.md` + `skills/principles.md` + `research/references/*`
-- Web 应用：`code/server.py` + `web/index.html` + `artifacts/great_wall.db`（只读）+ 真实 DeepSeek Chat Completions 调用（key 仅存服务器端环境 / 被忽略的 `.env`）
+- Web 应用：`code/server.py` + `web/index.html` + `web/great_wall.db`（只读）+ 真实 DeepSeek Chat Completions 调用（key 仅存服务器端环境 / 被忽略的 `.env`）
 - `research/notes/pipeline.md`、`research/outputs/verification_log.md`、`research/outputs/sample_check_auto.txt`
 - `test/rubric.md`、`test/test_questions.md`、`test/test_results.md`
 - 更新后的 `questions.md`、`README.md`、`test/test_results.md`
@@ -81,4 +81,4 @@ week-03 已建成 95 条事实、16 种史料的小型 SQLite 库，引文可回
 - [x] 渐进式 `skills/SKILL.md` + 3 个 `research/references/` 文件 + 维护技能
 - [x] 评分表、13 道测试题、逐题评分
 - [x] 改进前后对照记录（见 `test/test_results.md`）
-- [x] `.gitignore` 排除密钥/缓存/临时文件，`artifacts/great_wall.db` 随项目提交；questions.md 更新
+- [x] `.gitignore` 排除密钥/缓存/临时文件，`web/great_wall.db` 随项目提交；questions.md 更新

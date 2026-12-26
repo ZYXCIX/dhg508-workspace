@@ -40,7 +40,7 @@
     - F052 引《隋书·炀帝纪》“死者十五六”，一般理解为十之五六，数据库 `notes` 已加提示；回答时宜保留原文表述，不作绝对化解释。
 
 12. **交付与复现（week-05 现状）**
-    - `artifacts/great_wall.db` 已随项目提交到 Git；仍可由 `sources/processed/great_wall_facts.json` + `sources/processed/name_normalizations.json` + `sources/raw/*.txt` + `code/build_db.py` 在本地原子重建。
+    - `web/great_wall.db` 已随项目提交到 Git；仍可由 `sources/processed/great_wall_facts.json` + `sources/processed/name_normalizations.json` + `sources/raw/*.txt` + `code/build_db.py` 在本地原子重建。
     - 构建/校验命令：`python -X utf8 code/build_db.py`、`python -X utf8 code/verify_db.py`；20 条随机抽样回查记录见 `research/outputs/verification_log.md` 与 `research/outputs/sample_check_auto.txt`，增补步骤见 `research/notes/pipeline.md`。
 
 13. **文档与工具一致性**

@@ -1,11 +1,11 @@
 ---
 name: great-wall-archivist
-description: 回答中国历代长城史事问题（战国至清康熙）时使用。先读本索引，按任务只打开对应文档；只依据本地 SQLite 数据库 artifacts/great_wall.db 作答。
+description: 回答中国历代长城史事问题（战国至清康熙）时使用。先读本索引，按任务只打开对应文档；只依据本地 SQLite 数据库 web/great_wall.db 作答。
 ---
 
 # 长城档案员 · 索引
 
-项目根目录：`projects/week-05`。数据库：`artifacts/great_wall.db`（SQLite，本地按需重建，已提交到 Git）。
+项目根目录：`projects/week-05`。数据库：`web/great_wall.db`（SQLite，本地按需重建，已提交到 Git）。
 
 ## 按任务读文件
 

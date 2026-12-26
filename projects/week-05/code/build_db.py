@@ -7,10 +7,10 @@ Reads:
   sources/raw/*.txt                            original source texts
 
 Writes:
-  artifacts/great_wall.db                      the live database (tracked by git)
+  web/great_wall.db                            the live database (tracked by git)
 
 The build is atomic: it writes a temporary database, verifies it, and only
-then replaces artifacts/great_wall.db. Existing fact ids are never dropped
+then replaces web/great_wall.db. Existing fact ids are never dropped
 or renumbered; a rebuild may add rows but may not remove old ids unless
 --allow-drop is passed.
 
@@ -32,9 +32,9 @@ FACTS_PATH = ROOT / "sources" / "processed" / "great_wall_facts.json"
 NORMS_PATH = ROOT / "sources" / "processed" / "name_normalizations.json"
 MANIFEST_PATH = ROOT / "sources" / "raw" / "manifest.json"
 RAW_DIR = ROOT / "sources" / "raw"
-ARTIFACTS = ROOT / "artifacts"
-DB_PATH = ARTIFACTS / "great_wall.db"
-TMP_PATH = ARTIFACTS / "great_wall.db.tmp"
+WEB_DIR = ROOT / "web"
+DB_PATH = WEB_DIR / "great_wall.db"
+TMP_PATH = WEB_DIR / "great_wall.db.tmp"
 
 REF_RE = re.compile(r"<ref[^>]*>.*?</ref>|<ref[^>]*/>", re.S)
 ID_RE = re.compile(r"^F\d{3}$")
@@ -302,7 +302,7 @@ def main() -> None:
             print("[VERIFY FAIL]", msg)
         raise SystemExit(f"{len(failures)} validation failure(s); old database left untouched")
 
-    ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    WEB_DIR.mkdir(parents=True, exist_ok=True)
     if TMP_PATH.exists():
         TMP_PATH.unlink()
 

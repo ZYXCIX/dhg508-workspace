@@ -1,6 +1,6 @@
 # 长城史料问答 Web 应用
 
-应用由 **Python 服务器** `code/server.py`（标准库 `http.server` + `sqlite3`，数据库只读打开）和 **一个网页** `web/index.html`（纯 HTML/CSS/JS，无外部依赖）组成。数据库为 `artifacts/great_wall.db`（SQLite，schema v2，已随项目提交到 Git）。
+应用由 **Python 服务器** `code/server.py`（标准库 `http.server` + `sqlite3`，数据库只读打开）和 **一个网页** `web/index.html`（纯 HTML/CSS/JS，无外部依赖）组成。数据库为 `web/great_wall.db`（SQLite，schema v2，已随项目提交到 Git）。
 
 功能：
 

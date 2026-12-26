@@ -7,7 +7,7 @@ artifacts/**
 *.sqlite
 *.sqlite3
 *.db
-!artifacts/great_wall.db
+!web/great_wall.db
 *.db.tmp
 *.duckdb
 

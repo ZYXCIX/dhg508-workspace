@@ -4,14 +4,14 @@
 
 ```python
 import sqlite3
-conn = sqlite3.connect("artifacts/great_wall.db")
+conn = sqlite3.connect("web/great_wall.db")
 conn.row_factory = sqlite3.Row
 rows = conn.execute("SELECT id, date_text, summary, citation FROM v_facts_full WHERE period = ? ORDER BY year_start", ("明",)).fetchall()
 for r in rows:
     print(r["id"], r["date_text"], r["summary"], r["citation"])
 ```
 
-`artifacts/great_wall.db` 不存在时先运行 `python -X utf8 code/build_db.py`。
+`web/great_wall.db` 不存在时先运行 `python -X utf8 code/build_db.py`。
 
 ## 1. 概览与计数
 
