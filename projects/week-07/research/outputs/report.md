@@ -11,7 +11,7 @@
 | 内容 | 文件 |
 |---|---|
 | 来源清单与出处 | [`sources/raw/manifest.json`](../../sources/raw/manifest.json)、[`research/notes/sources.md`](../notes/sources.md)、[`research/references/references.md`](../references/references.md) |
-| 原始材料 | `sources/raw/images/`（6 张 Commons 图片，含许可）、`sources/raw/texts/`（6 份 HTML/TXT + 维基文库节选） |
+| 原始材料 | `sources/raw/images/`（6 张 Commons 图片，含许可）、`sources/raw/texts/`（7 份 HTML/TXT + 维基文库节选） |
 | 清洗后的摘录 | [`sources/processed/source_extracts.md`](../../sources/processed/source_extracts.md) |
 | 全部提示词、输入、输出、成本 | [`research/notes/generation_log.md`](../notes/generation_log.md)、[`.json`](../notes/generation_log.json) |
 | 图 1：有来源 vs 仅凭文字（并排对比） | [`research/outputs/images/comparison_informed_vs_naive.png`](images/comparison_informed_vs_naive.png) |
@@ -19,9 +19,9 @@
 | 生成的 A / B 原图 | [`fengtian_1420_informed.webp`](images/fengtian_1420_informed.webp)、[`fengtian_naive.webp`](images/fengtian_naive.webp) |
 | 图 3：同尺度 3D 对比图版 | [`research/outputs/3d/comparison_3d_plate.png`](3d/comparison_3d_plate.png) |
 | 交互式 3D 查看器 | [`research/outputs/3d/viewer.html`](3d/viewer.html)（本地起 HTTP 服务打开） |
-| 3D 模型（GLB） | `research/outputs/3d/comparison_scene.glb`（1.66 MB）、`fengtian_1420.glb`、`taihedian_1695.glb`；完整工件与贴图在 `artifacts/3d/` |
+| 3D 模型（GLB） | `research/outputs/3d/comparison_scene.glb`（约 2.2 MB）、`fengtian_1420.glb`、`taihedian_1695.glb`；可重新生成的独立贴图在 `artifacts/3d/textures/` |
 | 3D 截图 / 转盘 GIF | `research/outputs/3d/screenshots/`、[`turntable.gif`](3d/turntable.gif) |
-| 3D 参数与假设 | [`research/outputs/3d/model_metadata.json`](3d/model_metadata.json)（由 `artifacts/3d/model_metadata.json` 复制） |
+| 3D 参数与假设 | [`research/outputs/3d/model_metadata.json`](3d/model_metadata.json)（`build_3d.py --copy-small` 会同步复制到 `research/outputs/3d/`） |
 | 未决问题 | [`questions.md`](../../questions.md) |
 | 复现脚本 | `code/fetch_sources.py` → `code/build_3d.py --copy-small` → `code/render_viewer.py` → `code/make_figures.py`；说明见 [`code/README.md`](../../code/README.md) |
 
@@ -148,13 +148,13 @@
   # 浏览器打开 http://127.0.0.1:8765/viewer.html
   ```
 - 查看器功能：总览 / 明殿 / 清殿切换；正面 / 斜侧 / 俯视视角；自动旋转；标注开关；拖拽旋转/缩放/平移。
-- 静态截图：`research/outputs/3d/screenshots/01_…07_…`（带 UI 与标注）、`clean_…`（无 UI，供图版使用）以及 4 张细部特写 `closeup_ming_plaque.png`、`closeup_qing_plaque.png`、`closeup_ming_doors.png`、`closeup_qing_doors.png`。
+- 静态截图（共 9 张）：`research/outputs/3d/screenshots/01_overview_front.png`（带 UI 界面示意）、4 张 `clean_…`（无 UI，供图版使用：`clean_overview_front/threequarter`、`clean_ming_front`、`clean_qing_front`）以及 4 张细部特写 `closeup_ming_plaque.png`、`closeup_qing_plaque.png`、`closeup_ming_doors.png`、`closeup_qing_doors.png`。
 - 转盘 GIF：`research/outputs/3d/turntable.gif`（48 帧，约 2 MB）。
 - 同尺度对比图版：`research/outputs/3d/comparison_3d_plate.png`。
 - 匾额与隔扇门细部图版：`research/outputs/3d/plaque_door_closeups.png`（明/清匾额 + 明/清隔扇门 2×2 拼图）。
 - 视角修订：正面视角改为近人眼平视（微仰），不再是从高处俯视——既符合“从庭院看正殿”的观看方式，也避免深檐把匾额下缘和门扇上部遮住（3D 初版的匾额曾被下层屋面挡住下半截）。
 - 所有 three.js 渲染均由 `code/render_viewer.py` 用 Playwright 驱动本机 Microsoft Edge（headless + software WebGL）生成；three.js r160 已复制到 `research/outputs/3d/vendor/`，离线可用。
-- **Blender 场景与渲染：** 桌面上的 Blender 5.4 Alpha 通过 `code/blender_scene.py` 导入 GLB，保存为 [`research/outputs/3d/blender/fengtian_taihedian.blend`](3d/blender/fengtian_taihedian.blend)（1.48 MB，含两殿、灯光、相机），并用 Cycles CPU（24 samples + denoise，1280×720）输出 4 张预览：`blender_overview_front.png`、`blender_overview_threequarter.png`、`blender_ming_front.png`、`blender_qing_front.png`。`artifacts/blender/` 保存 `.blend` 与更高分辨率的渲染源文件。
+- **Blender 场景与渲染：** 桌面上的 Blender 5.4 Alpha 通过 `code/blender_scene.py` 导入 GLB，保存为 [`research/outputs/3d/blender/fengtian_taihedian.blend`](3d/blender/fengtian_taihedian.blend)（约 2.0 MB，含两殿、灯光、相机），并用 Cycles CPU（24 samples + denoise，1280×720）输出 4 张预览：`blender_overview_front.png`、`blender_overview_threequarter.png`、`blender_ming_front.png`、`blender_qing_front.png`。`.blend` 与 4 张 PNG 同时保存在 `research/outputs/3d/blender/`；仓库不保留重复副本，重新运行 `blender_scene.py` 时会生成到 `artifacts/blender/`。
 
 ---
 
@@ -214,4 +214,4 @@
 
 - 图像生成：记录为 **$0.00**（模型目录标价 input $0 / output $0；工具未返回账单回执，实际计费未验证）；一次因并发额度限制失败、未产生输出。
 - 3D 建模、three.js 渲染、Blender 导入/Cycles 渲染、合成：本地运行，**$0**。
-- 大文件：`artifacts/3d/` 保存了重建工件（GLB、纹理、metadata、48 帧 PNG），`artifacts/blender/` 保存 `.blend` 与 Cycles 渲染源文件；`artifacts/README.md` 记录重建命令。Git 跟踪的 `research/outputs/3d/` 只保留小模型/图版/截图（含 4 张细部特写与 `plaque_door_closeups.png`）/GIF 与约 2 MB 的 `.blend` 及 4 张 Blender 预览（均低于课程“几 MB”阈值）。
+- 大文件：已清理重复副本；`artifacts/`（git 忽略）目前只保留 `artifacts/3d/textures/` 的 5 张独立贴图与 `artifacts/README.md`。重新运行构建/渲染脚本会在 `artifacts/3d/`、`artifacts/3d/turntable_frames/`、`artifacts/blender/` 重新生成 GLB、metadata、48 帧 PNG 与 Blender 副本。正式成果在 `research/outputs/3d/`：小 GLB、约 2.0 MB 的 `.blend`、4 张 Blender 预览、9 张截图（1 张带 UI + 4 张 clean + 4 张细部特写）、GIF 与图版（均低于课程“几 MB”阈值）。

@@ -1403,6 +1403,8 @@ def main():
                 print("copied", name, "to", dst)
             else:
                 print("too large to copy:", name, src.stat().st_size)
+        shutil.copy2(meta_path, dst / "model_metadata.json")
+        print("copied model_metadata.json to", dst)
 
 
 if __name__ == "__main__":

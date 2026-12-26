@@ -10,8 +10,8 @@
 |---|---|
 | **1) 并排图：有来源 vs 仅凭文字** | [`research/outputs/images/comparison_informed_vs_naive.png`](research/outputs/images/comparison_informed_vs_naive.png)（原图：`fengtian_1420_informed.webp`、`fengtian_naive.webp`） |
 | 来源 → 画面的对应 | [`research/outputs/images/sources_to_image.png`](research/outputs/images/sources_to_image.png) |
-| **2) 3D 模型** | [`research/outputs/3d/comparison_scene.glb`](research/outputs/3d/comparison_scene.glb)（1.66 MB，两殿同尺度）；分模型 `fengtian_1420.glb`、`taihedian_1695.glb`；**Blender 场景** [`research/outputs/3d/blender/fengtian_taihedian.blend`](research/outputs/3d/blender/fengtian_taihedian.blend) |
-| 3D 截图与工具 | three.js：[`research/outputs/3d/screenshots/`](research/outputs/3d/screenshots/)（7 张带 UI + 6 张 clean）；Blender Cycles 渲染：[`research/outputs/3d/blender/`](research/outputs/3d/blender/)（4 张） |
+| **2) 3D 模型** | [`research/outputs/3d/comparison_scene.glb`](research/outputs/3d/comparison_scene.glb)（约 2.2 MB，两殿同尺度）；分模型 `fengtian_1420.glb`、`taihedian_1695.glb`；**Blender 场景** [`research/outputs/3d/blender/fengtian_taihedian.blend`](research/outputs/3d/blender/fengtian_taihedian.blend) |
+| 3D 截图与工具 | three.js：[`research/outputs/3d/screenshots/`](research/outputs/3d/screenshots/)（1 张带 UI 界面示意 + 4 张 clean 图版用截图 + 4 张匾额/门特写）；Blender Cycles 渲染：[`research/outputs/3d/blender/`](research/outputs/3d/blender/)（4 张） |
 | **3) 拿到模型后** | 交互查看器 [`viewer.html`](research/outputs/3d/viewer.html)、转盘 GIF [`turntable.gif`](research/outputs/3d/turntable.gif)、同尺度图版 [`comparison_3d_plate.png`](research/outputs/3d/comparison_3d_plate.png)、匾额与隔扇门细部 [`plaque_door_closeups.png`](research/outputs/3d/plaque_door_closeups.png) |
 | 全部提示词 / 输入 / 输出 / 成本 | [`research/notes/generation_log.md`](research/notes/generation_log.md)、[`generation_log.json`](research/notes/generation_log.json) |
 | 来源与出处 | [`sources/raw/manifest.json`](sources/raw/manifest.json)、[`research/notes/sources.md`](research/notes/sources.md)、[`sources/processed/source_extracts.md`](sources/processed/source_extracts.md) |
@@ -48,7 +48,7 @@
 research/outputs/3d/blender/fengtian_taihedian.blend
 ```
 
-文件内含两殿同尺度场景、太阳光/补光、相机（已停在斜侧总览视角），可直接 `F12` 渲染或按小键盘 `0` 进入相机视角；按 `Shift+F5` 切回 3D 视图后可用鼠标中键旋转。Blender 渲染预览见 `research/outputs/3d/blender/blender_*.png`；相同的 `.blend` 与高分辨率渲染源文件也在 `artifacts/blender/`（git 忽略）。
+文件内含两殿同尺度场景、太阳光/补光、相机（已停在斜侧总览视角），可直接 `F12` 渲染或按小键盘 `0` 进入相机视角；按 `Shift+F5` 切回 3D 视图后可用鼠标中键旋转。Blender 渲染预览见 `research/outputs/3d/blender/blender_*.png`；仓库不保留重复副本，`artifacts/` 只放可重新生成的中间文件（见 `artifacts/README.md`）。
 
 ## 复现
 
@@ -93,9 +93,8 @@ week-07/
 ├── sources/
 │   ├── raw/                  manifest.json、images/（6 张，含许可）、texts/（原文+抽取文本）
 │   └── processed/source_extracts.md
-├── artifacts/                大工件（git 忽略；见 artifacts/README.md）
-│   ├── 3d/                   GLB、纹理、turntable_frames/、metadata
-│   └── blender/              fengtian_taihedian.blend、renders/
+├── artifacts/                可重新生成的中间文件（git 忽略；见 artifacts/README.md）
+│   └── 3d/textures/          匾额/门/满文贴图（GLB 内亦嵌入）
 └── code/                     fetch_sources.py / build_3d.py / render_viewer.py / make_figures.py / blender_scene.py
 ```
 

@@ -32,11 +32,11 @@
   1. 导出后模型“翻倒”、地面竖直 → trimesh 内部 Z-up 与 glTF Y-up 不一致；对所有几何施加 Rx(-90°)。
   2. 屋顶只剩右半 → `grid_surface` 的 u 是 0…1 而坐标当 -1…1 用；改为 `u=2*j/cols-1`。
   3. 匾额被屋檐遮挡且倒置 → 前移到下层屋顶上沿之外、下移到上檐以下，修正 UV 的 v 方向。裁切确认“奉天殿”“太和殿”竖排可读。
-- 生成 `artifacts/3d/`：`comparison_scene.glb`（1.66 MB）、`fengtian_1420.glb`、`taihedian_1695.glb`、`model_metadata.json`、贴图；用 `--copy-small` 复制小模型至 `research/outputs/3d/`（均 <2 MB，符合“大文件留 artifacts”规则）。
+- 生成 `artifacts/3d/`：`comparison_scene.glb`（当时约 1.66 MB；清理后当前约 2.2 MB）、`fengtian_1420.glb`、`taihedian_1695.glb`、`model_metadata.json`、贴图；用 `--copy-small` 复制小模型至 `research/outputs/3d/`（均 <2 MB，符合“大文件留 artifacts”规则）。
 
 ### 渲染与图版
 - 写 `research/outputs/3d/viewer.html`：同尺度对比、单殿模式、正面/斜侧/俯视、自动旋转、中文标签、图例。
-- 写 `code/render_viewer.py`：Playwright + 本机 Edge headless（software WebGL）生成 7 张带 UI 截图、6 张 clean 截图、48 帧 960×540 转盘 GIF（800×450，约 2 MB）。
+- 写 `code/render_viewer.py`：Playwright + 本机 Edge headless（software WebGL）生成 7 张带 UI 截图、6 张 clean 截图、48 帧 960×540 转盘 GIF（800×450，约 2 MB）。（清理后只保留 1 张带 UI + 4 张 clean + 4 张特写，见文末“清理与最终校对”。）
 - 写 `code/make_figures.py`：合成 `comparison_informed_vs_naive.png`、`sources_to_image.png`、`comparison_3d_plate.png`。
 - 校对文字：发现对比图里“✓/✗”在微软雅黑下显示为方框 → 改为“●/×/△/!”；删去对 B 图不可靠的开间数描述；确认 A 图 11 间的事实写进报告与 questions。
 
@@ -49,11 +49,11 @@
 ## 2026-12-26 补充（发现桌面上的 Blender 后）
 
 - 用户指出桌面其实装有 Blender：`C:\Users\37391\Desktop\blender-5.4.0-alpha+main.fbe82a461016-windows.amd64-release\blender.exe`（5.4.0 Alpha，2026-10-21 build）。此前只用 `Get-Command blender` 与 `Program Files` 查找，又因便携版下载失败而误判为“没有 Blender”，已在 README、report、design_doc 中更正。
-- 新增 `code/blender_scene.py`：`blender.exe --background --python code/blender_scene.py` 以无头方式导入 `artifacts/3d/comparison_scene.glb`，设置天空世界、太阳光+面光补光、4 个相机视角（总览正面/斜侧、明殿正面、清殿正面），保存 `artifacts/blender/fengtian_taihedian.blend`（1.48 MB），并用 Cycles CPU（24 samples + denoise，1280×720）渲染 4 张预览到 `research/outputs/3d/blender/`（每张约 4–7 秒）。
+- 新增 `code/blender_scene.py`：`blender.exe --background --python code/blender_scene.py` 以无头方式导入 `artifacts/3d/comparison_scene.glb`，设置天空世界、太阳光+面光补光、4 个相机视角（总览正面/斜侧、明殿正面、清殿正面），保存 `artifacts/blender/fengtian_taihedian.blend`（当时约 1.48 MB；清理后当前约 2.0 MB），并用 Cycles CPU（24 samples + denoise，1280×720）渲染 4 张预览到 `research/outputs/3d/blender/`（每张约 4–7 秒）。
 - Blender 首次渲染发现黑色面：门板与核心墙前表面共面/被墙挡住（门板 y=-D/2+1.28，墙前表面 y=-D/2+1.2），台基 `marble_dark` 檐口是一整块 0.22m 厚的盖板与台基顶面共面。Cycles 对共面重叠产生自相交黑块，而 three.js 因 DoubleSide 看不出来。
   - 修复 1：门板前移到 `y_door = -D/2 + 1.08`（与墙留 0.04m 间隙），金条相应前移；
   - 修复 2：台基檐口从整块板改为四边细条（`rim_h=0.24`，顶面比台基顶低 0.02m），防火墙瓦帽抬高 0.02m 避免共面。
-- 重新运行 `build_3d.py --copy-small`、`render_viewer.py`、`make_figures.py`、`blender_scene.py`；three.js 截图、GIF、3D 图版与 Blender 渲染全部更新。Blender 预览的 `.blend` 与 4 张 PNG 复制到 `research/outputs/3d/blender/` 随 Git 跟踪（`.blend` 1.48 MB，小于“几 MB”阈值），源 PNG 渲染留在 `artifacts/blender/renders`（git 忽略）。
+- 重新运行 `build_3d.py --copy-small`、`render_viewer.py`、`make_figures.py`、`blender_scene.py`；three.js 截图、GIF、3D 图版与 Blender 渲染全部更新。Blender 预览的 `.blend` 与 4 张 PNG 复制到 `research/outputs/3d/blender/` 随 Git 跟踪（`.blend` 当时约 1.48 MB，清理后当前约 2.0 MB，小于“几 MB”阈值），源 PNG 渲染留在 `artifacts/blender/renders`（git 忽略）。
 - 更正 README 的“怎么打开 3D 模型”：现在可直接用 Blender 打开 `research/outputs/3d/blender/fengtian_taihedian.blend` 并 `F12` 渲染。
 
 
@@ -67,3 +67,18 @@
 - 隔扇门重做（`build_3d.py`）：每间四扇隔扇门；生成 `door_leaf.png`（320×1280）与 `door_transom.png`（760×190）：上部槅心为三交六椀菱花意象（菱形/次菱形格 + 六瓣团花）、中部绦环板如意云纹、下部裙板团龙团花 + 四角云头；每扇加 3D 红色边梃压条、上下金色面叶、中缝 3D 竖梃、每间横披窗与 4 枚门簪、两扇中缝铺首衔牌与门环、抱框、门楣、门槛与石台阶。
 - 调试：修了三处问题——①门扇平面忘了写 UV（TextureVisuals 没传 uv），GLB 有贴图但没有 TEXCOORD_0，three.js 只显示暗红纯色；改为 `add_textured` 记录每扇 UV、合并时 `np.vstack` 并校验顶点数；②正面相机 elevation 改成近人眼平视（viewer dir.y=-0.03，Blender elev -2~-3°），匾额移到上檐外沿前（`cy - D2/2 - 0.65`）避免被下层屋檐遮住下半截；③ `plaque_door_closeups.png` 图注中的满文 Unicode 在微软雅黑下成豆腐块，改为拉丁转写；图像中的满文用 Mongolian Baiti 正常显示。
 - 重新生成 GLB（comparison_scene 2.2 MB）、three.js 截图（新增 4 张 closeup）、GIF、Blender `.blend` 与 Cycles 预览、`comparison_3d_plate.png`、新增 `plaque_door_closeups.png`。更新 sources/source_extracts/references/report/design_doc/README/code README/artifacts README/questions。
+
+## 2026-12-26 清理与最终校对
+
+- 按计划复核并修正过期数字/计数：
+  - 当前 `comparison_scene.glb` 为 2,223,032 字节（约 2.2 MB；README/report 中的旧大小已更正）；
+  - 当前 `.blend` 为 1,977,296 字节（约 2.0 MB；README/report/artifacts README 中的旧大小已更正）；
+  - 文本来源现有 7 份 HTML/TXT + 维基文库《明史》卷68 节选 = 8 份（design_doc/report 计数已更新）；
+  - 修正 design_doc 中“没有 Blender”的过时研究问题与漏列的澎湃新闻来源。
+- 修复可复现性：`build_3d.py --copy-small` 现在同时把 `model_metadata.json` 复制到 `research/outputs/3d/`，不再依赖手动复制。
+- 截图精简：`render_viewer.py` 只生成 1 张带 UI 的 `01_overview_front`、4 张 clean 图版用截图（`clean_overview_front/threequarter`、`clean_ming_front`、`clean_qing_front`）和 4 张特写；`render_report.json` 重新生成。
+- 删除重复/多余文件：
+  - `artifacts/` 中与跟踪文件字节相同的 9 个副本（3 个 GLB、metadata、`.blend`、`.blend1` 备份、4 张 Blender PNG）以及 48 张 `turntable_frames/` 中间帧；`artifacts/` 只保留 `README.md` 与 `3d/textures/` 的 5 张贴图；
+  - 5 个目录已非空的 `.gitkeep`（保留空目录 `research/drafts/.gitkeep`）；
+  - 8 张重复/未使用截图（`clean_ming_threequarter.png`、`clean_qing_threequarter.png` 及 02–07 的带 UI 重复图）。
+- 最终校验：Python 语法通过；Markdown 相对链接无断链；`sources/raw/manifest.json` 与 `research/notes/generation_log.json` 的文件存在/哈希均匹配；GLB 门扇/横披/匾额含 `TEXCOORD_0`。

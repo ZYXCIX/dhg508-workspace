@@ -65,12 +65,6 @@ def main():
 
         views = [
             ("01_overview_front", "both", "front"),
-            ("02_overview_threequarter", "both", "threequarter"),
-            ("03_overview_top", "both", "top"),
-            ("04_ming_front", "ming", "front"),
-            ("05_qing_front", "qing", "front"),
-            ("06_ming_threequarter", "ming", "threequarter"),
-            ("07_qing_threequarter", "qing", "threequarter"),
         ]
         for name, mode, view in views:
             page.evaluate(
@@ -89,8 +83,6 @@ def main():
             ("clean_overview_threequarter", "both", "threequarter"),
             ("clean_ming_front", "ming", "front"),
             ("clean_qing_front", "qing", "front"),
-            ("clean_ming_threequarter", "ming", "threequarter"),
-            ("clean_qing_threequarter", "qing", "threequarter"),
         ]:
             page.evaluate(
                 "([m, v]) => { window.__viewer.setMode(m); window.__viewer.setView(v); }",

@@ -22,21 +22,21 @@
 1. 把《明世宗实录》《明史》、故宫博物院数据及现存明代大殿照片写进提示词/参考图后，生成的明奉天殿图像在哪些方面比“只给一句描述”的图像更接近史料？
 2. 哪些具体来源造成了这些差别？生成器在两张图里还发明了什么？
 3. 如何用同尺度 3D 模型把文献给出的不可见数字（95.1×47.55 m、面阔九间、斜廊）固定下来，并纠正图像模型没有服从的约束？
-4. 在没有 Blender、没有 image-to-3D 额度的条件下，如何完成可复现的 3D 建模、渲染和交互展示？
+4. 在起初未找到 Blender、没有 image-to-3D 额度的条件下，如何用 Python 参数化建模、桌面 Blender 5.4 与 three.js 完成可复现的 3D 建模、渲染和交互展示？
 
 ## Scope
 
 - **对象：** 1420 年明永乐奉天殿（复原）与 1695 年清康熙太和殿（现存形制）。
-- **包含：** 6 份文本来源（含维基文库《明史》卷68 节选与 5 篇网页/官方页面）、6 张 Wikimedia Commons 图片、2 次图像生成（1 次失败+重试）、2 个程序化 3D 模型 + 1 个对比场景、Blender `.blend` 场景与 4 张 Cycles 渲染、three.js 交互查看器、截图与转盘 GIF、对比图版。
+- **包含：** 8 份文本来源（7 篇网页/官方页面 + 维基文库《明史》卷68 节选）、6 张 Wikimedia Commons 图片、2 次图像生成（1 次失败+重试）、2 个程序化 3D 模型 + 1 个对比场景、Blender `.blend` 场景与 4 张 Cycles 渲染、three.js 交互查看器、截图与转盘 GIF、对比图版与匾额/隔扇门细部图版。
 - **不包含：** 嘉靖/天启重建的皇极殿单独建模；构件级（斗栱、梁架）测绘精度；真实材质扫描；任何付费 image-to-3D 或视频生成；对未获取到的《明世宗实录》原卷的核对。
 
 ## Methodology
 
-1. **来源收集：** `code/fetch_sources.py` 从 Wikimedia Commons API 下载 6 张 1920px 缩略图并记录作者/许可/URL/哈希；从故宫博物院、光明网、中国日报（中新社稿）、中国文化研究院抓取 HTML 并进行文本抽取；从维基文库 API 获取《明史》卷68“宫室之制”节选。所有原始文件存 `sources/raw/`，清洗摘录存 `sources/processed/source_extracts.md`。
+1. **来源收集：** `code/fetch_sources.py` 从 Wikimedia Commons API 下载 6 张 1920px 缩略图并记录作者/许可/URL/哈希；从故宫博物院、光明网、中国日报（中新社稿）、中国文化研究院、澎湃新闻抓取 HTML 并进行文本抽取；从维基文库 API 获取《明史》卷68“宫室之制”节选。所有原始文件存 `sources/raw/`，清洗摘录存 `sources/processed/source_extracts.md`。
 2. **图像生成（A/B 对照）：** 同一模型（`openrouter/sourceful/riverflow-v2.7-pro`）、同一 16:9/2K 设置。A 输入 4 张参考图 + 约 300 词史料约束提示词；B 无参考图、仅一句描述。全部提示词/输入/输出/成本记录在 `research/notes/generation_log.{md,json}`。
 3. **图像核对：** 查看原图、裁切放大匾额与立面、数 A 图前檐柱（12 柱=11 间，违反提示词的 9 间）、检查 B 图匾额实际也大致写作“奉天殿”。
 4. **3D 建模：** `code/build_3d.py` 用 Python/trimesh 按参数建两殿（台基、栏杆、踏道、柱网、**四扇隔扇门 + 横披窗 + 门簪/铺首/面叶/门槛**、彩画条带、重檐屋顶、脊饰、翼角、斜廊/防火墙）→ 导出 GLB；同尺度并置于 `comparison_scene.glb`。匾额：明“奉天殿”用传统楷体繁体字形（华文楷体）+ 回纹金边；清“太和殿”用**满汉合璧如意云纹斗匾**（观者左汉右满，满文 `amba hūwaliyambure deyen` 由 Edge/Playwright + Mongolian Baiti 竖排渲染）。`model_metadata.json` 记录全部尺寸、假设、三角形数。
-5. **渲染与交互：** three.js r160 查看器 `research/outputs/3d/viewer.html`（模式/视角/自动旋转/标签；正面视角为近人眼平视）；`code/render_viewer.py` 用 Playwright 驱动 Edge 无头截图（7 张带 UI + 6 张无 UI + 4 张匾额/门细部特写）并生成 48 帧转盘 GIF。
+5. **渲染与交互：** three.js r160 查看器 `research/outputs/3d/viewer.html`（模式/视角/自动旋转/标签；正面视角为近人眼平视）；`code/render_viewer.py` 用 Playwright 驱动 Edge 无头截图（1 张带 UI 界面示意 + 4 张无 UI 图版用截图 + 4 张匾额/门细部特写）并生成 48 帧转盘 GIF。
 6. **Blender 装配与 Cycles 渲染：** 桌面上的 Blender 5.4 Alpha 用 `code/blender_scene.py` 无头导入 `comparison_scene.glb`、设置灯光/相机、保存 `.blend` 并渲染 4 张预览（`research/outputs/3d/blender/`）。Blender 渲染中发现的黑色面定位到门板/墙面与台基檐口两处共面重叠，回到 `build_3d.py` 修复后重新生成与渲染。
 7. **图版合成：** `code/make_figures.py` 生成并排对比图、来源→图像图、3D 对比图版，以及 2×2 匾额/隔扇门细部图版 `plaque_door_closeups.png`。
 
