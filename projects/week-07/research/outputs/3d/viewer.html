@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>明·奉天殿 (1420) / 清·太和殿 (1695) — 同尺度 3D 对比</title>
+<style>
+  :root { --ink:#1b2330; --muted:#5b6676; --card:rgba(255,255,255,.88); --line:rgba(27,35,48,.12); --red:#9e2a22; --gold:#b47a14; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#dfe8f2; font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif; color:var(--ink); }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; width:100%; height:100%; }
+  .hud { position:fixed; pointer-events:none; }
+  #title { top:18px; left:22px; max-width:min(620px, 48vw); }
+  #title h1 { margin:0; font-size:clamp(18px, 2.1vw, 30px); letter-spacing:.02em; font-weight:700; }
+  #title p { margin:6px 0 0; color:var(--muted); font-size:clamp(11px, 1.1vw, 14px); line-height:1.5; }
+  #controls { top:16px; right:18px; pointer-events:auto; display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
+  .group { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+  button { border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:13px; padding:7px 12px; border-radius:999px; cursor:pointer; backdrop-filter:blur(8px); transition:all .15s; }
+  button:hover { border-color:rgba(158,42,34,.5); }
+  button.active { background:var(--red); border-color:var(--red); color:#fff; }
+  #legend { left:22px; bottom:18px; max-width:min(760px, 72vw); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; backdrop-filter:blur(10px); box-shadow:0 8px 28px rgba(20,35,60,.10); }
+  #legend .row { display:flex; flex-wrap:wrap; gap:6px 22px; font-size:12.5px; line-height:1.6; }
+  #legend b { color:var(--ink); }
+  #legend .muted { color:var(--muted); }
+  #legend .sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  #note { right:22px; bottom:18px; font-size:11.5px; color:var(--muted); text-align:right; line-height:1.6; background:rgba(255,255,255,.55); padding:6px 10px; border-radius:8px; }
+  .label { position:fixed; pointer-events:none; transform:translate(-50%,-100%); text-align:center; transition:opacity .2s; }
+  .label .card { display:inline-block; background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:10px; padding:7px 11px; box-shadow:0 6px 20px rgba(20,35,60,.14); white-space:nowrap; }
+  .label .name { font-weight:700; font-size:14px; }
+  .label .sub { font-size:11px; color:var(--muted); margin-top:2px; }
+  .label .pin { width:1px; height:26px; background:rgba(27,35,48,.35); margin:0 auto; }
+  .label.ming .name { color:var(--red); }
+  .label.qing .name { color:var(--gold); }
+  #loading { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#dfe8f2; color:var(--muted); font-size:14px; z-index:10; transition:opacity .3s; }
+  @media (max-width: 900px) { #legend { display:none; } #note { display:none; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="title" class="hud">
+  <h1>明·奉天殿（1420） vs 清·太和殿（1695）</h1>
+  <p>同一比例尺的程序化 3D 复原：建筑面积约 <strong>4522 m² → 2377 m²</strong>，面阔 <strong>九间 → 十一间</strong>，两侧由<strong>斜廊</strong>改为<strong>防火墙</strong>。数据来源见仓库 <code>research/notes/sources.md</code>。</p>
+</div>
+
+<div id="controls" class="hud">
+  <div class="group" id="modeButtons">
+    <button data-mode="both" class="active">同框对比</button>
+    <button data-mode="ming">明·奉天殿</button>
+    <button data-mode="qing">清·太和殿</button>
+  </div>
+  <div class="group" id="viewButtons">
+    <button data-view="front" class="active">正面</button>
+    <button data-view="threequarter">斜侧</button>
+    <button data-view="top">俯视</button>
+  </div>
+  <div class="group">
+    <button id="toggleRotate">自动旋转</button>
+    <button id="toggleLabels" class="active">标注</button>
+  </div>
+</div>
+
+<div id="legend" class="hud">
+  <div class="row">
+    <span><b>明·奉天殿（永乐十八年，1420）</b>：广三十丈 × 深十五丈 ≈ 95.1 × 47.55 m（《明世宗实录》卷470）；面阔九间、进深五间；重檐庑殿顶，三层汉白玉台基。</span>
+  </div>
+  <div class="row" style="margin-top:4px">
+    <span><b>清·太和殿（康熙三十四年重建，1695）</b>：63.96 × 37.2 m，面阔十一间、进深五间；殿高 26.92 m，通高 35.05 m（故宫博物院）；十脊兽、大吻高 3.4 m。</span>
+  </div>
+  <div class="row muted" style="margin-top:6px">
+    <span><span class="sw" style="background:#c0504d"></span>红墙柱</span>
+    <span><span class="sw" style="background:#d99a1a"></span>黄琉璃瓦</span>
+    <span><span class="sw" style="background:#e7e2d5"></span>汉白玉台基</span>
+    <span><span class="sw" style="background:#1f4d8a"></span>青绿彩画</span>
+    <span>未知项：明奉天殿高度、平面细部按文献比例推定，详见 <code>artifacts/3d/model_metadata.json</code> 与 <code>questions.md</code>。</span>
+  </div>
+</div>
+
+<div id="note" class="hud">拖拽旋转 · 滚轮缩放 · 右键平移<br>同尺度 1:1（1 单位 = 1 米）</div>
+
+<div id="loading">正在加载 3D 模型…</div>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias:true, preserveDrawingBuffer:true, powerPreference:'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.06;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdce7f2);
+scene.fog = new THREE.Fog(0xdce7f2, 420, 900);
+
+const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.5, 2000);
+
+// Lighting: sky/ground hemisphere + warm sun + cool fill
+const hemi = new THREE.HemisphereLight(0xeaf3ff, 0x9a8f7e, 1.25);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.6);
+sun.position.set(-110, 190, 150);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -170; sun.shadow.camera.right = 170;
+sun.shadow.camera.top = 120; sun.shadow.camera.bottom = -110;
+sun.shadow.camera.near = 10; sun.shadow.camera.far = 600;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xb9d4ff, 0.55);
+fill.position.set(130, 90, -120);
+scene.add(fill);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.07;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 35;
+controls.maxDistance = 800;
+
+const HALL = {
+  ming: { prefix:'Ming_Fengtian', cx:-66, cz:4, width:198, height:48, labelEl:null, anchor:new THREE.Vector3(-66, 50, 4) },
+  qing: { prefix:'Qing_Taihedian', cx:66, cz:4, width:128, height:39, labelEl:null, anchor:new THREE.Vector3(66, 40.5, 4) },
+};
+
+let mode = 'both';
+let viewPreset = 'front';
+let showLabels = true;
+let autoRotate = false;
+let currentDist = 340;
+let target = new THREE.Vector3(-4, 12, 0);
+let loaded = false;
+const hallNodes = { ming: [], qing: [] };
+const allNodes = [];
+
+function createLabels() {
+  const html = `
+    <div class="label ming" id="label-ming"><div class="card"><div class="name">明·奉天殿（1420）</div><div class="sub">95.1 × 47.55 m · 面阔九间 · 斜廊 · 面积约4522 m²</div></div><div class="pin"></div></div>
+    <div class="label qing" id="label-qing"><div class="card"><div class="name">清·太和殿（1695）</div><div class="sub">63.96 × 37.2 m · 面阔十一间 · 防火墙 · 面积2377 m²</div></div><div class="pin"></div></div>`;
+  document.body.insertAdjacentHTML('beforeend', html);
+  HALL.ming.labelEl = document.getElementById('label-ming');
+  HALL.qing.labelEl = document.getElementById('label-qing');
+}
+
+function updateVisibility() {
+  const showMing = mode === 'both' || mode === 'ming';
+  const showQing = mode === 'both' || mode === 'qing';
+  for (const n of hallNodes.ming) n.visible = showMing;
+  for (const n of hallNodes.qing) n.visible = showQing;
+  if (HALL.ming.labelEl) HALL.ming.labelEl.style.display = showLabels && showMing ? 'block' : 'none';
+  if (HALL.qing.labelEl) HALL.qing.labelEl.style.display = showLabels && showQing ? 'block' : 'none';
+  document.getElementById('toggleLabels').classList.toggle('active', showLabels);
+}
+
+function fitWidth(width) {
+  const vFov = THREE.MathUtils.degToRad(camera.fov);
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+  return Math.max(width / (2 * Math.tan(hFov / 2)), width * 0.5);
+}
+
+function applyCamera(animate = false) {
+  let cx = -8, cy = 12, cz = 0, width = 300;
+  if (mode === 'ming') { cx = HALL.ming.cx; cy = 21; cz = 4; width = 198; }
+  if (mode === 'qing') { cx = HALL.qing.cx; cy = 15; cz = 4; width = 128; }
+  target.set(cx, cy, cz);
+  const dist = fitWidth(width) * 1.06;
+  let dir;
+  if (viewPreset === 'front') dir = new THREE.Vector3(0, 0.14, 1).normalize();
+  else if (viewPreset === 'top') dir = new THREE.Vector3(0.02, 1.25, 0.55).normalize();
+  else dir = new THREE.Vector3(0.62, 0.34, 1).normalize();
+  // for top view rotate whole scene? keep camera relative to south; use dir z positive
+  currentDist = dist;
+  camera.position.copy(target).add(dir.multiplyScalar(dist));
+  controls.target.copy(target);
+  camera.near = Math.max(0.5, dist / 100);
+  camera.far = dist * 6 + 1000;
+  camera.updateProjectionMatrix();
+  controls.minDistance = 20;
+  controls.maxDistance = Math.max(900, dist * 2.2);
+  controls.update();
+}
+
+function updateLabelPositions() {
+  if (!showLabels) return;
+  for (const key of ['ming','qing']) {
+    const h = HALL[key];
+    const el = h.labelEl;
+    if (!el || el.style.display === 'none') continue;
+    const v = h.anchor.clone().project(camera);
+    const x = (v.x * 0.5 + 0.5) * window.innerWidth;
+    const y = (-v.y * 0.5 + 0.5) * window.innerHeight;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.opacity = v.z < 1 ? '1' : '0';
+  }
+}
+
+const clock = new THREE.Clock();
+function animate() {
+  requestAnimationFrame(animate);
+  if (autoRotate && loaded) {
+    const offset = camera.position.clone().sub(controls.target);
+    offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0.0032);
+    camera.position.copy(controls.target).add(offset);
+  }
+  controls.update();
+  updateLabelPositions();
+  renderer.render(scene, camera);
+}
+
+createLabels();
+animate();
+
+const loader = new GLTFLoader();
+loader.load('./comparison_scene.glb', (gltf) => {
+  const root = gltf.scene;
+  root.traverse((obj) => {
+    if (obj.isMesh) {
+      const name = obj.name || obj.parent?.name || '';
+      allNodes.push(obj);
+      if (name.startsWith('Ming_Fengtian')) hallNodes.ming.push(obj);
+      else if (name.startsWith('Qing_Taihedian')) hallNodes.qing.push(obj);
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      for (const mat of mats) {
+        if (!mat) continue;
+        mat.side = THREE.DoubleSide;
+        if (mat.transparent) mat.depthWrite = false;
+        if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
+      }
+    }
+  });
+  scene.add(root);
+  loaded = true;
+  const loadingEl = document.getElementById('loading');
+  loadingEl.style.opacity = '0';
+  setTimeout(() => loadingEl.remove(), 350);
+  updateVisibility();
+  applyCamera();
+  window.ready = true;
+}, undefined, (err) => {
+  console.error(err);
+  document.getElementById('loading').textContent = '模型加载失败：请在本目录运行 python -m http.server 后访问 viewer.html';
+});
+
+// UI
+document.querySelectorAll('#modeButtons button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#modeButtons button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  mode = btn.dataset.mode;
+  updateVisibility();
+  applyCamera();
+}));
+document.querySelectorAll('#viewButtons button').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#viewButtons button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  viewPreset = btn.dataset.view;
+  applyCamera();
+}));
+document.getElementById('toggleRotate').addEventListener('click', (e) => {
+  autoRotate = !autoRotate;
+  e.currentTarget.classList.toggle('active', autoRotate);
+});
+document.getElementById('toggleLabels').addEventListener('click', () => {
+  showLabels = !showLabels;
+  updateVisibility();
+});
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Hooks for the screenshot / animation script
+window.__viewer = {
+  setMode(m) { mode = m; document.querySelectorAll('#modeButtons button').forEach(b => b.classList.toggle('active', b.dataset.mode === m)); updateVisibility(); applyCamera(); },
+  setView(v) { viewPreset = v; document.querySelectorAll('#viewButtons button').forEach(b => b.classList.toggle('active', b.dataset.view === v)); applyCamera(); },
+  setLabels(v) { showLabels = !!v; updateVisibility(); },
+  setAutoRotate(v) { autoRotate = !!v; },
+  setAngle(deg) {
+    // orbit around current target at current elevation, for turntable frames
+    const offset = camera.position.clone().sub(controls.target);
+    const r = Math.hypot(offset.x, offset.z);
+    const elev = Math.atan2(offset.y, r);
+    const a = THREE.MathUtils.degToRad(deg);
+    camera.position.set(
+      controls.target.x + r * Math.cos(elev) * Math.sin(a),
+      controls.target.y + r * Math.sin(elev),
+      controls.target.z + r * Math.cos(elev) * Math.cos(a)
+    );
+    controls.update();
+  },
+  setOrbit(radius, elevDeg, azimuthDeg) {
+    const e = THREE.MathUtils.degToRad(elevDeg), a = THREE.MathUtils.degToRad(azimuthDeg);
+    camera.position.set(
+      controls.target.x + radius * Math.cos(e) * Math.sin(a),
+      controls.target.y + radius * Math.sin(e),
+      controls.target.z + radius * Math.cos(e) * Math.cos(a)
+    );
+    controls.update();
+  },
+  getTarget() { return controls.target.toArray(); },
+  getDist() { return camera.position.distanceTo(controls.target); },
+  only(prefixes) {
+    allNodes.forEach(n => { n.visible = prefixes.some(p => (n.name || '').startsWith(p)); });
+  },
+  showAll() { updateVisibility(); },
+  bench: { scene, camera, renderer, controls, hallNodes },
+  ready: false,
+};
+</script>
+</body>
+</html>

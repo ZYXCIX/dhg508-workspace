@@ -1,0 +1,87 @@
+{
+  "screenshots": [
+    {
+      "file": "research/outputs/3d/screenshots/01_overview_front.png",
+      "mode": "both",
+      "view": "front",
+      "hud": true
+    },
+    {
+      "file": "research/outputs/3d/screenshots/02_overview_threequarter.png",
+      "mode": "both",
+      "view": "threequarter",
+      "hud": true
+    },
+    {
+      "file": "research/outputs/3d/screenshots/03_overview_top.png",
+      "mode": "both",
+      "view": "top",
+      "hud": true
+    },
+    {
+      "file": "research/outputs/3d/screenshots/04_ming_front.png",
+      "mode": "ming",
+      "view": "front",
+      "hud": true
+    },
+    {
+      "file": "research/outputs/3d/screenshots/05_qing_front.png",
+      "mode": "qing",
+      "view": "front",
+      "hud": true
+    },
+    {
+      "file": "research/outputs/3d/screenshots/06_ming_threequarter.png",
+      "mode": "ming",
+      "view": "threequarter",
+      "hud": true
+    },
+    {
+      "file": "research/outputs/3d/screenshots/07_qing_threequarter.png",
+      "mode": "qing",
+      "view": "threequarter",
+      "hud": true
+    },
+    {
+      "file": "research/outputs/3d/screenshots/clean_overview_front.png",
+      "mode": "both",
+      "view": "front",
+      "hud": false
+    },
+    {
+      "file": "research/outputs/3d/screenshots/clean_overview_threequarter.png",
+      "mode": "both",
+      "view": "threequarter",
+      "hud": false
+    },
+    {
+      "file": "research/outputs/3d/screenshots/clean_ming_front.png",
+      "mode": "ming",
+      "view": "front",
+      "hud": false
+    },
+    {
+      "file": "research/outputs/3d/screenshots/clean_qing_front.png",
+      "mode": "qing",
+      "view": "front",
+      "hud": false
+    },
+    {
+      "file": "research/outputs/3d/screenshots/clean_ming_threequarter.png",
+      "mode": "ming",
+      "view": "threequarter",
+      "hud": false
+    },
+    {
+      "file": "research/outputs/3d/screenshots/clean_qing_threequarter.png",
+      "mode": "qing",
+      "view": "threequarter",
+      "hud": false
+    }
+  ],
+  "gif": {
+    "file": "research/outputs/3d/turntable.gif",
+    "frames": 48,
+    "bytes": 2054044
+  }
+}

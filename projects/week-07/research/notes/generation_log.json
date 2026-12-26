@@ -1,0 +1,122 @@
+{
+  "project": "明朝奉天殿和清朝太和殿的对比 (week-07)",
+  "date": "2026-12-26",
+  "tool": "OpenCode generate_image",
+  "model": "openrouter/sourceful/riverflow-v2.7-pro",
+  "cost": {
+    "api_reported": "none (no receipt returned)",
+    "catalog_listing_2026-12-26": {
+      "input_usd_per_million_tokens": 0,
+      "output_usd_per_million_tokens": 0
+    },
+    "recorded_total_usd": 0.0,
+    "note": "Model catalogue listed zero price; actual billing unverified. Local 3D build/render cost $0."
+  },
+  "jobs": [
+    {
+      "id": "image_2b163daa90015o3LHE6xzWCIcI",
+      "job": "A-informed-attempt-1",
+      "status": "failed",
+      "error": "This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.",
+      "prompt": "Architectural reconstruction image of the original Ming-dynasty Fengtian Hall (奉天殿) in the Forbidden City, Beijing, as completed in 1420 (Yongle 18) — the lost Ming predecessor of the Qing Taihedian, destroyed by fire in 1421. This is a source-grounded historical reconstruction, frontal view from the courtyard, symmetric centred composition, clear daylight, 16:9.\n\nDocumentary facts to follow: the hall was about 95.1 m wide and 47.55 m deep (30 zhang × 15 zhang), roughly twice the footprint of today's Taihedian; nine bays across the front (面阔九间) and five bays deep (进深五间). The very broad hall fills the upper tier of the three-tier white marble Sumeru terrace (三层汉白玉须弥座台基), with carved balustrades, dragon-head drainage spouts, and a central carved imperial ramp stairway (丹陛御路) flanked by stairs. It has a double-eave hip roof (重檐庑殿顶: four slopes and five ridges) covered with yellow glazed tiles, large ridge-end ornaments (正吻), and rows of small roof beasts on the corner ridges. Under the eaves: dense dougong bracket sets painted blue-green with gold; red lacquered timber columns; red walls; nine bays of red lattice doors and windows (central bay widest). Centred under the upper eave is a vertical blue plaque with three gold Chinese characters written top to bottom: 奉天殿 (not 太和殿). Low covered side corridors (斜廊) extend from the left and right of the hall toward side pavilions, as in the Ming layout before 1695; no tall solid red fire walls. Grey stone paved courtyard, a few tiny figures for scale, no modern objects.\n\nReference usage: use the Ming Ling'en Hall (长陵祾恩殿) photo as the model for the Ming nine-bay double-eave hip roof, red columns, lattice doors and Ming painted brackets. Use the current Taihedian photos only for the three-tier marble terrace and stairway, yellow glazed tiles, bracket detail and overall imperial architectural grammar — NOT for its eleven-bay width, Qing plaque, or solid fire walls. Photorealistic architectural photograph, accurate timber construction, natural colours, sharp detail.",
+      "inputs": [
+        {
+          "id": "IMG-LED-02",
+          "path": "sources/raw/images/lingendian_front_patrick20242023.jpg",
+          "role": "Ming 9-bay double-eave hip roof, red columns, lattice doors, painted brackets",
+          "sha256": "3b898852b04521160e1cda605b74e25f58352509e0092a3ad08f95743037c7dc"
+        },
+        {
+          "id": "IMG-LED-01",
+          "path": "sources/raw/images/lingendian_panorama_history_research.jpg",
+          "role": "Ming full-front view and terrace",
+          "sha256": "dc550554de89ddd9b84f7ddefa93f434d681e3713cb2645c94d2399fbee9f756"
+        },
+        {
+          "id": "IMG-THD-02",
+          "path": "sources/raw/images/taihedian_front_n509fz_2022.jpg",
+          "role": "three-tier marble terrace, stairway, yellow glazed tiles, bracket detail (NOT 11-bay width/plaque/fire walls)",
+          "sha256": "759650622d61b245302eb2aa4fb6998301cd5eeb8dbda95dfd3c16c088ee6215"
+        },
+        {
+          "id": "IMG-THD-03",
+          "path": "sources/raw/images/taihedian_plaque_immrdrake_2010.jpg",
+          "role": "vertical blue-gold plaque form; text replaced by 奉天殿",
+          "sha256": "5c064c79b81411f31c12021e2e910034ec125cd07c081aab82dc86d7d586817b"
+        }
+      ],
+      "settings": {
+        "aspect": "16:9",
+        "resolution": "2K"
+      },
+      "output": null
+    },
+    {
+      "id": "image_2b163e583001leEuvq2eqjDB9R",
+      "job": "B-words-alone",
+      "status": "completed",
+      "prompt": "A photorealistic front view of Fengtian Hall (奉天殿), the main hall of the Forbidden City in Ming-dynasty China, under a clear sky.",
+      "inputs": [],
+      "settings": {
+        "aspect": "16:9",
+        "resolution": "2K"
+      },
+      "output_path": "research/outputs/images/fengtian_naive.webp",
+      "output_bytes": 1011290,
+      "output_sha256": "1675d015fb156f57ab4f16631995882420304e42a3ab2a5809acc12dcc79d323",
+      "dimensions": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "id": "image_2b16510f9001siK0SoKPNr7XrL",
+      "job": "A-informed-retry",
+      "status": "completed",
+      "prompt": "Architectural reconstruction image of the original Ming-dynasty Fengtian Hall (奉天殿) in the Forbidden City, Beijing, as completed in 1420 (Yongle 18) — the lost Ming predecessor of the Qing Taihedian, destroyed by fire in 1421. This is a source-grounded historical reconstruction, frontal view from the courtyard, symmetric centred composition, clear daylight, 16:9.\n\nDocumentary facts to follow: the hall was about 95.1 m wide and 47.55 m deep (30 zhang × 15 zhang), roughly twice the footprint of today's Taihedian; nine bays across the front (面阔九间) and five bays deep (进深五间). The very broad hall fills the upper tier of the three-tier white marble Sumeru terrace (三层汉白玉须弥座台基), with carved balustrades, dragon-head drainage spouts, and a central carved imperial ramp stairway (丹陛御路) flanked by stairs. It has a double-eave hip roof (重檐庑殿顶: four slopes and five ridges) covered with yellow glazed tiles, large ridge-end ornaments (正吻), and rows of small roof beasts on the corner ridges. Under the eaves: dense dougong bracket sets painted blue-green with gold; red lacquered timber columns; red walls; nine bays of red lattice doors and windows (central bay widest). Centred under the upper eave is a vertical blue plaque with three gold Chinese characters written top to bottom: 奉天殿 (not 太和殿). Low covered side corridors (斜廊) extend from the left and right of the hall toward side pavilions, as in the Ming layout before 1695; no tall solid red fire walls. Grey stone paved courtyard, a few tiny figures for scale, no modern objects.\n\nReference usage: use the Ming Ling'en Hall (长陵祾恩殿) photo as the model for the Ming nine-bay double-eave hip roof, red columns, lattice doors and Ming painted brackets. Use the current Taihedian photos only for the three-tier marble terrace and stairway, yellow glazed tiles, bracket detail and overall imperial architectural grammar — NOT for its eleven-bay width, Qing plaque, or solid fire walls. Photorealistic architectural photograph, accurate timber construction, natural colours, sharp detail.",
+      "inputs": [
+        {
+          "id": "IMG-LED-02",
+          "path": "sources/raw/images/lingendian_front_patrick20242023.jpg",
+          "role": "Ming 9-bay double-eave hip roof, red columns, lattice doors, painted brackets",
+          "sha256": "3b898852b04521160e1cda605b74e25f58352509e0092a3ad08f95743037c7dc"
+        },
+        {
+          "id": "IMG-LED-01",
+          "path": "sources/raw/images/lingendian_panorama_history_research.jpg",
+          "role": "Ming full-front view and terrace",
+          "sha256": "dc550554de89ddd9b84f7ddefa93f434d681e3713cb2645c94d2399fbee9f756"
+        },
+        {
+          "id": "IMG-THD-02",
+          "path": "sources/raw/images/taihedian_front_n509fz_2022.jpg",
+          "role": "three-tier marble terrace, stairway, yellow glazed tiles, bracket detail (NOT 11-bay width/plaque/fire walls)",
+          "sha256": "759650622d61b245302eb2aa4fb6998301cd5eeb8dbda95dfd3c16c088ee6215"
+        },
+        {
+          "id": "IMG-THD-03",
+          "path": "sources/raw/images/taihedian_plaque_immrdrake_2010.jpg",
+          "role": "vertical blue-gold plaque form; text replaced by 奉天殿",
+          "sha256": "5c064c79b81411f31c12021e2e910034ec125cd07c081aab82dc86d7d586817b"
+        }
+      ],
+      "settings": {
+        "aspect": "16:9",
+        "resolution": "2K"
+      },
+      "output_path": "research/outputs/images/fengtian_1420_informed.webp",
+      "output_bytes": 1089964,
+      "output_sha256": "9a579134bb0bc87d464616b18274b5ec17f3700a5336901a19bd30f15492adf6",
+      "dimensions": [
+        2560,
+        1440
+      ]
+    }
+  ],
+  "other_tools": {
+    "image_to_3d": "none (no API key/credits)",
+    "blender": "not installed; portable 4.5.1 zip download failed at ~76% (connection reset)",
+    "3d_route": "procedural Python (trimesh 5.2.6) -> GLB; rendered in three.js r160 via Playwright/Edge headless",
+    "local_cost_usd": 0.0
+  }
+}

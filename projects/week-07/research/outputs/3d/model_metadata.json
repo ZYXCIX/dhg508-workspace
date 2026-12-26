@@ -1,0 +1,114 @@
+{
+  "project": "明朝奉天殿和清朝太和殿的对比",
+  "units": "metres",
+  "coordinate_system": "internal build: x east-west, y south-north (front at -y), z up; exported GLB: glTF Y-up (x, z_old, -y_old), front faces +Z in three.js",
+  "halls": {
+    "ming": {
+      "label_zh": "明·奉天殿（永乐十八年，1420）",
+      "label_en": "Ming Fengtian Hall (1420)",
+      "name_zh": "奉天殿",
+      "W": 95.1,
+      "D": 47.55,
+      "n_bays": 9,
+      "n_depth": 5,
+      "terrace_h": 8.13,
+      "body_h": 34.41,
+      "col_radius": 0.72,
+      "side": "corridors",
+      "plaque_text": "奉天殿",
+      "plaque_size": [
+        3.4,
+        4.8
+      ],
+      "height_note": "assumption: 26.92 m × (47.55 / 37.2) = 34.41 m because the 1420 hall's height is not recorded",
+      "built_width_m": 95.1,
+      "built_depth_m": 47.55,
+      "terrace_height_m": 8.13,
+      "body_height_m": 34.41,
+      "total_height_m": 42.54,
+      "upper_roof_eave_m": [
+        95.79,
+        48.24
+      ],
+      "lower_roof_eave_m": [
+        102.45,
+        54.9
+      ],
+      "terrace_tiers_m": [
+        [
+          142.92,
+          90.59
+        ],
+        [
+          130.96,
+          78.63
+        ],
+        [
+          119.01,
+          66.68
+        ]
+      ],
+      "glb": "fengtian_1420.glb",
+      "triangles": 53314,
+      "glb_bytes": 1067868
+    },
+    "qing": {
+      "label_zh": "清·太和殿（康熙三十四年重建，1695）",
+      "label_en": "Qing Taihedian (1695)",
+      "name_zh": "太和殿",
+      "W": 63.96,
+      "D": 37.2,
+      "n_bays": 11,
+      "n_depth": 5,
+      "terrace_h": 8.13,
+      "body_h": 26.92,
+      "col_radius": 0.52,
+      "side": "firewalls",
+      "plaque_text": "太和殿",
+      "plaque_size": [
+        2.9,
+        4.1
+      ],
+      "height_note": "documented: 故宫博物院, 殿高26.92m, 通高35.05m",
+      "built_width_m": 63.96,
+      "built_depth_m": 37.2,
+      "terrace_height_m": 8.13,
+      "body_height_m": 26.92,
+      "total_height_m": 35.05,
+      "upper_roof_eave_m": [
+        64.56,
+        37.8
+      ],
+      "lower_roof_eave_m": [
+        70.36,
+        43.6
+      ],
+      "terrace_tiers_m": [
+        [
+          103.96,
+          73.2
+        ],
+        [
+          93.96,
+          63.2
+        ],
+        [
+          83.96,
+          53.2
+        ]
+      ],
+      "glb": "taihedian_1695.glb",
+      "triangles": 29762,
+      "glb_bytes": 608516
+    }
+  },
+  "comparison_scene": {
+    "glb": "comparison_scene.glb",
+    "glb_bytes": 1663220,
+    "positions_x_m": {
+      "Ming_Fengtian": -66.0,
+      "Qing_Taihedian": 66.0
+    },
+    "note": "Both halls are placed at the same scale (1 unit = 1 m)."
+  }
+}
