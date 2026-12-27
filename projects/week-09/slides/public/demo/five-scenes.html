@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>孔子适周问礼 · 五幕行旅</title>
+<style>
+  :root{
+    --paper:#f7f1e3; --paper2:#efe4cd; --ink:#211c16; --muted:#6f6455;
+    --line:rgba(33,28,22,.18); --red:#b23a2b; --red2:#8e2a1f; --gold:#b4863b;
+    --jade:#3f6b5c; --blue:#355574;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun","Source Han Serif SC",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;
+    --mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #fffaf0 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 110%, #efe0c3 0%, transparent 55%),
+      var(--paper);
+    color:var(--ink); font-family:var(--sans); overflow:hidden;
+  }
+  button{font-family:inherit; color:inherit; cursor:pointer;}
+  .app{height:100%; max-width:1560px; margin:0 auto; padding:10px 18px 10px; display:flex; flex-direction:column; gap:8px;}
+
+  /* ---------- header ---------- */
+  .top{display:flex; align-items:center; justify-content:space-between; gap:16px; flex:none;}
+  .brand{display:flex; align-items:center; gap:12px; min-width:0;}
+  .seal{width:42px; height:42px; flex:none; display:grid; place-items:center; background:var(--red); color:#fff6e8; font:700 23px/1 var(--serif); border-radius:4px; box-shadow:inset 0 0 0 2px rgba(255,246,232,.35);}
+  .brand h1{margin:0; font:700 22px/1.15 var(--serif); letter-spacing:.02em; white-space:nowrap;}
+  .brand p{margin:2px 0 0; font-size:12.5px; color:var(--muted); letter-spacing:.04em;}
+  .legend{display:flex; align-items:center; gap:14px; font-size:12.5px; color:var(--muted); flex-wrap:wrap; justify-content:flex-end;}
+  .legend span{display:inline-flex; align-items:center; gap:5px; white-space:nowrap;}
+  .dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
+  .dot.e{background:var(--red);} .dot.i{background:var(--gold);} .dot.x{background:var(--jade);}
+  .reset{border:1px solid var(--line); background:transparent; border-radius:999px; padding:5px 11px; font-size:12px; color:var(--muted);}
+  .reset:hover{border-color:var(--ink); color:var(--ink);}
+
+  /* ---------- route ---------- */
+  .route{display:flex; align-items:stretch; gap:0; flex:none; border:1.5px solid var(--ink); background:rgba(255,252,245,.6);}
+  .route button{flex:1; min-width:0; border:0; border-right:1.5px solid var(--ink); background:transparent; padding:7px 8px 7px 10px; display:flex; align-items:center; gap:8px; text-align:left; transition:background .2s;}
+  .route button:last-child{border-right:0;}
+  .route button .n{font:700 13px/1 var(--mono); color:var(--muted);}
+  .route button .nm{font:700 15px/1.15 var(--serif); white-space:nowrap;}
+  .route button .sb{display:block; font-size:11px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .route button .state{margin-left:auto; font-size:12px; color:var(--muted); flex:none;}
+  .route button.done .state{color:var(--jade); font-weight:700;}
+  .route button:hover{background:rgba(178,58,43,.06);}
+  .route button.active{background:var(--ink); color:#fbf5e8;}
+  .route button.active .n,.route button.active .sb,.route button.active .state{color:#d9cbb2;}
+  .route button.active .state{color:#f0c36a;}
+
+  /* ---------- stage ---------- */
+  .stage{flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:12px;}
+  .art{position:relative; overflow:hidden; border:1.5px solid var(--ink); background:#e9dcc3; min-height:0;}
+  .art svg.bg{position:absolute; inset:0; width:100%; height:100%; display:block;}
+  .art-chips{position:absolute; top:9px; left:9px; display:flex; flex-wrap:wrap; gap:5px; z-index:2;}
+  .chip{display:inline-flex; align-items:center; gap:4px; padding:3px 7px; border-radius:999px; background:rgba(251,246,235,.92); border:1px solid var(--line); font-size:11px; color:var(--ink); backdrop-filter:blur(2px);}
+  .chip b{font-weight:700;}
+  .chip.e b{color:var(--red);} .chip.i b{color:var(--gold);} .chip.x b{color:var(--jade);}
+  .art-caption{position:absolute; left:0; right:0; bottom:0; padding:34px 14px 11px; background:linear-gradient(transparent, rgba(24,18,12,.78) 62%); color:#fbf3e3; z-index:2;}
+  .art-caption .k{font:700 11px/1 var(--mono); letter-spacing:.12em; color:#f0c36a;}
+  .art-caption h2{margin:4px 0 2px; font:700 21px/1.2 var(--serif);}
+  .art-caption p{margin:0; font-size:12.5px; line-height:1.45; color:#e8dcc6;}
+  .art.light-caption .art-caption{background:linear-gradient(rgba(247,241,227,0), rgba(247,241,227,.94) 55%); color:var(--ink);}
+  .art.light-caption .art-caption .k{color:var(--red);}
+  .art.light-caption .art-caption p{color:var(--muted);}
+
+  /* go board points */
+  .go-pt{cursor:pointer; fill:transparent;}
+  .go-pt:hover{fill:rgba(178,58,43,.16);}
+  .art.locked .go-pt{cursor:default;}
+
+  /* ---------- panel ---------- */
+  .panel{min-height:0; overflow:auto; border:1.5px solid var(--ink); background:rgba(255,252,245,.72); padding:12px 14px 12px; display:flex; flex-direction:column; gap:8px; scrollbar-width:thin;}
+  .p-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
+  .p-head h3{margin:0; font:700 19px/1.2 var(--serif);}
+  .p-head .k{font:700 11px/1 var(--mono); letter-spacing:.1em; color:var(--red); white-space:nowrap;}
+  .lead{margin:0; font-size:13.5px; line-height:1.5; color:var(--muted);}
+  .items{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px;}
+  .item{position:relative; border:1px solid var(--line); background:#fffdf7; border-radius:6px; padding:7px 24px 7px 7px; display:flex; align-items:center; gap:8px; text-align:left; transition:all .15s;}
+  .item:hover{border-color:var(--ink); transform:translateY(-1px);}
+  .item .ico{width:28px; height:28px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--paper2); font:700 14px/1 var(--serif);}
+  .item .tx{min-width:0; flex:1;}
+  .item .tx b{display:block; font-size:13.5px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .item .tx small{display:block; font-size:10.5px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .item .t{position:absolute; top:6px; right:6px; font:700 10px/1 var(--mono); padding:2px 4px; border-radius:3px;}
+  .t.e{background:rgba(178,58,43,.12); color:var(--red);} .t.i{background:rgba(180,134,59,.16); color:#8b631f;} .t.x{background:rgba(63,107,92,.14); color:var(--jade);}
+  .item.on{border-color:var(--ink); background:var(--ink); color:#fbf5e8;}
+  .item.on .ico{background:rgba(255,255,255,.14);}
+  .item.on .tx small{color:#d9cbb2;}
+  .item.on .t.e{color:#ffb4a6; background:rgba(255,255,255,.12);}
+  .item.on .t.i{color:#f0c36a; background:rgba(255,255,255,.12);}
+  .item.on .t.x{color:#a8d8c4; background:rgba(255,255,255,.12);}
+  .detail{border-left:3px solid var(--gold); padding:5px 0 5px 10px; font-size:12.5px; line-height:1.5; color:var(--ink); min-height:36px;}
+  .detail .src{display:block; color:var(--muted); font-size:11.5px; margin-top:2px;}
+  .actions{display:flex; align-items:center; gap:9px; margin-top:auto; flex-wrap:wrap;}
+  .btn{border:1.5px solid var(--ink); background:var(--ink); color:#fbf5e8; border-radius:4px; padding:7px 14px; font-size:13px; font-weight:700; letter-spacing:.02em;}
+  .btn:hover{background:var(--red); border-color:var(--red);}
+  .btn:disabled{opacity:.32; cursor:not-allowed; background:var(--ink); border-color:var(--ink);}
+  .btn.next{background:var(--red); border-color:var(--red);}
+  .btn.next:hover{background:var(--red2); border-color:var(--red2);}
+  .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line); font-weight:500;}
+  .btn.ghost:hover{border-color:var(--ink); background:rgba(33,28,22,.05); color:var(--ink);}
+  .hint{font-size:12px; color:var(--muted);}
+  .outcome{border:1px solid var(--line); background:#fbf6ea; border-radius:6px; padding:8px 10px; display:flex; flex-direction:column; gap:4px;}
+  .outcome .q{font:600 13.5px/1.55 var(--serif);}
+  .outcome .s{font-size:11.5px; color:var(--muted);}
+  .outcome .row{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:2px;}
+
+  /* wilds stops */
+  .stops{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px;}
+  .stop{border:1px solid var(--line); background:#fffdf7; border-radius:6px; padding:8px; text-align:left; transition:all .15s;}
+  .stop:hover{border-color:var(--ink); transform:translateY(-1px);}
+  .stop b{display:block; font:700 14px/1.25 var(--serif);}
+  .stop small{display:block; font-size:11px; color:var(--muted); margin-top:3px; line-height:1.35;}
+  .stop.visited{background:var(--paper2); border-color:var(--gold);}
+  .stop.visited::after{content:"已录"; float:right; margin-top:-18px; font:700 10px/1 var(--mono); color:var(--jade);}
+  .quote-card{border:1px solid var(--line); background:#fbf6ea; border-radius:6px; padding:8px 10px; font-size:12.5px; line-height:1.55;}
+  .quote-card .q{font:600 14px/1.5 var(--serif); display:block;}
+  .quote-card .g{color:var(--ink); display:block; margin-top:3px;}
+  .quote-card .s{color:var(--muted); font-size:11.5px; display:block; margin-top:3px;}
+
+  /* archive slips */
+  .slips{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px;}
+  .slip{border:1px solid var(--line); background:#fffdf7; border-radius:4px; padding:7px 9px; text-align:left; display:flex; gap:8px; align-items:center; transition:all .15s;}
+  .slip:hover{border-color:var(--ink);}
+  .slip .bd{writing-mode:vertical-rl; font:700 13px/1.1 var(--serif); color:var(--red); border-right:2px solid var(--red); padding-right:5px; height:34px; letter-spacing:.08em;}
+  .slip b{display:block; font:700 13.5px/1.25 var(--serif);}
+  .slip small{display:block; font-size:11px; color:var(--muted); margin-top:2px;}
+  .slip.asked{border-color:var(--jade); background:#f1f4ec;}
+
+  /* go */
+  .stats{display:flex; gap:14px; font-size:12.5px; color:var(--muted); flex-wrap:wrap;}
+  .stats b{color:var(--ink); font:700 15px/1 var(--mono); margin-left:3px;}
+  .commentary{border-left:3px solid var(--red); padding:5px 0 5px 10px; font-size:13px; line-height:1.5;}
+  .commentary .who{font-weight:700;}
+  .commentary .src{display:block; color:var(--muted); font-size:11px; margin-top:2px;}
+
+  /* river quotes */
+  .quotes{display:flex; flex-direction:column; gap:6px;}
+  .quote{display:flex; align-items:flex-start; gap:9px; border:1px solid var(--line); background:#fffdf7; border-radius:6px; padding:7px 9px; text-align:left; transition:all .15s;}
+  .quote:hover{border-color:var(--ink); transform:translateX(2px);}
+  .quote .no{font:700 11px/1 var(--mono); color:var(--red); padding-top:3px; flex:none;}
+  .quote .q{font:600 13.5px/1.5 var(--serif);}
+  .quote .g{display:block; font:400 11.5px/1.4 var(--sans); color:var(--muted); margin-top:2px;}
+  .quote.sel{border-color:var(--red); background:#fbeee7;}
+
+  /* ---------- ledger ---------- */
+  .ledger{flex:none; border-top:1.5px solid var(--ink); padding-top:6px; display:flex; flex-direction:column; gap:4px;}
+  .ledger-head{display:flex; align-items:center; gap:12px;}
+  .ledger-head .lb{font:700 11px/1 var(--mono); letter-spacing:.14em; color:var(--muted);}
+  .tally{display:flex; gap:10px; font:700 12px/1 var(--mono);}
+  .tally .e{color:var(--red);} .tally .i{color:#8b631f;} .tally .x{color:var(--jade);}
+  .ledger-head .tip{margin-left:auto; font-size:11.5px; color:var(--muted);}
+  .chips{display:flex; gap:5px; overflow-x:auto; padding-bottom:2px; min-height:24px; scrollbar-width:thin;}
+  .chip .lb{max-width:280px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .empty{font-size:12px; color:var(--muted); padding:3px 0;}
+
+  @media (max-width:780px){
+    body{overflow:auto;} .app{height:auto; min-height:100%;}
+    .stage{grid-template-columns:1fr;} .art{min-height:250px; height:250px;} .panel{overflow:visible;}
+    .brand p{display:none;} .route button .sb{display:none;}
+  }
+  @media (max-width:600px){
+    .legend span{display:none;} .items,.stops{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="seal">禮</div>
+      <div>
+        <h1>孔子适周问礼 · 五幕行旅</h1>
+        <p>你 = 南宫敬叔 · 约公元前 518 年 · 鲁 → 宋 → 郑 → 洛邑</p>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="dot e"></i>据 · 有出处</span>
+      <span><i class="dot i"></i>推 · 据史料推论</span>
+      <span><i class="dot x"></i>设 · 为可玩而设</span>
+      <button class="reset" id="resetBtn" title="清空账本，重新开始">重新开始</button>
+    </div>
+  </header>
+
+  <nav class="route" id="route" aria-label="五幕路线"></nav>
+
+  <main class="stage">
+    <section class="art" id="art" aria-label="场景画面"></section>
+    <section class="panel" id="panel" aria-label="互动面板"></section>
+  </main>
+
+  <footer class="ledger" aria-label="行旅账本">
+    <div class="ledger-head">
+      <span class="lb">行旅账本 · LEDGER</span>
+      <span class="tally" id="tally"></span>
+      <span class="tip">每条记录都有等级与出处；悬停可看来源</span>
+    </div>
+    <div class="chips" id="chips"></div>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   孔子适周问礼 · 五幕行旅（离线互动原型）
+   Week 9 · DHG508 · 数据与出处见 research/references/references.md
+   ============================================================ */
+
+const SCENES = [
+  { id:'gate',    n:'01', name:'鲁城门',   sub:'装车与辞行' },
+  { id:'wilds',   n:'02', name:'宋郑之野', sub:'观风与问道' },
+  { id:'archive', n:'03', name:'周守藏室', sub:'以简问礼' },
+  { id:'go',      n:'04', name:'庭院弈棋', sub:'礼弈' },
+  { id:'river',   n:'05', name:'洛邑河边', sub:'临水赠言' }
+];
+
+const GO_N = 17;
+const state = {
+  scene: 0,
+  s1: { packed: new Set(), detail: null, done: false },
+  s2: { visited: new Set(), current: null, done: false },
+  s3: { asked: new Set(), current: null, silent: false, done: false },
+  s4: { board: new Array(GO_N * GO_N).fill(0), moves: 0, capB: 0, capW: 0, last: -1, done: false, comment: null, ko: null },
+  s5: { chosen: null, done: false }
+};
+
+const ledger = [];
+
+/* ---------- 史料数据 ---------- */
+const ITEMS = [
+  { key:'carriage', ico:'車', name:'一乘车', tier:'e', req:true, sub:'鲁君所赐', line:'魯君與之一乘車，兩馬，一豎子俱，適周問禮。', src:'《史记·孔子世家》' },
+  { key:'horses',   ico:'馬', name:'两马',   tier:'e', req:true, sub:'驾独辀车', line:'魯君與之一乘車，兩馬，一豎子俱，適周問禮。', src:'《史记·孔子世家》' },
+  { key:'servant',  ico:'人', name:'一竖子', tier:'e', req:true, sub:'侍御守车', line:'魯君與之一乘車，兩馬，一豎子俱，適周問禮。', src:'《史记·孔子世家》；《孔子家语·观周》“竖其侍御”' },
+  { key:'slips',    ico:'簡', name:'礼简',   tier:'i', req:false, sub:'路上温习', line:'“文獻不足故也”——带什么书，本身就是一种取舍；行囊里的礼简属推论。', src:'据《论语·八佾》3.9 推论；行囊选项为设计' },
+  { key:'xiu',      ico:'束', name:'束脩',   tier:'x', req:false, sub:'贽礼', line:'“自行束脩以上，吾未尝无诲焉”是孔子后来说的；把它装进前 518 年的行囊，是为可玩性而设。', src:'《论语·述而》7.7（思想底色）；场景属设' },
+  { key:'rain',     ico:'蓑', name:'蓑衣',   tier:'x', req:false, sub:'野行备雨', line:'无史料记载。为了让你在第二幕“野行”里有可选的准备，我们虚构了它。', src:'设计虚构（invented）' }
+];
+
+const WILDS = [
+  { key:'song', name:'宋之野 · 社树', sub:'殷后裔的旧土',
+    quote:'夏禮，吾能言之，杞不足徵也；殷禮，吾能言之，宋不足徵也。文獻不足故也。',
+    gloss:'孔子说：殷礼我能讲，但宋国已拿不出足够证据来核对——不是没有记忆，是文献不足。',
+    src:'《论语·八佾》3.9', tier:'i', note:'把“社树下的追忆”复原成可停靠的一站，是根据文本所作的推论。' },
+  { key:'zheng', name:'郑之野 · 乡校', sub:'四夷之间的旧仪',
+    quote:'天子失官，學在四夷，猶信。',
+    gloss:'前525年，孔子向郯子学古官名后说：天子那里失了职官之学，学问散在四方——原来是真的。',
+    src:'《左传·昭公十七年》', tier:'i', note:'“乡校里还留着旧仪”是推论；郑地乡校场景本身无直接记载。' },
+  { key:'ford', name:'野渡 · 残简', sub:'后世回响，不是台词',
+    quote:'仲尼有言：「禮失而求諸野。」',
+    gloss:'东汉班固在《汉书·艺文志》里引的这句话，是对“野中有礼”的后世总结。',
+    src:'《汉书·艺文志》（东汉，约公元1世纪）', tier:'x', note:'若把它写成前518年的现场口号就是时代错置；这里只作为“后世回响”卡，不进入角色之口。' }
+];
+
+const SLIPS = [
+  { key:'eclipse', title:'助葬遇日食', sub:'止柩就道右，止哭听变',
+    quote:'昔者吾從老聃助葬於巷黨，及堩，日有食之。老聃曰：「丘！止柩就道右，止哭以聽變。」既明反，而後行，曰：「禮也。」',
+    gloss:'送葬路上遇到日食：老聃让孔子停柩于路右，止哭等天变；天亮了再走，说“这就是礼”。',
+    src:'《礼记·曾子问》' },
+  { key:'masters', title:'迁主必跸', sub:'群庙之主藏于祖庙',
+    quote:'吾聞諸老聃曰：「天子崩，國君薨，則祝取羣廟之主而藏諸祖廟，禮也。卒哭成事，而後主各反其廟……主出廟、入廟，必蹕。」',
+    gloss:'天子崩、国君薨时，祝官把群庙神主集中藏到祖庙；卒哭之后各归本庙；神主出入都要清道。',
+    src:'《礼记·曾子问》' },
+  { key:'shiyi', title:'史佚下殇用棺', sub:'变礼从何时开始',
+    quote:'昔者史佚有子而死，下殤也，墓遠。召公謂之曰：「何以不棺斂於宮中？」……周公曰：「豈不可。」史佚行之。下殤用棺衣棺，自史佚始也。',
+    gloss:'下殇（八至十一岁）本不备棺；史佚之子葬得远，召公、周公认可后，史佚用棺，从此开了先例。',
+    src:'《礼记·曾子问》' },
+  { key:'boqin', title:'伯禽金革变礼', sub:'三年之丧可否从军',
+    quote:'吾聞諸老聃曰：「昔者魯公伯禽有爲爲之也。今以三年之喪，從其利者，吾弗知也。」',
+    gloss:'子夏问居丧遇战事可否不从军；孔子引老聃说：伯禽当年有特殊缘故才那样做；今天为利而借丧从军，我就不知道了。',
+    src:'《礼记·曾子问》' }
+];
+
+const GO_QUOTES = {
+  confucius: [
+    { t:'君子無所爭，必也射乎！揖讓而升，下而飲，其爭也君子。', s:'《论语·八佾》3.7' },
+    { t:'不有博弈者乎？為之，猶賢乎已。', s:'《论语·阳货》17.22' },
+    { t:'志於道，據於德，依於仁，游於藝。', s:'《论语·述而》7.6' }
+  ],
+  laozi: [
+    { t:'上善若水。水善利萬物而不爭。', s:'《道德经》第8章（思想底色）' },
+    { t:'夫唯不爭，故無尤。', s:'《道德经》第8章（思想底色）' },
+    { t:'柔弱勝剛強。', s:'《道德经》第78章（思想底色）' }
+  ]
+};
+
+const RIVER = [
+  { key:'pride', q:'去子之驕氣與多欲，態色與淫志，是皆無益於子之身。', g:'去掉你的骄气与贪欲、神气与过高的志向——这些都对你自己没有好处。', short:'去骄气，少多欲', src:'《史记·老子韩非列传》' },
+  { key:'hidden', q:'良賈深藏若虛，君子盛德容貌若愚。', g:'好商人把货深藏，好像空无所有；君子有盛德，容貌却像愚钝之人。', short:'深藏若虚', src:'《史记·老子韩非列传》' },
+  { key:'words', q:'富貴者送人以財，仁人者送人以言。', g:'富贵的人送人财物，仁人送人言语——我不能富贵，就借“仁人”之名送你几句话。', short:'送人以言', src:'《史记·孔子世家》' }
+];
+
+/* ---------- ledger ---------- */
+function addEvidence(id, tier, label, source){
+  if (ledger.some(x => x.id === id)) return;
+  ledger.push({ id, tier, label, source });
+}
+function tally(){
+  const t = {e:0,i:0,x:0};
+  ledger.forEach(x => t[x.tier]++);
+  return t;
+}
+
+/* ---------- route ---------- */
+function sceneDone(i){
+  if (i === 0) return state.s1.done;
+  if (i === 1) return state.s2.done;
+  if (i === 2) return state.s3.done;
+  if (i === 3) return state.s4.done;
+  return state.s5.done;
+}
+function renderRoute(){
+  const el = document.getElementById('route');
+  el.innerHTML = SCENES.map((s, i) => {
+    const cls = [i === state.scene ? 'active' : '', sceneDone(i) ? 'done' : ''].join(' ').trim();
+    return `<button class="${cls}" data-scene="${i}" aria-current="${i === state.scene ? 'step' : 'false'}">
+      <span class="n">${s.n}</span>
+      <span><span class="nm">${s.name}</span><span class="sb">${s.sub}</span></span>
+      <span class="state">${sceneDone(i) ? '✓' : (i === state.scene ? '▶' : '')}</span>
+    </button>`;
+  }).join('');
+  el.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    state.scene = Number(b.dataset.scene); render();
+  }));
+}
+
+function renderLedger(){
+  const t = tally();
+  document.getElementById('tally').innerHTML = `<span class="e">据 ${t.e}</span><span class="i">推 ${t.i}</span><span class="x">设 ${t.x}</span>`;
+  const el = document.getElementById('chips');
+  if (!ledger.length) { el.innerHTML = `<div class="empty">尚无记录。从第一幕开始，把你看见、听见、读到的都记进来。</div>`; return; }
+  const label = { e:'据', i:'推', x:'设' };
+  el.innerHTML = ledger.map(x => `<span class="chip ${x.tier}" title="${x.source.replace(/"/g, '&quot;')}"><b>${label[x.tier]}</b><span class="lb">${x.label}</span></span>`).join('');
+}
+
+/* ============================================================
+   ART · 场景画面（SVG）
+   ============================================================ */
+function figure(x, y, s, robe, hat){
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <path d="M-16 0 Q-20 48 -26 88 L26 88 Q20 48 16 0 Z" fill="${robe}"/>
+    <path d="M-5 2 L0 26 L5 2" fill="none" stroke="rgba(255,248,236,.75)" stroke-width="2.4"/>
+    <path d="M-17 22 Q-30 40 -30 62 L-22 64 Q-16 44 -10 30 Z" fill="${robe}" opacity=".92"/>
+    <path d="M17 22 Q30 40 30 62 L22 64 Q16 44 10 30 Z" fill="${robe}" opacity=".92"/>
+    <circle cx="0" cy="-16" r="12.5" fill="#e2c2a0"/>
+    <path d="M-14 -22 Q0 -36 14 -22 L10 -30 Q0 -40 -10 -30 Z" fill="${hat}"/>
+    <rect x="-2" y="-38" width="4" height="8" fill="${hat}"/>
+  </g>`;
+}
+function horse(x, y, s, color){
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <ellipse cx="0" cy="0" rx="30" ry="14" fill="${color}"/>
+    <path d="M22 -4 Q34 -24 44 -22 L48 -18 Q38 -14 32 2 Z" fill="${color}"/>
+    <rect x="-22" y="8" width="5" height="26" fill="${color}"/><rect x="-8" y="10" width="5" height="24" fill="${color}"/>
+    <rect x="10" y="10" width="5" height="24" fill="${color}"/><rect x="20" y="8" width="5" height="26" fill="${color}"/>
+    <path d="M-30 -2 Q-42 8 -38 24" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+  </g>`;
+}
+
+function artGate(){
+  return `
+  <svg class="bg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5e8cf"/><stop offset="1" stop-color="#e4cda9"/></linearGradient>
+      <pattern id="cren" width="44" height="22" patternUnits="userSpaceOnUse"><rect x="0" y="10" width="44" height="12" fill="#6d5140"/><rect x="0" y="0" width="26" height="12" fill="#6d5140"/></pattern>
+      <linearGradient id="road1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dccbaa"/><stop offset="1" stop-color="#c9b48d"/></linearGradient>
+    </defs>
+    <rect width="640" height="420" fill="url(#sky1)"/>
+    <circle cx="532" cy="72" r="36" fill="#d8a244" opacity=".88"/>
+    <path d="M0 250 Q90 196 180 232 T360 224 T640 214 L640 420 L0 420 Z" fill="#cdbc9c"/>
+    <path d="M0 278 Q120 240 250 266 T640 252 L640 420 L0 420 Z" fill="#bda987"/>
+    <rect x="30" y="160" width="580" height="200" fill="#80604a"/>
+    <g stroke="#6e5240" stroke-width="2" opacity=".55">
+      <line x1="30" y1="200" x2="610" y2="200"/><line x1="30" y1="240" x2="610" y2="240"/><line x1="30" y1="280" x2="610" y2="280"/><line x1="30" y1="320" x2="610" y2="320"/>
+    </g>
+    <rect x="30" y="138" width="580" height="24" fill="url(#cren)"/>
+    <path d="M228 138 L250 108 L390 108 L412 138 Z" fill="#4b372b"/>
+    <rect x="256" y="72" width="128" height="38" fill="#6d5140"/>
+    <path d="M216 72 L320 40 L424 72 Z" fill="#3b2a20"/>
+    <rect x="300" y="84" width="40" height="18" fill="#2a1e17"/>
+    <path d="M262 360 L262 288 Q320 236 378 288 L378 360 Z" fill="#241a14"/>
+    <path d="M276 360 L276 292 Q320 250 364 292 L364 360 Z" fill="#3a2a20"/>
+    <path d="M262 420 L296 360 L344 360 L378 420 Z" fill="url(#road1)"/>
+    <g opacity=".9">
+      ${horse(448, 330, 0.86, '#4c3a2e')}
+      ${horse(505, 322, 0.86, '#5d4736')}
+      <rect x="392" y="292" width="86" height="36" rx="3" fill="#7b4c33"/>
+      <path d="M386 292 Q435 252 484 292 Z" fill="#4a3226"/>
+      <circle cx="392" cy="352" r="26" fill="none" stroke="#3b2b21" stroke-width="6"/>
+      <circle cx="478" cy="350" r="26" fill="none" stroke="#3b2b21" stroke-width="6"/>
+      <g stroke="#3b2b21" stroke-width="2"><line x1="392" y1="326" x2="392" y2="378"/><line x1="366" y1="352" x2="418" y2="352"/><line x1="478" y1="324" x2="478" y2="376"/><line x1="452" y1="350" x2="504" y2="350"/></g>
+      <line x1="418" y1="312" x2="452" y2="336" stroke="#3b2b21" stroke-width="3"/>
+    </g>
+    ${figure(150, 332, 0.86, '#2f4b6e', '#1f3048')}
+    ${figure(214, 344, 0.7, '#8a5a3a', '#5d3b25')}
+    ${figure(92, 356, 0.56, '#9a8d7a', '#6f6658')}
+    <g fill="none" stroke="#f4ead7" stroke-width="2" opacity=".5"><path d="M540 170 q8 -8 16 0 q8 -8 16 0"/><path d="M500 150 q6 -6 12 0 q6 -6 12 0"/></g>
+  </svg>`;
+}
+
+function artWilds(){
+  const v = state.s2.visited;
+  const stop = (x, y, key, label, color) => {
+    const on = v.has(key);
+    return `<g>
+      <circle cx="${x}" cy="${y}" r="${on ? 15 : 11}" fill="${on ? '#b23a2b' : '#f7f1e3'}" stroke="${on ? '#7d2419' : '#3a2d21'}" stroke-width="2.5"/>
+      ${on ? `<path d="M${x-5} ${y} l4 4 l7 -8" fill="none" stroke="#fff6e8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+      <rect x="${x - label.length * 6.5 - 9}" y="${y + 18}" width="${label.length * 13 + 18}" height="22" rx="11" fill="rgba(251,246,235,.92)" stroke="${color || '#b9a98d'}"/>
+      <text x="${x}" y="${y + 33}" text-anchor="middle" font-size="12.5" font-family="Songti SC, SimSun, serif" fill="#2a2119" font-weight="700">${label}</text>
+    </g>`;
+  };
+  return `
+  <svg class="bg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="parch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e9d2"/><stop offset="1" stop-color="#e8d7b8"/></linearGradient>
+      <pattern id="gridp" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0 H0 V32" fill="none" stroke="rgba(80,60,40,.09)" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="640" height="420" fill="url(#parch)"/>
+    <rect width="640" height="420" fill="url(#gridp)"/>
+    <g opacity=".55" fill="#d5c19d">
+      <path d="M40 130 Q110 70 180 120 T320 104 T470 138 L470 190 L40 190 Z"/>
+      <path d="M360 250 Q430 206 500 244 T640 232 L640 300 L360 300 Z"/>
+    </g>
+    <path d="M0 320 Q120 280 200 300 T400 286 T640 306 L640 360 Q420 330 300 352 T0 356 Z" fill="#a7b9ad" opacity=".8"/>
+    <path d="M0 336 Q120 296 200 316 T400 302 T640 322" fill="none" stroke="#e8f0ea" stroke-width="2" opacity=".7"/>
+    <g fill="none" stroke="#3a2d21" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round">
+      <path d="M570 356 C520 320 470 300 432 286 C380 268 340 226 300 204 C250 176 200 156 150 136 C130 128 112 118 96 108"/>
+    </g>
+    ${stop(432, 286, 'song', '宋 · 社树')}
+    ${stop(300, 204, 'zheng', '郑 · 乡校')}
+    ${stop(176, 300, 'ford', '野渡 · 残简', '#3f6b5c')}
+    <g transform="translate(560 340)">
+      <rect x="-24" y="-15" width="48" height="30" rx="4" fill="#fbf5e7" stroke="#3a2d21" stroke-width="2"/>
+      <text x="0" y="4" text-anchor="middle" font-size="13" font-family="Songti SC, SimSun, serif" font-weight="700" fill="#b23a2b">鲁</text>
+    </g>
+    <g transform="translate(158 100)">
+      <rect x="-30" y="-15" width="60" height="30" rx="4" fill="#2a2119"/>
+      <text x="0" y="4" text-anchor="middle" font-size="13" font-family="Songti SC, SimSun, serif" font-weight="700" fill="#f0c36a">洛邑</text>
+    </g>
+    <g transform="translate(498 74)" opacity=".8">
+      <circle r="20" fill="none" stroke="#3a2d21" stroke-width="1.6"/>
+      <path d="M0 -26 L7 0 L0 26 L-7 0 Z" fill="#b23a2b"/>
+      <text x="0" y="-32" text-anchor="middle" font-size="11" fill="#3a2d21" font-family="serif">北</text>
+    </g>
+    <g fill="#7d6a4c" opacity=".7">
+      <path d="M130 250 l10 -22 l10 22 z"/><path d="M146 254 l8 -16 l8 16 z"/><path d="M470 190 l11 -24 l11 24 z"/><path d="M488 194 l8 -17 l8 17 z"/>
+    </g>
+  </svg>`;
+}
+
+function artArchive(){
+  return `
+  <svg class="bg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="lamp" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#f0cf8e" stop-opacity=".85"/><stop offset=".45" stop-color="#8a6432" stop-opacity=".35"/><stop offset="1" stop-color="#1d1611" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wallA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f251e"/><stop offset="1" stop-color="#191310"/></linearGradient>
+    </defs>
+    <rect width="640" height="420" fill="url(#wallA)"/>
+    <rect x="0" y="330" width="640" height="90" fill="#3a2d23"/>
+    <g opacity=".92">
+      <rect x="24" y="70" width="150" height="260" fill="#241b15" stroke="#5b4432" stroke-width="4"/>
+      <g fill="#a9804c">${[0,1,2,3,4,5,6,7].map(i => `<rect x="${34 + i*17}" y="${86 + (i%3)*6}" width="10" height="${i%2 ? 200 : 180}" rx="2"/>`).join('')}</g>
+      <g stroke="#6d4f2f" stroke-width="2">${[150, 210, 270].map(y => `<line x1="24" y1="${y}" x2="174" y2="${y}"/>`).join('')}</g>
+      <rect x="474" y="70" width="142" height="260" fill="#241b15" stroke="#5b4432" stroke-width="4"/>
+      <g fill="#9c7545">${[0,1,2,3,4,5,6].map(i => `<rect x="${484 + i*18}" y="${88 + (i%2)*8}" width="10" height="${i%2 ? 190 : 170}" rx="2"/>`).join('')}</g>
+      <g stroke="#6d4f2f" stroke-width="2">${[150, 210, 270].map(y => `<line x1="474" y1="${y}" x2="616" y2="${y}"/>`).join('')}</g>
+    </g>
+    <rect width="640" height="420" fill="url(#lamp)"/>
+    <line x1="320" y1="0" x2="320" y2="58" stroke="#5e4a34" stroke-width="2"/>
+    <path d="M296 58 H344 L336 84 H304 Z" fill="#d9a441" opacity=".92"/>
+    <circle cx="320" cy="78" r="9" fill="#ffe3a1"/>
+    <rect x="206" y="322" width="250" height="16" rx="3" fill="#4d2f22"/>
+    <rect x="222" y="338" width="12" height="40" fill="#3b241a"/><rect x="428" y="338" width="12" height="40" fill="#3b241a"/>
+    <g transform="translate(250 306) rotate(-4)"><rect width="70" height="7" fill="#caa467"/><rect y="10" width="70" height="7" fill="#b98f52"/><rect x="14" width="4" height="17" fill="#7d4f2b"/></g>
+    <g transform="translate(350 304) rotate(5)"><rect width="64" height="7" fill="#caa467"/><rect y="10" width="64" height="7" fill="#b98f52"/></g>
+    ${figure(148, 268, 1.05, '#2f4b6e', '#1f3048')}
+    ${figure(494, 268, 1.05, '#8d867a', '#6b6459')}
+    <g fill="none" stroke="#e8dcc6" stroke-width="1.6" opacity=".5"><path d="M196 292 q22 -8 44 4"/><path d="M400 296 q22 -12 44 -4"/></g>
+  </svg>`;
+}
+
+function artGo(){
+  const b = state.s4.board;
+  const N = GO_N;
+  const X = i => 176 + (i % N) * 18;
+  const Y = i => 32 + Math.floor(i / N) * 18;
+  let grid = '';
+  for (let i = 0; i < N; i++) {
+    grid += `<line x1="${176 + i*18}" y1="32" x2="${176 + i*18}" y2="320" stroke="#3a2d21" stroke-width="1.1"/>`;
+    grid += `<line x1="176" y1="${32 + i*18}" x2="464" y2="${32 + i*18}" stroke="#3a2d21" stroke-width="1.1"/>`;
+  }
+  const stars = [[3,3],[3,13],[13,3],[13,13],[8,8]].map(([c,r]) => `<circle cx="${176 + c*18}" cy="${32 + r*18}" r="2.4" fill="#3a2d21"/>`).join('');
+  let stones = '', hits = '';
+  for (let i = 0; i < N * N; i++) {
+    hits += `<circle class="go-pt" data-idx="${i}" cx="${X(i)}" cy="${Y(i)}" r="8.6"/>`;
+    if (b[i] === 1) stones += `<circle cx="${X(i)}" cy="${Y(i)}" r="7.6" fill="#1d1813"/><circle cx="${X(i)-2.4}" cy="${Y(i)-2.8}" r="2" fill="rgba(255,255,255,.25)"/>`;
+    if (b[i] === 2) stones += `<circle cx="${X(i)}" cy="${Y(i)}" r="7.6" fill="#faf4e6" stroke="#3a2d21" stroke-width="1.1"/><circle cx="${X(i)-2.4}" cy="${Y(i)-2.8}" r="1.8" fill="rgba(60,45,30,.15)"/>`;
+  }
+  if (state.s4.last >= 0) stones += `<circle cx="${X(state.s4.last)}" cy="${Y(state.s4.last)}" r="2.6" fill="${b[state.s4.last] === 1 ? '#f0c36a' : '#b23a2b'}"/>`;
+  return `
+  <svg class="bg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="yard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e4cb"/><stop offset="1" stop-color="#dcc8a2"/></linearGradient>
+    </defs>
+    <rect width="640" height="420" fill="url(#yard)"/>
+    <rect x="0" y="0" width="640" height="72" fill="#bfa984"/>
+    <path d="M0 72 H640" stroke="#8f7757" stroke-width="3"/>
+    <g opacity=".75">
+      <path d="M130 322 Q136 250 116 214" stroke="#5a4130" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g fill="#5b7757" opacity=".65"><ellipse cx="118" cy="214" rx="36" ry="16"/><ellipse cx="144" cy="230" rx="28" ry="12"/></g>
+    </g>
+    <rect x="164" y="20" width="312" height="312" rx="6" fill="#c9a26b" stroke="#5d3f27" stroke-width="5"/>
+    <rect x="170" y="26" width="300" height="300" rx="3" fill="#e3c48f" stroke="#8a6035" stroke-width="2"/>
+    <g>${grid}${stars}</g>
+    <rect x="167" y="23" width="306" height="306" fill="none" stroke="#3a2d21" stroke-width="2.6"/>
+    ${stones}
+    <g>${hits}</g>
+  </svg>`;
+}
+
+function artRiver(){
+  const chosen = state.s5.chosen;
+  return `
+  <svg class="bg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efdcc0"/><stop offset=".55" stop-color="#e0bd90"/><stop offset="1" stop-color="#c99363"/></linearGradient>
+      <linearGradient id="riv5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93aaa2"/><stop offset="1" stop-color="#5f7f7b"/></linearGradient>
+    </defs>
+    <rect width="640" height="420" fill="url(#sky5)"/>
+    <circle cx="438" cy="152" r="44" fill="#c96b3f" opacity=".9"/>
+    <path d="M0 214 Q110 176 210 200 T420 190 T640 200 L640 240 L0 240 Z" fill="#b39a7c" opacity=".8"/>
+    <path d="M0 228 Q140 200 260 220 T520 212 T640 220 L640 250 L0 250 Z" fill="#9b8268" opacity=".8"/>
+    <rect x="0" y="240" width="640" height="180" fill="url(#riv5)"/>
+    <g fill="none" stroke="#e9f1ea" stroke-linecap="round" opacity=".45">
+      <path d="M30 270 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke-width="2.4"/>
+      <path d="M10 306 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke-width="2" opacity=".7"/>
+      <path d="M50 344 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke-width="2" opacity=".55"/>
+    </g>
+    ${chosen ? `<g><circle cx="438" cy="300" r="26" fill="none" stroke="#fff3d6" stroke-width="2" opacity=".85"/><circle cx="438" cy="300" r="48" fill="none" stroke="#fff3d6" stroke-width="1.6" opacity=".55"/><circle cx="438" cy="300" r="74" fill="none" stroke="#fff3d6" stroke-width="1.4" opacity=".32"/></g>` : ''}
+    <path d="M0 330 Q90 300 190 322 T380 360 L380 420 L0 420 Z" fill="#4f3e2e"/>
+    <path d="M0 356 Q80 326 176 344 T330 380 L330 420 L0 420 Z" fill="#3e3024"/>
+    <g opacity=".9">
+      <path d="M64 334 Q70 270 54 236" stroke="#3d2c20" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <g fill="none" stroke="#4c5f3d" stroke-width="2"><path d="M58 250 q-26 14 -34 44"/><path d="M62 250 q-10 26 -6 52"/><path d="M66 250 q16 20 20 44"/><path d="M60 252 q-40 -4 -52 18"/></g>
+    </g>
+    ${figure(166, 322, 0.96, '#2f4b6e', '#1f3048')}
+    ${figure(236, 330, 0.9, '#8d867a', '#6b6459')}
+    <g fill="none" stroke="#fff6e6" stroke-width="2" opacity=".6"><path d="M510 120 q8 -8 16 0 q8 -8 16 0"/><path d="M560 96 q6 -6 12 0 q6 -6 12 0"/></g>
+  </svg>`;
+}
+
+/* ============================================================
+   PANELS · 互动
+   ============================================================ */
+function panelGate(){
+  const packed = state.s1.packed;
+  const reqOk = ITEMS.filter(i => i.req).every(i => packed.has(i.key));
+  const detail = ITEMS.find(i => i.key === state.s1.detail);
+  return `
+    <div class="p-head"><h3>装车与辞行</h3><span class="k">第一幕 · 鲁城门</span></div>
+    <p class="lead">你以南宫敬叔的身份清点行装。三件<b>有据之物</b>缺一不可；其余三件，带不带由你决定。点击物件，看它的来历与证据等级。</p>
+    <div class="items">
+      ${ITEMS.map(it => `<button class="item ${packed.has(it.key) ? 'on' : ''}" data-item="${it.key}">
+        <span class="ico">${it.ico}</span><span class="tx"><b>${it.name}</b><small>${it.sub}</small></span><span class="t ${it.tier}">${it.tier === 'e' ? '据' : it.tier === 'i' ? '推' : '设'}</span>
+      </button>`).join('')}
+    </div>
+    <div class="detail">${detail ? `<b>${detail.name} · ${detail.tier === 'e' ? '据' : detail.tier === 'i' ? '推' : '设'}</b>　${detail.line}<span class="src">出处：${detail.src}</span>` : '选择一件行装，查看它的史料依据或设计理由。'}</div>
+    ${state.s1.done ? `
+      <div class="outcome">
+        <div class="q">「魯南宮敬叔言魯君曰：請與孔子適周。魯君與之一乘車，兩馬，一豎子俱，適周問禮，蓋見老子云。」</div>
+        <div class="s">《史记·孔子世家》 · 车马与同行者：据 / 鲁城门与驻车场：推 / 行囊清单：设</div>
+        <div class="row"><button class="btn next" data-go="1">下一幕：宋郑之野 →</button></div>
+      </div>` : `
+      <div class="actions">
+        <button class="btn" data-action="depart" ${reqOk ? '' : 'disabled'}>揖别 · 启程</button>
+        <span class="hint">${reqOk ? '车马已备。出发本身就是一次礼。' : `还缺 ${ITEMS.filter(i => i.req && !packed.has(i.key)).map(i => i.name).join('、')}`}</span>
+      </div>`}
+  `;
+}
+
+function panelWilds(){
+  const v = state.s2.visited;
+  const cur = WILDS.find(w => w.key === state.s2.current);
+  return `
+    <div class="p-head"><h3>观风与问道</h3><span class="k">第二幕 · 宋郑之野</span></div>
+    <p class="lead">从鲁到洛邑，要穿过宋（殷后裔旧土）与郑。点击地点“停而观之”，把见闻记入账本——田野只给线索，不给定论。</p>
+    <div class="stops">
+      ${WILDS.map(w => `<button class="stop ${v.has(w.key) ? 'visited' : ''}" data-stop="${w.key}"><b>${w.name}</b><small>${w.sub}</small></button>`).join('')}
+    </div>
+    ${cur ? `<div class="quote-card"><span class="q">${cur.quote}</span><span class="g">${cur.gloss}</span><span class="s">${cur.src} · 证据等级：${cur.tier === 'i' ? '推' : '设'}（${cur.note}）</span></div>` : `<div class="detail">先选一处停靠。三处都走完，才凑得齐三条线索——但依然“不足征”。</div>`}
+    <div class="actions">
+      ${state.s2.done
+        ? `<span class="hint">所得：线索 3 条，可完全核实者 0 条——“文献不足故也”。</span><button class="btn next" data-go="2">下一幕：周守藏室 →</button>`
+        : `<span class="hint">已停 ${v.size} / 3 处</span>`}
+    </div>
+  `;
+}
+
+function panelArchive(){
+  const asked = state.s3.asked;
+  const cur = SLIPS.find(s => s.key === state.s3.current);
+  return `
+    <div class="p-head"><h3>以简问礼</h3><span class="k">第三幕 · 周守藏室</span></div>
+    <p class="lead">守藏室之史老聃就在案后。从案上取一枚竹简“请问”，每个回答都带原文与出处；他也有权默然。</p>
+    <div class="slips">
+      ${SLIPS.map(s => `<button class="slip ${asked.has(s.key) ? 'asked' : ''}" data-slip="${s.key}"><span class="bd">問</span><span><b>${s.title}</b><small>${s.sub}</small></span></button>`).join('')}
+    </div>
+    ${state.s3.silent && !cur ? `<div class="quote-card"><span class="q">「……」</span><span class="g">老聃没有回答，只把竹简轻轻推回案上。沉默不是空白——是角色自己的判断。</span><span class="s">自主沉默权（design · 设）；不必每问必答。</span></div>` : ''}
+    ${cur ? `<div class="quote-card"><span class="q">${cur.quote}</span><span class="g">${cur.gloss}</span><span class="s">${cur.src} · 证据等级：据（evidenced）· 仅从此段检索，不越界引用后世文本。</span></div>` : (!state.s3.silent ? `<div class="detail">提示： Week 8 的守藏室是 3D 第一人称场景；这里把其中“问礼”的四个核心礼案做成可点击的原型。</div>` : '')}
+    <div class="actions">
+      <button class="btn ghost" data-action="silent">请老聃默然</button>
+      ${state.s3.done ? `<button class="btn next" data-go="3">下一幕：庭院弈棋 →</button>` : `<span class="hint">至少问一则礼案</span>`}
+    </div>
+  `;
+}
+
+function goNeighbors(i){
+  const r = Math.floor(i / GO_N), c = i % GO_N, out = [];
+  if (r > 0) out.push(i - GO_N); if (r < GO_N - 1) out.push(i + GO_N);
+  if (c > 0) out.push(i - 1); if (c < GO_N - 1) out.push(i + 1);
+  return out;
+}
+function goGroup(board, start){
+  const color = board[start]; const seen = new Set([start]); const stones = [start]; const libs = new Set(); const stack = [start];
+  while (stack.length) {
+    const cur = stack.pop();
+    for (const n of goNeighbors(cur)) {
+      if (board[n] === 0) libs.add(n);
+      else if (board[n] === color && !seen.has(n)) { seen.add(n); stones.push(n); stack.push(n); }
+    }
+  }
+  return { stones, libs: libs.size };
+}
+function goTry(board, idx, color, forbidden){
+  if (board[idx] !== 0) return null;
+  const nb = board.slice(); nb[idx] = color;
+  let captured = 0;
+  for (const n of goNeighbors(idx)) {
+    if (nb[n] === 3 - color) {
+      const g = goGroup(nb, n);
+      if (g.libs === 0) { g.stones.forEach(s => nb[s] = 0); captured += g.stones.length; }
+    }
+  }
+  const own = goGroup(nb, idx);
+  if (own.libs === 0) return null;
+  if (forbidden && nb.join('') === forbidden) return null;
+  return { board: nb, captured };
+}
+function goComment(who){
+  const arr = who === '孔子' ? GO_QUOTES.confucius : GO_QUOTES.laozi;
+  const c = arr[(state.s4.moves + (who === '老聃' ? 1 : 0)) % arr.length];
+  return { who, t: c.t, s: c.s };
+}
+function goPlay(idx){
+  const s = state.s4;
+  if (s.done) return;
+  const res = goTry(s.board, idx, 1, s.ko);
+  if (!res) { s.comment = { who:'规则检查', t:'此处不能落子：已有子，或落子后无气（禁自杀），或犯劫。', s:'规则属设：简化围棋规则，仅为可玩' }; render(); return; }
+  const prevStr = s.board.join('');
+  s.board = res.board; s.moves++; s.last = idx; s.capB += res.captured;
+  s.comment = res.captured > 0 ? { who:'孔子', t:'其爭也君子。', s:'《论语·八佾》3.7（思想底色，非现场台词）' } : goComment('孔子');
+  // 老聃应手（不争棋风：优先有气、少提子；在附近应一手，不四处乱飞）
+  const legal = [];
+  const pr = Math.floor(idx / GO_N), pc = idx % GO_N;
+  for (let i = 0; i < GO_N * GO_N; i++) {
+    const r = goTry(s.board, i, 2, null);
+    if (!r) continue;
+    const g = goGroup(r.board, i);
+    let score = g.libs * 2 - r.captured * 1.2;
+    // 少与黑子贴身缠斗
+    let contact = 0; for (const n of goNeighbors(i)) if (s.board[n] === 1) contact++;
+    score -= contact * 0.7;
+    // 偏好靠近你刚落子处的应手（17 道大棋盘上保持局部对话）
+    const r0 = Math.floor(i / GO_N), c0 = i % GO_N;
+    const dist = Math.max(Math.abs(r0 - pr), Math.abs(c0 - pc));
+    if (dist <= 4) score += (5 - dist) * 0.5;
+    score += Math.random() * 0.4;
+    legal.push({ i, r, score });
+  }
+  if (legal.length) {
+    legal.sort((a, b) => b.score - a.score);
+    const mv = legal[0];
+    s.board = mv.r.board; s.moves++; s.last = mv.i; s.capW += mv.r.captured; s.ko = prevStr;
+    s.comment = mv.r.captured > 0 ? { who:'老聃', t:'不得已而應之。', s:'棋风属推：以“不争”为先的应手' } : goComment('老聃');
+  } else { s.ko = prevStr; }
+  render();
+}
+function panelGo(){
+  const s = state.s4;
+  const c = s.comment;
+  return `
+    <div class="p-head"><h3>礼弈</h3><span class="k">第四幕 · 庭院弈棋</span></div>
+    <p class="lead">你执黑先行，老聃执白。点击棋盘交叉点落子；连子无气即被提。17 道盘取汉魏通行制式（望都东汉石盘、邯郸淳《艺经》）；春秋无棋盘实物，盘制属推。棋风只是推想——你可以争，也可以收。</p>
+    <div class="stats"><span>手数<b>${s.moves}</b></span><span>黑提白<b>${s.capB}</b></span><span>白提黑<b>${s.capW}</b></span><span>${s.done ? '已收官' : '对局中'}</span></div>
+    ${c ? `<div class="commentary"><span class="who">${c.who}：</span>${c.t}<span class="src">${c.s}</span></div>` : `<div class="commentary"><span class="who">庭中：</span>十七道枰已摆好，老聃含笑相候。<span class="src">《论语·阳货》17.22：“不有博弈者乎？为之，犹贤乎已。” · 弈之存在：据</span></div>`}
+    ${s.done ? `<div class="outcome"><div class="q">棋谱：共 ${s.moves} 手 · 黑提白 ${s.capB} · 白提黑 ${s.capW}</div><div class="s">证据：弈之存在=据；汉魏 17 道盘制与材质、孔老棋风=推；简化棋规与交互=设。</div><div class="row"><button class="btn next" data-go="4">下一幕：洛邑河边 →</button></div></div>` : `
+    <div class="actions">
+      <button class="btn" data-action="finish-go" ${s.moves >= 2 ? '' : 'disabled'}>收官 · 记谱</button>
+      <span class="hint">${s.moves >= 2 ? '随时可以停手——不争，也是一种下法。' : '至少落两手'}</span>
+    </div>`}
+  `;
+}
+
+function panelRiver(){
+  const s = state.s5;
+  const chosen = RIVER.find(r => r.key === s.chosen);
+  const t = tally();
+  return `
+    <div class="p-head"><h3>临水赠言</h3><span class="k">第五幕 · 洛邑河边</span></div>
+    <p class="lead">黄昏，洛水边。老聃送行，言有三句；你只能带走其中一句。点选一句，河面会记下你的涟漪。</p>
+    <div class="quotes">
+      ${RIVER.map((q, i) => `<button class="quote ${s.chosen === q.key ? 'sel' : ''}" data-quote="${q.key}"><span class="no">0${i+1}</span><span><span class="q">${q.q}</span><span class="g">${q.g} <em style="font-style:normal;color:#8a7f70">——${q.src}</em></span></span></button>`).join('')}
+    </div>
+    ${chosen ? `
+      <div class="outcome">
+        <div class="q">你带走了：「${chosen.short}」——「${chosen.q}」</div>
+        <div class="s">${chosen.src}「赠言」为据；“犹龙”见《史记·老子韩非列传》；河边送别场景为推；三选一与涟漪为设。</div>
+        <div class="q" style="color:#b23a2b">孔子：吾今日見老子，其猶龍邪！</div>
+        <div class="s">五幕结束：账本共 ${ledger.length} 条（据 ${t.e} · 推 ${t.i} · 设 ${t.x}）。回头看看：哪一幕最不像“史料”？</div>
+        <div class="row"><button class="btn" data-action="reset">重新行旅</button></div>
+      </div>` : `<div class="detail">「富貴者送人以財，仁人者送人以言。」——《史记·孔子世家》<span class="src">三句赠言均有出处；哪一句最打动你，由你决定。</span></div>`}
+  `;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const ARTS = [artGate, artWilds, artArchive, artGo, artRiver];
+const PANELS = [panelGate, panelWilds, panelArchive, panelGo, panelRiver];
+const CAPTIONS = [
+  { cls:'', chips:[['e','车马配置 · 据'],['i','城门与驻车场 · 推'],['x','行囊清单 · 设']], k:'第一幕 · 鲁城门', t:'鲁城门 · 装车与辞行', p:'一乘车、两马、一竖子——出发本身就是礼。' },
+  { cls:'light-caption', chips:[['i','田野见闻 · 推'],['x','路线地形 · 设']], k:'第二幕 · 宋郑之野', t:'宋郑之野 · 观风与问道', p:'田野保存记忆，也暴露“文献不足”。' },
+  { cls:'', chips:[['e','守藏室与四问 · 据'],['i','竹简木架 · 推'],['x','Agent 规则 · 设']], k:'第三幕 · 周守藏室', t:'周守藏室 · 以简问礼', p:'问礼不是听训，是四则具体礼案。' },
+  { cls:'light-caption', chips:[['e','弈之存在 · 据'],['i','17道盘制与材质 · 推'],['x','简化规则与交互 · 设']], k:'第四幕 · 庭院弈棋', t:'庭院弈棋 · 礼弈（十七道）', p:'棋盘取汉魏通行 17 道制式；春秋无实物，盘制属推。' },
+  { cls:'', chips:[['e','赠言与犹龙 · 据'],['i','河边送别 · 推'],['x','三选一 · 设']], k:'第五幕 · 洛邑河边', t:'洛邑河边 · 临水赠言', p:'最后一课不是答案，是只带走一句话。' }
+];
+
+function render(){
+  renderRoute();
+  const i = state.scene;
+  const artEl = document.getElementById('art');
+  const cap = CAPTIONS[i];
+  artEl.className = 'art ' + cap.cls + (i === 3 && state.s4.done ? ' locked' : '');
+  artEl.innerHTML = ARTS[i]() + `
+    <div class="art-chips">${cap.chips.map(c => `<span class="chip ${c[0]}"><b>${c[1].split(' · ')[1]}</b>${c[1].split(' · ')[0]}</span>`).join('')}</div>
+    <div class="art-caption"><div class="k">${cap.k}</div><h2>${cap.t}</h2><p>${cap.p}</p></div>`;
+  document.getElementById('panel').innerHTML = PANELS[i]();
+  bind();
+  renderLedger();
+}
+
+function bind(){
+  const i = state.scene;
+  document.querySelectorAll('#panel [data-go]').forEach(b => b.addEventListener('click', () => {
+    state.scene = Number(b.dataset.go); render();
+  }));
+  if (i === 0) {
+    document.querySelectorAll('#panel [data-item]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.item; const it = ITEMS.find(x => x.key === k);
+      state.s1.detail = k;
+      if (state.s1.packed.has(k)) state.s1.packed.delete(k); else state.s1.packed.add(k);
+      render();
+    }));
+    const dep = document.querySelector('#panel [data-action="depart"]');
+    if (dep) dep.addEventListener('click', () => {
+      state.s1.done = true;
+      addEvidence('gate-carriage', 'e', '鲁君赐一乘车、两马、一竖子', '《史记·孔子世家》：“鲁君与之一乘车，两马，一竖子俱，适周问礼。”');
+      addEvidence('gate-place', 'i', '鲁城门与驻车场', '据周代宾礼与东周车马坑推论：官署庙门外有驻马回车之所（Week 8 证据矩阵 place:gate_carriage）。');
+      addEvidence('gate-kit', 'x', '行囊清单（礼简/束脩/蓑衣）', '为可玩性设计的物品清单；其中“束脩”出自《论语·述而》7.7，但前518年是否随身携带属虚构。');
+      render();
+    });
+  }
+  if (i === 1) {
+    document.querySelectorAll('#panel [data-stop]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.stop; state.s2.current = k;
+      if (!state.s2.visited.has(k)) {
+        state.s2.visited.add(k);
+        const w = WILDS.find(x => x.key === k);
+        addEvidence('wilds-' + k, w.tier, '观风·' + w.name.replace(' · ', '—'), w.src + '；' + w.note);
+      }
+      if (state.s2.visited.size === 3) state.s2.done = true;
+      render();
+    }));
+  }
+  if (i === 2) {
+    document.querySelectorAll('#panel [data-slip]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.slip; state.s3.current = k; state.s3.silent = false;
+      const s = SLIPS.find(x => x.key === k);
+      if (!state.s3.asked.has(k)) {
+        state.s3.asked.add(k);
+        addEvidence('archive-' + k, 'e', '问礼·' + s.title, s.src + '：“' + s.quote + '”');
+      }
+      state.s3.done = state.s3.asked.size > 0;
+      addEvidence('archive-place', 'e', '周守藏室之史', '《史记·老子韩非列传》：“周守藏室之史也。”');
+      addEvidence('archive-shelf', 'i', '竹简木架与漆几案', '据先秦韦编竹简档案制度与席地凭几礼俗推论（Week 8 证据矩阵 object:bamboo_slips / writing_desk）。');
+      render();
+    }));
+    document.querySelector('#panel [data-action="silent"]').addEventListener('click', () => {
+      state.s3.silent = true; state.s3.current = null; render();
+    });
+  }
+  if (i === 3) {
+    document.querySelectorAll('#art .go-pt').forEach(c => c.addEventListener('click', () => {
+      if (!state.s4.done) goPlay(Number(c.dataset.idx));
+    }));
+    const fin = document.querySelector('#panel [data-action="finish-go"]');
+    if (fin) fin.addEventListener('click', () => {
+      state.s4.done = true;
+      addEvidence('go-game', 'e', '弈之存在（《左传》《论语》）', '《左传·襄公二十五年》（前548）：“弈者举棋不定，不胜其耦。”《论语·阳货》17.22：“不有博弈者乎？为之，犹贤乎已。”');
+      addEvidence('go-board', 'x', '简化棋规与交互', '禁自杀、简单劫、无贴目计分与“收官”按钮均为演示设计，不是考古复原。棋盘用17道取汉魏通行制式（望都东汉石盘17×17、69cm见方；邯郸淳《艺经》17道289点）；春秋无棋盘实物，盘制属推；隋唐后19道。');
+      addEvidence('go-style', 'i', '汉魏17道·材质与棋风', '盘制/材质：东汉望都石盘（17×17，69cm见方）、邯郸淳《艺经》“纵横十七道”、马融《围棋赋》“三尺之局”、西晋刘宝墓卵石棋子约289枚、汉阳陵西汉陶盘残片（道数有争议）；春秋具体道数/材质不可考。棋风（孔子揖让而争、老聃不争）据《论语·八佾》3.7与《道德经》第8/22/78章推论，非史料记载。');
+      render();
+    });
+  }
+  if (i === 4) {
+    document.querySelectorAll('#panel [data-quote]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.quote; state.s5.chosen = k; state.s5.done = true;
+      const q = RIVER.find(x => x.key === k);
+      addEvidence('river-words', 'e', '临别赠言·' + q.short, q.src + '：“' + q.q + '”');
+      addEvidence('river-bank', 'i', '洛邑河边送别场景', '地点在洛邑、老子送孔子并赠言有据；具体在洛水边送别为推论。');
+      addEvidence('river-rite', 'x', '三选一与涟漪', '为让玩家做出取舍而设的交互；历史上并无“三句任选一句”的记载。');
+      render();
+    }));
+    document.querySelectorAll('#panel [data-action="reset"]').forEach(b => b.addEventListener('click', resetAll));
+  }
+}
+
+function resetAll(){
+  state.scene = 0;
+  state.s1 = { packed: new Set(), detail: null, done: false };
+  state.s2 = { visited: new Set(), current: null, done: false };
+  state.s3 = { asked: new Set(), current: null, silent: false, done: false };
+  state.s4 = { board: new Array(GO_N * GO_N).fill(0), moves: 0, capB: 0, capW: 0, last: -1, done: false, comment: null, ko: null };
+  state.s5 = { chosen: null, done: false };
+  ledger.length = 0;
+  render();
+}
+
+document.getElementById('resetBtn').addEventListener('click', resetAll);
+render();
+</script>
+</body>
+</html>

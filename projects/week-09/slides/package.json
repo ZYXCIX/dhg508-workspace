@@ -1,0 +1,12 @@
+{
+  "name": "dhg508-week09-five-scenes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/reslides.mjs slides.md --port 3100",
+    "build": "node scripts/reslides.mjs build slides.md --out dist",
+    "preview": "node scripts/serve.mjs dist 3101",
+    "shots": "node scripts/shoot.mjs",
+    "demo": "node ../code/capture_demo.mjs"
+  }
+}
