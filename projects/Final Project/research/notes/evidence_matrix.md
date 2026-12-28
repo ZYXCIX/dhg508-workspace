@@ -1,5 +1,7 @@
 # 全要素证据矩阵（Evidenced / Inferred / Invented）
 
+> 注（2026-12-29）：本文为 Week 8 历史证据矩阵；其中提到的“自由演算”、旧数据库文件（`web/ask_rites.db`）与旧界面属于早期版本。当前五幕项目使用 `web/five_scenes.db`，自由对话采用玩家自带 Key，且“礼院纪事”栏目与 `/api/agent_step` 均已删除；当前口径以根目录 `README.md` 与 `questions.md` 为准。
+
 本表逐项列出模拟中**每一个地点、每一件器物、每一个人物、每一条世界规则**的史料依据等级，对应 `web/ask_rites.db` 的 `elements` 表（共 21 项：evidenced=11、inferred=6、invented=4）与网页右侧「证据透视」面板。
 
 - **evidenced（有据）**：直接取自传世文献或考古实物，并注明具体出处。

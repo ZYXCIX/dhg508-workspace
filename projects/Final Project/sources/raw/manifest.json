@@ -15,8 +15,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 29054,
-      "sha256": "d064903c5ad8bc010d41fe227094c29d2bbd6850b4968da20f09a7a41ebe99e9",
+      "bytes": 29130,
+      "sha256": "ce0ba00e7d56c35b10d2d3f6ff8fad34a42f0db4fb8c3427f59681bc800a71f7",
       "used_for": "核心叙事来源：南宫敬叔言于鲁君、赐一乘车两马一竖子俱适周问礼、盖见老子云、老子辞别赠言（聪明深察而近于死者……去子之骄气与多欲，态色与淫志）、孔子归谓弟子“至于龙，吾不能知，其乘风云而上天。吾今日见老子，其犹龙邪！”"
     },
     {
@@ -31,8 +31,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 8559,
-      "sha256": "899df557f8242dd56028292ff511d2a42b574b0e00742fd010259bc6893a54fb",
+      "bytes": 5064,
+      "sha256": "8f9ffe4d06043405aa2c1b38a6363e871a6dd9b4a9e0c6d8dd773fc4d9427186",
       "used_for": "老子身份与问礼异文：老子姓李氏，名耳，字聃，周守藏室之史也；孔子适周，将问礼于老子；老子曰“子所言者，其人与骨皆已朽矣，独其言在耳……良贾深藏若虚，君子盛德容貌若愚；去子之骄气与多欲，态色与淫志，是皆无益于子之身”；同时记载老莱子、太史儋等老子其人异说（收入 questions.md）。"
     },
     {
@@ -47,8 +47,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 14268,
-      "sha256": "6e9b69002dc7ffacb5d09936ac1e2265619b501db307c5fc5642a12e343c5cc6",
+      "bytes": 14225,
+      "sha256": "b8010f68f113dd55cbd7c5c063f21d580acf09411fa39c4eded0af3065794184",
       "used_for": "最具体可考的“问礼”实质内容：孔子四次自述“昔者吾从老聃助葬于巷党，及堩，日有食之”、“吾闻诸老聃曰”（君薨世子生之礼、天子诸侯丧祭先后、下殇葬礼、宗庙主出庙入庙必跸等），支撑模拟中孔子与老聃关于周室丧祭变礼的专业对话。"
     },
     {
@@ -63,8 +63,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 27584,
-      "sha256": "51108424db1b75a028f833c4326cfb48240ef7c19a2a63d9e7c4e92d8f41d2e6",
+      "bytes": 20937,
+      "sha256": "94f82e1046b5513129a525ac0c379162f2847f3c23e1bdcd89e10c67dc6e8fa2",
       "used_for": "空间与器物细节来源：孔子谓南宫敬叔“吾闻老聃博古知今，通礼乐之原，明道德之归，则吾师也”；至周问礼于老聃，历郊社之所，考明堂之则（四门墉有尧舜之容、桀纣之象），察庙朝之度；入后稷之庙，右阶之前有金人焉，三缄其口，而铭其背（古之慎言人也，戒之哉！无多言，多言多败……）。"
     },
     {
@@ -79,8 +79,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 11990,
-      "sha256": "099f245dce873fcdfda5f0beed44a0cd1598cdeb85869ff2be218820d2a15d8e",
+      "bytes": 5716,
+      "sha256": "c63164372546cf30d56741e7789c4c69d9614dbaa7d857fcaaf9a7ed1317436a",
       "used_for": "宥坐欹器互动机制来源：“孔子观于鲁桓公之庙，有欹器焉……守庙者曰：此盖为宥坐之器。孔子曰：吾闻宥坐之器者，虚则欹，中则正，满则覆。孔子顾谓弟子曰：注水焉！弟子挹水而注之。中而正，满而覆，虚而欹。”（注：《荀子》《家语·三恕》记于鲁桓公庙，《文子》《淮南子》另有周庙等传述，本模拟将欹器置于周庙阶前供注水实验，并在证据表标明 inferred/invented 移置说明及 questions.md 辨析。）"
     },
     {
@@ -95,8 +95,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 10216,
-      "sha256": "b4fcdf3fbf978710e067f3a30e31d790c70e669f7403a7aac49aba7cb5c8d823",
+      "bytes": 9845,
+      "sha256": "4dd16b66f08998954b1b444b2a38f8e3397c08d175d2ab89ec93eea4275593f2",
       "used_for": "道家视角下的孔老论辩层累：“孔子行年五十有一而不闻道，乃南之沛见老聃”及论六经陈迹；用于对比《史记》“适周”与《庄子》“南之沛/行年五十一”两种叙事系统（记入 questions.md，不混入前518年洛邑场景台词）。"
     },
     {
@@ -111,8 +111,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 4199,
-      "sha256": "b81fa5d8c843cb4953183040ec4765bd504f40f95a0cc7df7c8ac7d8dc6d5dd3",
+      "bytes": 2440,
+      "sha256": "4239fb66616c771e9b5e0a787ab4c3de8fea40515048b5865a6df5d7703cc0d0",
       "used_for": "孔子思想与语体参照：学而时习、孝弟为本、礼之用和为贵、君子务本、过则勿惮改、不患人之不己知等。"
     },
     {
@@ -127,8 +127,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 6176,
-      "sha256": "3933406216469d75f31fde6e5fa6445b2f5dcb15524aa091a4e015e03d2d2935",
+      "bytes": 2941,
+      "sha256": "190473bb2a07d04dfec1ab647683a45435232c174468484b54a5e247d8bacd91",
       "used_for": "孔子德礼之治与为学次第：为政以德、道之以德齐之以礼、吾十有五而志于学三十而立、温故知新、学而不思则罔、知之为知之、君子不器、见义不为无勇等。"
     },
     {
@@ -143,8 +143,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 6270,
-      "sha256": "c167153b6ec77d1a7736029c66aded7276d63158cd8acf18707fe783a64739f0",
+      "bytes": 3538,
+      "sha256": "5c860f95332791a83e02955e6dee6e91021cd8869cf5d2b1d8e95821ae039bc2",
       "used_for": "孔子对周礼的推崇与礼意：周监于二代郁郁乎文哉吾从周、人而不仁如礼何、子入大庙每事问、君使臣以礼、乐而不淫哀而不伤、居上不宽为礼不敬等。"
     },
     {
@@ -159,8 +159,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 5773,
-      "sha256": "a9cf8956d2a1ca1f298e6a45a870842c5b7c304213db8834fec3f10c32650808",
+      "bytes": 2704,
+      "sha256": "525609810c7a1c260ac82dc1eba99d739e57bf74411c83a8fb48f81fbd5f0741",
       "used_for": "仁、义、忠恕与慎言：里仁为美、朝闻道夕死可矣、君子喻于义、见贤思齐、夫子之道忠恕、君子欲讷于言而敏于行、德不孤必有邻、不患无位患所以立等。"
     },
     {
@@ -175,8 +175,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 7386,
-      "sha256": "fb38ee328c6c9407f17d267f94b22d3b64c73d1171157d19d343c6f911bc0206",
+      "bytes": 4426,
+      "sha256": "e81acc1e32ff9f7e7f99981f77b3bd2b5cfc35b8da4df69ceac271df36f9f07f",
       "used_for": "孔子自述志向与学风：述而不作信而好古、学而不厌诲人不倦、德之不修学之不讲是吾忧、三人行必有我师、发愤忘食乐以忘忧、饭疏食饮水乐在其中、不义而富且贵如浮云、子不语怪力乱神等。"
     },
     {
@@ -191,8 +191,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 6506,
-      "sha256": "5bba7164e0f394acea30d29011f5016791e8a3675a449e28c5a884dba950ad93",
+      "bytes": 4912,
+      "sha256": "9e0121397b539b294362a376f5a8b6f60f9e13f3aeedf971fd74e88fc3649878",
       "used_for": "克己复礼为仁、非礼勿视听言动、己所不欲勿施于人、君子成人之美、政者正也、民无信不立、君子以文会友以友辅仁等。"
     },
     {
@@ -207,8 +207,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 7381,
-      "sha256": "1f617fe1f28eb0fd7e84ddff0e4d3bbf644ac3757ec7a41a1388457fe9680bee",
+      "bytes": 5161,
+      "sha256": "61ae2d839329cd77b5e9903cc7e36b1dfc8682ef460e42df0073a1d7b022ba89",
       "used_for": "正名、德政与君子品格：名不正则言不顺、其身正不令而行、庶富教、君子和而不同小人同而不和、君子泰而不骄、刚毅木讷近仁、无欲速无见小利、居处恭执事敬与人忠等。"
     },
     {
@@ -223,8 +223,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 8291,
-      "sha256": "dec193af804778f89576cde966b2dd9fd3bbfaa0876823311435a5edb7925634",
+      "bytes": 4780,
+      "sha256": "f91825d9c23c2c964ca7db0e1ad6998e41afe441ece17d8a09cf57e634742f74",
       "used_for": "君子固穷、君子求诸己、己所不欲勿施于人、小不忍则乱大谋、人能弘道非道弘人、当仁不让于师、有教无类、道不同不相为谋、辞达而已等。"
     },
     {
@@ -239,8 +239,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 18847,
-      "sha256": "b28f827ede6751f89af5beb2ee471e870b1d5fbd74d0b377119567ba6d7530de",
+      "bytes": 18886,
+      "sha256": "6b7f208e8ee8f76181e08e33b733e728c4a5f9663e8e84669b0bf8504b406664",
       "used_for": "老聃思想与语体参照：道法自然、上善若水、见素抱朴少私寡欲、无为而治、知者不言、柔弱胜刚强、江海下百川、慈俭不敢为天下先、祸福相倚、治大国若烹小鲜、礼者忠信之薄等（作为其思想底色，不得在台词中说出书名）。"
     },
     {
@@ -255,8 +255,8 @@
       "revision_id": null,
       "revision_timestamp": null,
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
-      "bytes": 10797,
-      "sha256": "85a4ec46911b8159200b3f956dc45e29f3b02d69ffc744c3ca7e54d15d418975",
+      "bytes": 10760,
+      "sha256": "4a2cebcd5caf17243d386662379079ffb2a81ae2b227d36a48c1794e873c3fb6",
       "used_for": "孔子论大同小康与礼之起源：大道之行天下为公、选贤与能讲信修睦；大道既隐天下为家、礼义以为纪；饮食男女之大欲与礼之所由起，支撑孔子对周礼与理想秩序的深层思考。"
     },
     {
@@ -318,8 +318,8 @@
       "source_url": "https://zh.wikisource.org/wiki/論語/子罕第九",
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
       "used_for": "9.16 子在川上曰“逝者如斯夫”——后世回响，标 era_accessible_to_agents=0，不入前 518 年角色之口",
-      "bytes": 5877,
-      "sha256": "9477b45e199c140c88b0811021230ef700ce151b506772cf8a87bea24169d0b5"
+      "bytes": 3680,
+      "sha256": "f671250a7ef47cbc981469db103f5efac4052caeb2384df6c4547d8181dd1142"
     },
     {
       "id": "SRC-LY-17",
@@ -332,8 +332,8 @@
       "source_url": "https://zh.wikisource.org/wiki/論語/陽貨第十七",
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
       "used_for": "17.22 “不有博弈者乎？为之，犹贤乎已”——第四幕“礼弈”的弈之存在依据",
-      "bytes": 6510,
-      "sha256": "0b34e11bad6e9f1bd97132e7798bc6e92e883a7dccf3e3cc4c9b3a5ddae0293c"
+      "bytes": 4559,
+      "sha256": "9194c11f1c7f0479d8936f4346bbafd79155700e4183ff0d4c85410bcad13b53"
     },
     {
       "id": "SRC-ZZ-ZHAO",
@@ -346,8 +346,8 @@
       "source_url": "https://zh.wikisource.org/wiki/春秋左氏傳/昭公",
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
       "used_for": "昭公十七年（前525）“天子失官，学在四夷，犹信”——第二幕郑之野乡校见闻的引文依据",
-      "bytes": 183082,
-      "sha256": "4b6b4631d1fc68ad049bc6ad652ec37cec7d6a38ce03b1d2dd62b8eb12374616"
+      "bytes": 181066,
+      "sha256": "11d80e4f904f6dfef2dd8fd71bd11de090fa1ba9d1ca585c64efb5fcfeaab234"
     },
     {
       "id": "SRC-ZZ-XIANG25",
@@ -360,8 +360,8 @@
       "source_url": "https://zh.wikisource.org/wiki/春秋左氏傳/襄公/廿五年",
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
       "used_for": "襄公二十五年（前548）“弈者举棋不定，不胜其耦”——春秋已证“弈”存在",
-      "bytes": 10560,
-      "sha256": "08721a8d2dca8755062b3328afe784254d16a7ada7f6bd8341a4960ed2ddab4d"
+      "bytes": 9480,
+      "sha256": "328c2003c7dcd1a94c34379a1b9df42bf999908b31623a4ffd33525a33c77764"
     },
     {
       "id": "SRC-ZZ-ZHAO-17",
@@ -374,8 +374,8 @@
       "source_url": "https://zh.wikisource.org/wiki/春秋左氏傳/昭公",
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
       "used_for": "便于课堂核对“天子失官，学在四夷”原文的节录副本",
-      "bytes": 2860,
-      "sha256": "689aca5af7ce598b937391498540abc57b958bc16e96c974fa9da7c28e253fe3"
+      "bytes": 2819,
+      "sha256": "b3efb8379a9378d90b72e818c3af7bec61a06c4e5443925d15d0c6df151ce913"
     },
     {
       "id": "SRC-HS-030",
@@ -388,8 +388,8 @@
       "source_url": "https://zh.wikisource.org/wiki/漢書_(維基文庫點校本)/卷030",
       "licence": "Public Domain (classical text) / CC BY-SA 4.0 (Wikisource edition)",
       "used_for": "“仲尼有言：礼失而求诸野”为东汉文本；仅作第二幕“后世回响”卡，标 era_accessible_to_agents=0",
-      "bytes": 38382,
-      "sha256": "11a3016cb4a21721f7a715fb380161a8323750d5830291163a930f117cd8a849"
+      "bytes": 36705,
+      "sha256": "fb19cd3ebaf98bdbbb2d000f5ed65a3741c2a5a04d5fcfcb967256a1b3cd7487"
     }
   ],
   "note": "Week 8 的 19 条来源 + Week 9 新增 6 条原始文本（《论语·子罕》《论语·阳货》《左传·昭公》《左传·襄公二十五年》及节录、《汉书·艺文志》）共同组成五幕行旅证据库。"

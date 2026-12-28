@@ -15,5 +15,5 @@
 
 ## 注意
 
-- 永远不要在本目录保存 API Key；`.env` 位于项目根目录且已被忽略。
+- 永远不要在本目录保存 API Key；本地 `.env` 已删除（`.gitignore` 仍会忽略未来新建的 `.env`，它只用于可选的 `DEEPSEEK_MODEL` / `DEEPSEEK_BASE_URL` 非密钥配置，不含 Key）。
 - 需要提交的最终产物（渲染图、`.blend`、GLB、数据库等）在 `research/outputs/` 与 `web/`，不在本目录。

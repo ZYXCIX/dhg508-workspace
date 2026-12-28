@@ -250,15 +250,101 @@ def strip_html(raw: str) -> str:
     return html.unescape(text).strip()
 
 
+def _replace_variant_blocks(text: str) -> str:
+    """Resolve MediaWiki -{...}- variant wrappers with balanced nested braces.
+
+    - Multi-line / pronunciation boxes (-{zh-hant;zh-hans| ... }-) are dropped entirely.
+    - Inline variant markup (-{蜡}-, -{zh:顚;zh-hant:顛;zh-hans:颠}-) keeps one readable form.
+    """
+    out: list[str] = []
+    i = 0
+    n = len(text)
+    while i < n:
+        if text.startswith("-{", i):
+            depth = 1
+            j = i + 2
+            while j < n:
+                if text.startswith("-{", j):
+                    depth += 1
+                    j += 2
+                    continue
+                if text.startswith("}-", j):
+                    depth -= 1
+                    if depth == 0:
+                        break
+                    j += 2
+                    continue
+                j += 1
+            if depth == 0:
+                content = text[i + 2 : j]
+                if "\n" in content or content.startswith("zh-hant;zh-hans"):
+                    i = j + 2
+                    continue
+                if ";" in content and "zh" in content:
+                    parts: dict[str, str] = {}
+                    for part in content.split(";"):
+                        if ":" in part:
+                            k, v = part.split(":", 1)
+                            parts[k.strip()] = v.strip()
+                    out.append(parts.get("zh-hant") or parts.get("zh-hans") or parts.get("zh") or content.split("|")[0])
+                else:
+                    out.append(content.split("|")[0])
+                i = j + 2
+                continue
+        out.append(text[i])
+        i += 1
+    return "".join(out)
+
+
 def clean_wikitext(raw: str) -> str:
+    """Strip MediaWiki/HTML clutter from fetched classical texts while keeping full readable text."""
     text = raw.replace("\r\n", "\n")
-    # Remove simple MediaWiki headers/templates that clutter plain reading while keeping full classical text
-    text = re.sub(r"\{\{header[\s\S]*?\}\}\n*", "", text, flags=re.IGNORECASE)
-    text = re.sub(r"\{\{PD-[^}]+\}\}\n*", "", text, flags=re.IGNORECASE)
+    # Variant templates: {{另2|A|B}} / {{另|A|B}} -> keep the first readable variant
+    text = re.sub(r"\{\{另2?\|([^|{}]+)(?:\|[^{}]*)?\}\}", r"\1", text)
+    # Inline commentary notes {{*|...}} (e.g. Wang Su's notes in Kongzi Jiayu) are removed
+    text = re.sub(r"\{\{\*\|([^{}]*)\}\}", "", text)
+    # Resolve/drop -{...}- variant and multimedia boxes with balanced braces
+    text = _replace_variant_blocks(text)
+    # Templates (single-line, nested and multi-line such as headers / 道藏header / further / wikipedia)
+    prev = None
+    while prev != text:
+        prev = text
+        text = re.sub(r"\{\{[^{}]*\}\}", "", text)
+        text = re.sub(r"\{\{[\s\S]*?\}\}", "", text)
+    # External links [http://... label] -> label; bare links removed
+    text = re.sub(r"\[https?://\S+\s+([^\]]+)\]", r"\1", text)
+    text = re.sub(r"\[https?://\S+\]", "", text)
+    # Citation / footnote references
+    text = re.sub(r"<ref[^>]*/>", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"<ref[^>]*>[\s\S]*?</ref>", "", text, flags=re.IGNORECASE)
+    # Bold / italic quotes, keep link display text [[A|B]] -> B, [[A]] -> A
+    text = re.sub(r"'{2,3}", "", text)
     text = re.sub(r"\[\[Category:[^\]]+\]\]\n*", "", text, flags=re.IGNORECASE)
-    # Keep link display text [[A|B]] -> B, [[A]] -> A
     text = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r"\1", text)
-    return text.strip() + "\n"
+    # Remaining HTML tags & entities
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text)
+
+    cleaned_lines: list[str] = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s:
+            cleaned_lines.append("")
+            continue
+        if "校勘記" in s:
+            break
+        if s in {"}}", "zh-hant;zh-hans", "zh-hans;zh-hant"} or (s.startswith("|times=") and s.endswith("}}")):
+            continue
+        if s.startswith("*"):
+            s = s.lstrip("*").strip()
+            if not s or s in {"註疏", "注疏"}:
+                continue
+        s = re.sub(r"^=+\s*(.*?)\s*=+$", r"\1", s)
+        s = re.sub(r"[ \t]+", " ", s).strip()
+        cleaned_lines.append(s)
+    text = "\n".join(cleaned_lines)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+    return text
 
 
 def fetch_wikisource(session: requests.Session, item: dict, force: bool) -> dict:

@@ -4,7 +4,8 @@
 
 Checks (pure offline, no API key, no network):
   1. Evidence DB (web/five_scenes.db): 25 sources / 36 passages (33 era-accessible) /
-     39 elements (19 evidenced / 12 inferred / 8 invented = 21 Week 8 + 18 Week 9 ledger).
+     39 elements (19 evidenced / 12 inferred / 8 invented = 21 Week 8 + 18 Week 9 ledger);
+     sources/raw/manifest.json bytes/SHA-256 match the files on disk and the DB.
   2. Week 8 Luoyi world engine inherited unchanged: perception isolation, adjacency,
      Yiqi hydrostatics, anachronism guard, silence right, RAG era filter, cost math.
   3. Five-act Journey engine: gate packing & departure, wilds three stops & later-echo,
@@ -15,7 +16,7 @@ Checks (pure offline, no API key, no network):
   5. Blockbench assets: 16 valid .bbmodel files, 4 new GLBs + Week 8 GLB, node maps.
   6. Blender Cycles renders: 10 five-act plates + 4 inherited Week 8 plates; .blend files.
   7. Frontend & safety: index.html / app.js / styles.css present; .env is git-ignored,
-     .env.example stays blank; free dialogue requires the player-supplied key;
+     .env.example has no API key field; free dialogue requires the player-supplied key;
      removed 礼院纪事 / /api/agent_step / /week08 routes stay removed.
 
 Run from the project root:
@@ -24,6 +25,7 @@ Run from the project root:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sqlite3
@@ -44,6 +46,14 @@ TIER_ZH = {"evidenced": "据", "inferred": "推", "invented": "设"}
 
 def verify_db() -> None:
     assert DB_PATH.is_file(), "web/five_scenes.db missing — run build_journey_data.py + build_db.py"
+    manifest = json.loads((ROOT / "sources" / "raw" / "manifest.json").read_text(encoding="utf-8"))
+    assert len(manifest["sources"]) == 25, f"Expected 25 manifest sources, got {len(manifest['sources'])}"
+    for s in manifest["sources"]:
+        fp = ROOT / s["local_path"]
+        assert fp.is_file(), f"Missing manifest source file: {s['local_path']}"
+        raw = fp.read_bytes()
+        assert len(raw) == s["bytes"], f"Manifest bytes mismatch for {s['id']}: {len(raw)} != {s['bytes']}"
+        assert hashlib.sha256(raw).hexdigest() == s["sha256"], f"Manifest sha256 mismatch for {s['id']}"
     with closing(sqlite3.connect(DB_PATH)) as conn:
         conn.row_factory = sqlite3.Row
         counts = {"evidenced": 0, "inferred": 0, "invented": 0}
@@ -68,7 +78,10 @@ def verify_db() -> None:
         assert len(ledger_ids) == 18, f"Expected 18 ledger elements, got {len(ledger_ids)}"
         for eid in ("place:courtyard", "object:yiqi_vessel", "person:laozi", "object:bamboo_slips"):
             assert conn.execute("SELECT 1 FROM elements WHERE element_id=?", (eid,)).fetchone(), f"Lost Week 8 element {eid}"
-    print(f"[PASS] DB: {n_sources} sources, {n_pass} passages ({n_acc} accessible, {n_block} blocked later echoes), 39 elements {counts}.")
+        manifest_sha = {s["id"]: s["sha256"] for s in manifest["sources"]}
+        for sid, sha in conn.execute("SELECT source_id, sha256 FROM sources"):
+            assert manifest_sha.get(sid) == sha, f"DB sources.sha256 out of sync for {sid} — rebuild web/five_scenes.db"
+    print(f"[PASS] DB: {n_sources} sources, {n_pass} passages ({n_acc} accessible, {n_block} blocked later echoes), 39 elements {counts}; manifest bytes/SHA-256 match files and DB.")
 
 
 def verify_world() -> None:
@@ -695,14 +708,14 @@ def verify_assets() -> None:
 def verify_frontend_and_safety() -> None:
     for f in ("index.html", "app.js", "styles.css", "vendor/three.module.js", "vendor/addons/loaders/GLTFLoader.js", "five_scenes.db"):
         assert (ROOT / "web" / f).is_file(), f"Missing web/{f}"
-    # Secrets hygiene: a local .env is allowed (git-ignored, user-provided), but the template must stay blank
-    # and .gitignore must exclude .env so a real key can never be committed.
+    # Secrets hygiene: a future local .env is allowed (git-ignored, non-secret provider config only),
+    # but .env.example must contain no API key field/value and .gitignore must exclude .env.
     gi = (ROOT / ".gitignore").read_text(encoding="utf-8")
     assert "\n.env\n" in gi.replace("\r\n", "\n") and "!.env.example" in gi, ".gitignore must ignore .env and keep .env.example"
     example = (ROOT / ".env.example").read_text(encoding="utf-8-sig")
     assert (ROOT / ".env.example").is_file()
-    key_line = next((l for l in example.splitlines() if l.strip().startswith("DEEPSEEK_API_KEY")), "")
-    assert key_line.split("=", 1)[1].strip() == "", ".env.example must not contain a real API key"
+    assert "DEEPSEEK_API_KEY" not in example and "sk-" not in example, \
+        ".env.example must not contain any API key field or value"
     js = (ROOT / "web" / "app.js").read_text(encoding="utf-8")
     for token in (
         "/api/journey/action", "/api/dialogue/say", "/api/dialogue/auto",
@@ -731,7 +744,7 @@ def verify_frontend_and_safety() -> None:
     assert "礼院纪事" not in index and "礼院纪事" not in js, "礼院纪事 UI text should be removed from the page"
     for stale in ("renderWorldTab", "runWorldStep", "toggleWorldAuto", "worldAuto", "data-tab-jump=\"world\"", "/api/agent_step"):
         assert stale not in js, f"app.js still references removed 礼院纪事 UI: {stale}"
-    print("[PASS] Frontend & safety: index/app/styles/vendor/DB present; .env is git-ignored and .env.example stays blank; walking/sitting/auto-dialogue hooks wired; 礼院纪事 tab + /api/agent_step + /week08 removed.")
+    print("[PASS] Frontend & safety: index/app/styles/vendor/DB present; .env is git-ignored and .env.example has no key field; walking/sitting/auto-dialogue hooks wired; 礼院纪事 tab + /api/agent_step + /week08 removed.")
 
 
 def main() -> int:

@@ -33,7 +33,7 @@
 22. **3D 棋枰不摆子**：落子仍显示在右侧 2D 棋盘 UI（服务端权威状态），3D 上只有老聃“探袖落子”的右臂前伸与孔丘颔首/发言手势，不指向具体交叉点；棋子实体化、落子动画与提子动画留作后续。
 23. **自动对话的模型自主性与费用**：每 4.2 秒一步真实 API，约 $0.0004–$0.0006/步（约 $0.006/分钟）；模型自行选择说/走/揖/默然，可能重复同一句话或反复走向同一地点（实测城门幕连续两次选择 `walk` 到 `gate_by_carriage`）；`AUTO_WALK_TARGETS` 只给安全落点，入席对弈时禁止 `walk`，但不能保证每次选择都“戏剧上最合适”。建议课堂演示短时开启并随时暂停。
 24. **对弈论道的边界**：“围棋”一词及后世棋经、棋谱、十诀、烂柯、九品、当湖、国手名等已列为禁用词，提示词要求称“弈”并只从孔老本人思想出发；但模型仍可能把后世围棋观念（如“金角银边草肚皮”“势地平衡”）换一种说法说出，史实/思想纯度只能抽样评估。本次 11 次对弈幕真实调用（reply 4 + auto 7）均未触发禁用词且均引用当前棋局，样本仍小。
-25. **`.env` 与自动化成本**：本地 `.env`（已被 `.gitignore` 忽略，`.env.example` 为空白）不再被自由对话使用。`capture_journey.mjs` 在全新浏览器会话中没有 `sessionStorage` 玩家 Key，前端会预检拦截对话/自动对话请求（不产生网络请求或费用）；服务端对缺少 `X-DeepSeek-Key` 的 `/api/dialogue/*` 返回 401 `missing_player_api_key`。若需重新验证真实对话，需在页面输入玩家自己的 Key。日志在 `artifacts/logs/api_calls.jsonl`。
+25. **`.env` 与自动化成本**：本地 `.env` 已删除（`.gitignore` 仍会忽略未来的 `.env`；`.env.example` 不含任何 Key 字段，只保留 `DEEPSEEK_BASE_URL / DEEPSEEK_MODEL`）。`capture_journey.mjs` 在全新浏览器会话中没有 `sessionStorage` 玩家 Key，前端会预检拦截对话/自动对话请求（不产生网络请求或费用）；服务端对缺少 `X-DeepSeek-Key` 的 `/api/dialogue/*` 返回 401 `missing_player_api_key`。若需重新验证真实对话，需在页面输入玩家自己的 Key。日志在 `artifacts/logs/api_calls.jsonl`。
 
 ## 五、“面对面”修订（2026-12-27 再续）
 
