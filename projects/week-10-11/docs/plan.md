@@ -183,10 +183,11 @@ Worker 不得读取 env.DEEPSEEK_API_KEY；每轮改动后必跑 npm run check:s
 - 删除：`code/`、`sources/`、`skills/`、`research/`、`questions.md`、`要求.txt`、`要求2.txt`、`AGENTS.md`、`opencode.json`、`docs/architecture-explainer.html`、旧 `dist/` 等临时物；研究笔记/日志保存到 `data/notes/`，`data/evidence.csv` 留存；测试截图改输出到 `tests/.output/screenshots/week10/`（gitignored）。
 - `src/web/static-api.js` 改为 `../core/journey.js`；构建把 core 输出到 `dist/core/`；`src/functions/api/dialogue/*` 改为 `../../../core/worker.js` 并通过 `wrangler pages functions build`。
 - 单元测试取消对 `vitest` 裸导入（`globals: true`），E2E 使用 `src/node_modules/@playwright/test`，`tests/unit/helpers.js` 以文件位置定位项目根；删除已不存在的 Python `code/go_engine.py` 断言，改为检查 JS `src/core/go.js`。
-- 复验：`npm run check:static` PASS（top-level 6 entries）；`npm test` 48/48 PASS；`npm run test:e2e` 2/2 PASS（3.0 min，五幕闭环 + Pixel 7）；`npm run build` PASS；`wrangler pages functions build` PASS；`npm run deploy` 部署成功（Cloudflare 项目 `dhg508`）；`npm run test:e2e:prod` 2/2 PASS（约 17.5 s，线上冒烟 + 移动视口）。
+- 复验：`npm run check:static` PASS（top-level 6 entries）；`npm test` 48/48 PASS；`npm run test:e2e` 2/2 PASS（3.0 min，五幕闭环 + Pixel 7）；`npm run build` PASS；`wrangler pages functions build` PASS；`npm run deploy` 部署成功（Cloudflare 项目 `dhg508`）；`npm run test:e2e:prod` 2/2 PASS（约 17.3 s，线上冒烟 + 移动视口）。
+- 清理生成物：删除 `src/node_modules`、`src/dist`、`src/.wrangler`、`tests/.output` 等本地缓存/输出；最终顶层仅 6 项。
+- Git 同步：已提交并 push 到 `origin/main`（commit `24f3c78`；本机 `projects/week-10-11/` 已纳入版本库）。
 
 ### 仍未完成
 
-- Git 同步（提交并 push 到 `origin/main`，待执行）。
 - 用户在另一台物理手机/电脑上人工确认公开网址（自动化移动视口与真实 BYOK 验证已完成）。
 - 两位组外朋友的设备/浏览器/详细操作步骤/原始截图未提供；如后续补充，可继续完善 `docs/user-feedback.md`。
