@@ -125,7 +125,7 @@ for (const entry of ['say.js', 'auto.js']) {
 const staticApiText = await readFile(path.join(SRC_ROOT, 'web/static-api.js'), 'utf8');
 assert(staticApiText.includes('X-DeepSeek-Key') && staticApiText.includes('missing_player_api_key'), 'static-api must enforce player key');
 assert(!staticApiText.includes('agent_step'), 'static-api must not expose removed agent_step route');
-for (const stale of ['functions/api/agent_step.js', 'src/scripts/export_static_data.py', 'src/web/luoyi_scene.glb', 'src/web/scene_nodes.json', 'docs/architecture-explainer.html']) {
+for (const stale of ['functions/api/agent_step.js', 'src/scripts/export_static_data.py', 'src/web/luoyi_scene.glb', 'src/web/scene_nodes.json', 'src/web/five_scenes.db', 'docs/architecture-explainer.html']) {
   assert(!existsSync(path.join(SRC_ROOT, stale)) && !existsSync(path.join(ROOT, stale)), `stale file should be removed: ${stale}`);
 }
 

@@ -58,7 +58,6 @@ week-10-11/
     ├── references.bib            # biblatex-chicago：3 项学术文献 + 一手史料
     ├── main.tex                  # 英文论文，署名 Zhang Yang，约 1,840 词
     ├── schematic.png
-    ├── dhg508-paper.zip          # 可上传 Overleaf 的压缩包
     └── design-paper.pdf          # Overleaf XeLaTeX 编译的 8 页 PDF
 ```
 
@@ -106,7 +105,7 @@ BYOK 架构：浏览器 `sessionStorage` → 请求头 `X-DeepSeek-Key` → 同�
 - 英文论文，署名 **Zhang Yang**，标题 *Confucius Visits Zhou to Ask About Rites: A Five-Act 3D Historical Simulation*，六节正文约 1,840 英文词，8 页 PDF（上一版；用户确认保持不压缩）。
 - `paper/evidence-table.tex` 由 `python paper/make_evidence_table.py` 从 `paper/evidence.csv` 自动生成。
 - 引用：biblatex-chicago（notes + biber）；学术文献 时尚 2025、Chapman 2016、Bogost 2007、Rollinger 2018，及《史记》《礼记》《论语》《左传》《汉书》等一手史料。
-- 重新编译：将 `paper/dhg508-paper.zip` 上传 Overleaf → Compiler 选 **XeLaTeX** → Recompile → 下载 PDF 覆盖 `paper/design-paper.pdf`。
+- 重新编译：新建 Overleaf 项目并上传 `paper/` 内的源文件（`main.tex`、`references.bib`、`evidence-table.tex`、`schematic.png` 等）→ Compiler 选 **XeLaTeX** → Recompile → 下载 PDF 覆盖 `paper/design-paper.pdf`。
 
 ## 历史边界
 

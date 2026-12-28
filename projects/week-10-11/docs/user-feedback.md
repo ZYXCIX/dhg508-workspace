@@ -63,5 +63,5 @@
 - **本地 E2E**：`npm run test:e2e` → 2 tests PASS（五幕完整流程 + 移动视口）；BYOK 用例验证未输入 Key 不发请求/不伪造、保存 Key 只写 `sessionStorage`、界面脱敏且不出现完整 Key、清除后恢复无 Key。
 - 移动视口自动化确认（Playwright Pixel 7，412×915，非物理手机）：首屏、顶栏无横向溢出、第一幕 GLB 加载与装车入账均正常；截图 `prod_mobile_01_welcome.png`、`prod_mobile_02_gate.png`。
 - **组外反馈记录**：已按用户 2026-12-28 转述记录两位组外朋友 A/B 的反馈与修复回归映射（见上）；测试者姓名、设备、操作细节、截图未提供，未编造。最新代码已包含两处修复并通过上述测试。
-- **Week 11 封版更新（2026-12-28）**：页面新增 `#page-about` 页脚说明（历史背景 / 据·推断·设 / AI 工具）；`npm run check:static`、`npm test`（48）、本地 E2E（2）与线上 `npm run test:e2e:prod`（2，15.9 s）均 PASS；已重新部署。论文材料、`paper/dhg508-paper.zip`（上一版 10 行表 / 约 1,840 词）与 Overleaf 编译的 `paper/design-paper.pdf`（8 页）已就位；用户选择保持上一版，不做压缩。
-- **仍待人工完成**：由用户在另一台物理手机/电脑上人工打开确认；自动化移动视口与自测均不冒充物理设备实测。
+- **Week 11 封版更新（2026-12-28）**：页面新增 `#page-about` 页脚说明（历史背景 / 据·推断·设 / AI 工具）；`npm run check:static`、`npm test`（48）、本地 E2E（2）与线上 `npm run test:e2e:prod`（2，15.9 s）均 PASS；已重新部署。论文材料（上一版 10 行表 / 约 1,840 词）与 Overleaf 编译的 `paper/design-paper.pdf`（8 页）已就位；用户选择保持上一版，不做压缩。
+- **用户后续确认**：用户指示不再补做物理手机人工确认与测试者设备/步骤/截图补全，这两项不再作为待办；自动化移动视口与自测不冒充物理设备实测。

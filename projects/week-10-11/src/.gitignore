@@ -1,14 +1,12 @@
-# Large generated or local-only artifacts (keep the small project database tracked)
+# Large generated or local-only artifacts
 artifacts/**
 !artifacts/
 !artifacts/README.md
 
-# Local databases
+# Local databases (none are shipped in the final static build)
 *.sqlite
 *.sqlite3
 *.db
-!web/ask_rites.db
-!web/five_scenes.db
 *.db.tmp
 *.duckdb
 

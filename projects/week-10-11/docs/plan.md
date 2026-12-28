@@ -173,7 +173,7 @@ Worker 不得读取 env.DEEPSEEK_API_KEY；每轮改动后必跑 npm run check:s
   - `docs/schematic.png`（架构面板 2× 截图）保存并复制到 `paper/schematic.png`；
   - `paper/main.tex`：六节英文正文，约 1,840 英文词（上一版，1.5 倍行距、图宽 0.92\textwidth、表格 10 行）；摘要/正文/表格/图/参考文献均按 biblatex-chicago 配置；引用 3 项学术文献（时尚 2025；Chapman 2016；Bogost 2007）+ Rollinger 2018 书评 + 一手史料（史记、礼记、论语、左传、汉书）；bogost2007/chapman2016 未写未核对页码，shishang2025 用已核对 pp. 198–201，rollinger2018 用 pp. 174–176；
   - `paper/references.bib` 写好 Chicago 条目；
-  - `paper/dhg508-paper.zip` 已生成（`main.tex`、`references.bib`、`evidence.csv`、`evidence-table.tex`、`schematic.png`、`make_evidence_table.py`，上一版 10 行表/1,840 词）。
+  - `paper/` 最终保留：`evidence.csv`、`make_evidence_table.py`、`evidence-table.tex`、`references.bib`、`main.tex`、`schematic.png`、`design-paper.pdf`；重复的 `dhg508-paper.zip` 已在最终清理中删除（上传 Overleaf 直接用 `paper/` 内文件）。
 - **PDF 状态**：用户已用 Overleaf（XeLaTeX）编译上一版 PDF（8 页、523,519 字节）；用户确认不做压缩，已恢复到上一版 paper：旧 PDF 保存为 `paper/design-paper.pdf`，压缩尝试（1,703 词/8 行表/new layout）已撤回。
 
 ### 2026-12-29 最终目录结构整理（完成）
@@ -186,8 +186,9 @@ Worker 不得读取 env.DEEPSEEK_API_KEY；每轮改动后必跑 npm run check:s
 - 复验：`npm run check:static` PASS（top-level 6 entries）；`npm test` 48/48 PASS；`npm run test:e2e` 2/2 PASS（3.0 min，五幕闭环 + Pixel 7）；`npm run build` PASS；`wrangler pages functions build` PASS；`npm run deploy` 部署成功（Cloudflare 项目 `dhg508`）；`npm run test:e2e:prod` 2/2 PASS（约 17.3 s，线上冒烟 + 移动视口）。
 - 清理生成物：删除 `src/node_modules`、`src/dist`、`src/.wrangler`、`tests/.output` 等本地缓存/输出；最终顶层仅 6 项。
 - Git 同步：已提交并 push 到 `origin/main`（commit `24f3c78`；本机 `projects/week-10-11/` 已纳入版本库）。
+- 最终复查清理（2026-12-29）：删除未引用旧库 `src/web/five_scenes.db`、重复打包文件 `paper/dhg508-paper.zip`；清理 `src/.gitignore` 旧 DB 例外；更新 `README.md`、`docs/plan.md`、`docs/user-feedback.md` 与 `paper/main.tex` 顶部注释（不再要求 zip）；`check-static` 新增断言防止 `five_scenes.db` 回流；`node src/scripts/check-static.mjs` PASS。
 
-### 仍未完成
+### 交付说明（用户确认不再作为待办）
 
-- 用户在另一台物理手机/电脑上人工确认公开网址（自动化移动视口与真实 BYOK 验证已完成）。
-- 两位组外朋友的设备/浏览器/详细操作步骤/原始截图未提供；如后续补充，可继续完善 `docs/user-feedback.md`。
+- 物理手机人工确认：用户确认不再补做；自动化 Pixel 7 移动视口已通过。
+- 两位组外朋友的设备/浏览器/操作步骤/原始截图未提供：用户确认不再补做，`docs/user-feedback.md` 中如实保留“未提供”。
