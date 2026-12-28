@@ -1,6 +1,6 @@
 # 核心史料对照摘编
 
-> 原始全文保存于 `sources/raw/texts/`，出处、修订号与许可见 `sources/raw/manifest.json`。
+> 原始全文保存于 `sources/raw/texts/`（已清洗维基标记，仅保留可读正文），出处 URL、SHA-256 与许可见 `sources/raw/manifest.json`。
 
 ## 1. 适周缘起与车马（《史记·孔子世家》SRC-SJ-047；《孔子家语·观周》SRC-KZJY-03）
 - 《史记·孔子世家》：“魯南宮敬叔言魯君曰：「請與孔子適周。」魯君與之一乘車，兩馬，一豎子俱，適周問禮，蓋見老子云。”

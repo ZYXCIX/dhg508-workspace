@@ -1420,9 +1420,13 @@ def export_compound_to_glb(groups: list[BBGroup], atlas_img: Image.Image, dest_g
     dest_glb.parent.mkdir(parents=True, exist_ok=True)
     glb_bytes = scene.export(file_type="glb")
     dest_glb.write_bytes(glb_bytes)
+    import struct as _struct
+    _json_len = _struct.unpack("<I", glb_bytes[12:16])[0]
+    _gltf = json.loads(glb_bytes[20 : 20 + _json_len].decode("utf-8"))
     return {
         "glb_path": str(dest_glb.relative_to(ROOT)),
         "glb_bytes": len(glb_bytes),
+        "gltf_node_count": len(_gltf.get("nodes", [])),
         "nodes": node_metadata,
     }
 
@@ -1482,7 +1486,7 @@ def main() -> int:
     meta = export_compound_to_glb(compound_groups, atlas_img, glb_dest)
     meta_path = GLB_OUT_DIR / "scene_nodes.json"
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"[glb] exported {meta['glb_path']} ({meta['glb_bytes'] // 1024} KB, {len(meta['nodes'])} interactive nodes)")
+    print(f"[glb] exported {meta['glb_path']} ({meta['glb_bytes'] // 1024} KB, {len(meta['nodes'])} top-level interactive nodes / {meta.get('gltf_node_count', 0)} glTF nodes)")
     return 0
 
 

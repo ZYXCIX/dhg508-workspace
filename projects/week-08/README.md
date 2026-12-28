@@ -129,7 +129,7 @@ week-08/
 │   ├── notes/generation_log.md       提示词模板、API 计费口径、Blockbench/Blender 生成参数
 │   ├── outputs/3d/
 │   │   ├── luoyi_scene.glb           Blockbench 导出的东周洛邑院落 GLB
-│   │   ├── scene_nodes.json          16 交互节点与证据ID映射
+│   │   ├── scene_nodes.json          16 个顶层交互根节点映射（GLB 共 37 节点）
 │   │   ├── blockbench/*.bbmodel      9 个原生 Blockbench 模型（含完整总场景）
 │   │   └── blender/                  .blend 工程 + 4 张 Cycles 渲染 PNG
 │   ├── outputs/screenshots/          12 张第一人称网页实测截图

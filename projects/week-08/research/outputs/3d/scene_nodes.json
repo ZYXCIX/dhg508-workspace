@@ -1,6 +1,7 @@
 {
   "glb_path": "research\\outputs\\3d\\luoyi_scene.glb",
   "glb_bytes": 134448,
+  "gltf_node_count": 37,
   "nodes": [
     {
       "node_name": "place_courtyard",

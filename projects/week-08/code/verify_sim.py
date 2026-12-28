@@ -9,7 +9,7 @@ Checks:
      inter-room speak rejection.
   3. HTTP API endpoints (/api/meta, /api/evidence, /api/logs, /api/player_action,
      /api/reset, /api/agent_step 503 missing_api_key honesty check).
-  4. Blockbench .bbmodel structure validity (JSON, 16 interactive glb nodes).
+  4. Blockbench .bbmodel structure validity (JSON, 16 top-level roots / 37 glTF nodes).
 
 Run from `projects/week-08`:
 

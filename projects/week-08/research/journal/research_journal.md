@@ -106,3 +106,8 @@
   - `web/index.html`：删除页面 Provider 下拉（auto/deepseek/openrouter）与 `getSelectedProvider()`，请求体不再发送 `provider`，所有提示文案改为仅提 `DEEPSEEK_API_KEY` / DeepSeek；
   - 文档同步（README、code/README、design_doc、generation_log、references、questions、本日志）；历史调用日志 `artifacts/logs/api_calls.jsonl` 保持原始记录不改。
 - **验证**：全项目（除原始作业说明 `要求.txt` 与历史日志外）检索无 OpenRouter 残留；.env 仅含 DeepSeek 三项；服务启动/接口与自由演算均正常（见最终联调）。
+
+### 12. 原始文献清洗与细节校正（2026-12-29）
+- 清洗 `sources/raw/texts/` 全部 16 篇原文：升级 `fetch_sources.py` 的 `clean_wikitext()` 与 `_replace_variant_blocks()`，去除维基模板、HTML 标签、`<ref>`、`{{另2|…}}`、`-{…}-` 变体/朗读框、外部链接与「校勘記」附录；重新抓取并清洗《论语》8 篇（修复清洗中 `里仁第四` 等可能被截断的问题，校验篇目节数完整），其余文献本地清洗。原始文本中维基标记残留已为 **0**，`manifest.json` 19 条记录 SHA-256 全部与文件一致。
+- 校正 UI 标签为「证据透视 (21 要素 · 28 史料)」；补充 `scene_nodes.json` 的 `gltf_node_count: 37` 与 `build_blockbench.py` 节点统计；`verify_sim.py` 文档字符串与 `source_extracts.md` 的 manifest 描述更新为 SHA-256/URL/许可；重截 `web_08_agents_telemetry.png` 对应当前账本累计（304 次调用 / 1,092,969 tokens / $0.198086）；README 与 `generation_log.md`、`artifacts/README.md` 数字同步。`verify_sim.py` 全 PASS、页面控制台 0 报错。
+- 重建 `web/ask_rites.db`（`python -X utf8 code/build_db.py`），把 `sources.sha256` 同步为清洗后的 16 条新哈希（旧库仍存清洗前哈希）；`verify_sim.py` 复核全 PASS。
