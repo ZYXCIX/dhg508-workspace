@@ -1,18 +1,18 @@
 # 设计文档：孔子适周问礼 · 五幕行旅 3D 历史模拟
 
-> 本文件取代从 Week 8 复制来的旧设计文档（旧文仍在 `projects/week-08/research/design/design_doc.md` 只读保存）。
+> 本文件取代从 Week 8 复制来的旧设计文档（旧文仍在 `../week-08/research/design/design_doc.md`，相对本项目根目录，只读保存）。
 > 项目根：`C:\Users\37391\Desktop\课程\学期1\dhg508-workspace\projects\Final Project`。当前口径：第四幕为**老聃（白）与孔丘（黑）的庭院对弈**。
 
 ## 1. 一句话
 
-把 Week 8 已实现的“洛邑礼院 3D 自主 Agent 模拟”按 Week 9 的五幕计划扩展为**五幕皆可走、可点、可问、可观弈的 3D 历史模拟**：鲁城门装车与辞行 → 宋郑之野观风与问道 → 周守藏室以简问礼 → 庭院弈棋·孔老对弈（玩家在东席观弈）→ 洛邑河边临水赠言；玩家始终是南宫敬叔，所有见闻按 `据 / 推 / 设` 写入行旅账本，五幕在场人物均可与玩家真实 DeepSeek 自由对话。
+把 Week 8 已实现的“洛邑礼院 3D 自主 Agent 模拟”按 Week 9 的五幕计划扩展为**五幕皆可走、可点、可问、可观弈的 3D 历史模拟**：鲁城门装车与辞行 → 宋郑之野观风与问道 → 周守藏室以简问礼 → 庭院弈棋·孔老对弈（玩家在东席观弈）→ 洛邑河边临水赠言；玩家始终是南宫敬叔，所有见闻按 `据 / 推 / 设` 写入行旅账本，五幕在场人物均可与玩家真实 DeepSeek 自由对话（需玩家在“自由对话”页输入自己的 DeepSeek API Key，仅保存在本标签页 `sessionStorage`，随请求头 `X-DeepSeek-Key` 发送）。
 
 ## 2. 依据与范围
 
 **依据**
 
-- `projects/week-08`（只读）：已实现 3D 洛邑礼院、Blockbench→GLB→Three.js、Blender 渲染、`world.py` 世界裁判、`agents.py` DeepSeek 管线、SQLite 证据库、`build_blockbench.py` 图集与资产导出器。
-- `projects/week-09`（只读）：五幕设计计划 `research/design/design_doc.md`、`slides/public/demo/five-scenes.html`、`sources/processed/five_scenes_data.json`（18 条账本证据：据 8 · 推 6 · 设 4）。
+- `../week-08`（相对本项目根目录，只读）：已实现 3D 洛邑礼院、Blockbench→GLB→Three.js、Blender 渲染、`world.py` 世界裁判、`agents.py` DeepSeek 管线、SQLite 证据库、`build_blockbench.py` 图集与资产导出器。
+- `../week-09`（相对本项目根目录，只读）：五幕设计计划 `research/design/design_doc.md`、`slides/public/demo/five-scenes.html`、`sources/processed/five_scenes_data.json`（18 条账本证据：据 8 · 推 6 · 设 4）。
 - 用户要求汇总：新项目放在桌面 `项目` 文件夹；五幕都要有真实自由对话；继续使用 Blender、Blockbench；第四幕不做自由选点，而是老聃与孔丘隔枰对弈的一局十九道（玩家在东席观弈）；**界面、提示词与页面数据不出现旧记录口径的词汇或说明，也不添加对局之外的来源说明**；落子必须由手真正落到交叉点，提子由落子者亲手把被提之子从盘上拿起；第四幕 claim 段留空。
 
 **范围内**

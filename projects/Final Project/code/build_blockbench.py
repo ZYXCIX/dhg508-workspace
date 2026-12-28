@@ -4,7 +4,7 @@
 AND export them directly to standard glTF Binary (.glb) for the Three.js simulation
 and Blender 5.4 Cycles rendering.
 
-Run from `projects/week-08`:
+Run from this project's root (`projects/Final Project`, a copy extended from Week 8):
 
     python -X utf8 code/build_blockbench.py
 

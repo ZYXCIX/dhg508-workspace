@@ -41,4 +41,4 @@
 20. Adam Chapman（2016）：*Digital Games as History: How Videogames Represent the Past and Offer Access to Historical Practice*. Routledge. DOI: 10.4324/9781315732060（原书付费墙；论点/页码经 Rollinger 2019 开放书评与 Chapman 2013 摘要核对）
 21. Ian Bogost（2007）：*Persuasive Games: The Expressive Power of Videogames*. MIT Press. DOI: 10.7551/mitpress/5334.001.0001（ch.1；pp. 28, 43 经作者官网与 OA 引文核对）
 
-五幕对应的阅读笔记、检索日志与原文摘编保留在 `projects/week-09`（只读，未另复制进本项目）：`research/notes/reading_notes.md`、`research/notes/search_log.md`、`research/references/references.md`、`sources/processed/source_extracts.md`（本项目的 `sources/processed/source_extracts.md` 在复制时被 week-09 版本覆盖，为 Week 9 五幕摘编）。
+五幕对应的阅读笔记、检索日志与原文摘编保留在 `../week-09`（相对本项目根目录；只读，未另复制进本项目）：`research/notes/reading_notes.md`、`research/notes/search_log.md`、`research/references/references.md`、`sources/processed/source_extracts.md`（本项目的 `sources/processed/source_extracts.md` 在复制时被 week-09 版本覆盖，为 Week 9 五幕摘编）。

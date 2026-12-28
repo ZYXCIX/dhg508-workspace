@@ -3,7 +3,8 @@
 """Download primary historical texts and visual reference images for Week 8:
 'Confucius Visits Zhou to Ask About Rites' (孔子适周问礼).
 
-Run from the project root (`projects/week-08`):
+Inherited from Week 8; run from this project's root (`projects/Final Project`)
+if you ever need to re-fetch the original source manifest:
 
     python -X utf8 code/fetch_sources.py
 
