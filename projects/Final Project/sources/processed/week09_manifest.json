@@ -1,0 +1,28 @@
+{
+  "project": "Week 9 · 孔子适周问礼：五幕行旅",
+  "note": "Week 8 的 16 篇传世文献原样复制自 projects/week-08/sources/raw/texts/（只读）；以下列出全部原文本及新增来源。",
+  "texts": [
+    { "file": "texts/shiji_047_kongzi_shijia.txt", "title": "《史记·孔子世家》", "source": "维基文库点校本", "url": "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷047", "origin": "copied-from-week-08" },
+    { "file": "texts/shiji_063_laozi_hanfei.txt", "title": "《史记·老子韩非列传》", "source": "维基文库点校本", "url": "https://zh.wikisource.org/wiki/史記_(維基文庫點校本)/卷063", "origin": "copied-from-week-08" },
+    { "file": "texts/liji_zengzi_wen.txt", "title": "《礼记·曾子问》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/禮記/曾子問", "origin": "copied-from-week-08" },
+    { "file": "texts/liji_liyun.txt", "title": "《礼记·礼运》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/禮記/禮運", "origin": "copied-from-week-08" },
+    { "file": "texts/kongzi_jiayu_juan03_guanzhou.txt", "title": "《孔子家语·卷三·观周》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/孔子家語/卷三", "origin": "copied-from-week-08" },
+    { "file": "texts/xunzi_youzuo.txt", "title": "《荀子·宥坐》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/荀子/宥坐篇", "origin": "copied-from-week-08" },
+    { "file": "texts/zhuangzi_tianyun.txt", "title": "《庄子·天运》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/莊子/天運", "origin": "copied-from-week-08", "note": "仅作史料层累对照；前518年 Agent 不可检索" },
+    { "file": "texts/daodejing.txt", "title": "《道德经（道藏本）》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/道德真經", "origin": "copied-from-week-08" },
+    { "file": "texts/lunyu_01_xueer.txt", "title": "《论语·学而》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語", "origin": "copied-from-week-08" },
+    { "file": "texts/lunyu_02_weizheng.txt", "title": "《论语·为政》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語", "origin": "copied-from-week-08" },
+    { "file": "texts/lunyu_03_bayi.txt", "title": "《论语·八佾》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語/八佾第三", "origin": "copied-from-week-08", "note": "3.7 君子无所争；3.9 宋不足征" },
+    { "file": "texts/lunyu_04_liren.txt", "title": "《论语·里仁》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語", "origin": "copied-from-week-08" },
+    { "file": "texts/lunyu_07_shuer.txt", "title": "《论语·述而》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語/述而第七", "origin": "copied-from-week-08", "note": "7.6 游于艺；7.7 自行束脩" },
+    { "file": "texts/lunyu_12_yanyuan.txt", "title": "《论语·颜渊》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語", "origin": "copied-from-week-08" },
+    { "file": "texts/lunyu_13_zilu.txt", "title": "《论语·子路》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語", "origin": "copied-from-week-08" },
+    { "file": "texts/lunyu_15_weilinggong.txt", "title": "《论语·卫灵公》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語", "origin": "copied-from-week-08" },
+    { "file": "texts/lunyu_09_zihan.txt", "title": "《论语·子罕》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語/子罕第九", "origin": "added-week-09", "note": "9.16 逝者如斯夫（后世回响，不入场）" },
+    { "file": "texts/lunyu_17_yanghuo.txt", "title": "《论语·阳货》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/論語/陽貨第十七", "origin": "added-week-09", "note": "17.22 不有博弈者乎" },
+    { "file": "texts/zuozhuan_zhao.txt", "title": "《春秋左氏传·昭公》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/春秋左氏傳/昭公", "origin": "added-week-09", "note": "昭公十七年：天子失官，学在四夷" },
+    { "file": "texts/zuozhuan_zhao17_extract.txt", "title": "《春秋左氏传·昭公十七年》节录", "source": "据维基文库《春秋左氏传·昭公》节录", "url": "https://zh.wikisource.org/wiki/春秋左氏傳/昭公", "origin": "added-week-09" },
+    { "file": "texts/zuozhuan_xiang25.txt", "title": "《春秋左氏传·襄公二十五年》", "source": "维基文库", "url": "https://zh.wikisource.org/wiki/春秋左氏傳/襄公/廿五年", "origin": "added-week-09", "note": "弈者举棋不定，不胜其耦" },
+    { "file": "texts/hanshu_030_yiwenzhi.txt", "title": "《汉书·艺文志》", "source": "维基文库点校本", "url": "https://zh.wikisource.org/wiki/漢書_(維基文庫點校本)/卷030", "origin": "added-week-09", "note": "“礼失而求诸野”为东汉文本，仅作后世回响" }
+  ]
+}

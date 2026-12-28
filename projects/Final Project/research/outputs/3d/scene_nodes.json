@@ -1,0 +1,86 @@
+{
+  "glb_path": "research\\outputs\\3d\\luoyi_scene.glb",
+  "glb_bytes": 134448,
+  "nodes": [
+    {
+      "node_name": "place_courtyard",
+      "evidence_id": "place:courtyard",
+      "evidence_status": "invented"
+    },
+    {
+      "node_name": "obj_courtyard_pine",
+      "evidence_id": "object:courtyard_pine",
+      "evidence_status": "invented"
+    },
+    {
+      "node_name": "place_gate_carriage",
+      "evidence_id": "place:gate_carriage",
+      "evidence_status": "inferred"
+    },
+    {
+      "node_name": "obj_lu_carriage",
+      "evidence_id": "object:lu_carriage",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "place_archive_hall",
+      "evidence_id": "place:archive_hall",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "obj_bamboo_slips",
+      "evidence_id": "object:bamboo_slips",
+      "evidence_status": "inferred"
+    },
+    {
+      "node_name": "obj_writing_desk",
+      "evidence_id": "object:writing_desk",
+      "evidence_status": "inferred"
+    },
+    {
+      "node_name": "place_ancestral_yard",
+      "evidence_id": "place:ancestral_yard",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "obj_golden_man",
+      "evidence_id": "object:golden_man",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "obj_yiqi_vessel",
+      "evidence_id": "object:yiqi_vessel",
+      "evidence_status": "inferred"
+    },
+    {
+      "node_name": "place_mingtang_wall",
+      "evidence_id": "place:mingtang_wall",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "obj_mingtang_murals",
+      "evidence_id": "object:mingtang_murals",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "char_confucius",
+      "evidence_id": "person:confucius",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "char_laozi",
+      "evidence_id": "person:laozi",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "char_nangong",
+      "evidence_id": "person:nangong",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "char_servant",
+      "evidence_id": "person:servant",
+      "evidence_status": "evidenced"
+    }
+  ]
+}

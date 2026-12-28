@@ -1,0 +1,48 @@
+{
+  "glb_path": "research\\outputs\\3d\\river_scene.glb",
+  "glb_bytes": 156504,
+  "nodes": [
+    {
+      "node_name": "place_river_bank",
+      "evidence_id": "river-bank",
+      "evidence_status": "inferred"
+    },
+    {
+      "node_name": "scene_river_water",
+      "evidence_id": "",
+      "evidence_status": ""
+    },
+    {
+      "node_name": "scene_river_far",
+      "evidence_id": "",
+      "evidence_status": ""
+    },
+    {
+      "node_name": "obj_river_sayings",
+      "evidence_id": "river-words",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "char_confucius",
+      "evidence_id": "person:confucius",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "char_laozi",
+      "evidence_id": "person:laozi",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "char_servant",
+      "evidence_id": "person:servant",
+      "evidence_status": "evidenced"
+    }
+  ],
+  "scene": "river",
+  "node_labels": {
+    "place_river_bank": "洛邑河边",
+    "obj_river_sayings": "赠言三简",
+    "char_laozi": "老聃",
+    "char_confucius": "孔丘"
+  }
+}

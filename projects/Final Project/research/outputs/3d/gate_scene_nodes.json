@@ -1,0 +1,53 @@
+{
+  "glb_path": "research\\outputs\\3d\\gate_scene.glb",
+  "glb_bytes": 112192,
+  "nodes": [
+    {
+      "node_name": "scene_gate_ground",
+      "evidence_id": "",
+      "evidence_status": ""
+    },
+    {
+      "node_name": "place_lucheng_gate",
+      "evidence_id": "gate-place",
+      "evidence_status": "inferred"
+    },
+    {
+      "node_name": "obj_lu_carriage",
+      "evidence_id": "object:lu_carriage",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "obj_pack_slips",
+      "evidence_id": "gate-kit",
+      "evidence_status": "invented"
+    },
+    {
+      "node_name": "obj_pack_xiu",
+      "evidence_id": "gate-kit",
+      "evidence_status": "invented"
+    },
+    {
+      "node_name": "obj_pack_rain",
+      "evidence_id": "gate-kit",
+      "evidence_status": "invented"
+    },
+    {
+      "node_name": "char_confucius",
+      "evidence_id": "person:confucius",
+      "evidence_status": "evidenced"
+    },
+    {
+      "node_name": "char_servant",
+      "evidence_id": "person:servant",
+      "evidence_status": "evidenced"
+    }
+  ],
+  "scene": "gate",
+  "node_labels": {
+    "place_lucheng_gate": "鲁城门",
+    "obj_lu_carriage": "一乘车两马",
+    "char_servant": "竖子",
+    "char_confucius": "孔丘"
+  }
+}

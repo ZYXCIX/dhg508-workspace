@@ -1,0 +1,44 @@
+{
+  "glb_path": "research\\outputs\\3d\\wilds_scene.glb",
+  "glb_bytes": 107784,
+  "nodes": [
+    {
+      "node_name": "scene_wilds_ground",
+      "evidence_id": "",
+      "evidence_status": ""
+    },
+    {
+      "node_name": "place_wilds_song",
+      "evidence_id": "wilds-song",
+      "evidence_status": "inferred"
+    },
+    {
+      "node_name": "place_wilds_zheng",
+      "evidence_id": "wilds-zheng",
+      "evidence_status": "inferred"
+    },
+    {
+      "node_name": "place_wilds_ford",
+      "evidence_id": "wilds-ford",
+      "evidence_status": "invented"
+    },
+    {
+      "node_name": "obj_wilds_ford_slips",
+      "evidence_id": "wilds-ford",
+      "evidence_status": "invented"
+    },
+    {
+      "node_name": "char_confucius",
+      "evidence_id": "person:confucius",
+      "evidence_status": "evidenced"
+    }
+  ],
+  "scene": "wilds",
+  "node_labels": {
+    "place_wilds_song": "社树",
+    "place_wilds_zheng": "乡校",
+    "place_wilds_ford": "野渡",
+    "obj_wilds_ford_slips": "残简",
+    "char_confucius": "孔丘"
+  }
+}

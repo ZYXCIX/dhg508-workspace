@@ -1,0 +1,264 @@
+{
+  "gate_scene.glb": {
+    "glb_path": "research\\outputs\\3d\\gate_scene.glb",
+    "glb_bytes": 112192,
+    "nodes": [
+      {
+        "node_name": "scene_gate_ground",
+        "evidence_id": "",
+        "evidence_status": ""
+      },
+      {
+        "node_name": "place_lucheng_gate",
+        "evidence_id": "gate-place",
+        "evidence_status": "inferred"
+      },
+      {
+        "node_name": "obj_lu_carriage",
+        "evidence_id": "object:lu_carriage",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "obj_pack_slips",
+        "evidence_id": "gate-kit",
+        "evidence_status": "invented"
+      },
+      {
+        "node_name": "obj_pack_xiu",
+        "evidence_id": "gate-kit",
+        "evidence_status": "invented"
+      },
+      {
+        "node_name": "obj_pack_rain",
+        "evidence_id": "gate-kit",
+        "evidence_status": "invented"
+      },
+      {
+        "node_name": "char_confucius",
+        "evidence_id": "person:confucius",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "char_servant",
+        "evidence_id": "person:servant",
+        "evidence_status": "evidenced"
+      }
+    ],
+    "scene": "gate",
+    "node_labels": {
+      "place_lucheng_gate": "鲁城门",
+      "obj_lu_carriage": "一乘车两马",
+      "char_servant": "竖子",
+      "char_confucius": "孔丘"
+    }
+  },
+  "wilds_scene.glb": {
+    "glb_path": "research\\outputs\\3d\\wilds_scene.glb",
+    "glb_bytes": 107784,
+    "nodes": [
+      {
+        "node_name": "scene_wilds_ground",
+        "evidence_id": "",
+        "evidence_status": ""
+      },
+      {
+        "node_name": "place_wilds_song",
+        "evidence_id": "wilds-song",
+        "evidence_status": "inferred"
+      },
+      {
+        "node_name": "place_wilds_zheng",
+        "evidence_id": "wilds-zheng",
+        "evidence_status": "inferred"
+      },
+      {
+        "node_name": "place_wilds_ford",
+        "evidence_id": "wilds-ford",
+        "evidence_status": "invented"
+      },
+      {
+        "node_name": "obj_wilds_ford_slips",
+        "evidence_id": "wilds-ford",
+        "evidence_status": "invented"
+      },
+      {
+        "node_name": "char_confucius",
+        "evidence_id": "person:confucius",
+        "evidence_status": "evidenced"
+      }
+    ],
+    "scene": "wilds",
+    "node_labels": {
+      "place_wilds_song": "社树",
+      "place_wilds_zheng": "乡校",
+      "place_wilds_ford": "野渡",
+      "obj_wilds_ford_slips": "残简",
+      "char_confucius": "孔丘"
+    }
+  },
+  "luoyi_five_scenes.glb": {
+    "glb_path": "research\\outputs\\3d\\luoyi_five_scenes.glb",
+    "glb_bytes": 189812,
+    "nodes": [
+      {
+        "node_name": "place_courtyard",
+        "evidence_id": "place:courtyard",
+        "evidence_status": "invented"
+      },
+      {
+        "node_name": "obj_courtyard_pine",
+        "evidence_id": "object:courtyard_pine",
+        "evidence_status": "invented"
+      },
+      {
+        "node_name": "place_gate_carriage",
+        "evidence_id": "place:gate_carriage",
+        "evidence_status": "inferred"
+      },
+      {
+        "node_name": "obj_lu_carriage",
+        "evidence_id": "object:lu_carriage",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "place_archive_hall",
+        "evidence_id": "place:archive_hall",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "obj_bamboo_slips",
+        "evidence_id": "object:bamboo_slips",
+        "evidence_status": "inferred"
+      },
+      {
+        "node_name": "obj_writing_desk",
+        "evidence_id": "object:writing_desk",
+        "evidence_status": "inferred"
+      },
+      {
+        "node_name": "place_ancestral_yard",
+        "evidence_id": "place:ancestral_yard",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "obj_golden_man",
+        "evidence_id": "object:golden_man",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "obj_yiqi_vessel",
+        "evidence_id": "object:yiqi_vessel",
+        "evidence_status": "inferred"
+      },
+      {
+        "node_name": "place_mingtang_wall",
+        "evidence_id": "place:mingtang_wall",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "obj_mingtang_murals",
+        "evidence_id": "object:mingtang_murals",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "char_confucius",
+        "evidence_id": "person:confucius",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "char_laozi",
+        "evidence_id": "person:laozi",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "char_nangong",
+        "evidence_id": "person:nangong",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "char_servant",
+        "evidence_id": "person:servant",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "obj_go_board",
+        "evidence_id": "go-style",
+        "evidence_status": "inferred"
+      },
+      {
+        "node_name": "obj_slip_eclipse",
+        "evidence_id": "archive-eclipse",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "obj_slip_masters",
+        "evidence_id": "archive-masters",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "obj_slip_shiyi",
+        "evidence_id": "archive-shiyi",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "obj_slip_boqin",
+        "evidence_id": "archive-boqin",
+        "evidence_status": "evidenced"
+      }
+    ],
+    "scene": "luoyi_five_scenes",
+    "node_labels": {
+      "place_archive_hall": "守藏室",
+      "obj_go_board": "十七道棋枰",
+      "obj_slip_eclipse": "礼案·日食"
+    }
+  },
+  "river_scene.glb": {
+    "glb_path": "research\\outputs\\3d\\river_scene.glb",
+    "glb_bytes": 156504,
+    "nodes": [
+      {
+        "node_name": "place_river_bank",
+        "evidence_id": "river-bank",
+        "evidence_status": "inferred"
+      },
+      {
+        "node_name": "scene_river_water",
+        "evidence_id": "",
+        "evidence_status": ""
+      },
+      {
+        "node_name": "scene_river_far",
+        "evidence_id": "",
+        "evidence_status": ""
+      },
+      {
+        "node_name": "obj_river_sayings",
+        "evidence_id": "river-words",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "char_confucius",
+        "evidence_id": "person:confucius",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "char_laozi",
+        "evidence_id": "person:laozi",
+        "evidence_status": "evidenced"
+      },
+      {
+        "node_name": "char_servant",
+        "evidence_id": "person:servant",
+        "evidence_status": "evidenced"
+      }
+    ],
+    "scene": "river",
+    "node_labels": {
+      "place_river_bank": "洛邑河边",
+      "obj_river_sayings": "赠言三简",
+      "char_laozi": "老聃",
+      "char_confucius": "孔丘"
+    }
+  }
+}
