@@ -1,0 +1,1890 @@
+{
+  "meta": {
+    "project": "DHG508 · 孔子适周问礼 · 五幕行旅 3D 历史模拟（Week 8 × Week 9 扩展）",
+    "schema_version": "1.0",
+    "built_at_utc": "2026-12-28T04:01:43Z",
+    "simulated_year_note": "约公元前518年（鲁昭公二十四年 / 周景王崩、周敬王初立前后；年代争议详 questions.md）",
+    "core_statement_zh": "本模拟让使用者以鲁国随行弟子南宫敬叔的视角，步入Blockbench构建的春秋晚期东周洛邑（王城）院落，在可自由观察与漫游的3D空间中见证并参与孔子向周守藏室之史老聃问礼、观明堂四门墉画、读后稷庙三缄金人背铭及注水试宥坐欹器的全过程，并随时检视每一处建筑、器物、人物与世界规则的史料证据等级。使用者由此获得的历史认识是：“孔子适周问礼”并非单一现场实录，而是由《礼记·曾子问》的具体丧祭变礼问答、《史记》的去骄气多欲赠言与《孔子家语》《庄子》的观周寓言层累而成的文化记忆——把evidenced（有据）、inferred（推论）与invented（虚构）拆开展示，既呈现了周礼衰微之际早期儒道“守礼明制”与“深藏守雌”的思想张力，也让历史复原的证据边界清晰可见。",
+    "core_statement_en": "This simulation lets the user step into an Eastern Zhou Luoyi compound as Confucius's travelling companion Nangong Jingshu, watching and joining two autonomous agents—Confucius and the royal archivist Lao Dan—as they examine ritual precedents, inspect the triple-sealed Golden Man and the tilting Yiqi vessel, and debate ritual versus self-effacement in a 3D Blockbench scene. Every place, object, person, and world rule can be clicked to reveal whether it is evidenced, inferred, or invented from classical texts and archaeology. Users come away seeing that 'Confucius asking Laozi about rites' is not a single transcript but a layered historical memory across the Liji, Shiji, Kongzi Jiayu, and Zhuangzi, exposing both early Confucian–Daoist tension and the exact boundary where historical evidence ends and simulation design begins.",
+    "source_count": "25",
+    "passage_count": "36",
+    "element_count": "39",
+    "evidenced_count": "19",
+    "inferred_count": "12",
+    "invented_count": "8"
+  },
+  "sources": [
+    {
+      "source_id": "IMG-HAN-RELIEF",
+      "kind": "reference_image",
+      "title": "东汉画像石“孔子见老子”（江苏邳州占城乡出土祠堂右山墙，第三层刻孔子见老子，第五层车马）",
+      "author_or_credit": "Augustohai",
+      "period_or_licence": "CC BY-SA 4.0",
+      "local_path": "sources/raw/images/han_relief_confucius_meets_laozi.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E5%AD%94%E5%AD%90%E8%A7%81%E8%80%81%E5%AD%9000242.jpg",
+      "sha256": "bbb31bee983470ac2dc6072c430252aafd32dc2fc26124cba3221e9a9fd2c778",
+      "used_for": "汉代视觉记忆中的孔老相见揖礼姿态、冠服轮廓与随行车马构图参考"
+    },
+    {
+      "source_id": "IMG-LUOYANG-CHARIOT",
+      "kind": "reference_image",
+      "title": "河南洛阳东周王城车马坑遗迹（东周王城考古实物）",
+      "author_or_credit": "Gary Todd",
+      "period_or_licence": "CC0",
+      "local_path": "sources/raw/images/luoyang_eastern_zhou_chariot_pit.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eastern_Zhou_Royal_Chariot_Pit,_Luoyang_01.jpg",
+      "sha256": "4198e5672256056d7ead814e11a2ac0a20adb0c6bc09683079970a6675eecc72",
+      "used_for": "东周洛邑（王城）车马尺度、双马独辀木车结构（“一乘车、两马”）考古参考"
+    },
+    {
+      "source_id": "IMG-MING-QIQI",
+      "kind": "reference_image",
+      "title": "明版插图《孔子观欹器》（孔子与弟子注水试宥坐欹器）",
+      "author_or_credit": "Unknown authorUnknown author",
+      "period_or_licence": "Public domain",
+      "local_path": "sources/raw/images/confucius_examining_qiqi.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Confucius_qiqi.jpg",
+      "sha256": "4c29fe84e8cdfe4e4c3cd3fb61be08a830544fa3081cac5cd8ffe5f229405e55",
+      "used_for": "宥坐欹器双轴悬吊支架与注水倾覆（虚则欹、中则正、满则覆）的器形与互动参考"
+    },
+    {
+      "source_id": "SRC-DDJ",
+      "kind": "classical_text",
+      "title": "《道德经（道藏〈道德真经〉本）》",
+      "author_or_credit": "老子（旧题春秋末李耳，战国至汉初成书传本）",
+      "period_or_licence": "战国至汉初成书，传统归于老聃",
+      "local_path": "sources/raw/texts/daodejing.txt",
+      "source_url": "https://zh.wikisource.org/wiki/道德真經",
+      "sha256": "b28f827ede6751f89af5beb2ee471e870b1d5fbd74d0b377119567ba6d7530de",
+      "used_for": "老聃思想与语体参照：道法自然、上善若水、见素抱朴少私寡欲、无为而治、知者不言、柔弱胜刚强、江海下百川、慈俭不敢为天下先、祸福相倚、治大国若烹小鲜、礼者忠信之薄等（作为其思想底色，不得在台词中说出书名）。"
+    },
+    {
+      "source_id": "SRC-HS-030",
+      "kind": "classical_text",
+      "title": "《汉书·艺文志》",
+      "author_or_credit": "班固（东汉）",
+      "period_or_licence": "约公元1世纪（东汉）",
+      "local_path": "sources/raw/texts/hanshu_030_yiwenzhi.txt",
+      "source_url": "https://zh.wikisource.org/wiki/漢書_(維基文庫點校本)/卷030",
+      "sha256": "11a3016cb4a21721f7a715fb380161a8323750d5830291163a930f117cd8a849",
+      "used_for": "“仲尼有言：礼失而求诸野”为东汉文本；仅作第二幕“后世回响”卡，标 era_accessible_to_agents=0"
+    },
+    {
+      "source_id": "SRC-KZJY-03",
+      "kind": "classical_text",
+      "title": "《孔子家语·卷三（含〈观周〉第十一）》",
+      "author_or_credit": "旧题孔门后学辑、三国魏王肃注",
+      "period_or_licence": "战国秦汉旧说汇编，曹魏王肃整理（3世纪）",
+      "local_path": "sources/raw/texts/kongzi_jiayu_juan03_guanzhou.txt",
+      "source_url": "https://zh.wikisource.org/wiki/孔子家语·卷三（含〈观周〉第十一）",
+      "sha256": "51108424db1b75a028f833c4326cfb48240ef7c19a2a63d9e7c4e92d8f41d2e6",
+      "used_for": "空间与器物细节来源：孔子谓南宫敬叔“吾闻老聃博古知今，通礼乐之原，明道德之归，则吾师也”；至周问礼于老聃，历郊社之所，考明堂之则（四门墉有尧舜之容、桀纣之象），察庙朝之度；入后稷之庙，右阶之前有金人焉，三缄其口，而铭其背（古之慎言人也，戒之哉！无多言，多言多败……）。"
+    },
+    {
+      "source_id": "SRC-LJ-LY",
+      "kind": "classical_text",
+      "title": "《礼记·礼运》",
+      "author_or_credit": "先秦至西汉儒家礼学传本",
+      "period_or_licence": "战国至西汉编定",
+      "local_path": "sources/raw/texts/liji_liyun.txt",
+      "source_url": "https://zh.wikisource.org/wiki/禮記/禮運",
+      "sha256": "85a4ec46911b8159200b3f956dc45e29f3b02d69ffc744c3ca7e54d15d418975",
+      "used_for": "孔子论大同小康与礼之起源：大道之行天下为公、选贤与能讲信修睦；大道既隐天下为家、礼义以为纪；饮食男女之大欲与礼之所由起，支撑孔子对周礼与理想秩序的深层思考。"
+    },
+    {
+      "source_id": "SRC-LJ-ZZW",
+      "kind": "classical_text",
+      "title": "《礼记·曾子问》",
+      "author_or_credit": "先秦至西汉儒家礼学传本",
+      "period_or_licence": "战国至西汉编定",
+      "local_path": "sources/raw/texts/liji_zengzi_wen.txt",
+      "source_url": "https://zh.wikisource.org/wiki/礼记·曾子问",
+      "sha256": "6e9b69002dc7ffacb5d09936ac1e2265619b501db307c5fc5642a12e343c5cc6",
+      "used_for": "最具体可考的“问礼”实质内容：孔子四次自述“昔者吾从老聃助葬于巷党，及堩，日有食之”、“吾闻诸老聃曰”（君薨世子生之礼、天子诸侯丧祭先后、下殇葬礼、宗庙主出庙入庙必跸等），支撑模拟中孔子与老聃关于周室丧祭变礼的专业对话。"
+    },
+    {
+      "source_id": "SRC-LY-01",
+      "kind": "classical_text",
+      "title": "《论语·学而第一》",
+      "author_or_credit": "孔子弟子及再传弟子辑（春秋末至战国初）",
+      "period_or_licence": "约前5—前4世纪编定",
+      "local_path": "sources/raw/texts/lunyu_01_xueer.txt",
+      "source_url": "https://zh.wikisource.org/wiki/论语·学而第一",
+      "sha256": "b81fa5d8c843cb4953183040ec4765bd504f40f95a0cc7df7c8ac7d8dc6d5dd3",
+      "used_for": "孔子思想与语体参照：学而时习、孝弟为本、礼之用和为贵、君子务本、过则勿惮改、不患人之不己知等。"
+    },
+    {
+      "source_id": "SRC-LY-02",
+      "kind": "classical_text",
+      "title": "《论语·为政第二》",
+      "author_or_credit": "孔子弟子及再传弟子辑",
+      "period_or_licence": "约前5—前4世纪编定",
+      "local_path": "sources/raw/texts/lunyu_02_weizheng.txt",
+      "source_url": "https://zh.wikisource.org/wiki/论语·为政第二",
+      "sha256": "3933406216469d75f31fde6e5fa6445b2f5dcb15524aa091a4e015e03d2d2935",
+      "used_for": "孔子德礼之治与为学次第：为政以德、道之以德齐之以礼、吾十有五而志于学三十而立、温故知新、学而不思则罔、知之为知之、君子不器、见义不为无勇等。"
+    },
+    {
+      "source_id": "SRC-LY-03",
+      "kind": "classical_text",
+      "title": "《论语·八佾第三》",
+      "author_or_credit": "孔子弟子及再传弟子辑",
+      "period_or_licence": "约前5—前4世纪编定",
+      "local_path": "sources/raw/texts/lunyu_03_bayi.txt",
+      "source_url": "https://zh.wikisource.org/wiki/论语·八佾第三",
+      "sha256": "c167153b6ec77d1a7736029c66aded7276d63158cd8acf18707fe783a64739f0",
+      "used_for": "孔子对周礼的推崇与礼意：周监于二代郁郁乎文哉吾从周、人而不仁如礼何、子入大庙每事问、君使臣以礼、乐而不淫哀而不伤、居上不宽为礼不敬等。"
+    },
+    {
+      "source_id": "SRC-LY-04",
+      "kind": "classical_text",
+      "title": "《论语·里仁第四》",
+      "author_or_credit": "孔子弟子及再传弟子辑",
+      "period_or_licence": "约前5—前4世纪编定",
+      "local_path": "sources/raw/texts/lunyu_04_liren.txt",
+      "source_url": "https://zh.wikisource.org/wiki/论语·里仁第四",
+      "sha256": "a9cf8956d2a1ca1f298e6a45a870842c5b7c304213db8834fec3f10c32650808",
+      "used_for": "仁、义、忠恕与慎言：里仁为美、朝闻道夕死可矣、君子喻于义、见贤思齐、夫子之道忠恕、君子欲讷于言而敏于行、德不孤必有邻、不患无位患所以立等。"
+    },
+    {
+      "source_id": "SRC-LY-05",
+      "kind": "classical_text",
+      "title": "《论语·述而第七》",
+      "author_or_credit": "孔子弟子及再传弟子辑",
+      "period_or_licence": "约前5—前4世纪编定",
+      "local_path": "sources/raw/texts/lunyu_07_shuer.txt",
+      "source_url": "https://zh.wikisource.org/wiki/論語/述而第七",
+      "sha256": "fb38ee328c6c9407f17d267f94b22d3b64c73d1171157d19d343c6f911bc0206",
+      "used_for": "孔子自述志向与学风：述而不作信而好古、学而不厌诲人不倦、德之不修学之不讲是吾忧、三人行必有我师、发愤忘食乐以忘忧、饭疏食饮水乐在其中、不义而富且贵如浮云、子不语怪力乱神等。"
+    },
+    {
+      "source_id": "SRC-LY-06",
+      "kind": "classical_text",
+      "title": "《论语·颜渊第十二》",
+      "author_or_credit": "孔子弟子及再传弟子辑",
+      "period_or_licence": "约前5—前4世纪编定",
+      "local_path": "sources/raw/texts/lunyu_12_yanyuan.txt",
+      "source_url": "https://zh.wikisource.org/wiki/論語/顏淵第十二",
+      "sha256": "5bba7164e0f394acea30d29011f5016791e8a3675a449e28c5a884dba950ad93",
+      "used_for": "克己复礼为仁、非礼勿视听言动、己所不欲勿施于人、君子成人之美、政者正也、民无信不立、君子以文会友以友辅仁等。"
+    },
+    {
+      "source_id": "SRC-LY-07",
+      "kind": "classical_text",
+      "title": "《论语·子路第十三》",
+      "author_or_credit": "孔子弟子及再传弟子辑",
+      "period_or_licence": "约前5—前4世纪编定",
+      "local_path": "sources/raw/texts/lunyu_13_zilu.txt",
+      "source_url": "https://zh.wikisource.org/wiki/論語/子路第十三",
+      "sha256": "1f617fe1f28eb0fd7e84ddff0e4d3bbf644ac3757ec7a41a1388457fe9680bee",
+      "used_for": "正名、德政与君子品格：名不正则言不顺、其身正不令而行、庶富教、君子和而不同小人同而不和、君子泰而不骄、刚毅木讷近仁、无欲速无见小利、居处恭执事敬与人忠等。"
+    },
+    {
+      "source_id": "SRC-LY-08",
+      "kind": "classical_text",
+      "title": "《论语·卫灵公第十五》",
+      "author_or_credit": "孔子弟子及再传弟子辑",
+      "period_or_licence": "约前5—前4世纪编定",
+      "local_path": "sources/raw/texts/lunyu_15_weilinggong.txt",
+      "source_url": "https://zh.wikisource.org/wiki/論語/衞靈公第十五",
+      "sha256": "dec193af804778f89576cde966b2dd9fd3bbfaa0876823311435a5edb7925634",
+      "used_for": "君子固穷、君子求诸己、己所不欲勿施于人、小不忍则乱大谋、人能弘道非道弘人、当仁不让于师、有教无类、道不同不相为谋、辞达而已等。"
+    },
+    {
+      "source_id": "SRC-LY-09",
+      "kind": "classical_text",
+      "title": "《论语·子罕第九》",
+      "author_or_credit": "孔子弟子及再传弟子（春秋战国）",
+      "period_or_licence": "约战国初期",
+      "local_path": "sources/raw/texts/lunyu_09_zihan.txt",
+      "source_url": "https://zh.wikisource.org/wiki/論語/子罕第九",
+      "sha256": "9477b45e199c140c88b0811021230ef700ce151b506772cf8a87bea24169d0b5",
+      "used_for": "9.16 子在川上曰“逝者如斯夫”——后世回响，标 era_accessible_to_agents=0，不入前 518 年角色之口"
+    },
+    {
+      "source_id": "SRC-LY-17",
+      "kind": "classical_text",
+      "title": "《论语·阳货第十七》",
+      "author_or_credit": "孔子弟子及再传弟子（春秋战国）",
+      "period_or_licence": "约战国初期",
+      "local_path": "sources/raw/texts/lunyu_17_yanghuo.txt",
+      "source_url": "https://zh.wikisource.org/wiki/論語/陽貨第十七",
+      "sha256": "0b34e11bad6e9f1bd97132e7798bc6e92e883a7dccf3e3cc4c9b3a5ddae0293c",
+      "used_for": "17.22 “不有博弈者乎？为之，犹贤乎已”——第四幕“礼弈”的弈之存在依据"
+    },
+    {
+      "source_id": "SRC-SJ-047",
+      "kind": "classical_text",
+      "title": "《史记·孔子世家》",
+      "author_or_credit": "司马迁（西汉）",
+      "period_or_licence": "约前1世纪（西汉太初年间）",
+      "local_path": "sources/raw/texts/shiji_047_kongzi_shijia.txt",
+      "source_url": "https://zh.wikisource.org/wiki/史记·孔子世家",
+      "sha256": "d064903c5ad8bc010d41fe227094c29d2bbd6850b4968da20f09a7a41ebe99e9",
+      "used_for": "核心叙事来源：南宫敬叔言于鲁君、赐一乘车两马一竖子俱适周问礼、盖见老子云、老子辞别赠言（聪明深察而近于死者……去子之骄气与多欲，态色与淫志）、孔子归谓弟子“至于龙，吾不能知，其乘风云而上天。吾今日见老子，其犹龙邪！”"
+    },
+    {
+      "source_id": "SRC-SJ-063",
+      "kind": "classical_text",
+      "title": "《史记·老子韩非列传》",
+      "author_or_credit": "司马迁（西汉）",
+      "period_or_licence": "约前1世纪（西汉）",
+      "local_path": "sources/raw/texts/shiji_063_laozi_hanfei.txt",
+      "source_url": "https://zh.wikisource.org/wiki/史记·老子韩非列传",
+      "sha256": "899df557f8242dd56028292ff511d2a42b574b0e00742fd010259bc6893a54fb",
+      "used_for": "老子身份与问礼异文：老子姓李氏，名耳，字聃，周守藏室之史也；孔子适周，将问礼于老子；老子曰“子所言者，其人与骨皆已朽矣，独其言在耳……良贾深藏若虚，君子盛德容貌若愚；去子之骄气与多欲，态色与淫志，是皆无益于子之身”；同时记载老莱子、太史儋等老子其人异说（收入 questions.md）。"
+    },
+    {
+      "source_id": "SRC-XZ-YZ",
+      "kind": "classical_text",
+      "title": "《荀子·宥坐篇第二十八》",
+      "author_or_credit": "荀况及其后学（战国晚期）",
+      "period_or_licence": "约前3世纪",
+      "local_path": "sources/raw/texts/xunzi_youzuo.txt",
+      "source_url": "https://zh.wikisource.org/wiki/荀子·宥坐篇第二十八",
+      "sha256": "099f245dce873fcdfda5f0beed44a0cd1598cdeb85869ff2be218820d2a15d8e",
+      "used_for": "宥坐欹器互动机制来源：“孔子观于鲁桓公之庙，有欹器焉……守庙者曰：此盖为宥坐之器。孔子曰：吾闻宥坐之器者，虚则欹，中则正，满则覆。孔子顾谓弟子曰：注水焉！弟子挹水而注之。中而正，满而覆，虚而欹。”（注：《荀子》《家语·三恕》记于鲁桓公庙，《文子》《淮南子》另有周庙等传述，本模拟将欹器置于周庙阶前供注水实验，并在证据表标明 inferred/invented 移置说明及 questions.md 辨析。）"
+    },
+    {
+      "source_id": "SRC-ZZ-TY",
+      "kind": "classical_text",
+      "title": "《庄子·外篇·天运》",
+      "author_or_credit": "庄周后学（战国中晚期）",
+      "period_or_licence": "约前4—前3世纪",
+      "local_path": "sources/raw/texts/zhuangzi_tianyun.txt",
+      "source_url": "https://zh.wikisource.org/wiki/庄子·外篇·天运",
+      "sha256": "b4fcdf3fbf978710e067f3a30e31d790c70e669f7403a7aac49aba7cb5c8d823",
+      "used_for": "道家视角下的孔老论辩层累：“孔子行年五十有一而不闻道，乃南之沛见老聃”及论六经陈迹；用于对比《史记》“适周”与《庄子》“南之沛/行年五十一”两种叙事系统（记入 questions.md，不混入前518年洛邑场景台词）。"
+    },
+    {
+      "source_id": "SRC-ZZ-XIANG25",
+      "kind": "classical_text",
+      "title": "《春秋左氏传·襄公二十五年》",
+      "author_or_credit": "左丘明（传）／战国秦汉传抄",
+      "period_or_licence": "战国至秦汉传抄",
+      "local_path": "sources/raw/texts/zuozhuan_xiang25.txt",
+      "source_url": "https://zh.wikisource.org/wiki/春秋左氏傳/襄公/廿五年",
+      "sha256": "08721a8d2dca8755062b3328afe784254d16a7ada7f6bd8341a4960ed2ddab4d",
+      "used_for": "襄公二十五年（前548）“弈者举棋不定，不胜其耦”——春秋已证“弈”存在"
+    },
+    {
+      "source_id": "SRC-ZZ-ZHAO",
+      "kind": "classical_text",
+      "title": "《春秋左氏传·昭公》",
+      "author_or_credit": "左丘明（传）／战国秦汉传抄",
+      "period_or_licence": "战国至秦汉传抄",
+      "local_path": "sources/raw/texts/zuozhuan_zhao.txt",
+      "source_url": "https://zh.wikisource.org/wiki/春秋左氏傳/昭公",
+      "sha256": "4b6b4631d1fc68ad049bc6ad652ec37cec7d6a38ce03b1d2dd62b8eb12374616",
+      "used_for": "昭公十七年（前525）“天子失官，学在四夷，犹信”——第二幕郑之野乡校见闻的引文依据"
+    },
+    {
+      "source_id": "SRC-ZZ-ZHAO-17",
+      "kind": "classical_text",
+      "title": "《春秋左氏传·昭公十七年》节录",
+      "author_or_credit": "据维基文库《春秋左氏传·昭公》节录",
+      "period_or_licence": "战国至秦汉传抄",
+      "local_path": "sources/raw/texts/zuozhuan_zhao17_extract.txt",
+      "source_url": "https://zh.wikisource.org/wiki/春秋左氏傳/昭公",
+      "sha256": "689aca5af7ce598b937391498540abc57b958bc16e96c974fa9da7c28e253fe3",
+      "used_for": "便于课堂核对“天子失官，学在四夷”原文的节录副本"
+    }
+  ],
+  "passages": [
+    {
+      "passage_id": "PAS-01",
+      "source_id": "SRC-SJ-047",
+      "work": "《史记·孔子世家》",
+      "topic": "适周缘起与车马配置",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "鲁国大夫孟僖子临终嘱二子孟懿子与南宫敬叔师事孔丘；南宫敬叔请于鲁昭公，鲁君赐一乘车、两马、一竖子，随孔丘同赴东周王城考礼。",
+      "quote": "魯南宮敬叔言魯君曰：「請與孔子適周。」魯君與之一乘車，兩馬，一豎子俱，適周問禮，蓋見老子云。",
+      "keywords_json": "[\"南宫敬叔\", \"鲁君\", \"一乘车\", \"两马\", \"竖子\", \"适周\", \"问礼\"]",
+      "keywords": [
+        "南宫敬叔",
+        "鲁君",
+        "一乘车",
+        "两马",
+        "竖子",
+        "适周",
+        "问礼"
+      ]
+    },
+    {
+      "passage_id": "PAS-02",
+      "source_id": "SRC-SJ-047",
+      "work": "《史记·孔子世家》",
+      "topic": "老子辞别送言（慎言与无己）",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃论士人处世之戒：聪明深察而近于死者好议人，博辩广大危其身者发人之恶；为人子、为人臣皆毋以有己。",
+      "quote": "辭去，而老子送之曰：「吾聞富貴者送人以財，仁人者送人以言。吾不能富貴，竊仁人之號，送子以言，曰：『聰明深察而近於死者，好議人者也。博辯廣大危其身者，發人之惡者也。為人子者毋以有己，為人臣者毋以有己。』」",
+      "keywords_json": "[\"送言\", \"聪明深察\", \"博辩\", \"好议人\", \"毋以有己\", \"辞别\"]",
+      "keywords": [
+        "送言",
+        "聪明深察",
+        "博辩",
+        "好议人",
+        "毋以有己",
+        "辞别"
+      ]
+    },
+    {
+      "passage_id": "PAS-03",
+      "source_id": "SRC-SJ-063",
+      "work": "《史记·老子韩非列传》",
+      "topic": "守藏室之史与去骄气多欲",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃为周守藏室之史，掌周室典籍；告诫执着先王礼迹者：古之人与骨皆已朽，独其言在；良贾深藏若虚，君子盛德容貌若愚，当去骄气与多欲、态色与淫志。",
+      "quote": "老子者，楚苦縣厲鄉曲仁里人也，姓李氏，名耳，字耼，周守藏室之史也。孔子適周，將問禮於老子。老子曰：「子所言者，其人與骨皆已朽矣，獨其言在耳。且君子得其時則駕，不得其時則蓬累而行。吾聞之，良賈深藏若虚，君子盛德容貌若愚。去子之驕氣與多欲，態色與淫志，是皆無益於子之身。吾所以告子，若是而已。」",
+      "keywords_json": "[\"守藏室\", \"史\", \"骨皆已朽\", \"良贾深藏\", \"骄气\", \"多欲\", \"态色\", \"淫志\"]",
+      "keywords": [
+        "守藏室",
+        "史",
+        "骨皆已朽",
+        "良贾深藏",
+        "骄气",
+        "多欲",
+        "态色",
+        "淫志"
+      ]
+    },
+    {
+      "passage_id": "PAS-04",
+      "source_id": "SRC-SJ-063",
+      "work": "《史记·老子韩非列传》",
+      "topic": "孔子犹龙之叹",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘见老聃后深感其渊深难测，以鸟飞鱼游兽走皆可网罗，唯乘风云上天之龙不可测度作比。",
+      "quote": "孔子去，謂弟子曰：「鳥，吾知其能飛；魚，吾知其能游；獸，吾知其能走。走者可以為罔，游者可以為綸，飛者可以為矰。至於龍，吾不能知其乘風雲而上天。吾今日見老子，其猶龍邪！」",
+      "keywords_json": "[\"鸟\", \"鱼\", \"兽\", \"龙\", \"犹龙\", \"弟子\"]",
+      "keywords": [
+        "鸟",
+        "鱼",
+        "兽",
+        "龙",
+        "犹龙",
+        "弟子"
+      ]
+    },
+    {
+      "passage_id": "PAS-05",
+      "source_id": "SRC-LJ-ZZW",
+      "work": "《礼记·曾子问》",
+      "topic": "助葬巷党遇日食止柩之礼",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃熟稔丧葬变礼：送葬途中遇日食，当即止柩于道右、止哭以听天变，待复明乃行；盖柩不早出不暮宿，见星而行唯罪人与奔父母之丧者，君子行礼不以人之亲痁患。",
+      "quote": "昔者吾從老聃助葬於巷黨，及堩，日有食之。老聃曰：「丘！止柩就道右，止哭以聽變。既明反，而後行，曰：『禮也。』」……老聃曰：「諸侯朝天子，見日而行，逮日而舍奠。大夫使，見日而行，逮日而舍。夫柩不蚤出，不莫宿。見星而行者，唯罪人與奔父母之喪者乎！日有食之，安知其不見星也。且君子行禮，不以人之親痁患。」",
+      "keywords_json": "[\"丧礼\", \"日食\", \"止柩\", \"巷党\", \"助葬\", \"变礼\", \"曾子问\"]",
+      "keywords": [
+        "丧礼",
+        "日食",
+        "止柩",
+        "巷党",
+        "助葬",
+        "变礼",
+        "曾子问"
+      ]
+    },
+    {
+      "passage_id": "PAS-06",
+      "source_id": "SRC-LJ-ZZW",
+      "work": "《礼记·曾子问》",
+      "topic": "宗庙木主出庙入庙与国君丧礼",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃所掌周室宗庙旧典：七庙五庙无虚主；唯天子崩、诸侯薨、去其国、祫祭于祖时祝取群庙之主藏诸祖廟，卒哭成事而后主各反其庙；主出庙入庙必跸（清道止行人）。",
+      "quote": "吾聞諸老聃曰：「天子崩，國君薨，則祝取羣廟之主而藏諸祖廟，禮也。卒哭成事，而後主各反其廟。君去其國，大宰取羣廟之主以從，禮也。祫祭於祖，則祝迎四廟之主。主出廟、入廟，必蹕。」老聃云。",
+      "keywords_json": "[\"宗庙\", \"木主\", \"祖庙\", \"祫祭\", \"必跸\", \"天子崩\", \"诸侯\"]",
+      "keywords": [
+        "宗庙",
+        "木主",
+        "祖庙",
+        "祫祭",
+        "必跸",
+        "天子崩",
+        "诸侯"
+      ]
+    },
+    {
+      "passage_id": "PAS-07",
+      "source_id": "SRC-LJ-ZZW",
+      "work": "《礼记·曾子问》",
+      "topic": "史佚下殤用棺与鲁公伯禽金革变礼",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃知周初掌故：周初太史佚有子死于下殇而墓远，经召公请于周公，始许宫中棺敛，下殇用棺自史佚始；鲁公伯禽居丧从戎乃一时不得已之变礼，非后世贪利忘丧之借口。",
+      "quote": "吾聞諸老聃曰：「昔者史佚有子而死，下殤也，墓遠。召公謂之曰：何以不棺斂於宫中？……周公曰：豈不可。史佚行之。下殤用棺衣棺，自史佚始也。」……吾聞諸老聃曰：「昔者魯公伯禽有爲爲之也。」",
+      "keywords_json": "[\"史佚\", \"周公\", \"召公\", \"下殇\", \"伯禽\", \"三年之丧\", \"掌故\"]",
+      "keywords": [
+        "史佚",
+        "周公",
+        "召公",
+        "下殇",
+        "伯禽",
+        "三年之丧",
+        "掌故"
+      ]
+    },
+    {
+      "passage_id": "PAS-08",
+      "source_id": "SRC-KZJY-03",
+      "work": "《孔子家语·观周》",
+      "topic": "观明堂四门墉画：尧舜桀纣与周公负扆",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "周明堂四门墙壁绘有尧舜之容、桀纣之象以示善恶兴废之诫，又有周公相成王、抱之负斧扆南面朝诸侯之图；观之可知周公之圣与周之所以盛，往古所以知今。",
+      "quote": "孔子觀乎明堂。睹四門墉有堯舜之容，桀紂之象；而各有善惡之狀，興廢之誡焉。又有周公相成王，抱之負斧扆，南面以朝諸侯之圖焉。孔子徘徊而望之，謂從者曰：「此周之所以盛也。夫明鏡所以察形，往古者所以知今。」",
+      "keywords_json": "[\"明堂\", \"墉画\", \"壁画\", \"尧舜\", \"桀纣\", \"周公\", \"成王\", \"斧扆\"]",
+      "keywords": [
+        "明堂",
+        "墉画",
+        "壁画",
+        "尧舜",
+        "桀纣",
+        "周公",
+        "成王",
+        "斧扆"
+      ]
+    },
+    {
+      "passage_id": "PAS-09",
+      "source_id": "SRC-KZJY-03",
+      "work": "《孔子家语·观周》",
+      "topic": "后稷之庙右阶金人三缄其口与背铭",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "太祖后稷之庙堂右阶前立有古慎言金人，三缄其口，背刻铭文戒人“无多言，多言多败；无多事，多事多患……君子知天下之不可上也故下之，执雌持下，内藏我智，江海长于百川以其卑也”。",
+      "quote": "孔子觀周，遂入太祖后稷之廟。廟堂右階之前，有金人焉，三緘其口，而銘其背曰：「古之慎言人也，戒之哉。無多言，多言多敗。無多事，多事多患。安樂必戒，無所行悔……誠能慎之，福之根也。口是何傷，禍之門也。強梁者不得其死，好勝者必遇其敵……執雌持下，人莫踰之……江海雖左，長於百川，以其卑也。天道無親，而能下人。戒之哉。」",
+      "keywords_json": "[\"后稷庙\", \"太庙\", \"金人\", \"三缄其口\", \"背铭\", \"慎言\", \"执雌持下\", \"江海\"]",
+      "keywords": [
+        "后稷庙",
+        "太庙",
+        "金人",
+        "三缄其口",
+        "背铭",
+        "慎言",
+        "执雌持下",
+        "江海"
+      ]
+    },
+    {
+      "passage_id": "PAS-10",
+      "source_id": "SRC-XZ-YZ",
+      "work": "《荀子·宥坐篇》",
+      "topic": "宥坐欹器：虚则欹，中则正，满则覆",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "先王置宥坐之器（欹器）于坐右为戒：空虚时倾斜，注水适中则端正，注水盈满则倾覆；持满之道在聪明圣知守之以愚、富有四海守之以谦，挹而损之。",
+      "quote": "守廟者曰：「此蓋爲宥坐之器。」孔子曰：「吾聞宥坐之器者，虛則欹，中則正，滿則覆。」孔子顧謂弟子曰：「注水焉！」弟子挹水而注之，中而正，滿而覆，虛而欹。孔子喟然而歎曰：「吁！惡有滿而不覆者哉！」",
+      "keywords_json": "[\"欹器\", \"宥坐之器\", \"注水\", \"虚则欹\", \"中则正\", \"满则覆\", \"持满\", \"谦\"]",
+      "keywords": [
+        "欹器",
+        "宥坐之器",
+        "注水",
+        "虚则欹",
+        "中则正",
+        "满则覆",
+        "持满",
+        "谦"
+      ]
+    },
+    {
+      "passage_id": "PAS-11",
+      "source_id": "SRC-ZZ-TY",
+      "work": "《庄子·天运》（史料对比层，非前518年洛邑现场）",
+      "topic": "战国道家叙事中的“行年五十一南之沛见老聃”",
+      "era_accessible_to_agents": 0,
+      "agent_memory_summary": "后世战国庄学寓言层累，不可放入公元前518年洛邑角色口中，仅供玩家在证据透视面板对比史料分化。",
+      "quote": "孔子行年五十有一，而不聞道，乃南之沛，見老聃……老子曰：「夫六經，先王之陳迹也，豈其所以迹哉？」",
+      "keywords_json": "[\"庄子\", \"南之沛\", \"五十一\", \"六经陈迹\", \"史料层累\"]",
+      "keywords": [
+        "庄子",
+        "南之沛",
+        "五十一",
+        "六经陈迹",
+        "史料层累"
+      ]
+    },
+    {
+      "passage_id": "PAS-12",
+      "source_id": "SRC-LY-01",
+      "work": "《论语·学而第一》",
+      "topic": "君子务本·礼之用和为贵·过则勿惮改",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘平日论学与修身：君子务本，孝弟为仁之本；礼以和为贵，但须以礼节之；不忧他人不知己，而忧不知人；有过勿惮改。（思想参照，绝不可说出《论语》书名或曾子、有子等后世弟子名）",
+      "quote": "有子曰：「禮之用，和爲貴；先王之道，斯爲美；小大由之。有所不行，知和而和，不以禮節之，亦不可行也。」……君子務本，本立而道生；孝弟也者，其爲仁之本與？……子曰：「不患人之不己知，患不知人也。」……過則勿憚改。",
+      "keywords_json": "[\"学而\", \"礼之用\", \"和为贵\", \"君子务本\", \"孝弟\", \"过则勿惮改\", \"不患人之不己知\", \"修身\"]",
+      "keywords": [
+        "学而",
+        "礼之用",
+        "和为贵",
+        "君子务本",
+        "孝弟",
+        "过则勿惮改",
+        "不患人之不己知",
+        "修身"
+      ]
+    },
+    {
+      "passage_id": "PAS-13",
+      "source_id": "SRC-LY-02",
+      "work": "《论语·为政第二》",
+      "topic": "为政以德·齐之以礼·三十而立",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘的政治与为学主张：为政以德，道之以德、齐之以礼，民有耻且格；自述十五志于学、三十而立（此时约三十四岁，正践此志）；学而不思则罔，思而不学则殆；知之为知之，不知为不知；君子不器。（思想参照，不可提书名）",
+      "quote": "子曰：「爲政以德，譬如北辰，居其所，而眾星共之。」……子曰：「道之以政，齊之以刑，民免而無恥；道之以德，齊之以禮，有恥且格。」子曰：「吾十有五而志于學；三十而立；四十而不惑……」……子曰：「學而不思則罔，思而不學則殆。」……子曰：「知之爲知之，不知爲不知，是知也。」……子曰：「君子不器。」",
+      "keywords_json": "[\"为政以德\", \"道之以德\", \"齐之以礼\", \"三十而立\", \"学而不思则罔\", \"知之为知之\", \"君子不器\", \"为政\"]",
+      "keywords": [
+        "为政以德",
+        "道之以德",
+        "齐之以礼",
+        "三十而立",
+        "学而不思则罔",
+        "知之为知之",
+        "君子不器",
+        "为政"
+      ]
+    },
+    {
+      "passage_id": "PAS-14",
+      "source_id": "SRC-LY-03",
+      "work": "《论语·八佾第三》",
+      "topic": "郁郁乎文哉吾从周·入太庙每事问·人而不仁如礼何",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘对周礼的深情与礼意根本：周监于夏商二代，郁郁乎文哉，吾从周；入太庙每事问，正是慎礼好学；人而不仁，如礼何、如乐何；君使臣以礼，臣事君以忠；乐而不淫，哀而不伤。（思想参照，不可提书名）",
+      "quote": "子曰：「周監於二代，郁郁乎文哉！吾從周。」……子入太廟，每事問。或曰：「孰謂鄹人之子知禮乎？入太廟，每事問。」子聞之曰：「是禮也！」子曰：「人而不仁，如禮何？人而不仁，如樂何？」……君使臣以禮，臣事君以忠。……《關雎》，樂而不淫，哀而不傷。",
+      "keywords_json": "[\"吾从周\", \"郁郁乎文哉\", \"入太庙\", \"每事问\", \"人而不仁\", \"礼乐\", \"君使臣以礼\", \"乐而不淫\", \"周礼\"]",
+      "keywords": [
+        "吾从周",
+        "郁郁乎文哉",
+        "入太庙",
+        "每事问",
+        "人而不仁",
+        "礼乐",
+        "君使臣以礼",
+        "乐而不淫",
+        "周礼"
+      ]
+    },
+    {
+      "passage_id": "PAS-15",
+      "source_id": "SRC-LY-04",
+      "work": "《论语·里仁第四》",
+      "topic": "仁·忠恕·讷于言而敏于行·见贤思齐",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘论仁与修养：里仁为美；朝闻道夕死可矣；君子喻于义；见贤思齐，见不贤而内自省；吾道一以贯之，忠恕而已；君子欲讷于言而敏于行（与金人慎言相呼应）；德不孤必有邻。（思想参照，不可提书名）",
+      "quote": "子曰：「里仁爲美。」……子曰：「朝聞道，夕死可矣！」……子曰：「君子喻於義，小人喻於利。」……見賢思齊焉，見不賢而內自省也。……夫子之道，忠恕而已矣！……子曰：「君子欲訥於言而敏於行。」……子曰：「德不孤，必有鄰。」",
+      "keywords_json": "[\"里仁为美\", \"朝闻道\", \"君子喻于义\", \"见贤思齐\", \"忠恕\", \"讷于言而敏于行\", \"德不孤\", \"慎言\", \"仁\"]",
+      "keywords": [
+        "里仁为美",
+        "朝闻道",
+        "君子喻于义",
+        "见贤思齐",
+        "忠恕",
+        "讷于言而敏于行",
+        "德不孤",
+        "慎言",
+        "仁"
+      ]
+    },
+    {
+      "passage_id": "PAS-16",
+      "source_id": "SRC-LY-05",
+      "work": "《论语·述而第七》",
+      "topic": "述而不作信而好古·三人行必有我师·发愤忘食",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘自述志向与学风：述而不作，信而好古；学而不厌，诲人不倦；忧德之不修、学之不讲、闻义不能徙；饭疏食饮水而乐在其中，不义而富且贵于他如浮云；三人行必有我师；发愤忘食，乐以忘忧；我非生而知之者，好古敏以求之。（思想参照，不可提书名）",
+      "quote": "子曰：「述而不作，信而好古，竊比於我老彭。」……默而識之，學而不厭，誨人不倦，何有於我哉？……德之不修，學之不講，聞義不能徙，不善不能改，是吾憂也。……飯疏食，飲水，曲肱而枕之，樂亦在其中矣。不義而富且貴，於我如浮雲。……三人行，必有我師焉。擇其善者而從之，其不善者而改之。……發憤忘食，樂以忘憂……我非生而知之者，好古，敏以求之者也。",
+      "keywords_json": "[\"述而不作\", \"信而好古\", \"学而不厌\", \"诲人不倦\", \"三人行\", \"发愤忘食\", \"不义而富且贵\", \"好古敏求\", \"好学\"]",
+      "keywords": [
+        "述而不作",
+        "信而好古",
+        "学而不厌",
+        "诲人不倦",
+        "三人行",
+        "发愤忘食",
+        "不义而富且贵",
+        "好古敏求",
+        "好学"
+      ]
+    },
+    {
+      "passage_id": "PAS-17",
+      "source_id": "SRC-LY-06",
+      "work": "《论语·颜渊第十二》",
+      "topic": "克己复礼为仁·己所不欲勿施于人·君子成人之美",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘答问仁与为政：克己复礼为仁，非礼勿视听言动；己所不欲，勿施于人；君子成人之美，不成人之恶；政者正也；民无信不立。（思想参照，不可提书名；此时颜渊等弟子尚未及门，勿称其问答）",
+      "quote": "子曰：「克己復禮爲仁。一日克己復禮，天下歸仁焉。爲仁由己，而由人乎哉？」……子曰：「非禮勿視，非禮勿聽，非禮勿言，非禮勿動。」……己所不欲，勿施於人。……子曰：「君子成人之美，不成人之惡。小人反是。」……政者，正也。……自古皆有死，民無信不立。",
+      "keywords_json": "[\"克己复礼\", \"非礼勿视\", \"己所不欲勿施于人\", \"成人之美\", \"政者正也\", \"民无信不立\", \"仁\"]",
+      "keywords": [
+        "克己复礼",
+        "非礼勿视",
+        "己所不欲勿施于人",
+        "成人之美",
+        "政者正也",
+        "民无信不立",
+        "仁"
+      ]
+    },
+    {
+      "passage_id": "PAS-18",
+      "source_id": "SRC-LY-07",
+      "work": "《论语·子路第十三》",
+      "topic": "正名·其身正·君子和而不同·刚毅木讷近仁",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘论正名与君子品格：名不正则言不顺，言不顺则事不成，礼乐不兴；其身正不令而行；君子和而不同，小人同而不和；刚毅木讷近仁；无欲速、无见小利；居处恭，执事敬，与人忠。（思想参照，不可提书名）",
+      "quote": "子曰：「名不正，則言不順；言不順，則事不成；事不成，則禮樂不興……」子曰：「其身正，不令而行；其身不正，雖令不從。」……子曰：「君子和而不同，小人同而不和。」……剛毅木訥，近仁。……無欲速，無見小利。……居處恭，執事敬，與人忠。",
+      "keywords_json": "[\"正名\", \"其身正\", \"和而不同\", \"刚毅木讷\", \"无欲速\", \"居处恭执事敬\", \"君子\"]",
+      "keywords": [
+        "正名",
+        "其身正",
+        "和而不同",
+        "刚毅木讷",
+        "无欲速",
+        "居处恭执事敬",
+        "君子"
+      ]
+    },
+    {
+      "passage_id": "PAS-19",
+      "source_id": "SRC-LY-08",
+      "work": "《论语·卫灵公第十五》",
+      "topic": "君子固穷·人能弘道·有教无类·辞达而已",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘论穷达与弘道：君子固穷，小人穷斯滥矣；君子求诸己；小不忍则乱大谋；人能弘道，非道弘人；有教无类；道不同不相为谋；言辞达意而已。（思想参照，不可提书名）",
+      "quote": "子曰：「君子固窮，小人窮斯濫矣。」……君子求諸己，小人求諸人。……小不忍則亂大謀。……子曰：「人能弘道，非道弘人。」……子曰：「有教無類。」……子曰：「道不同，不相爲謀。」……子曰：「辭，達而已矣！」",
+      "keywords_json": "[\"君子固穷\", \"君子求诸己\", \"小不忍则乱大谋\", \"人能弘道\", \"有教无类\", \"道不同不相为谋\", \"辞达而已\"]",
+      "keywords": [
+        "君子固穷",
+        "君子求诸己",
+        "小不忍则乱大谋",
+        "人能弘道",
+        "有教无类",
+        "道不同不相为谋",
+        "辞达而已"
+      ]
+    },
+    {
+      "passage_id": "PAS-20",
+      "source_id": "SRC-DDJ",
+      "work": "《道德经》第一章、第二十五章",
+      "topic": "道可道非常道·道法自然",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃素所体悟之道：道不可执名为常，无名天地之始，有名万物之母；人法地，地法天，天法道，道法自然。他看礼文器数只是道之末迹，不愿人泥古执迹。（思想参照，不可说出《道德经》《老子》书名）",
+      "quote": "道可道，非常道；名可名，非常名。無名天地之始，有名萬物之母。……人法地，地法天，天法道，道法自然。",
+      "keywords_json": "[\"道法自然\", \"道可道\", \"名可名\", \"人法地\", \"道\", \"自然\", \"无名\"]",
+      "keywords": [
+        "道法自然",
+        "道可道",
+        "名可名",
+        "人法地",
+        "道",
+        "自然",
+        "无名"
+      ]
+    },
+    {
+      "passage_id": "PAS-21",
+      "source_id": "SRC-DDJ",
+      "work": "《道德经》第八章、第二十二章、第六十六章、第七十八章",
+      "topic": "上善若水·处下不争·柔弱胜刚强",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃尚水之德：上善若水，善利万物而不争，处众人之所恶，故几于道；曲则全，枉则直，少则得，多则惑；江海所以能为百谷王，以其善下之；天下柔弱莫过于水，而攻坚强者莫之能胜。遇刚强好争者，老聃常以此意点拨。（不可提书名）",
+      "quote": "上善若水。水善利萬物而不爭，處眾人之所惡，故幾於道。……曲則全，枉則直；窪則盈，敝則新；少則得，多則惑。……江海所以能為百谷王者，以其善下之，故能為百谷王。……以其不爭，故天下莫能與之爭。……天下柔弱莫過於水，而攻堅彊者莫之能勝。",
+      "keywords_json": "[\"上善若水\", \"水\", \"不争\", \"处下\", \"江海\", \"柔弱\", \"曲则全\", \"谦下\", \"善下\"]",
+      "keywords": [
+        "上善若水",
+        "水",
+        "不争",
+        "处下",
+        "江海",
+        "柔弱",
+        "曲则全",
+        "谦下",
+        "善下"
+      ]
+    },
+    {
+      "passage_id": "PAS-22",
+      "source_id": "SRC-DDJ",
+      "work": "《道德经》第十二章、第十六章、第十九章、第四十八章",
+      "topic": "见素抱朴少私寡欲·致虚守静·为道日损",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃论守朴去欲：五色令人目盲，五音令人耳聋，五味令人口爽，圣人為腹不为目；见素抱朴，少私寡欲；致虚极，守静笃，万物并作，吾以观其复；为学日益，为道日损，损之又损，以至于无为。可作为劝孔丘“去骄气与多欲”的义理根基。（不可提书名）",
+      "quote": "五色令人目盲，五音令人耳聾，五味令人口爽……是以聖人為腹不為目，故去彼取此。……見素抱樸，少私寡欲。……致虛極，守靜篤；萬物並作，吾以觀其復。……為學日益，為道日損；損之又損之，以至於無為。",
+      "keywords_json": "[\"见素抱朴\", \"少私寡欲\", \"致虚极\", \"守静笃\", \"为道日损\", \"五色令人目盲\", \"多欲\", \"骄气\", \"寡欲\", \"守静\"]",
+      "keywords": [
+        "见素抱朴",
+        "少私寡欲",
+        "致虚极",
+        "守静笃",
+        "为道日损",
+        "五色令人目盲",
+        "多欲",
+        "骄气",
+        "寡欲",
+        "守静"
+      ]
+    },
+    {
+      "passage_id": "PAS-23",
+      "source_id": "SRC-DDJ",
+      "work": "《道德经》第四十一章、第四十五章、第五十六章、第六十章、第六十七章、第八十一章",
+      "topic": "治大国若烹小鲜·慈俭不敢为天下先·知者不言·大辩若讷",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃的处世与言教：治大国若烹小鲜；我有三宝，慈、俭、不敢为天下先；知者不言，言者不知；大直若屈，大巧若拙，大辩若讷；清静为天下正；信言不美，美言不信，善者不辩；圣人不积，既以为人己愈有；天之道利而不害，圣人之道为而不争。（契合太庙金人三缄其口之旨；不可提书名）",
+      "quote": "治大國若烹小鮮。……我有三寶，持而保之：一曰慈，二曰儉，三曰不敢為天下先。……知者不言，言者不知。……大直若屈，大巧若拙，大辯若訥。……清靜為天下正。……信言不美，美言不信；善者不辯，辯者不善。……聖人不積，既以為人己愈有，既以與人己愈多。天之道，利而不害；聖人之道，為而不爭。",
+      "keywords_json": "[\"治大国若烹小鲜\", \"三宝\", \"慈俭\", \"不敢为天下先\", \"知者不言\", \"大辩若讷\", \"信言不美\", \"为而不争\", \"清静\", \"不言\", \"慎言\"]",
+      "keywords": [
+        "治大国若烹小鲜",
+        "三宝",
+        "慈俭",
+        "不敢为天下先",
+        "知者不言",
+        "大辩若讷",
+        "信言不美",
+        "为而不争",
+        "清静",
+        "不言",
+        "慎言"
+      ]
+    },
+    {
+      "passage_id": "PAS-24",
+      "source_id": "SRC-DDJ",
+      "work": "《道德经》第四十章、第五十八章、第五十九章、第六十四章、第三十三章",
+      "topic": "祸福相倚·千里之行始于足下·自知者明",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃观变化与自省：反者道之动，弱者道之用；祸兮福所倚，福兮祸所伏；合抱之木生于毫末，九层之台起于累土，千里之行始于足下；慎终如始，则无败事；知人者智，自知者明；胜人者有力，自胜者强；知足者富。（不可提书名）",
+      "quote": "反者道之動，弱者道之用。……禍兮福所倚，福兮禍所伏。……合抱之木，生於毫末；九層之臺，起於累土；千里之行，始於足下。……慎終如始，則無敗事。……知人者智也，自知者明也；勝人者有力也，自勝者彊也；知足者富也。",
+      "keywords_json": "[\"祸兮福所倚\", \"千里之行始于足下\", \"慎终如始\", \"知人者智\", \"自知者明\", \"自胜者强\", \"知足者富\", \"反者道之动\"]",
+      "keywords": [
+        "祸兮福所倚",
+        "千里之行始于足下",
+        "慎终如始",
+        "知人者智",
+        "自知者明",
+        "自胜者强",
+        "知足者富",
+        "反者道之动"
+      ]
+    },
+    {
+      "passage_id": "PAS-25",
+      "source_id": "SRC-DDJ",
+      "work": "《道德经》第三十八章",
+      "topic": "失道而后德·礼者忠信之薄而乱之首",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃对“礼”的深层保留：上德不德，失道而后德，失德而后仁，失仁而后义，失义而后礼；礼者忠信之薄而乱之首；大丈夫处其厚不处其薄，居其实不居其华。此意可成他与孔丘论礼时最锋利的对照，但出言当简奥含蓄，不逞口舌。（不可提书名）",
+      "quote": "上德不德，是以有德；下德不失德，是以無德。……失道而後德，失德而後仁，失仁而後義，失義而後禮。夫禮者，忠信之薄而亂之首也；前識者，道之華而愚之始也。是以大丈夫處其厚，不處其薄；居其實，不居其華。",
+      "keywords_json": "[\"上德不德\", \"失道而后德\", \"礼者忠信之薄\", \"乱之首\", \"处其厚\", \"居其实\", \"礼\", \"仁义\"]",
+      "keywords": [
+        "上德不德",
+        "失道而后德",
+        "礼者忠信之薄",
+        "乱之首",
+        "处其厚",
+        "居其实",
+        "礼",
+        "仁义"
+      ]
+    },
+    {
+      "passage_id": "PAS-26",
+      "source_id": "SRC-LJ-LY",
+      "work": "《礼记·礼运》",
+      "topic": "大道之行天下为公（大同）·大道既隐礼义为纪（小康）",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔丘论理想秩序与礼之起源：大道之行，天下为公，选贤与能，讲信修睦，老有所终、壮有所用、幼有所长，是谓大同；大道既隐，天下为家，礼义以为纪，以正君臣、笃父子、睦兄弟、和夫妇，设制度、立田里、贤勇知，是谓小康。这是他向往周公之治的深层根据。（不可提书名）",
+      "quote": "大道之行也，天下爲公，選賢與能，講信脩睦。故人不獨親其親，不獨子其子，使老有所終，壯有所用，幼有所長……是謂大同。今大道既隱，天下爲家……禮義以爲紀，以正君臣，以篤父子，以睦兄弟，以和夫婦……是謂小康。",
+      "keywords_json": "[\"大同\", \"小康\", \"天下为公\", \"选贤与能\", \"讲信修睦\", \"礼义为纪\", \"周公\", \"礼运\"]",
+      "keywords": [
+        "大同",
+        "小康",
+        "天下为公",
+        "选贤与能",
+        "讲信修睦",
+        "礼义为纪",
+        "周公",
+        "礼运"
+      ]
+    },
+    {
+      "passage_id": "PAS-27",
+      "source_id": "SRC-SJ-047",
+      "work": "《史记·孔子世家》",
+      "topic": "孔子儿时陈俎豆设礼容·年少好礼",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "孔子自幼好礼：为儿嬉戏，常陈俎豆，设礼容；年十七时孟釐子病中称“今孔丘年少好礼，其达者欤”，遗命二子从之学礼。这是他一生志于周礼的起点，常可自述或引起共鸣。",
+      "quote": "孔子爲兒嬉戲，常陳俎豆，設禮容。……吾聞聖人之後，雖不當世，必有達者。今孔丘年少好禮，其達者歟？……及釐子卒，懿子與魯人南宮敬叔往學禮焉。",
+      "keywords_json": "[\"俎豆\", \"礼容\", \"年少好礼\", \"孟僖子\", \"南宫敬叔\", \"学礼\", \"孔子\"]",
+      "keywords": [
+        "俎豆",
+        "礼容",
+        "年少好礼",
+        "孟僖子",
+        "南宫敬叔",
+        "学礼",
+        "孔子"
+      ]
+    },
+    {
+      "passage_id": "PAS-28",
+      "source_id": "SRC-SJ-063",
+      "work": "《史记·老子韩非列传》",
+      "topic": "老子修道德·其学以自隐无名为务",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "老聃性格底色：修道德，其学以自隐无名为务；久居周室掌守藏之史，见周室渐衰而心怀隐退之志（但此时仍在守藏室，尚未西出关、未著书）。他淡泊自守、不慕荣名，对人世礼法之争看得极淡。",
+      "quote": "老子修道德，其學以自隱無名爲務。居周久之，見周之衰，乃遂去。至關，關令尹喜曰：「子將隱矣，彊爲我著書。」於是老子乃著書上下篇，言道德之意五千餘言而去，莫知其所終。",
+      "keywords_json": "[\"修道德\", \"自隐无名\", \"隐退\", \"周衰\", \"守藏室之史\", \"无为\", \"老聃\"]",
+      "keywords": [
+        "修道德",
+        "自隐无名",
+        "隐退",
+        "周衰",
+        "守藏室之史",
+        "无为",
+        "老聃"
+      ]
+    },
+    {
+      "passage_id": "PAS-29",
+      "source_id": "SRC-LY-03",
+      "work": "《论语·八佾第三》",
+      "topic": "君子无所争与射礼揖让（其争也君子）",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "子曰：「君子無所爭，必也射乎！揖讓而升，下而飲，其爭也君子。」",
+      "quote": "子曰：「君子無所爭，必也射乎！揖讓而升，下而飲，其爭也君子。」",
+      "keywords_json": "[\"君子无所争\", \"揖让\", \"射\", \"争\", \"君子\", \"礼\"]",
+      "keywords": [
+        "君子无所争",
+        "揖让",
+        "射",
+        "争",
+        "君子",
+        "礼"
+      ]
+    },
+    {
+      "passage_id": "PAS-30",
+      "source_id": "SRC-LY-03",
+      "work": "《论语·八佾第三》",
+      "topic": "殷礼宋不足征·文献不足故也",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "子曰：「夏禮，吾能言之，杞不足徵也；殷禮，吾能言之，宋不足徵也。文獻不足故也。足，則吾能徵之矣。」",
+      "quote": "子曰：「夏禮，吾能言之，杞不足徵也；殷禮，吾能言之，宋不足徵也。文獻不足故也。足，則吾能徵之矣。」",
+      "keywords_json": "[\"宋不足征\", \"文献不足\", \"殷礼\", \"夏礼\", \"宋\", \"杞\"]",
+      "keywords": [
+        "宋不足征",
+        "文献不足",
+        "殷礼",
+        "夏礼",
+        "宋",
+        "杞"
+      ]
+    },
+    {
+      "passage_id": "PAS-31",
+      "source_id": "SRC-LY-07",
+      "work": "《论语·述而第七》",
+      "topic": "志于道游于艺·自行束脩以上",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "子曰：「志於道，據於德，依於仁，游於藝。」……子曰：「自行束脩以上，吾未嘗無誨焉。」",
+      "quote": "子曰：「志於道，據於德，依於仁，游於藝。」……子曰：「自行束脩以上，吾未嘗無誨焉。」",
+      "keywords_json": "[\"游于艺\", \"束脩\", \"志于道\", \"据于德\", \"依于仁\", \"艺\"]",
+      "keywords": [
+        "游于艺",
+        "束脩",
+        "志于道",
+        "据于德",
+        "依于仁",
+        "艺"
+      ]
+    },
+    {
+      "passage_id": "PAS-32",
+      "source_id": "SRC-LY-17",
+      "work": "《论语·阳货第十七》",
+      "topic": "不有博弈者乎·为之犹贤乎已",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "子曰：「飽食終日，無所用心，難矣哉！不有博弈者乎？為之，猶賢乎已。」",
+      "quote": "子曰：「飽食終日，無所用心，難矣哉！不有博弈者乎？為之，猶賢乎已。」",
+      "keywords_json": "[\"博弈\", \"弈\", \"无所用心\", \"游于艺\", \"博\"]",
+      "keywords": [
+        "博弈",
+        "弈",
+        "无所用心",
+        "游于艺",
+        "博"
+      ]
+    },
+    {
+      "passage_id": "PAS-33",
+      "source_id": "SRC-ZZ-ZHAO",
+      "work": "《春秋左氏传·昭公十七年》",
+      "topic": "天子失官·学在四夷",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "仲尼聞之，見於郯子而學之。既而告人曰：「吾聞之，天子失官，學在四夷，猶信。」",
+      "quote": "秋，郯子來朝……仲尼聞之，見於郯子而學之。既而告人曰：「吾聞之，天子失官，學在四夷，猶信。」",
+      "keywords_json": "[\"天子失官\", \"学在四夷\", \"郯子\", \"官名\", \"四夷\", \"学\"]",
+      "keywords": [
+        "天子失官",
+        "学在四夷",
+        "郯子",
+        "官名",
+        "四夷",
+        "学"
+      ]
+    },
+    {
+      "passage_id": "PAS-34",
+      "source_id": "SRC-ZZ-XIANG25",
+      "work": "《春秋左氏传·襄公二十五年》",
+      "topic": "弈者举棋不定·不胜其耦",
+      "era_accessible_to_agents": 1,
+      "agent_memory_summary": "……弈者舉棋不定，不勝其耦。……",
+      "quote": "……今寧子視君不如弈棋，弈者舉棋不定，不勝其耦……",
+      "keywords_json": "[\"弈\", \"举棋不定\", \"棋\", \"不胜其耦\"]",
+      "keywords": [
+        "弈",
+        "举棋不定",
+        "棋",
+        "不胜其耦"
+      ]
+    },
+    {
+      "passage_id": "PAS-35",
+      "source_id": "SRC-HS-030",
+      "work": "《汉书·艺文志》（东汉·后世回响）",
+      "topic": "“礼失而求诸野”为东汉总结，不入前518年角色之口",
+      "era_accessible_to_agents": 0,
+      "agent_memory_summary": "仲尼有言：「禮失而求諸野。」方今去聖久遠，道術缺廢，無所更索，彼九家者，不猶瘉於野乎？",
+      "quote": "諸子十家，其可觀者九家而已。……仲尼有言：「禮失而求諸野。」方今去聖久遠，道術缺廢，無所更索，彼九家者，不猶瘉於野乎？",
+      "keywords_json": "[\"礼失求诸野\", \"后世回响\", \"汉书\", \"艺文志\"]",
+      "keywords": [
+        "礼失求诸野",
+        "后世回响",
+        "汉书",
+        "艺文志"
+      ]
+    },
+    {
+      "passage_id": "PAS-36",
+      "source_id": "SRC-LY-09",
+      "work": "《论语·子罕第九》（后世回响）",
+      "topic": "逝者如斯夫·不舍昼夜（仅作第五幕后世回响，不入场）",
+      "era_accessible_to_agents": 0,
+      "agent_memory_summary": "子在川上，曰：「逝者如斯夫！不舍晝夜。」",
+      "quote": "子在川上，曰：「逝者如斯夫！不舍晝夜。」",
+      "keywords_json": "[\"逝者如斯\", \"川上\", \"水\", \"不舍昼夜\", \"后世回响\"]",
+      "keywords": [
+        "逝者如斯",
+        "川上",
+        "水",
+        "不舍昼夜",
+        "后世回响"
+      ]
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "archive-shelf",
+      "category": "object",
+      "name": "竹简木架与漆几案",
+      "english_name": "Bamboo-slip racks & lacquer desk",
+      "status": "inferred",
+      "basis_quote": "",
+      "reasoning": "据先秦韦编竹简档案制度与席地凭几礼俗推论（inferred）；四枚礼案竹简摆在黑漆几案上，是交互设计。",
+      "extra_json": "{\"detail\": \"分层木架陈列周室礼典韦编竹简，黑漆低案上铺开散简与削刀。\", \"act\": \"archive\", \"act_n\": \"03\", \"act_name\": \"周守藏室\", \"tier_zh\": \"推\", \"ledger_label\": \"竹简木架与漆几案\", \"week09_source_note\": \"据先秦韦编竹简档案制度与席地凭几礼俗推论；Week 8 evidence_matrix object:bamboo_slips / writing_desk\", \"scene_node\": \"obj_bamboo_slips\", \"is_ledger\": true}",
+      "source_ids": "",
+      "extra": {
+        "detail": "分层木架陈列周室礼典韦编竹简，黑漆低案上铺开散简与削刀。",
+        "act": "archive",
+        "act_n": "03",
+        "act_name": "周守藏室",
+        "tier_zh": "推",
+        "ledger_label": "竹简木架与漆几案",
+        "week09_source_note": "据先秦韦编竹简档案制度与席地凭几礼俗推论；Week 8 evidence_matrix object:bamboo_slips / writing_desk",
+        "scene_node": "obj_bamboo_slips",
+        "is_ledger": true
+      },
+      "source_id_list": []
+    },
+    {
+      "element_id": "gate-carriage",
+      "category": "object",
+      "name": "鲁君赐一乘车、两马、一竖子",
+      "english_name": "Duke of Lu's grant: one carriage, two horses, one servant",
+      "status": "evidenced",
+      "basis_quote": "《史记·孔子世家》：“鲁君与之一乘车，两马，一竖子俱，适周问礼。”",
+      "reasoning": "车、马与随行竖子有《史记·孔子世家》明确记载；它们在场景中是可点选、可入账的实物与人物，是“适周问礼”得以成行的物质条件。",
+      "extra_json": "{\"detail\": \"一乘独辀双轮木车，驾二褐马，御车竖子执辔候于鲁城门外。三件皆为“据”，行囊中缺一不可启程。\", \"act\": \"gate\", \"act_n\": \"01\", \"act_name\": \"鲁城门\", \"tier_zh\": \"据\", \"ledger_label\": \"鲁君赐一乘车、两马、一竖子\", \"week09_source_note\": \"《史记·孔子世家》：“鲁君与之一乘车，两马，一竖子俱，适周问礼。”\", \"scene_node\": \"obj_lu_carriage\", \"is_ledger\": true}",
+      "source_ids": "SRC-KZJY-03, SRC-SJ-047",
+      "extra": {
+        "detail": "一乘独辀双轮木车，驾二褐马，御车竖子执辔候于鲁城门外。三件皆为“据”，行囊中缺一不可启程。",
+        "act": "gate",
+        "act_n": "01",
+        "act_name": "鲁城门",
+        "tier_zh": "据",
+        "ledger_label": "鲁君赐一乘车、两马、一竖子",
+        "week09_source_note": "《史记·孔子世家》：“鲁君与之一乘车，两马，一竖子俱，适周问礼。”",
+        "scene_node": "obj_lu_carriage",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-KZJY-03",
+        "SRC-SJ-047"
+      ]
+    },
+    {
+      "element_id": "gate-kit",
+      "category": "object",
+      "name": "行囊清单（礼简／束脩／蓑衣）",
+      "english_name": "Travel kit checklist (slips / dried meat / straw raincoat)",
+      "status": "invented",
+      "basis_quote": "《论语·述而》7.7：“自行束脩以上，吾未尝无诲焉。”（思想底色；是否携带属设计）",
+      "reasoning": "带什么上路本身是一次取舍。礼简（路上温习）、束脩（贽礼）、蓑衣（野行备雨）三件皆无“前518年行囊”的直接记载，整体标为 invented，为玩家提供可玩的选择。",
+      "extra_json": "{\"detail\": \"三件可选行装：礼简（推：路上温习）、束脩（设：贽礼，借《论语》7.7 为思想底色）、蓑衣（设：野行备雨，无史料记载）。\", \"act\": \"gate\", \"act_n\": \"01\", \"act_name\": \"鲁城门\", \"tier_zh\": \"设\", \"ledger_label\": \"行囊清单（礼简/束脩/蓑衣）\", \"week09_source_note\": \"为可玩性设计；束脩出自《论语·述而》7.7，但前518年是否携带为设\", \"scene_node\": \"obj_pack_slips\", \"is_ledger\": true}",
+      "source_ids": "SRC-LY-07",
+      "extra": {
+        "detail": "三件可选行装：礼简（推：路上温习）、束脩（设：贽礼，借《论语》7.7 为思想底色）、蓑衣（设：野行备雨，无史料记载）。",
+        "act": "gate",
+        "act_n": "01",
+        "act_name": "鲁城门",
+        "tier_zh": "设",
+        "ledger_label": "行囊清单（礼简/束脩/蓑衣）",
+        "week09_source_note": "为可玩性设计；束脩出自《论语·述而》7.7，但前518年是否携带为设",
+        "scene_node": "obj_pack_slips",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-LY-07"
+      ]
+    },
+    {
+      "element_id": "go-style",
+      "category": "object",
+      "name": "汉魏 17 道与隋唐以后 19 道盘制、材质与棋风",
+      "english_name": "17-line (Han–Wei) & 19-line (post-Tang) boards, materials & playing styles",
+      "status": "inferred",
+      "basis_quote": "东汉望都一号墓石棋盘 17×17（69 cm 见方）；邯郸淳《艺经》：“纵横十七道，合二百八十九道”。隋唐以后 19 道（361 点）通行。棋风据《论语·八佾》3.7 与《道德经》第8/22/78章推论。",
+      "reasoning": "春秋棋盘的盘制与材质无实物可考；汉魏通行 17 道，隋唐以后 19 道通行，均属推论。本幕为呈现老聃与孔丘在庭院对弈而设十九道盘（推），盘制与材质并非考古复原；棋风（孔子揖让而争、老聃贵不争）为思想推论，非史料。",
+      "extra_json": "{\"detail\": \"3D 场景中的 19×19 木枰为对弈而设：盘制与材质属推（春秋无实物可考），棋风属思想推论。\", \"act\": \"go\", \"act_n\": \"04\", \"act_name\": \"庭院弈棋\", \"tier_zh\": \"推\", \"ledger_label\": \"汉魏 17 道与隋唐以后 19 道盘制、材质与棋风\", \"week09_source_note\": \"东汉望都石盘 17×17、邯郸淳《艺经》“纵横十七道”；隋唐以后 19 道通行。本幕为孔老对弈设十九道盘（推）；材质与棋风为推。\", \"scene_node\": \"obj_go_board\", \"is_ledger\": true}",
+      "source_ids": "SRC-DDJ, SRC-LY-03",
+      "extra": {
+        "detail": "3D 场景中的 19×19 木枰为对弈而设：盘制与材质属推（春秋无实物可考），棋风属思想推论。",
+        "act": "go",
+        "act_n": "04",
+        "act_name": "庭院弈棋",
+        "tier_zh": "推",
+        "ledger_label": "汉魏 17 道与隋唐以后 19 道盘制、材质与棋风",
+        "week09_source_note": "东汉望都石盘 17×17、邯郸淳《艺经》“纵横十七道”；隋唐以后 19 道通行。本幕为孔老对弈设十九道盘（推）；材质与棋风为推。",
+        "scene_node": "obj_go_board",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-DDJ",
+        "SRC-LY-03"
+      ]
+    },
+    {
+      "element_id": "object:bamboo_slips",
+      "category": "object",
+      "name": "守藏室周礼竹简与木架",
+      "english_name": "Royal Bamboo-Slip Archives & Rack",
+      "status": "inferred",
+      "basis_quote": "《史记》载老子为“周守藏室之史”，《礼记·曾子问》载老聃详述天子崩、诸侯薨、日食止柩、史佚下殇用棺等周室旧典。",
+      "reasoning": "文献未直接描写守藏室内书架尺寸与简册捆扎细节；据先秦韦编竹简、木牍及漆书档案制度，推论守藏室内设分层木格架存放礼典简册。",
+      "extra_json": "{\"place_id\": \"archive_hall\", \"inscription_or_detail\": \"木格上分卷皮韦编竹简，签牌墨书《宗庙主跸令》《丧服变礼记》《史佚旧章》等周室档案。\"}",
+      "source_ids": "SRC-LJ-ZZW, SRC-SJ-063",
+      "extra": {
+        "place_id": "archive_hall",
+        "inscription_or_detail": "木格上分卷皮韦编竹简，签牌墨书《宗庙主跸令》《丧服变礼记》《史佚旧章》等周室档案。"
+      },
+      "source_id_list": [
+        "SRC-LJ-ZZW",
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "object:courtyard_pine",
+      "category": "object",
+      "name": "中庭古柏与石灯台",
+      "english_name": "Courtyard Cypress & Stone Marker",
+      "status": "invented",
+      "basis_quote": "",
+      "reasoning": "无直接史料记载该院落中庭树木位置；为在3D空间中提供方位参照与视觉中心（区分北守藏室、东后稷庙阶、西明堂廊、南院门）而虚构。",
+      "extra_json": "{\"place_id\": \"courtyard\", \"inscription_or_detail\": \"立于中庭十字石径交会处的苍柏与指路石础，标示北通守藏室、东登后稷庙阶、西观明堂墉画、南出院门车马处。\"}",
+      "source_ids": "",
+      "extra": {
+        "place_id": "courtyard",
+        "inscription_or_detail": "立于中庭十字石径交会处的苍柏与指路石础，标示北通守藏室、东登后稷庙阶、西观明堂墉画、南出院门车马处。"
+      },
+      "source_id_list": []
+    },
+    {
+      "element_id": "object:golden_man",
+      "category": "object",
+      "name": "三缄其口金人（附背铭）",
+      "english_name": "Triple-Sealed Bronze Man (Jinren)",
+      "status": "evidenced",
+      "basis_quote": "《孔子家语·观周》：“庙堂右阶之前，有金人焉，三缄其口，而铭其背曰：‘古之慎言人也，戒之哉！无多言，多言多败……’”",
+      "reasoning": "立像位置（后稷庙堂右阶前）、唇口三重封缄及完整背铭均逐字据《孔子家语·观周》（并参《说苑·敬慎》）建模与录入。",
+      "extra_json": "{\"place_id\": \"ancestral_yard\", \"inscription_or_detail\": \"青铜铸立人，口部横束三道封缄；背刻铭文：“古之慎言人也，戒之哉！无多言，多言多败；无多事，多事多患……执雌持下，人莫逾之；江海虽左，长于百川，以其卑也。”\"}",
+      "source_ids": "SRC-KZJY-03",
+      "extra": {
+        "place_id": "ancestral_yard",
+        "inscription_or_detail": "青铜铸立人，口部横束三道封缄；背刻铭文：“古之慎言人也，戒之哉！无多言，多言多败；无多事，多事多患……执雌持下，人莫逾之；江海虽左，长于百川，以其卑也。”"
+      },
+      "source_id_list": [
+        "SRC-KZJY-03"
+      ]
+    },
+    {
+      "element_id": "object:lu_carriage",
+      "category": "object",
+      "name": "鲁君所赐一乘车两马",
+      "english_name": "One Carriage and Two Horses from Lu",
+      "status": "evidenced",
+      "basis_quote": "《史记·孔子世家》：“鲁君与之一乘车，两马，一竖子俱。”",
+      "reasoning": "一乘车、两马之数明载于《史记》与《家语》；独辀双轮木舆结构参照洛阳东周王城车马坑遗迹与汉画像石用Blockbench建模。",
+      "extra_json": "{\"place_id\": \"gate_carriage\", \"inscription_or_detail\": \"双轮独辀漆木车，驾两匹褐马，车上载鲁国通关符节与束脩贽礼。\"}",
+      "source_ids": "IMG-HAN-RELIEF, IMG-LUOYANG-CHARIOT, SRC-KZJY-03, SRC-SJ-047",
+      "extra": {
+        "place_id": "gate_carriage",
+        "inscription_or_detail": "双轮独辀漆木车，驾两匹褐马，车上载鲁国通关符节与束脩贽礼。"
+      },
+      "source_id_list": [
+        "IMG-HAN-RELIEF",
+        "IMG-LUOYANG-CHARIOT",
+        "SRC-KZJY-03",
+        "SRC-SJ-047"
+      ]
+    },
+    {
+      "element_id": "object:mingtang_murals",
+      "category": "object",
+      "name": "明堂四门墉画（尧舜桀纣与周公负斧扆图）",
+      "english_name": "Mingtang Wall Paintings of Zhou Gong",
+      "status": "evidenced",
+      "basis_quote": "《孔子家语·观周》：“睹四门墉有尧舜之容，桀纣之象；而各有善恶之状，兴废之诫焉。又有周公相成王，抱之负斧扆，南面以朝诸侯之图焉。”",
+      "reasoning": "壁画题材直接据《孔子家语·观周》设置；具体像素图像配色则参照东周漆画朱、黑、黄土矿物颜料风格。",
+      "extra_json": "{\"place_id\": \"mingtang_wall\", \"inscription_or_detail\": \"白灰壁面朱墨绘三幅图景：左为尧舜垂衣端拱之容，右为桀纣荒怠倾覆之象，中为周公辅幼主成王、背负斧纹屏风（斧扆）南面朝诸侯之图。\"}",
+      "source_ids": "SRC-KZJY-03",
+      "extra": {
+        "place_id": "mingtang_wall",
+        "inscription_or_detail": "白灰壁面朱墨绘三幅图景：左为尧舜垂衣端拱之容，右为桀纣荒怠倾覆之象，中为周公辅幼主成王、背负斧纹屏风（斧扆）南面朝诸侯之图。"
+      },
+      "source_id_list": [
+        "SRC-KZJY-03"
+      ]
+    },
+    {
+      "element_id": "object:writing_desk",
+      "category": "object",
+      "name": "守藏史漆几案与坐席",
+      "english_name": "Lacquer Low Desk & Woven Mats",
+      "status": "inferred",
+      "basis_quote": "先秦席地跽坐之礼及东周漆木低几实物。",
+      "reasoning": "《史记》未写室内家具；据先秦“席地而坐、凭几展简”的生活礼俗与东周楚/周墓出土漆木凭几推论设置主宾对坐蒲席与黑红漆低案。",
+      "extra_json": "{\"place_id\": \"archive_hall\", \"inscription_or_detail\": \"黑漆朱纹低案，置削刀、青铜水滴与未编竹简，案前铺两领蒲草坐席供主宾跽坐论礼。\"}",
+      "source_ids": "IMG-HAN-RELIEF, SRC-SJ-063",
+      "extra": {
+        "place_id": "archive_hall",
+        "inscription_or_detail": "黑漆朱纹低案，置削刀、青铜水滴与未编竹简，案前铺两领蒲草坐席供主宾跽坐论礼。"
+      },
+      "source_id_list": [
+        "IMG-HAN-RELIEF",
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "object:yiqi_vessel",
+      "category": "object",
+      "name": "宥坐欹器（附铜水勺）",
+      "english_name": "Tilting Warning Vessel (Yiqi)",
+      "status": "inferred",
+      "basis_quote": "《荀子·宥坐》：“孔子观于鲁桓公之庙，有欹器焉……吾闻宥坐之器者，虚则欹，中则正，满则覆。孔子顾谓弟子曰：注水焉！”",
+      "reasoning": "孔子命弟子注水试欹器确有先秦文献《荀子·宥坐》依据，但《荀子》《家语·三恕》记于鲁桓公之庙，汉代《文子》《淮南子》则归于五帝三王/周室戒器。将其移置于周后稷庙阶前与金人并列，属于据“五帝三王宥坐戒器”之说所做的空间推论整合（已在 questions.md 专条辨析）。",
+      "extra_json": "{\"place_id\": \"ancestral_yard\", \"inscription_or_detail\": \"双柱横枢悬吊青铜尖底腹器，旁置盛水铜鉴与水勺。当前状态随注水量实时改变：虚则欹（斜倾）、中则正（端平）、满则覆（翻转倾空）。\"}",
+      "source_ids": "IMG-MING-QIQI, SRC-XZ-YZ",
+      "extra": {
+        "place_id": "ancestral_yard",
+        "inscription_or_detail": "双柱横枢悬吊青铜尖底腹器，旁置盛水铜鉴与水勺。当前状态随注水量实时改变：虚则欹（斜倾）、中则正（端平）、满则覆（翻转倾空）。"
+      },
+      "source_id_list": [
+        "IMG-MING-QIQI",
+        "SRC-XZ-YZ"
+      ]
+    },
+    {
+      "element_id": "person:confucius",
+      "category": "person",
+      "name": "孔丘（字仲尼）",
+      "english_name": "Confucius (Kong Qiu, 34 yrs)",
+      "status": "evidenced",
+      "basis_quote": "《史记·孔子世家》：“今孔丘年少好礼……适周问礼，盖见老子云。”",
+      "reasoning": "主角见于全部核心文献。由自主Agent驱动，知识边界严格锁定于春秋晚期鲁昭公年间（约前518年），不知后世儒道门户与战国秦汉史事。",
+      "extra_json": "{\"initial_place\": \"gate_carriage\"}",
+      "source_ids": "IMG-HAN-RELIEF, SRC-KZJY-03, SRC-LJ-ZZW, SRC-SJ-047, SRC-SJ-063",
+      "extra": {
+        "initial_place": "gate_carriage"
+      },
+      "source_id_list": [
+        "IMG-HAN-RELIEF",
+        "SRC-KZJY-03",
+        "SRC-LJ-ZZW",
+        "SRC-SJ-047",
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "person:laozi",
+      "category": "person",
+      "name": "老聃（周守藏室之史）",
+      "english_name": "Lao Dan (Archivist of Zhou)",
+      "status": "evidenced",
+      "basis_quote": "《史记·老子韩非列传》：“姓李氏，名耳，字聃，周守藏室之史也。”《礼记·曾子问》四称“吾闻诸老聃”。",
+      "reasoning": "周室掌典史官，熟稔周公以来的丧祭礼制掌故，同时怀持深藏若虚、去骄气多欲之思。由自主Agent驱动，此时尚未西出函谷著五千言成书。",
+      "extra_json": "{\"initial_place\": \"archive_hall\"}",
+      "source_ids": "IMG-HAN-RELIEF, SRC-KZJY-03, SRC-LJ-ZZW, SRC-SJ-047, SRC-SJ-063",
+      "extra": {
+        "initial_place": "archive_hall"
+      },
+      "source_id_list": [
+        "IMG-HAN-RELIEF",
+        "SRC-KZJY-03",
+        "SRC-LJ-ZZW",
+        "SRC-SJ-047",
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "person:nangong",
+      "category": "person",
+      "name": "南宫敬叔（孟氏大夫，玩家角色）",
+      "english_name": "Nangong Jingshu (Player / Companion)",
+      "status": "evidenced",
+      "basis_quote": "《史记·孔子世家》：“及釐子卒，懿子与鲁人南宫敬叔往学礼焉……鲁南宫敬叔言鲁君曰：‘请与孔子适周。’”",
+      "reasoning": "鲁孟僖子之子（仲孙阅），奉父遗命学礼于孔子并向鲁昭公请得车马同行适周，文献确凿；在本模拟中作为使用者（玩家）在场观察与发问的历史身份。",
+      "extra_json": "{\"initial_place\": \"gate_carriage\"}",
+      "source_ids": "SRC-KZJY-03, SRC-SJ-047",
+      "extra": {
+        "initial_place": "gate_carriage"
+      },
+      "source_id_list": [
+        "SRC-KZJY-03",
+        "SRC-SJ-047"
+      ]
+    },
+    {
+      "element_id": "person:servant",
+      "category": "person",
+      "name": "御车竖子",
+      "english_name": "Chariot Servant Boy (Shuzi)",
+      "status": "evidenced",
+      "basis_quote": "《史记·孔子世家》：“鲁君与之一乘车，两马，一竖子俱。”《家语·观周》：“与孔子车一乘，马二疋，竖其侍御。”",
+      "reasoning": "随车侍御之童仆见于《史记》与《家语》。本模拟将其设为院门车马处的固定值守角色（Scripted ambient NPC），因其职责即留守看管车马，无需消耗API令其四处走动。",
+      "extra_json": "{\"initial_place\": \"gate_carriage\"}",
+      "source_ids": "SRC-KZJY-03, SRC-SJ-047",
+      "extra": {
+        "initial_place": "gate_carriage"
+      },
+      "source_id_list": [
+        "SRC-KZJY-03",
+        "SRC-SJ-047"
+      ]
+    },
+    {
+      "element_id": "archive-place",
+      "category": "place",
+      "name": "周守藏室之史",
+      "english_name": "Zhou royal archive & its historian",
+      "status": "evidenced",
+      "basis_quote": "《史记·老子韩非列传》：“老子者……周守藏室之史也。”",
+      "reasoning": "老聃为“周守藏室之史”有明确记载；成周礼院中守藏室的具体位置与建筑形制为教学需要而设。",
+      "extra_json": "{\"detail\": \"四阿重屋之下，木格简架层叠，黑漆低案前铺两领蒲席——老聃在案后校理周室礼典。\", \"act\": \"archive\", \"act_n\": \"03\", \"act_name\": \"周守藏室\", \"tier_zh\": \"据\", \"ledger_label\": \"周守藏室之史\", \"week09_source_note\": \"《史记·老子韩非列传》：“周守藏室之史也。”\", \"scene_node\": \"place_archive_hall\", \"is_ledger\": true}",
+      "source_ids": "SRC-SJ-047, SRC-SJ-063",
+      "extra": {
+        "detail": "四阿重屋之下，木格简架层叠，黑漆低案前铺两领蒲席——老聃在案后校理周室礼典。",
+        "act": "archive",
+        "act_n": "03",
+        "act_name": "周守藏室",
+        "tier_zh": "据",
+        "ledger_label": "周守藏室之史",
+        "week09_source_note": "《史记·老子韩非列传》：“周守藏室之史也。”",
+        "scene_node": "place_archive_hall",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-SJ-047",
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "gate-place",
+      "category": "place",
+      "name": "鲁城门与驻车场",
+      "english_name": "Lu city gate & carriage yard",
+      "status": "inferred",
+      "basis_quote": "《史记·孔子世家》：“鲁君与之一乘车，两马，一竖子俱，适周问礼。”",
+      "reasoning": "出发地鲁国有据；具体城门、城楼、驻车场与道路的形制属合理推论（inferred），并非考古复原。",
+      "extra_json": "{\"detail\": \"夯土城墙、门洞、重檐城楼与门南土路。鲁君所赐车马即停驻门南，候孔子与南宫敬叔辞行。\", \"act\": \"gate\", \"act_n\": \"01\", \"act_name\": \"鲁城门\", \"tier_zh\": \"推\", \"ledger_label\": \"鲁城门与驻车场\", \"week09_source_note\": \"据周代宾礼与东周车马坑推论；Week 8 evidence_matrix place:gate_carriage\", \"scene_node\": \"place_lucheng_gate\", \"is_ledger\": true}",
+      "source_ids": "SRC-SJ-047",
+      "extra": {
+        "detail": "夯土城墙、门洞、重檐城楼与门南土路。鲁君所赐车马即停驻门南，候孔子与南宫敬叔辞行。",
+        "act": "gate",
+        "act_n": "01",
+        "act_name": "鲁城门",
+        "tier_zh": "推",
+        "ledger_label": "鲁城门与驻车场",
+        "week09_source_note": "据周代宾礼与东周车马坑推论；Week 8 evidence_matrix place:gate_carriage",
+        "scene_node": "place_lucheng_gate",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-SJ-047"
+      ]
+    },
+    {
+      "element_id": "place:ancestral_yard",
+      "category": "place",
+      "name": "太祖后稷庙右阶前",
+      "english_name": "Steps of Houji Ancestral Temple",
+      "status": "evidenced",
+      "basis_quote": "《孔子家语·观周》：“孔子观周，遂入太祖后稷之庙。庙堂右阶之前，有金人焉，三缄其口，而铭其背……”",
+      "reasoning": "孔子观周入后稷之庙及堂右阶前陈设直接出自《孔子家语·观周》（亦见《说苑·敬慎》）。",
+      "extra_json": "{\"coords\": [8.5, 0.4, 0.5], \"connections\": [\"courtyard\"]}",
+      "source_ids": "SRC-KZJY-03",
+      "extra": {
+        "coords": [
+          8.5,
+          0.4,
+          0.5
+        ],
+        "connections": [
+          "courtyard"
+        ]
+      },
+      "source_id_list": [
+        "SRC-KZJY-03"
+      ]
+    },
+    {
+      "element_id": "place:archive_hall",
+      "category": "place",
+      "name": "周守藏室（藏书堂）",
+      "english_name": "Royal Archive Hall (Shoucangshi)",
+      "status": "evidenced",
+      "basis_quote": "《史记·老子韩非列传》：“老子者……姓李氏，名耳，字聃，周守藏室之史也。”《索隐》：“藏室史，乃周藏书室之史也。”",
+      "reasoning": "周守藏室作为周王室典籍档案库及老聃职守所在，直接见于《史记》本传及三家注；室内夯土台基、木构四阿顶及简架形制则结合东周建筑常规具体化。",
+      "extra_json": "{\"coords\": [0.0, 0.6, -7.5], \"connections\": [\"courtyard\"]}",
+      "source_ids": "SRC-SJ-063",
+      "extra": {
+        "coords": [
+          0.0,
+          0.6,
+          -7.5
+        ],
+        "connections": [
+          "courtyard"
+        ]
+      },
+      "source_id_list": [
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "place:courtyard",
+      "category": "place",
+      "name": "成周礼院中庭",
+      "english_name": "Central Courtyard",
+      "status": "invented",
+      "basis_quote": "",
+      "reasoning": "历史上周室守藏室、明堂与后稷太庙分布于洛邑（王城/成周）不同礼制区块，步行相距甚远；为使单页3D模拟中多Agent移动、视线与听觉边界可直观运行，虚构此紧凑中庭将三处核心历史空间连通。",
+      "extra_json": "{\"coords\": [0.0, 0.0, 1.5], \"connections\": [\"gate_carriage\", \"archive_hall\", \"ancestral_yard\", \"mingtang_wall\"]}",
+      "source_ids": "",
+      "extra": {
+        "coords": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "connections": [
+          "gate_carriage",
+          "archive_hall",
+          "ancestral_yard",
+          "mingtang_wall"
+        ]
+      },
+      "source_id_list": []
+    },
+    {
+      "element_id": "place:gate_carriage",
+      "category": "place",
+      "name": "洛邑院门车马处",
+      "english_name": "Compound Gate &鲁 Carriage Post",
+      "status": "inferred",
+      "basis_quote": "《史记·孔子世家》：“鲁君与之一乘车，两马，一竖子俱，适周问礼。”",
+      "reasoning": "鲁君赐车马与竖子随行适周有明确记载；东周官署与宗庙院门外须有回车驻马、命侍御看守之所，据周代宾礼入门下车之制推论设置此院门驻车区。",
+      "extra_json": "{\"coords\": [0.0, 0.0, 10.5], \"connections\": [\"courtyard\"]}",
+      "source_ids": "IMG-LUOYANG-CHARIOT, SRC-KZJY-03, SRC-SJ-047",
+      "extra": {
+        "coords": [
+          0.0,
+          0.0,
+          10.5
+        ],
+        "connections": [
+          "courtyard"
+        ]
+      },
+      "source_id_list": [
+        "IMG-LUOYANG-CHARIOT",
+        "SRC-KZJY-03",
+        "SRC-SJ-047"
+      ]
+    },
+    {
+      "element_id": "place:mingtang_wall",
+      "category": "place",
+      "name": "明堂四门墉画廊",
+      "english_name": "Mingtang Mural Gallery",
+      "status": "evidenced",
+      "basis_quote": "《孔子家语·观周》：“孔子观乎明堂，睹四门墉有尧舜之容、桀纣之象……又有周公相成王，抱之负斧扆，南面以朝诸侯之图焉。”",
+      "reasoning": "明堂四门墉壁绘圣王暴君像与周公负斧扆朝诸侯图直接据《孔子家语·观周》复原为西侧观画廊壁。",
+      "extra_json": "{\"coords\": [-8.5, 0.3, 0.5], \"connections\": [\"courtyard\"]}",
+      "source_ids": "SRC-KZJY-03",
+      "extra": {
+        "coords": [
+          -8.5,
+          0.3,
+          0.5
+        ],
+        "connections": [
+          "courtyard"
+        ]
+      },
+      "source_id_list": [
+        "SRC-KZJY-03"
+      ]
+    },
+    {
+      "element_id": "river-bank",
+      "category": "place",
+      "name": "洛邑河边送别场景",
+      "english_name": "Luoyi riverside farewell",
+      "status": "inferred",
+      "basis_quote": "《史记·老子韩非列传》：“孔子去，谓弟子曰……其犹龙邪！”；《史记·孔子世家》：“辞去，而老子送之曰……”",
+      "reasoning": "洛邑、送别与赠言有据；具体在洛水边送别、河岸、渡船、芦苇与远处城郭为推论（inferred）。",
+      "extra_json": "{\"detail\": \"洛水之滨、芦苇、垂柳、渡船与对岸洛邑城墙剪影。赠言有据，河边实景为推论。\", \"act\": \"river\", \"act_n\": \"05\", \"act_name\": \"洛邑河边\", \"tier_zh\": \"推\", \"ledger_label\": \"洛邑河边送别场景\", \"week09_source_note\": \"洛邑、送别与赠言有据；具体在洛水边为推论\", \"scene_node\": \"place_river_bank\", \"is_ledger\": true}",
+      "source_ids": "SRC-SJ-047, SRC-SJ-063",
+      "extra": {
+        "detail": "洛水之滨、芦苇、垂柳、渡船与对岸洛邑城墙剪影。赠言有据，河边实景为推论。",
+        "act": "river",
+        "act_n": "05",
+        "act_name": "洛邑河边",
+        "tier_zh": "推",
+        "ledger_label": "洛邑河边送别场景",
+        "week09_source_note": "洛邑、送别与赠言有据；具体在洛水边为推论",
+        "scene_node": "place_river_bank",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-SJ-047",
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "wilds-ford",
+      "category": "place",
+      "name": "观风·野渡—残简（后世回响）",
+      "english_name": "Wild ford: broken slips (later echo)",
+      "status": "invented",
+      "basis_quote": "《汉书·艺文志》（东汉）：“仲尼有言：礼失而求诸野。”",
+      "reasoning": "“礼失而求诸野”出自东汉《汉书·艺文志》，是后世对“野中有礼”的总结；若写成前518年的现场口号即时代错置。故野渡与残简标为 invented，此语只作“后世回响卡”，不进入角色之口与 Agent 记忆。",
+      "extra_json": "{\"detail\": \"溪畔野渡、木桥与半埋泥中的残简。这里不给“可核实”的答案，只给一张标明年代的“后世回响”卡。\", \"act\": \"wilds\", \"act_n\": \"02\", \"act_name\": \"宋郑之野\", \"tier_zh\": \"设\", \"ledger_label\": \"观风·野渡—残简（后世回响）\", \"week09_source_note\": \"《汉书·艺文志》引“礼失而求诸野”；东汉文本，不进入前518年角色记忆\", \"scene_node\": \"place_wilds_ford\", \"is_ledger\": true}",
+      "source_ids": "SRC-HS-030",
+      "extra": {
+        "detail": "溪畔野渡、木桥与半埋泥中的残简。这里不给“可核实”的答案，只给一张标明年代的“后世回响”卡。",
+        "act": "wilds",
+        "act_n": "02",
+        "act_name": "宋郑之野",
+        "tier_zh": "设",
+        "ledger_label": "观风·野渡—残简（后世回响）",
+        "week09_source_note": "《汉书·艺文志》引“礼失而求诸野”；东汉文本，不进入前518年角色记忆",
+        "scene_node": "place_wilds_ford",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-HS-030"
+      ]
+    },
+    {
+      "element_id": "wilds-song",
+      "category": "place",
+      "name": "观风·宋之野—社树",
+      "english_name": "Song wilds: altar tree",
+      "status": "inferred",
+      "basis_quote": "《论语·八佾》3.9：“殷礼，吾能言之，宋不足征也；文献不足故也。”",
+      "reasoning": "孔子论宋“文献不足”有明确引文；把宋之野的社树设为一处可停靠的观风点则是推论（inferred），社树下的追忆为设计拟构。",
+      "extra_json": "{\"detail\": \"殷后裔旧土的大社树与石坛。树下只可“观”与“录”：见闻入账，但不构成“足征”的定论。\", \"act\": \"wilds\", \"act_n\": \"02\", \"act_name\": \"宋郑之野\", \"tier_zh\": \"推\", \"ledger_label\": \"观风·宋之野—社树\", \"week09_source_note\": \"《论语·八佾》3.9；社树下的追忆为推论\", \"scene_node\": \"place_wilds_song\", \"is_ledger\": true}",
+      "source_ids": "SRC-LY-03",
+      "extra": {
+        "detail": "殷后裔旧土的大社树与石坛。树下只可“观”与“录”：见闻入账，但不构成“足征”的定论。",
+        "act": "wilds",
+        "act_n": "02",
+        "act_name": "宋郑之野",
+        "tier_zh": "推",
+        "ledger_label": "观风·宋之野—社树",
+        "week09_source_note": "《论语·八佾》3.9；社树下的追忆为推论",
+        "scene_node": "place_wilds_song",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-LY-03"
+      ]
+    },
+    {
+      "element_id": "wilds-zheng",
+      "category": "place",
+      "name": "观风·郑之野—乡校",
+      "english_name": "Zheng wilds: village school",
+      "status": "inferred",
+      "basis_quote": "《左传·昭公十七年》（前525）：“天子失官，学在四夷，犹信。”",
+      "reasoning": "“学在四夷”有据；郑地乡校里还留着旧仪、乡人弦诵的图像为推论（inferred），无直接记载。",
+      "extra_json": "{\"detail\": \"郑之野的乡校：夯土台基、白墙、红柱、灰瓦小堂，阶前摊着旧简。乡校本身无直接记载，是“学在四夷”的具体化推论。\", \"act\": \"wilds\", \"act_n\": \"02\", \"act_name\": \"宋郑之野\", \"tier_zh\": \"推\", \"ledger_label\": \"观风·郑之野—乡校\", \"week09_source_note\": \"《左传·昭公十七年》；郑地乡校场景为推论\", \"scene_node\": \"place_wilds_zheng\", \"is_ledger\": true}",
+      "source_ids": "SRC-ZZ-ZHAO",
+      "extra": {
+        "detail": "郑之野的乡校：夯土台基、白墙、红柱、灰瓦小堂，阶前摊着旧简。乡校本身无直接记载，是“学在四夷”的具体化推论。",
+        "act": "wilds",
+        "act_n": "02",
+        "act_name": "宋郑之野",
+        "tier_zh": "推",
+        "ledger_label": "观风·郑之野—乡校",
+        "week09_source_note": "《左传·昭公十七年》；郑地乡校场景为推论",
+        "scene_node": "place_wilds_zheng",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-ZZ-ZHAO"
+      ]
+    },
+    {
+      "element_id": "archive-boqin",
+      "category": "rule",
+      "name": "问礼·伯禽金革变礼（三年之丧可否从军）",
+      "english_name": "Ritual case: Boqin & military emergency",
+      "status": "evidenced",
+      "basis_quote": "《礼记·曾子问》：“昔者鲁公伯禽有为为之也。今以三年之丧，从其利者，吾弗知也。”",
+      "reasoning": "原文直引入账；伯禽因特殊缘故变礼，不可被后人借“利”援例。",
+      "extra_json": "{\"detail\": \"\", \"act\": \"archive\", \"act_n\": \"03\", \"act_name\": \"周守藏室\", \"tier_zh\": \"据\", \"ledger_label\": \"问礼·伯禽金革变礼\", \"week09_source_note\": \"《礼记·曾子问》：“昔者鲁公伯禽有为为之也……”\", \"scene_node\": \"obj_slip_boqin\", \"is_ledger\": true, \"quote\": \"吾聞諸老聃曰：「昔者魯公伯禽有爲爲之也。今以三年之喪，從其利者，吾弗知也。」\", \"gloss\": \"子夏问居丧遇战事可否不从军；孔子引老聃说：伯禽当年有特殊缘故才那样做；今天为利而借丧从军，我就不知道了。\", \"source_label\": \"《礼记·曾子问》\"}",
+      "source_ids": "SRC-LJ-ZZW",
+      "extra": {
+        "detail": "",
+        "act": "archive",
+        "act_n": "03",
+        "act_name": "周守藏室",
+        "tier_zh": "据",
+        "ledger_label": "问礼·伯禽金革变礼",
+        "week09_source_note": "《礼记·曾子问》：“昔者鲁公伯禽有为为之也……”",
+        "scene_node": "obj_slip_boqin",
+        "is_ledger": true,
+        "quote": "吾聞諸老聃曰：「昔者魯公伯禽有爲爲之也。今以三年之喪，從其利者，吾弗知也。」",
+        "gloss": "子夏问居丧遇战事可否不从军；孔子引老聃说：伯禽当年有特殊缘故才那样做；今天为利而借丧从军，我就不知道了。",
+        "source_label": "《礼记·曾子问》"
+      },
+      "source_id_list": [
+        "SRC-LJ-ZZW"
+      ]
+    },
+    {
+      "element_id": "archive-eclipse",
+      "category": "rule",
+      "name": "问礼·助葬遇日食（止柩就道右，止哭听变）",
+      "english_name": "Ritual case: funeral & solar eclipse",
+      "status": "evidenced",
+      "basis_quote": "《礼记·曾子问》：“昔者吾从老聃助葬于巷党，及堩，日有食之。老聃曰：‘丘！止柩就道右，止哭以听变。’既明反，而后行，曰：‘礼也。’”",
+      "reasoning": "《礼记·曾子问》保存孔子四引“吾闻诸老聃”的变礼问答；本则原文直引入账。",
+      "extra_json": "{\"detail\": \"\", \"act\": \"archive\", \"act_n\": \"03\", \"act_name\": \"周守藏室\", \"tier_zh\": \"据\", \"ledger_label\": \"问礼·助葬遇日食\", \"week09_source_note\": \"《礼记·曾子问》：“昔者吾从老聃助葬于巷党，及堩，日有食之……”\", \"scene_node\": \"obj_slip_eclipse\", \"is_ledger\": true, \"quote\": \"昔者吾從老聃助葬於巷黨，及堩，日有食之。老聃曰：「丘！止柩就道右，止哭以聽變。」既明反，而後行，曰：「禮也。」\", \"gloss\": \"送葬路上遇到日食：老聃让孔子停柩于路右、止哭等天变；天亮了再走，说“这就是礼”。\", \"source_label\": \"《礼记·曾子问》\"}",
+      "source_ids": "SRC-LJ-ZZW",
+      "extra": {
+        "detail": "",
+        "act": "archive",
+        "act_n": "03",
+        "act_name": "周守藏室",
+        "tier_zh": "据",
+        "ledger_label": "问礼·助葬遇日食",
+        "week09_source_note": "《礼记·曾子问》：“昔者吾从老聃助葬于巷党，及堩，日有食之……”",
+        "scene_node": "obj_slip_eclipse",
+        "is_ledger": true,
+        "quote": "昔者吾從老聃助葬於巷黨，及堩，日有食之。老聃曰：「丘！止柩就道右，止哭以聽變。」既明反，而後行，曰：「禮也。」",
+        "gloss": "送葬路上遇到日食：老聃让孔子停柩于路右、止哭等天变；天亮了再走，说“这就是礼”。",
+        "source_label": "《礼记·曾子问》"
+      },
+      "source_id_list": [
+        "SRC-LJ-ZZW"
+      ]
+    },
+    {
+      "element_id": "archive-masters",
+      "category": "rule",
+      "name": "问礼·迁主必跸（群庙之主藏于祖庙）",
+      "english_name": "Ritual case: ancestral tablets & cleared road",
+      "status": "evidenced",
+      "basis_quote": "《礼记·曾子问》：“祝取群庙之主而藏诸祖庙，礼也。卒哭成事，而后主各反其庙……主出庙、入庙，必跸。”",
+      "reasoning": "原文直引入账；问礼的核心是旧典如何用于例外情形。",
+      "extra_json": "{\"detail\": \"\", \"act\": \"archive\", \"act_n\": \"03\", \"act_name\": \"周守藏室\", \"tier_zh\": \"据\", \"ledger_label\": \"问礼·迁主必跸\", \"week09_source_note\": \"《礼记·曾子问》：“祝取群庙之主而藏诸祖庙，礼也……主出庙、入庙，必跸。”\", \"scene_node\": \"obj_slip_masters\", \"is_ledger\": true, \"quote\": \"吾聞諸老聃曰：「天子崩，國君薨，則祝取羣廟之主而藏諸祖廟，禮也。卒哭成事，而後主各反其廟……主出廟、入廟，必蹕。」\", \"gloss\": \"天子崩、国君薨时，祝官把群庙神主集中藏到祖庙；卒哭之后各归本庙；神主出入都要清道。\", \"source_label\": \"《礼记·曾子问》\"}",
+      "source_ids": "SRC-LJ-ZZW",
+      "extra": {
+        "detail": "",
+        "act": "archive",
+        "act_n": "03",
+        "act_name": "周守藏室",
+        "tier_zh": "据",
+        "ledger_label": "问礼·迁主必跸",
+        "week09_source_note": "《礼记·曾子问》：“祝取群庙之主而藏诸祖庙，礼也……主出庙、入庙，必跸。”",
+        "scene_node": "obj_slip_masters",
+        "is_ledger": true,
+        "quote": "吾聞諸老聃曰：「天子崩，國君薨，則祝取羣廟之主而藏諸祖廟，禮也。卒哭成事，而後主各反其廟……主出廟、入廟，必蹕。」",
+        "gloss": "天子崩、国君薨时，祝官把群庙神主集中藏到祖庙；卒哭之后各归本庙；神主出入都要清道。",
+        "source_label": "《礼记·曾子问》"
+      },
+      "source_id_list": [
+        "SRC-LJ-ZZW"
+      ]
+    },
+    {
+      "element_id": "archive-shiyi",
+      "category": "rule",
+      "name": "问礼·史佚下殇用棺（变礼从何时开始）",
+      "english_name": "Ritual case: Shi Yi's premature-child burial",
+      "status": "evidenced",
+      "basis_quote": "《礼记·曾子问》：“下殇用棺衣棺，自史佚始也。”",
+      "reasoning": "原文直引入账；展示礼制在具体个案中如何开出新例。",
+      "extra_json": "{\"detail\": \"\", \"act\": \"archive\", \"act_n\": \"03\", \"act_name\": \"周守藏室\", \"tier_zh\": \"据\", \"ledger_label\": \"问礼·史佚下殇用棺\", \"week09_source_note\": \"《礼记·曾子问》：“下殇用棺衣棺，自史佚始也。”\", \"scene_node\": \"obj_slip_shiyi\", \"is_ledger\": true, \"quote\": \"昔者史佚有子而死，下殤也，墓遠。召公謂之曰：「何以不棺斂於宮中？」……周公曰：「豈不可。」史佚行之。下殤用棺衣棺，自史佚始也。\", \"gloss\": \"下殇（八至十一岁）本不备棺；史佚之子葬得远，召公、周公认可后，史佚用棺，从此开了先例。\", \"source_label\": \"《礼记·曾子问》\"}",
+      "source_ids": "SRC-LJ-ZZW",
+      "extra": {
+        "detail": "",
+        "act": "archive",
+        "act_n": "03",
+        "act_name": "周守藏室",
+        "tier_zh": "据",
+        "ledger_label": "问礼·史佚下殇用棺",
+        "week09_source_note": "《礼记·曾子问》：“下殇用棺衣棺，自史佚始也。”",
+        "scene_node": "obj_slip_shiyi",
+        "is_ledger": true,
+        "quote": "昔者史佚有子而死，下殤也，墓遠。召公謂之曰：「何以不棺斂於宮中？」……周公曰：「豈不可。」史佚行之。下殤用棺衣棺，自史佚始也。",
+        "gloss": "下殇（八至十一岁）本不备棺；史佚之子葬得远，召公、周公认可后，史佚用棺，从此开了先例。",
+        "source_label": "《礼记·曾子问》"
+      },
+      "source_id_list": [
+        "SRC-LJ-ZZW"
+      ]
+    },
+    {
+      "element_id": "go-board",
+      "category": "rule",
+      "name": "老聃孔丘对弈一局与落子交互（19 路 · 43 手）",
+      "english_name": "Laozi–Confucius game (19×19, 43 moves) & stone-placement interface",
+      "status": "invented",
+      "basis_quote": "",
+      "reasoning": "设计层：设老聃（白）与孔丘（黑）在庭院对弈一局十九道——四枚座子、白先、43 手，终局黑 23 子、白 23 子，共 46 子，黑提白 1（第 36 手）、白提黑 0。逐手「下一手」、回退「上一手」、自动落子、从头重来，以及按棋理（气、提子、禁自杀、简单劫）校验每一手合法性，均属设计（invented），不是史料所载的真实棋局；43 手着法在模拟中作为二人的对局进程给定。",
+      "extra_json": "{\"detail\": \"十九道棋枰（361 点），开局四枚座子（黑白各二，对角星位），白先，共 43 手。可用「下一手 / 上一手 / 自动落子 / 从头重来」逐手推进；每一手按棋理校验合法性并计子；白子由老聃、黑子由孔丘亲手落到盘上，提子亦由落子者亲手拿起。\", \"act\": \"go\", \"act_n\": \"04\", \"act_name\": \"庭院弈棋\", \"tier_zh\": \"设\", \"ledger_label\": \"老聃孔丘对弈一局（19 路 · 43 手）与落子交互\", \"week09_source_note\": \"设老聃（白）与孔丘（黑）对弈一局十九道：四枚座子、白先、43 手，终局黑 23、白 23（共 46 子），黑提白 1、白提黑 0；逐手、自动、回退、重来与按棋理校验均为设。\", \"scene_node\": \"obj_go_board\", \"is_ledger\": true}",
+      "source_ids": "",
+      "extra": {
+        "detail": "十九道棋枰（361 点），开局四枚座子（黑白各二，对角星位），白先，共 43 手。可用「下一手 / 上一手 / 自动落子 / 从头重来」逐手推进；每一手按棋理校验合法性并计子；白子由老聃、黑子由孔丘亲手落到盘上，提子亦由落子者亲手拿起。",
+        "act": "go",
+        "act_n": "04",
+        "act_name": "庭院弈棋",
+        "tier_zh": "设",
+        "ledger_label": "老聃孔丘对弈一局（19 路 · 43 手）与落子交互",
+        "week09_source_note": "设老聃（白）与孔丘（黑）对弈一局十九道：四枚座子、白先、43 手，终局黑 23、白 23（共 46 子），黑提白 1、白提黑 0；逐手、自动、回退、重来与按棋理校验均为设。",
+        "scene_node": "obj_go_board",
+        "is_ledger": true
+      },
+      "source_id_list": []
+    },
+    {
+      "element_id": "go-game",
+      "category": "rule",
+      "name": "弈之存在（《左传》《论语》）",
+      "english_name": "Evidence that yi (board game) existed",
+      "status": "evidenced",
+      "basis_quote": "《左传·襄公二十五年》（前548）：“弈者举棋不定，不胜其耦。”《论语·阳货》17.22：“不有博弈者乎？为之，犹贤乎已。”",
+      "reasoning": "春秋已证“弈”存在；这是全幕唯一“据”的层级。",
+      "extra_json": "{\"detail\": \"春秋只证“弈”存在：前548年《左传》已以“弈者举棋不定”设喻，《论语》17.22 亦言“博弈”。\", \"act\": \"go\", \"act_n\": \"04\", \"act_name\": \"庭院弈棋\", \"tier_zh\": \"据\", \"ledger_label\": \"弈之存在（《左传》《论语》）\", \"week09_source_note\": \"《左传·襄公二十五年》（前548）“弈者举棋不定，不胜其耦”；《论语·阳货》17.22“不有博弈者乎？为之，犹贤乎已”\", \"scene_node\": \"obj_go_board\", \"is_ledger\": true}",
+      "source_ids": "SRC-LY-03, SRC-LY-17, SRC-ZZ-XIANG25",
+      "extra": {
+        "detail": "春秋只证“弈”存在：前548年《左传》已以“弈者举棋不定”设喻，《论语》17.22 亦言“博弈”。",
+        "act": "go",
+        "act_n": "04",
+        "act_name": "庭院弈棋",
+        "tier_zh": "据",
+        "ledger_label": "弈之存在（《左传》《论语》）",
+        "week09_source_note": "《左传·襄公二十五年》（前548）“弈者举棋不定，不胜其耦”；《论语·阳货》17.22“不有博弈者乎？为之，犹贤乎已”",
+        "scene_node": "obj_go_board",
+        "is_ledger": true
+      },
+      "source_id_list": [
+        "SRC-LY-03",
+        "SRC-LY-17",
+        "SRC-ZZ-XIANG25"
+      ]
+    },
+    {
+      "element_id": "river-rite",
+      "category": "rule",
+      "name": "三选一与涟漪",
+      "english_name": "Choose one of three & ripple (interaction design)",
+      "status": "invented",
+      "basis_quote": "",
+      "reasoning": "为让玩家作出取舍而设计的交互（invented）：三句赠言只能带走一句；选择后水面起涟漪，并展开五幕行旅账本，以“不带定论”收束。",
+      "extra_json": "{\"detail\": \"三句赠言只能选一句带走；选择后水面泛起涟漪、孔子叹“其犹龙邪”，随后揭晓全旅程账本。\", \"act\": \"river\", \"act_n\": \"05\", \"act_name\": \"洛邑河边\", \"tier_zh\": \"设\", \"ledger_label\": \"三选一与涟漪\", \"week09_source_note\": \"为让玩家作出取舍而设计的交互\", \"scene_node\": \"obj_river_sayings\", \"is_ledger\": true}",
+      "source_ids": "",
+      "extra": {
+        "detail": "三句赠言只能选一句带走；选择后水面泛起涟漪、孔子叹“其犹龙邪”，随后揭晓全旅程账本。",
+        "act": "river",
+        "act_n": "05",
+        "act_name": "洛邑河边",
+        "tier_zh": "设",
+        "ledger_label": "三选一与涟漪",
+        "week09_source_note": "为让玩家作出取舍而设计的交互",
+        "scene_node": "obj_river_sayings",
+        "is_ledger": true
+      },
+      "source_id_list": []
+    },
+    {
+      "element_id": "river-words",
+      "category": "rule",
+      "name": "临别赠言",
+      "english_name": "Farewell words at the river",
+      "status": "evidenced",
+      "basis_quote": "《史记·老子韩非列传》：“去子之骄气与多欲，态色与淫志……”“良贾深藏若虚，君子盛德容貌若愚。”；“孔子去，谓弟子曰：……吾今日见老子，其犹龙邪！”《史记·孔子世家》：“富贵者送人以财，仁人者送人以言。”",
+      "reasoning": "三句赠言与“犹龙”之叹皆有《史记》原文出处；玩家只选一句带走，是解释性取舍而非史料。",
+      "extra_json": "{\"detail\": \"\", \"act\": \"river\", \"act_n\": \"05\", \"act_name\": \"洛邑河边\", \"tier_zh\": \"据\", \"ledger_label\": \"临别赠言\", \"week09_source_note\": \"《史记·老子韩非列传》：“去子之骄气与多欲……”“良贾深藏若虚……”；“犹龙”见同篇；《史记·孔子世家》：“富贵者送人以财，仁人者送人以言。”\", \"scene_node\": \"obj_river_sayings\", \"is_ledger\": true, \"sayings\": [{\"key\": \"pride\", \"q\": \"去子之驕氣與多欲，態色與淫志，是皆無益於子之身。\", \"g\": \"去掉你的骄气与贪欲、神气与过高的志向——这些都对你自己没有好处。\", \"short\": \"去骄气，少多欲\", \"src\": \"《史记·老子韩非列传》\"}, {\"key\": \"hidden\", \"q\": \"良賈深藏若虛，君子盛德容貌若愚。\", \"g\": \"好商人把货深藏，好像空无所有；君子有盛德，容貌却像愚钝之人。\", \"short\": \"深藏若虚\", \"src\": \"《史记·老子韩非列传》\"}, {\"key\": \"words\", \"q\": \"富貴者送人以財，仁人者送人以言。\", \"g\": \"富贵的人送人财物，仁人送人言语——我不能富贵，就借“仁人”之名送你几句话。\", \"short\": \"送人以言\", \"src\": \"《史记·孔子世家》\"}], \"you_long_quote\": \"鳥，吾知其能飛；魚，吾知其能游；獸，吾知其能走。……至於龍，吾不能知，其乘風雲而上天。吾今日見老子，其猶龍邪！\", \"you_long_source\": \"《史记·老子韩非列传》\"}",
+      "source_ids": "SRC-SJ-047, SRC-SJ-063",
+      "extra": {
+        "detail": "",
+        "act": "river",
+        "act_n": "05",
+        "act_name": "洛邑河边",
+        "tier_zh": "据",
+        "ledger_label": "临别赠言",
+        "week09_source_note": "《史记·老子韩非列传》：“去子之骄气与多欲……”“良贾深藏若虚……”；“犹龙”见同篇；《史记·孔子世家》：“富贵者送人以财，仁人者送人以言。”",
+        "scene_node": "obj_river_sayings",
+        "is_ledger": true,
+        "sayings": [
+          {
+            "key": "pride",
+            "q": "去子之驕氣與多欲，態色與淫志，是皆無益於子之身。",
+            "g": "去掉你的骄气与贪欲、神气与过高的志向——这些都对你自己没有好处。",
+            "short": "去骄气，少多欲",
+            "src": "《史记·老子韩非列传》"
+          },
+          {
+            "key": "hidden",
+            "q": "良賈深藏若虛，君子盛德容貌若愚。",
+            "g": "好商人把货深藏，好像空无所有；君子有盛德，容貌却像愚钝之人。",
+            "short": "深藏若虚",
+            "src": "《史记·老子韩非列传》"
+          },
+          {
+            "key": "words",
+            "q": "富貴者送人以財，仁人者送人以言。",
+            "g": "富贵的人送人财物，仁人送人言语——我不能富贵，就借“仁人”之名送你几句话。",
+            "short": "送人以言",
+            "src": "《史记·孔子世家》"
+          }
+        ],
+        "you_long_quote": "鳥，吾知其能飛；魚，吾知其能游；獸，吾知其能走。……至於龍，吾不能知，其乘風雲而上天。吾今日見老子，其猶龍邪！",
+        "you_long_source": "《史记·老子韩非列传》"
+      },
+      "source_id_list": [
+        "SRC-SJ-047",
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "rule:anachronism_guard",
+      "category": "rule",
+      "name": "前518年历史认知防越界规则",
+      "english_name": "518 BCE Epistemic Horizon Guard",
+      "status": "inferred",
+      "basis_quote": "《史记·孔子世家》系适周于鲁昭公年间（孟僖子卒后、昭公奔齐前，约前518年）。",
+      "reasoning": "据会面时代推论：此时孔子约三十四岁，尚未周游列国、未删定六经成书，《论语》《道德经》均未编成，更无“儒家/道家”学派标签或秦汉以后词汇。系统在Agent记忆检索与输出检查中屏蔽后世概念。",
+      "extra_json": "{\"rule_detail\": \"禁止角色提及《道德经》《论语》、秦始皇、汉代、佛教或自称“道家/儒家掌门”。\"}",
+      "source_ids": "SRC-SJ-047, SRC-SJ-063",
+      "extra": {
+        "rule_detail": "禁止角色提及《道德经》《论语》、秦始皇、汉代、佛教或自称“道家/儒家掌门”。"
+      },
+      "source_id_list": [
+        "SRC-SJ-047",
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "rule:local_perception",
+      "category": "rule",
+      "name": "局部视听感知隔离规则",
+      "english_name": "Local Sight & Hearing Horizon",
+      "status": "invented",
+      "basis_quote": "",
+      "reasoning": "为实现真正的自主Agent感知边界而制定的计算规则：角色只能看见同处一地的人物与器物细节、听见同一地点内的对话（中庭高声呼唤除外）；身处守藏室的老聃听不见院门外的低语。",
+      "extra_json": "{\"rule_detail\": \"Agent prompt 只注入同节点在场者、可见器物与本节点最近事件。\"}",
+      "source_ids": "",
+      "extra": {
+        "rule_detail": "Agent prompt 只注入同节点在场者、可见器物与本节点最近事件。"
+      },
+      "source_id_list": []
+    },
+    {
+      "element_id": "rule:ritual_etiquette_silence",
+      "category": "rule",
+      "name": "先秦揖礼与自主沉默权",
+      "english_name": "Zhou Greeting & Right to Remain Silent",
+      "status": "inferred",
+      "basis_quote": "汉画像石孔老拱手相见图；《家语·观周》金人铭“无多言”；《史记》老子“君子盛德容貌若愚”。",
+      "reasoning": "据周代士大夫相见揖让之礼设立 bow 动作，并据老聃尚默慎言之风允许 Agent 自主选择 remain_silent（不强制回答每一次搭话）。",
+      "extra_json": "{\"rule_detail\": \"Agent 可合法输出 remain_silent，世界记录其敛容默思而不报错。\"}",
+      "source_ids": "IMG-HAN-RELIEF, SRC-KZJY-03, SRC-SJ-063",
+      "extra": {
+        "rule_detail": "Agent 可合法输出 remain_silent，世界记录其敛容默思而不报错。"
+      },
+      "source_id_list": [
+        "IMG-HAN-RELIEF",
+        "SRC-KZJY-03",
+        "SRC-SJ-063"
+      ]
+    },
+    {
+      "element_id": "rule:spatial_adjacency",
+      "category": "rule",
+      "name": "空间邻接与步进可达规则",
+      "english_name": "Graph Adjacency Movement Rule",
+      "status": "invented",
+      "basis_quote": "",
+      "reasoning": "世界引擎（非语言模型）裁决移动合法性：角色每次 move_to 只能前往与当前地点直接相连的节点（如从院门须先入中庭，方可进守藏室或太庙阶），跨节点移动会被世界拒绝并回报原因，防止LLM凭空瞬移。",
+      "extra_json": "{\"rule_detail\": \"gate_carriage <-> courtyard <-> {archive_hall, ancestral_yard, mingtang_wall}\"}",
+      "source_ids": "",
+      "extra": {
+        "rule_detail": "gate_carriage <-> courtyard <-> {archive_hall, ancestral_yard, mingtang_wall}"
+      },
+      "source_id_list": []
+    },
+    {
+      "element_id": "rule:yiqi_hydrostatics",
+      "category": "rule",
+      "name": "宥坐欹器注水物理状态机",
+      "english_name": "Yiqi Vessel Water-Level Physics",
+      "status": "evidenced",
+      "basis_quote": "《荀子·宥坐》：“虚则欹，中则正，满则覆。孔子顾谓弟子曰：注水焉！弟子挹水而注之，中而正，满而覆，虚而欹。”",
+      "reasoning": "器物水满自动倾覆归零的状态转换直接源自《荀子·宥坐》记载的物理演示过程：empty(欹, 倾角+26°) -> half(正, 倾角0°) -> full(覆, 翻转-115°泻水后复归虚欹)。",
+      "extra_json": "{\"rule_detail\": \"pour_water 动作仅在 ancestral_yard 有效，由世界状态机计算水位与倾覆结果并反馈给在场所有角色。\"}",
+      "source_ids": "SRC-XZ-YZ",
+      "extra": {
+        "rule_detail": "pour_water 动作仅在 ancestral_yard 有效，由世界状态机计算水位与倾覆结果并反馈给在场所有角色。"
+      },
+      "source_id_list": [
+        "SRC-XZ-YZ"
+      ]
+    }
+  ]
+}

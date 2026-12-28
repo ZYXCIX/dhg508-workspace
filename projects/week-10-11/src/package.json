@@ -1,0 +1,22 @@
+{
+  "name": "five-scenes-journey",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "孔子适周问礼 · 五幕行旅 — static Cloudflare Pages edition with BYOK DeepSeek dialogue",
+  "scripts": {
+    "check:static": "node scripts/check-static.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test ../tests/e2e/journey.spec.mjs ../tests/e2e/mobile.spec.mjs",
+    "test:e2e:prod": "playwright test ../tests/e2e/prod.smoke.spec.mjs ../tests/e2e/mobile.spec.mjs",
+    "deploy": "wrangler pages deploy dist --project-name=dhg508 --branch=main --commit-dirty=true"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.42.0"
+  }
+}

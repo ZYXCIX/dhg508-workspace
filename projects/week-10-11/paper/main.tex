@@ -1,0 +1,129 @@
+% ============================================================================
+% DHG508 Final Design Paper & Post-Mortem
+% Lingnan University — Critical Digital History
+%
+% OVERLEAF SETUP:
+%   1. Upload paper-overleaf.zip to Overleaf (New Project -> Upload Project)
+%   2. Menu (top left) -> Compiler -> XeLaTeX
+%   3. Click Recompile (Biber and Noto Serif CJK SC run automatically)
+% ============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\newcommand{\MainLatinFont}{Times New Roman}
+\newcommand{\FallbackLatinFont}{TeX Gyre Termes}
+\newcommand{\MainCJKFont}{Noto Serif CJK SC}
+\newcommand{\FallbackCJKFont}{FandolSong-Regular.otf}
+
+\IfFontExistsTF{\MainLatinFont}
+  {\setmainfont{\MainLatinFont}}
+  {\setmainfont{\FallbackLatinFont}}
+
+\usepackage{xeCJK}
+\IfFontExistsTF{\MainCJKFont}
+  {\setCJKmainfont{\MainCJKFont}}
+  {\IfFontExistsTF{Songti SC}
+    {\setCJKmainfont{Songti SC}}
+    {\IfFontExistsTF{SimSun}
+      {\setCJKmainfont{SimSun}}
+      {\setCJKmainfont{\FallbackCJKFont}}}}
+
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{csquotes}
+
+% Chicago Manual of Style 18th ed., Notes-Bibliography (BibLaTeX + Biber)
+\usepackage[notes, backend=biber, autolang=other, isbn=false]{biblatex-chicago}
+\addbibresource{references.bib}
+
+\renewcommand{\footnotesize}{\fontsize{10}{12}\selectfont}
+\usepackage[hidelinks]{hyperref}
+
+\title{\textbf{Confucius Visits Zhou to Ask About Rites:\\
+A Five-Act 3D Historical Simulation}\\[0.3em]
+\large Design Rationale, Evidence Boundaries, and Post-Mortem}
+\author{Zhang Yang\\Lingnan University $\cdot$ DHG508 Critical Digital History\\
+\small Live URL: \url{https://five-scenes-journey.pages.dev} $\cdot$ Repo: \url{https://github.com/ZYXCIX/dhg508-workspace}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This paper presents a five-act 3D historical simulation about Confucius's traditional visit to Zhou to ask Lao Dan about rites (conventionally dated c. 518 BCE). Players act as Nangong Jingshu and move through packing at the Lu gate, field observation in Song and Zheng, four ritual cases in the Zhou archive, a 43-move game of \emph{yi} between Laozi and Confucius, and a farewell by the Luo River. Rather than presenting a finished historical picture, the project makes the evidentiary status of every element visible through an in-game ledger that distinguishes \emph{ju} (据, attested in received texts), \emph{tuiduan} (推断, inferred), and \emph{she} (设, invented for play). The paper explains the historical question, the source limits, the Cloudflare-hosted architecture and BYOK dialogue design, the automated verification and two external playtests, and the main failures and revisions that shaped the final freeze.
+\end{abstract}
+
+\onehalfspacing
+
+\section{Historical Question and Medium}
+
+The question is not simply whether Confucius met Laozi. It is how the story of Confucius's visit to Zhou ``to ask about rites'' acquired cultural authority, and how that authority can be shown to a player rather than repeated as neutral fact. The earliest substantial narratives are preserved in texts compiled centuries after the supposed event, above all the \emph{Shiji} (c. 91 BCE), the \emph{Liji} and the \emph{Kongzi Jiayu}. They already use the encounter in different ways: they authorise Confucius as a learner of Zhou ritual, define Lao Dan as the custodian of archives, and supply sayings about humility, concealment and the limits of speech. A static essay can describe this layering but tends to end in interpretation; a film can stage the meeting, yet its seamless images risk presenting an invented scene as recovered past.
+
+An interactive simulation asks what happens when a visitor must act inside uneven evidence. The player is Nangong Jingshu, the Lu nobleman who, according to the \emph{Shiji}, receives the ruler's gift of a chariot, two horses and a servant and accompanies Confucius to Zhou. This role is deliberately not omniscient. The player must pack a minimal set of objects, record field observations, ask the archivist specific ritual questions, advance a fixed game record, and choose one farewell saying to carry away. Each action adds an entry to a travel ledger marked 据 (documented), 推断 (inferred) or 设 (invented). The interaction turns the evidence boundary into part of the interface: the player learns how evidence constrains reconstruction by operating the constraints, not only by reading about them.\autocite{bogost2007}
+
+\section{Sources and Scholarly Conversation}
+
+The project uses twenty-five sources, thirty-six passages and thirty-nine evidence elements. The primary corpus includes \emph{Shiji} juan 47 and 63, the \emph{Liji} chapter ``Zengzi wen,'' the \emph{Kongzi Jiayu}, the \emph{Xunzi}, the \emph{Analects}, the \emph{Zuozhuan} and the \emph{Hanshu} ``Yiwenzhi,'' read in punctuated Wikisource editions and kept as raw texts in the repository.\autocite{shiji,liji,lunyu,zuozhuan,hanshu} These are accessible rather than critical editions, and the \emph{Shiji} is cited by juan rather than printed page. The texts are also retrospective: the \emph{Shiji} was completed around 91 BCE, the ``Zengzi wen'' material is a composite ritual tradition, and the \emph{Kongzi Jiayu} is a later compilation. ``据'' here means ``attested in a received text,'' not an eyewitness record of 518 BCE and not archaeological confirmation. The corpus contains disagreements the design must preserve: the \emph{Shiji} lists Lao Laizi and Tai Shi Dan as alternatives to Laozi, while the \emph{Zhuangzi}, ``Tianyun,'' places the encounter in Confucius's fifty-first year at Pei. Three passages are excluded from character memory: that \emph{Zhuangzi} passage, the Eastern Han phrase ``when rites are lost, seek them among the fields'' from the \emph{Hanshu}, and the \emph{Analects} passage on the river's flow. They appear only as explicit later echoes or not at all.
+
+Three scholarly works frame the design. Shi Shang's study of the pre-Qin and Han uses of ``Confucius asks Laozi about rites'' shows how a modest story of one scholar learning from another in the \emph{Lüshi Chunqiu} became, in texts such as the \emph{Hanshi Waizhuan}, the \emph{Xin Xu} and the \emph{Baihu Tong}, part of a genealogy of sage teachers and imperial tutors.\autocite[198--201]{shishang2025} The political force of ``Confucius studied with Laozi'' is therefore not intrinsic to the meeting. The simulation responds by breaking the master--disciple relation into concrete relations: Nangong Jingshu's sponsorship and travel, the four quoted ritual cases, the game in the courtyard, and the farewell.
+
+Adam Chapman treats historical games as public history and as ``historying'' in which developer-historians and player-historians produce meaning together.\autocite{chapman2016} His distinction between realist simulation, which purports to show the past as agents saw it, and conceptual simulation, which models processes abstractly, is central here. Because the journey from Lu to Zhou is barely documented, the simulation does not claim photorealistic reconstruction: its low-poly scenes are stylised teaching sets, and the second act is a sparse conceptual route with three stops. The travel ledger makes the developer's choices inspectable, responding also to Christian Rollinger's caution that the historical work of games should not be confused with proven learning outcomes.\autocite[174--176]{rollinger2018}
+
+Ian Bogost's procedural rhetoric treats rules and processes as persuasive in their own right.\autocite{bogost2007} The rule engine rejects anachronistic terms, the 3D board records a capture only when the placing hand reaches the intersection, and the dialogue function refuses replies containing forbidden later-era concepts. Yet procedural rhetoric can also naturalise a designer's interpretation. The game therefore turns the rhetoric back on itself: every ledger entry carries its evidence tier, and the ``19-line, 43-move'' game is labelled an invented scenario rather than a recovered historical game.
+
+\section{Architecture and Boundaries}
+
+The production site is a static browser application hosted on Cloudflare Pages at \url{https://five-scenes-journey.pages.dev/}. Three.js and vendored GLB models provide the five acts, first-person movement, labels, evidence cards and stage animations. Instead of a stateful Python server, \texttt{web/static-api.js} intercepts the existing \texttt{/api/*} calls and runs deterministic rules in \texttt{src/core/}: \texttt{journey.js} owns the five-act state and ledger, \texttt{go.js} implements 19-line liberties and captures, \texttt{world.js} keeps the local world record, and \texttt{prompts.js} provides era-safe retrieval and output guards. JSON files in \texttt{data/} are exported from the read-only project database and skill files. Each visitor has an independent in-browser session; no account or shared database is needed.
+
+Only optional dialogue leaves the browser. A player enters their own DeepSeek API Key in the ``自由对话'' tab; it is stored in \texttt{sessionStorage}, sent in the \texttt{X-DeepSeek-Key} header to the same-origin Pages Function at \texttt{/api/dialogue/say} or \texttt{/api/dialogue/auto}, used in memory for one upstream request, and never logged or returned. The deployment holds no owner key: the status endpoint reports \texttt{mode: byok} and \texttt{configured: false}; a missing key receives \texttt{401 missing\_player\_api\_key}. This Bring-Your-Own-Key (BYOK) design removes the risk that visitors spend the owner's credit and makes dialogue cost visible to the player. Retrieval admits only passages with \texttt{era\_accessible\_to\_agents = 1}, so the three blocked passages cannot enter a prompt. Outputs containing later book titles, dynastic names or later Go terms are rejected with 422; requests are capped at 200 characters and 32 KB.
+
+Figure~\ref{fig:schematic} sums up the data flow. The boundaries are temporal, epistemic and technical. The simulated present is c. 518 BCE; ``弈'' is attested, but a 19-line board, its material form and the particular Kong--Lao game are inferred or invented. The low-poly models are interpretations, not archaeological reconstructions, and seated posture, hand placement and capture are procedural approximations without anatomical hands or cloth physics. The imported 43-move record carries no provenance metadata in the project data and therefore remains at tier 设, even though an early user called it a ``historical game.''
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{schematic.png}
+  \caption{System architecture: local deterministic rules in the browser, a static Cloudflare Pages site, and a BYOK dialogue Function that uses the player's own key only in request memory.}
+  \label{fig:schematic}
+\end{figure}
+
+\section{Evidence Table}
+
+Table~\ref{tab:evidence} is generated from \texttt{evidence.csv} by \texttt{make\_evidence\_table.py}; the \LaTeX{} rows are never typed by hand. Each row states the claim, its textual or file evidence, a stable corpus locator, its tier and its principal limitation. The ten rows condense the full eighteen-item ledger and thirty-nine-element index; complete records remain in \texttt{data/evidence.json} and the in-page source library.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \singlespacing
+  \renewcommand{\arraystretch}{1.2}
+  \input{evidence-table.tex}
+  \caption{Claims and design elements with locators, evidence tiers (\emph{据} attested, \emph{推断} inferred, \emph{设} invented), and limits.}
+  \label{tab:evidence}
+\end{table}
+
+\section{Verification and Playtesting}
+
+Verification has three layers. The static gate, \texttt{npm run check:static}, runs in under a second and asserts corpus counts (25 sources, 36 passages, 39 elements), valid tiers and reasoning for every element, sources for attested elements, eighteen ledger definitions (8 attested, 6 inferred, 4 invented), the exact three blocked passages, the absence of stale ``礼院纪事''/agent-step code, BYOK boundaries and JavaScript syntax. The middle layer, \texttt{npm test}, runs 48 Vitest tests: the 19-line record replays legally for 43 moves, move 36 captures the white stone at index 78, and the final position has 23 black stones, 23 white stones and one captured stone; minimal and full journeys produce 15 and 18 ledger entries; previous-move and restart resynchronise the board; adversarial retrieval tests exclude the three blocked passages; and mocked Worker tests cover 401 missing or invalid keys, 200 replies, 422 era guards, 502 failures and the rule that a server environment key is never used.
+
+Browser automation forms the third layer. \texttt{npm run test:e2e} drives the full five-act journey in Chromium, checks the 18-entry ledger and the finished 46-stone go position, verifies the three-tab layout, and confirms that without a player key no dialogue request is sent and no reply is fabricated; it also saves a dummy key only in \texttt{sessionStorage}, checks its masked display and clears it. The suite includes a Pixel 7 viewport. \texttt{npm run test:e2e:prod} repeats smoke and mobile checks against the live URL with zero unexpected console errors or 4xx/5xx responses. One manual production call with a test key returned a real reply (1,906 ms, 2,617 tokens, \$0.000148), displayed only \texttt{sk-••••91dd}, never entered the page HTML, and was cleared afterwards.
+
+Two external testers supplied feedback through the project owner; their reports lacked device details, screenshots and exact click paths, so the record states only what was supplied. The first noticed that ``礼院纪事'' and ``自由对话'' duplicated each other. The final site removes that tab, the world-tab renderer and agent-step route; a static assertion and both E2E suites fail if it returns. The second found the simulated game weak and stone placement buggy. The fourth act was therefore changed from free choice against a heuristic opponent to the fixed 19-line, 43-move record, with corrected 19-line capture, hand placement and capture by the placing stone's rig, and deterministic previous/restart resynchronisation. Unit tests guard the record and board state, and the browser test follows the finished position to 46 stones. The two-person sample is not a measure of learning effectiveness.
+
+\section{Post-Mortem}
+
+\textbf{1. What worked.} Separating deterministic rules from Three.js rendering made the historical boundaries testable: the same evidence tiers drive the interface, ledger, static checks and paper table. Cloudflare Pages kept the site free and reachable, while a same-origin BYOK function removed the risk that visitors spend the owner's API credit. Playwright, including mobile emulation and production smoke tests, repeatedly caught integration faults before release.
+
+\textbf{2. What failed or drifted.} The first version depended on a local Python server and could not be opened by an outsider. ``礼院纪事'' duplicated ``自由对话.'' The free Go opponent was weak and stone placement was buggy, including an earlier 19-line neighbour error that misreported captures. A server-key fallback risked charging the owner for any visitor. The final audit also found a nested duplicate \texttt{code/code} directory, unused Week-8 GLB and node-map files, stale screenshots and a Cloudflare project name differing from the display domain; each was fixed or deleted, with checks added where appropriate.
+
+\textbf{3. What changed.} Scope was frozen before hand-in. Four navigation tabs became three. Free Go selection became the fixed 43-move replay with a verified capture at move 36, and owner-key dialogue became player-key BYOK. The 43-move record remains tier 设, not 据: the feedback called it a ``historical game,'' but the data contain no game provenance, and historical honesty takes priority over a flattering label.
+
+\textbf{4. Limits and AI tools.} The 3D world is stylised, animation lacks hand or cloth physics, classical texts are read through online editions rather than critical print editions, and dialogue remains non-deterministic despite retrieval filters and guards. The two external reports lack device and path details, and no controlled learning study was conducted. The page footer states the historical context, evidence tiers and AI tools. During development, a DeepSeek model accessed through OpenCode assisted with code review, refactoring, test generation and documentation; in the live site, optional dialogue calls DeepSeek Chat Completions with the player's key. AI-generated prose or dialogue was never treated as historical evidence.
+
+\singlespacing
+\printbibliography[title={Bibliography}]
+
+\end{document}

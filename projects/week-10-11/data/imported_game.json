@@ -1,0 +1,289 @@
+{
+  "record_id": "imported-classical-record-43",
+  "board_size": 19,
+  "first_color": "white",
+  "coordinate_note": "x=0..18 由左到右，y=0..18 由上到下；颜色自 first_color 起交替；setup 座子先于第 1 手摆放。",
+  "setup": [
+    {
+      "x": 15,
+      "y": 3,
+      "color": "black"
+    },
+    {
+      "x": 3,
+      "y": 15,
+      "color": "black"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "color": "white"
+    },
+    {
+      "x": 15,
+      "y": 15,
+      "color": "white"
+    }
+  ],
+  "moves": [
+    {
+      "n": 1,
+      "color": "white",
+      "x": 2,
+      "y": 13
+    },
+    {
+      "n": 2,
+      "color": "black",
+      "x": 6,
+      "y": 16
+    },
+    {
+      "n": 3,
+      "color": "white",
+      "x": 4,
+      "y": 13
+    },
+    {
+      "n": 4,
+      "color": "black",
+      "x": 2,
+      "y": 8
+    },
+    {
+      "n": 5,
+      "color": "white",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "n": 6,
+      "color": "black",
+      "x": 2,
+      "y": 5
+    },
+    {
+      "n": 7,
+      "color": "white",
+      "x": 2,
+      "y": 4
+    },
+    {
+      "n": 8,
+      "color": "black",
+      "x": 3,
+      "y": 5
+    },
+    {
+      "n": 9,
+      "color": "white",
+      "x": 6,
+      "y": 2
+    },
+    {
+      "n": 10,
+      "color": "black",
+      "x": 8,
+      "y": 2
+    },
+    {
+      "n": 11,
+      "color": "white",
+      "x": 8,
+      "y": 16
+    },
+    {
+      "n": 12,
+      "color": "black",
+      "x": 1,
+      "y": 14
+    },
+    {
+      "n": 13,
+      "color": "white",
+      "x": 1,
+      "y": 13
+    },
+    {
+      "n": 14,
+      "color": "black",
+      "x": 11,
+      "y": 2
+    },
+    {
+      "n": 15,
+      "color": "white",
+      "x": 16,
+      "y": 5
+    },
+    {
+      "n": 16,
+      "color": "black",
+      "x": 16,
+      "y": 10
+    },
+    {
+      "n": 17,
+      "color": "white",
+      "x": 16,
+      "y": 8
+    },
+    {
+      "n": 18,
+      "color": "black",
+      "x": 16,
+      "y": 13
+    },
+    {
+      "n": 19,
+      "color": "white",
+      "x": 13,
+      "y": 2
+    },
+    {
+      "n": 20,
+      "color": "black",
+      "x": 13,
+      "y": 3
+    },
+    {
+      "n": 21,
+      "color": "white",
+      "x": 16,
+      "y": 2
+    },
+    {
+      "n": 22,
+      "color": "black",
+      "x": 15,
+      "y": 2
+    },
+    {
+      "n": 23,
+      "color": "white",
+      "x": 16,
+      "y": 3
+    },
+    {
+      "n": 24,
+      "color": "black",
+      "x": 16,
+      "y": 1
+    },
+    {
+      "n": 25,
+      "color": "white",
+      "x": 17,
+      "y": 1
+    },
+    {
+      "n": 26,
+      "color": "black",
+      "x": 15,
+      "y": 1
+    },
+    {
+      "n": 27,
+      "color": "white",
+      "x": 16,
+      "y": 14
+    },
+    {
+      "n": 28,
+      "color": "black",
+      "x": 15,
+      "y": 13
+    },
+    {
+      "n": 29,
+      "color": "white",
+      "x": 12,
+      "y": 16
+    },
+    {
+      "n": 30,
+      "color": "black",
+      "x": 2,
+      "y": 2
+    },
+    {
+      "n": 31,
+      "color": "white",
+      "x": 3,
+      "y": 2
+    },
+    {
+      "n": 32,
+      "color": "black",
+      "x": 1,
+      "y": 4
+    },
+    {
+      "n": 33,
+      "color": "white",
+      "x": 1,
+      "y": 3
+    },
+    {
+      "n": 34,
+      "color": "black",
+      "x": 2,
+      "y": 3
+    },
+    {
+      "n": 35,
+      "color": "white",
+      "x": 1,
+      "y": 2
+    },
+    {
+      "n": 36,
+      "color": "black",
+      "x": 3,
+      "y": 4
+    },
+    {
+      "n": 37,
+      "color": "white",
+      "x": 2,
+      "y": 1
+    },
+    {
+      "n": 38,
+      "color": "black",
+      "x": 17,
+      "y": 7
+    },
+    {
+      "n": 39,
+      "color": "white",
+      "x": 16,
+      "y": 6
+    },
+    {
+      "n": 40,
+      "color": "black",
+      "x": 17,
+      "y": 8
+    },
+    {
+      "n": 41,
+      "color": "white",
+      "x": 7,
+      "y": 14
+    },
+    {
+      "n": 42,
+      "color": "black",
+      "x": 4,
+      "y": 16
+    },
+    {
+      "n": 43,
+      "color": "white",
+      "x": 13,
+      "y": 14
+    }
+  ],
+  "provenance_note": "仅含对局数据：盘大小、先手、座子与 43 手着法；不含对局者、年代、书名、评注、胜负等信息。"
+}

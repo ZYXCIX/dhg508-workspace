@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>孔子适周问礼 · 五幕行旅 3D 历史模拟</title>
+<link rel="stylesheet" href="/styles.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three.module.js",
+    "three/addons/": "/vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <h1>孔子适周问礼 · 五幕行旅</h1>
+      <span class="sub">3D 历史模拟 · 约公元前 518 年 · 你是南宫敬叔</span>
+    </div>
+    <nav id="stepper" aria-label="五幕进度"></nav>
+    <div class="top-right">
+      <span id="tally" class="tally" title="行旅账本：据（evidenced）／推（inferred）／设（invented）"></span>
+      <button id="btn-ledger" title="查看行旅账本">行旅账本</button>
+      <button id="btn-sources" title="查看史料库">史料库</button>
+      <button id="btn-reset" title="重置五幕行旅">重置</button>
+    </div>
+  </header>
+  <div id="banner" class="banner"><span id="banner-text"></span><button id="banner-close">知道了</button></div>
+
+  <main id="workspace">
+    <section id="viewport-wrap" aria-label="3D 场景">
+      <canvas id="viewport"></canvas>
+      <div id="labels" class="label-layer"></div>
+      <div id="act-hud">
+        <div id="act-kicker"></div>
+        <div id="act-title"></div>
+        <div id="act-claim"></div>
+      </div>
+      <div id="view-bar"></div>
+      <div id="hint-bar">拖动环顾 · W/A/S/D 行走 · 点击场景器物或悬浮铭牌查证 · 右侧面板完成这一幕</div>
+      <div id="loading" class="hidden">正在加载 3D 场景…</div>
+      <div id="card" class="card hidden" role="dialog" aria-label="证据卡"></div>
+      <div id="toast" class="toast hidden"></div>
+    </section>
+
+    <aside id="side">
+      <nav id="tabs" aria-label="侧栏">
+        <button data-tab="act" class="active">这一幕</button>
+        <button data-tab="talk">自由对话</button>
+        <button data-tab="ledger">行旅账本</button>
+      </nav>
+      <div id="tab-act" class="tab-panel"></div>
+      <div id="tab-talk" class="tab-panel hidden"></div>
+      <div id="tab-ledger" class="tab-panel hidden"></div>
+    </aside>
+  </main>
+  <footer id="page-about" role="contentinfo" aria-label="关于本作">
+    <span class="about-label">关于本作</span>
+    <p>本作以约公元前 518 年孔子适周问礼于老聃的传世记载为题材，玩家以鲁大夫南宫敬叔的视角经历装车、观风、问礼、观弈与临水赠言五幕。内容按「据（传世文献出处）／推断（合理推论）／设（可玩性设计）」标注：据不等于同时代实录，19 路 43 手棋局与低模 3D 场景属教学性模拟，并非考古复原。AI 工具：OpenCode 中的 DeepSeek 模型辅助开发、测试与文案，站内可选自由对话由玩家自带 Key 调用 DeepSeek Chat Completions；AI 生成内容不作为史料证据。</p>
+  </footer>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button id="modal-close" aria-label="关闭">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="welcome" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-box welcome-box">
+    <div class="welcome-kicker">DHG508 · 五幕行旅 · 3D 历史模拟</div>
+    <h2>孔子适周问礼</h2>
+    <p class="welcome-lead">约公元前 518 年，你是鲁国大夫 <b>南宫敬叔</b>。鲁君赐你一乘车、两马、一竖子，随孔丘西入洛邑问礼于周守藏室之史老聃。五幕行程，每一处见闻都按 <span class="badge ev">据</span> <span class="badge in">推</span> <span class="badge iv">设</span> 记入行旅账本；在“自由对话”页输入你自己的 DeepSeek API Key 后，可与在场人物真实对话（Key 仅保存在本标签页；不输入时规则、3D 与对弈仍可完整游玩）。</p>
+    <ol class="welcome-route">
+      <li><b>鲁城门</b> · 装车与辞行</li>
+      <li><b>宋郑之野</b> · 观风与问道</li>
+      <li><b>周守藏室</b> · 以简问礼</li>
+      <li><b>庭院弈棋</b> · 对弈（老聃执白、孔丘执黑，十九道一局）</li>
+      <li><b>洛邑河边</b> · 临水赠言</li>
+    </ol>
+    <div class="welcome-actions">
+      <button id="btn-enter" class="primary big">进入五幕行旅</button>
+      <span class="welcome-note">五幕规则、账本与 3D 在浏览器本地运行；自由对话需输入你自己的 DeepSeek API Key，仅保存在本标签页，经同源 Cloudflare Function 转发，费用由你的 DeepSeek 账户承担。</span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Actual Cloudflare Pages project name is `dhg508`; its production domain is
+# https://five-scenes-journey.pages.dev/ (see `wrangler pages project list`).
+name = "dhg508"
+compatibility_date = "2026-12-17"
+pages_build_output_dir = "dist"
