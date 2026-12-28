@@ -56,6 +56,8 @@ def load_dotenv(path: Path = ENV_FILE) -> None:
         lines = path.read_text(encoding="utf-8-sig").splitlines()
     except OSError:
         return
+    # Only non-secret provider config is loaded; API keys are never read from .env.
+    allowed_keys = {"DEEPSEEK_MODEL", "DEEPSEEK_BASE_URL"}
     for raw in lines:
         line = raw.strip()
         if not line or line.startswith("#") or "=" not in line:
@@ -63,7 +65,7 @@ def load_dotenv(path: Path = ENV_FILE) -> None:
         key, val = line.split("=", 1)
         key = key.strip()
         val = val.strip().strip('"').strip("'")
-        if key and key not in os.environ:
+        if key in allowed_keys and key not in os.environ:
             os.environ[key] = val
 
 

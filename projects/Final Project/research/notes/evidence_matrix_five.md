@@ -58,4 +58,4 @@
 
 ## 4. 文献依据
 
-见 `research/references/references.md`（Week 8）与 `research/week09_reference/references/references.md`（Week 9 三项核心学术文献与检索记录）。
+见 `research/references/references.md`（Week 8）与 `projects/week-09/research/references/references.md`（Week 9 三项核心学术文献与检索记录，保留在 week-09 原目录）。
